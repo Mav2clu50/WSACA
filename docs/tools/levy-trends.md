@@ -30,7 +30,13 @@ Preset questions on the landing page (for example "What happened to the state sc
 
 ## Adapting it for another county
 
-Fork the repository, replace the district data with your own rate sheets, and follow the runbook below. Every year-dependent value derives from two constants, so the structure carries over unchanged. Swap the seal, masthead colors, contact line, and the Property Search link (`ONESTOP_URL`).
+Fork the repository, replace the district data with your own rate sheets, and follow the runbook below. Plan on a developer for several days, not a data swap. Beyond the seal, masthead colors, contact line, and the Property Search link (`ONESTOP_URL`), these are tied to Skagit County and must be replaced:
+
+- District ids, which are used by name in the color table, the default district per category, the question buttons (`PRESETS`), the county groups and their descriptions (`COUNTY_GROUPS`), the population keys (`POP_KEY`), the joint district notes (`JOINT`), and the plain names for the My property view (`TCA_NAME`).
+- The Assessor's photo and message, the footer, and the sharing tags at the top of the file, which carry fixed addresses.
+- The inflation series. The tool uses the Seattle CPI. Most Washington counties have no local CPI and would pick a regional or national series and say so in the footer.
+- The special assessment groups and lines (`SA_GROUPS`, `SA_LINES`), the levy code block (`TCA`), and the assumption that a levy code is four digits.
+- Every explanation and summary sentence, and the source lines that name Skagit staff.
 
 ## Annual update runbook
 
@@ -68,6 +74,15 @@ Use text that name a year, and the footer's CPI and "Last updated" sentences.
                     Areas Within Tax District" run for the new year. Compare it with TCA and
                     change any code whose districts moved (an annexation, a new or merged district).
 
+WHEN EACH INPUT EXISTS: the rate sheet is certified in winter. The IPD rate is out the September
+before. The first CPI value for the new year posts in mid March, and OFM's April 1 population posts
+at the end of June. So steps 1, 5, 6 and 7 can be done in winter and steps 2, 3 and 4 cannot.
+Until CPI and POP have the new year, the page borrows the last published value for it and says so
+under the Whole County bars and in the footer (search for CARRIED). Leave CPI_LAST alone until the
+new year has at least one published CPI value; "YYYY dollars" always names CPI_LAST. Come back in
+March and again in July to finish steps 2, 3 and 4, and replace a partial year CPI average as more
+months post.
+
 VALIDATION BEFORE PUBLISHING (both are cheap and both have caught real errors):
   a. Identity check. For every district and year, rate x value / 1000 must equal
      the levy within about 2 percent. Larger gaps are expected for districts that cross
@@ -83,6 +98,22 @@ VALIDATION BEFORE PUBLISHING (both are cheap and both have caught real errors):
      rate within 0.0015. Nothing listed for the new year is a pass. An entry for the
      new year means a wrong district, a wrong rate, or a code not worked out yet (k:'x').
      The older entries it lists are known and noted beside the TCA block.
+
+  d. Written text check. In the browser console run summaryCheck(). It lists every district whose
+     summary sentence does not yet name the new tax year. Rewrite those, then reread the question
+     buttons and the footer.
+
+NOTE FOR THE TAX YEAR 2027 UPDATE (read from the current RCW text in December 2026; read the session
+laws themselves before writing explanations):
+  2026 c 163 rewrote RCW 84.52.065. The state school levy rate is set at $2.075355 per $1,000 for
+    taxes collected in 2027, and chapter 84.55 limits apply from 2028. It also amended RCW 84.36.381
+    for 2027. Expect a marked event on the State School lines, and add the bill to BILLS.
+  2026 c 221 (taxes collected in 2027 and after) amended RCW 84.55.005, 84.52.043 and 73.08.080. The
+    veterans levy may now be imposed as a separate levy with its own limit factor, and the mental
+    health and developmental disabilities levy has one too. Recheck those two summaries.
+  2026 c 260 amends RCW 84.55.010 for taxes collected in 2028 and after.
+  HB 1334 and SB 5798 (population plus inflation limit, 3 percent cap) did not pass in 2025 or 2026.
+    The glossary and the chart caption say so. Recheck after the 2027 session.
 
 NOTE ON SOURCE DATA: the 2010 certified sheet prints Fidalgo Parks' assessed
 value with an extra leading digit ($44,522,738,695). The tool carries the

@@ -1,6 +1,6 @@
 # Tax District Levy Trends: review findings and improvement list
 
-Started December 1, 2026. This is the single running list for the review of `skagit/levytrends/index.html`. It follows the process used for the Sales Ratio Analysis Tool v1.4. Group 1 was fixed on December 1, 2026, except the two items the Assessor held (A3 and B7). Groups 2 and 3 are untouched. Each item says what was found, the evidence, and whether fixing it moves a number.
+Started December 1, 2026. This is the single running list for the review of `skagit/levytrends/index.html`. It follows the process used for the Sales Ratio Analysis Tool v1.4. Group 1 was fixed on December 1, 2026, except the two items the Assessor held (A3 and B7). Group 2 was fixed the same day, except the points listed as held under Group 2 results. Group 3 is untouched. Each item says what was found, the evidence, and whether fixing it moves a number.
 
 The review was done with an AI assistant (Claude) under the direction of the Skagit County Assessor. Every claim below comes from a test that was run or a source that was read, not from reading the code alone.
 
@@ -140,20 +140,20 @@ The privacy, shared link, and keyboard runs were made before two last print only
 
 ## Group 2: fix soon
 
-**S1. A January update would break the default view.** OPEN.
+**S1. A January update would break the default view.** DONE.
 Simulated: add tax year 2027 from the new sheet before the 2027 CPI and OFM population exist. The Whole County view shows 281 "NaN" values. The first 2027 CPI value posts in March and OFM's April 1 figure posts at the end of June, but the sheet is certified in winter. The tool needs a stated rule (carry the last published CPI and population forward, and say so on the page), and the runbook needs to say when each input becomes available.
 
-**S2. Year text that the update does not reach.** OPEN.
+**S2. Year text that the update does not reach.** DONE in part. Fixed passages now follow the data; the 61 summaries are still hand written and now have a check.
 61 summaries with written figures ("rose from $21.3 million to $30.3 million"), 11 fixed passages, the footer's "Last updated" and CPI sentences, the page description, and question buttons that name 2010 and 2026. Either compute them from the data or add them to the runbook as a checklist.
 
-**S3. Legal currency for the next tax year.** OPEN. No change to 2026 figures.
+**S3. Legal currency for the next tax year.** DONE for 2026 wording; the 2027 items are now a runbook note. No change to 2026 figures.
 - The levy limit bills: "Bills in the 2025 Legislature... did not pass" is still true. HB 1334 and SB 5798 were carried into 2026 and did not pass there either. Say "2025 and 2026."
 - 2026 c 163 rewrote RCW 84.52.065: the state school levy rate is fixed at $2.075355 for taxes collected in 2027, with chapter 84.55 limits from 2028. It also amended RCW 84.36.381 for 2027. This will be a marked event on next year's State School line and needs a new bill entry.
 - 2026 c 221 (taxes collected in 2027 and after) amended RCW 84.55.005, 84.52.043, and the veterans and mental health levy statutes. RCW 73.08.080 now lets the county impose the veterans levy as a separate levy with its own limit factor. The Veterans Relief and Mental Health summaries will need a second look.
 - 2026 c 260 amends RCW 84.55.010 for taxes collected in 2028 and after.
 I read the current RCW text for these, not the bills themselves.
 
-**S4. Smaller wording and citation points.** OPEN.
+**S4. Smaller wording and citation points.** DONE for four of seven; three held for your call (see results).
 - School events from 2023 on are titled "M&O" but describe EP&O levies. M&O ended with EHB 2242.
 - ESSB 5313 is described as raising the cap "from $1.50 to $2.50 per $1,000." It also kept a per student limit; the cap is the lesser of the two.
 - Concrete 2012 says the 1 percent limit "compounded from the reduced amount." RCW 84.55.092 protects that capacity, and the tool's own 2014 and 2016 entries show Concrete using it.
@@ -162,7 +162,7 @@ I read the current RCW text for these, not the bills themselves.
 - The hospital is "Island Hospital" in one place and "Island Health" in another.
 - Concrete and Hamilton are towns (OFM and the tool's own summaries say so) but appear as "City of." The ids must not change; the display names could.
 
-**S5. Phone layout of the Whole County bars.** OPEN.
+**S5. Phone layout of the Whole County bars.** DONE.
 At 390 px the name column is so narrow that "County government" and its description wrap to twelve lines.
 
 **S6. Nineteen years still read "Not yet explained."** NEEDS RECORDS.
@@ -171,8 +171,48 @@ Largest: Port of Skagit 2012 (+46.7%), Fire 10 2023 (+18.0%), Fire 12 2020 (+14.
 **S7. Things to pass to whoever posts the rate sheets.** OPEN.
 The 2023 image only PDF, and the 2026 hidden text and heading (see above). Neither is a tool defect, but the tool sends the public to both files as "the official record."
 
-**S8. CPI method note.** DECISION.
+**S8. CPI method note.** DONE. Your method kept, one clause added to the footer.
 The tool averages the published bimonthly values. BLS publishes its own annual average, which runs lower (by 0.05 to 1.3 index points, at most 0.4 percent, in 2021). The footer discloses your method. I would keep yours and add one clause saying it differs slightly from the BLS annual average.
+
+## Group 2 results (December 1, 2026)
+
+No change in this group moves a number.
+
+### Fixes
+
+- **Winter update.** A tax year with no CPI or population yet now borrows the last published value, and the page says so under the Whole County bars and in the footer. "YYYY dollars" stays on the last year that has a published CPI. Simulated 2027 update with the sheet only: 0 broken values (was 281).
+- **Year text.** The intro, three question buttons, and seven glossary and how to passages now take their years from the data. A new console check, `summaryCheck()`, lists every district summary that does not yet name the new tax year (61 in the simulation, as expected).
+- **Runbook.** New sections: when each input becomes available, the written text check, and a note for the tax year 2027 update covering 2026 c 163, c 221, and c 260.
+- **Levy limit bills.** Glossary and chart caption now say "2025 and 2026 Legislatures." HB 1334 and SB 5798 did not pass in either session.
+- **Wording.** Six school event titles say EP&O where they said M&O. The ESSB 5313 explanation adds "or $2,500 per student if that is less" (8 places). Landowner contingency now cites RCW 76.04.630. Conservation Futures cites RCW 84.34.230.
+- **Phone layout.** Under 640 px each Whole County line stacks: name, bar, figures. No more twelve line wraps.
+- **CPI footnote.** Adds that the simple average of bimonthly values differs slightly from the annual average BLS publishes.
+- **Adoption notes** in `levy-trends.md` now list what is tied to Skagit County.
+
+### Held for your call (your wording, left as it was)
+
+- **Concrete 2012**, sourced to you: "The 1% growth limit then compounded from the reduced amount." RCW 84.55.092 protects unused capacity, and the 2014 and 2016 entries show Concrete using banked capacity. I think the sentence needs a clause, but you confirmed the original and may know something the sheets do not show.
+- **"Island Hospital" and "Island Health"** both appear.
+- **"City of Concrete" and "City of Hamilton"** follow the rate sheet. Both are towns.
+
+### Retest after the changes
+
+| Check | Result |
+| --- | --- |
+| 3,998 view combinations at desktop and phone width | No errors, no broken output, no sideways scroll |
+| Accessibility scan, 6 views at 2 sizes | 0 violations |
+| Typed values in the address bar, links, or storage | None |
+| Shared links, 4,305 views | All reproduce |
+| Hostile links | All ignored |
+| Per resident table against an independent calculation | Agrees in every year; county total unchanged at $323.06M |
+| Keyboard walk, 320 px width | Unchanged |
+| Tax year 2027 simulation, four stages | No broken values at any stage |
+
+### Not tested in this group
+
+- The carry forward note with real 2027 data. It was tested with 2026 figures copied forward.
+- Print after the phone layout change. The change applies only under 640 px on screen.
+- The 2026 session laws themselves. The runbook note is from the current RCW text.
 
 ## Group 3: larger additions
 
