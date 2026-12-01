@@ -39,8 +39,11 @@ This runbook is maintained inside the tool file itself, at the top of the script
 ```text
 ANNUAL UPDATE RUNBOOK  (adding a new tax year, e.g. TY2027)
 
-Everything that displays a year now derives from YEARS and CPI_LAST, so an
-update touches seven things and nothing else. Search for the ALL-CAPS markers.
+Every figure the page computes derives from YEARS and CPI_LAST, so the data update is the
+seven steps below. Search for the ALL-CAPS markers. Written text does not update itself:
+after the seven steps, also bring up to date each district's "summary" sentence (most end
+"Across 2010-YYYY ... from $X to $Y"), the question buttons, the glossary entries and How to
+Use text that name a year, and the footer's CPI and "Last updated" sentences.
 
 1. YEARS            append the new year to the array.
 2. CPI_LAST         set to the new year.
@@ -85,6 +88,22 @@ NOTE ON SOURCE DATA: the 2010 certified sheet prints Fidalgo Parks' assessed
 value with an extra leading digit ($44,522,738,695). The tool carries the
 corrected figure, $4,522,738,695, which the certified rate and levy on that same
 line confirm. Do not "fix" it back to match the PDF.
+
+NOTE ON DISTRICT TOTALS: where the sheet prints several lines for a district (general and bond,
+expense and EMS, enrichment, bond and capital), the tool carries the SUM OF THE PRINTED LINES for the
+levy and for the rate, and the valuation of the first line. Do not copy the sheet's printed TOTAL
+line without adding the lines up, because the printed total is sometimes stale or off:
+  Hospital 2, 2012: prints $3,100,526.49 and .672035; the lines add to $3,127,025 and .680371.
+  Darrington SD, 2013: prints the 2012 total ($142,483.96); the lines add to $167,153.20.
+  Port of Skagit, 2025: prints $4,995,788; the lines add to $4,995,932.
+  About ten rates differ from the printed total in the fourth decimal for the same reason.
+A city line "Voted per RCW 84.36.381" is added to the levy; the rate shown stays the General rate.
+OPEN QUESTION, 2010: for Mount Vernon SD 320, La Conner SD 311 and Darrington SD 330 the 2010
+levy code rates run higher than the district lines by a constant amount per district ($0.3608,
+$0.4270, $0.5161), and La Conner's printed 2010 total disagrees with its own lines. The tool
+carries the printed 2010 totals for these three until the 2010 levy certifications are checked.
+The 2023 sheet prints the City of Anacortes valuation as $5,758,266,074 (corrected in the tool
+12/2026; it had been keyed as 5,758,066,074).
 
 NOTE ON SPECIAL ASSESSMENTS: the total for a year is the sum of EVERY line in the sheet's
 Special Assessments block. Line labels change from year to year (the landowner forest
@@ -161,4 +180,5 @@ An older link that named both inflation lines opens on the Seattle CPI.
 Districts are encoded by their id, never by list position. Never rename an
 existing district id: links already sent in emails and council packets would
 stop finding it. Unknown ids in a link are ignored and the page falls back to
-the remaining districts, or to the default view if none remain.```
+the remaining districts, or to the default view if none remain.
+```

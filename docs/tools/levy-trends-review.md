@@ -1,6 +1,6 @@
 # Tax District Levy Trends: review findings and improvement list
 
-Started December 1, 2026. This is the single running list for the review of `skagit/levytrends/index.html`. It follows the process used for the Sales Ratio Analysis Tool v1.4. Nothing in the tool has been changed yet. Each item says what was found, the evidence, and whether fixing it moves a number.
+Started December 1, 2026. This is the single running list for the review of `skagit/levytrends/index.html`. It follows the process used for the Sales Ratio Analysis Tool v1.4. Group 1 was fixed on December 1, 2026, except the two items the Assessor held (A3 and B7). Groups 2 and 3 are untouched. Each item says what was found, the evidence, and whether fixing it moves a number.
 
 The review was done with an AI assistant (Claude) under the direction of the Skagit County Assessor. Every claim below comes from a test that was run or a source that was read, not from reading the code alone.
 
@@ -48,37 +48,37 @@ I read the public copies the tool links to. I could not reach the folder on your
 
 ### Changes that move a number
 
-**A1. City of Anacortes 2023 assessed value is off by one digit.** OPEN.
+**A1. City of Anacortes 2023 assessed value is off by one digit.** DONE.
 Sheet: $5,758,**2**66,074. Tool: 5,758,**0**66,074. Read by eye on the scan. Effect on the page: none visible at the precision shown ($5.76B). Fix anyway.
 
-**A2. The 2026 CPI figure is seven months out of date.** DECISION.
+**A2. The 2026 CPI figure is seven months out of date.** DONE. Now 378.314, five values through October. Revisit when December posts.
 The tool carries 374.605, the mean of February and April 2026. BLS has since published June, August, and October (380.849, 381.123, 380.386). The mean of the five is 378.314. Every "2026 dollars" and "after inflation" figure that ends in 2026 is understated by about 1.0 percent. Example: the county total reads "up 21 percent after inflation" since 2010 and would read about 20 percent. The footer sentence "2026 uses values through April 2026" changes too. Your call: update now, or wait for December and update once. I recommend now, with a second touch when December posts.
 
-**A3. Three school districts' 2010 figures do not agree with the 2010 levy code rates.** NEEDS RECORDS.
+**A3. Three school districts' 2010 figures do not agree with the 2010 levy code rates.** NEEDS RECORDS. Held. The open question is now written into the runbook.
 For every 2010 levy code in these districts, the certified code rate is higher than the district lines by the same amount: Mount Vernon SD 320 by $0.3608, La Conner SD 311 by $0.4270, Darrington SD 330 by $0.5161 (37 codes, exactly the list `tcaCheck()` reports). A constant gap per district points to a levy line missing from the 2010 sheet's school block, not a typing error. La Conner's printed 2010 TOTAL ($3.8913, $2,310,433) also disagrees with its own two printed lines ($3.0829, $2,641,766).
 Why it matters: 2010 is the default starting year. If those rates are short, the 2010 county total is short by about $1.55 million (1.0 percent), the growth of those three districts since 2010 is overstated, and the headline "Doubled from $161.5 million" (it is +100.1 percent) would become "Up 98 percent." This needs the 2010 levy certifications. Until then the tool should say so on those three districts, as it already does on the levy code view.
 
 ### Fixes
 
-**B1. A shared My property link drops a 2010 comparison year.** OPEN.
+**B1. A shared My property link drops a 2010 comparison year.** DONE.
 For the 37 codes above, the view opens on 2011 by default. If a reader picks 2010 and copies the link, `base=2010` is left out and the person who opens it sees 2011. 37 of 536 levy code links tested.
 
-**B2. Printing is broken.** OPEN.
+**B2. Printing is broken.** DONE, with one limit noted under Group 1 results.
 The page has no print rules at all. Printed to Letter: the chart is cut off at 2022, the year table at 2019, selected buttons print as if disabled, and the question buttons, message, and copy link buttons all print. Front counter staff cannot hand anyone a clean page.
 
-**B3. Veterans Relief: three explanations give the wrong reason.** OPEN.
+**B3. Veterans Relief: three explanations give the wrong reason.** DONE.
 2011, 2012, and 2023 say the change "reflects a county budget decision." In those years the rate sat at the statutory floor of 1.125 cents per $1,000 (RCW 73.08.080(1)(a); sheet rates .0112 to .0113). At the floor the dollars follow assessed value. In 2023 the amount rose 19 percent because county value rose 19 percent, with the rate unchanged.
 
-**B4. "Veterans" are not exempt from the lid lifts; disabled veterans are.** OPEN.
+**B4. "Veterans" are not exempt from the lid lifts; disabled veterans are.** DONE. That one sentence only; the rest of those explanations is held under B7.
 Mount Vernon 2026 and Sedro-Woolley 2024 say "Qualifying seniors, veterans, and people with disabilities are exempt." RCW 84.36.381 covers seniors, people retired because of disability, and veterans with a qualifying service connected disability. A healthy 40 year old veteran reading this would expect an exemption that does not exist.
 
-**B5. Fire District 3, 2024: the title and the text disagree.** OPEN.
+**B5. Fire District 3, 2024: the title and the text disagree.** DONE. The title now reads "annual escalator step."
 Title: "4.5% CPI step." Text: "about 3.6%." The rate moved 3.6 percent ($0.79 to $0.8187).
 
-**B6. Upper Skagit Library 2017 is listed as "Not yet explained" (+44.2 percent), and the tool already knows why.** OPEN.
+**B6. Upper Skagit Library 2017 is listed as "Not yet explained" (+44.2 percent), and the tool already knows why.** DONE.
 The note on levy code 0910 says the Town of Concrete joined the library district for 2017 taxes. The district's own timeline does not carry it.
 
-**B7. Wording that reads as taking a side.** DECISION.
+**B7. Wording that reads as taking a side.** DECISION. Held.
 Your message says the tool is "not a report card." Four explanations give the proponents' argument for a ballot measure and nothing else:
 - Anacortes 2024: "The city's case to voters: fire call volume had grown 60%..., no rescue could begin..., the city had never asked voters for a lid lift."
 - Mount Vernon 2026: "the department's first expansion in over 30 years... By spring 2026 the city had hired six firefighters and sworn in its 47th officer."
@@ -87,9 +87,56 @@ Your message says the tool is "not a report card." Four explanations give the pr
 These are attributed, which helps, but a reader who voted no will see advocacy on an Assessor's page. One other line leans the opposite way: Fire District 8, "has since attempted two successive lid lift renewals; both failed." Suggested rule: say what the measure did, the vote, the rate, the dollars, and what it funds. Leave the argument to the voters' pamphlet and link it. Your wording stays one click away in the change history, and I will not touch these without your say.
 Also: Mount Vernon 2026 says code 0930 "carries the highest combined rate in the county." It is tied with 0934, as the My property view itself says.
 
-**B8. Write down the rule for totals, and list the sheet's own errors.** OPEN.
+**B8. Write down the rule for totals, and list the sheet's own errors.** DONE, in the runbook in the tool file and in `levy-trends.md`.
 The tool carries the sum of printed lines. These printed TOTALS on the sheets are wrong or stale, and the tool is right to differ: Hospital 2, 2012 (prints $3,100,526.49; lines add to $3,127,025). Darrington SD, 2013 (prints the 2012 total, $142,483.96; lines add to $167,153.20). Port of Skagit, 2025 (prints $4,995,788; lines add to $4,995,932). About ten more differ in the fourth decimal of the rate (Fire 9 2018, Port 2 2019, 2023, 2025, 2026, Hospital 2 2020, 2024). The 2010 La Conner line is the one place the tool carries the printed total instead (see A3). Only the Fidalgo 2010 correction is documented today.
 Also correct the runbook sentence in item 1 above.
+
+## Group 1 results (December 1, 2026)
+
+### Changes that move a number
+
+| Change | Before | After |
+| --- | --- | --- |
+| CPI for 2026 | 374.605 (February and April) | 378.314 (February through October) |
+| County total since 2010, after inflation | up 21% | up 20% |
+| County total since 2010, per resident after inflation | up 4.6% | up 3.6% |
+| Current Expense since 2010, after inflation | down 13.9% | down 14.8% |
+| Seattle prices 2010 to 2026 | up 65.2% | up 66.8% |
+| City of Anacortes 2023 assessed value | $5,758,066,074 | $5,758,266,074 (no change at the precision shown) |
+
+Every other figure in 2026 dollars or "after inflation" that ends in 2026 is lower by about 1.0 percent of the amount. Nothing else moved. Certified rates, levies, shares, and levy code rates are unchanged.
+
+### Fixes
+
+- Shared My property links keep the comparison year whenever it differs from the one the view would pick by itself. Retest: 0 of 536 levy code links fail (was 37).
+- Print styles added. A printout carries the heading, the current view, its chart and tables, the source notes, and a line with the date and the address of the view. Controls, question buttons, and help panels are left off. The page prints wide (landscape) so seventeen year columns fit. Checked by rendering to PDF: the chart and year tables now run 2010 through 2026.
+- Veterans Relief 2011, 2012, and 2023 now say the levy was at the statutory minimum rate and followed assessed value. Summary updated to match.
+- "Disabled veterans," with the RCW 84.36.381 citation, in the Mount Vernon 2026 and Sedro-Woolley 2024 explanations.
+- Fire District 3, 2024 title corrected.
+- Upper Skagit Library 2017 explanation added from the certified sheets (district value rose from $341.9 million to $510.4 million when the Town of Concrete joined). "Not yet explained" years: 18, was 19.
+- Runbook corrected: the "seven things and nothing else" claim, a new note on district totals listing the sheet's stale totals, and the open 2010 question. Footer reads "Last updated December 2026."
+
+### Retest after the changes
+
+| Check | Result |
+| --- | --- |
+| 3,998 view combinations at desktop and phone width | No errors, no broken output, no sideways scroll |
+| Accessibility scan, 6 views at 2 sizes | 0 violations |
+| Typed values in the address bar, links, or storage | None |
+| Shared links, 4,305 views | All reproduce |
+| Hostile links | All ignored |
+| Per resident table against an independent calculation with the new CPI | Agrees in every year |
+| Keyboard walk | Unchanged; every stop has a focus ring |
+
+The privacy, shared link, and keyboard runs were made before two last print only style adjustments. The render sweep and the accessibility scan were repeated after them.
+
+### Known limits of these fixes
+
+- The full special assessment table (43 lines by 17 years, inside a closed panel) still runs about a quarter past the right edge of a printed page.
+- Explanations print as they are on screen. Open the ones you want before printing.
+- The 2026 CPI values came from search extracts of BLS releases, and one extract called October 2026 preliminary.
+- Print was checked as PDF from Chrome only.
+- `CHANGELOG.md` lives on the unmerged sales ratio v1.4 branch, so the levy trends entry will be written when the pull request is opened.
 
 ## Group 2: fix soon
 
