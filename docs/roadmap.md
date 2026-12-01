@@ -4,6 +4,8 @@ Working list of planned and possible work. Dates are targets, not commitments.
 
 ## Near term
 
+- **Sales ratio tool v1.4: checks before announcing.** Run one real Skagit file through v1.3 and v1.4 side by side, open the tool in Edge, and print one report on paper. See the [validation record](tools/sales-ratio-v1.4-validation.md).
+- **Sales ratio tool: carried over from the v1.4 review.** Sold versus unsold comparison to detect sales chasing; filter on a sale validity column; before and after mode for prior and proposed values; downloadable template file; tagged releases; time adjustment by market area where neighborhoods move at different rates.
 - **Sales ratio tool: "wildcard" data analysis.** Next feature update, late 2026.
 - **Sales ratio tool: four hour hands on CE training.** Late 2026 or early 2027. Built around IAAO 330 and 333 statistical material. Needs DOR approval for continuing education credit.
 - **Exemption screener: 2028 threshold update.** Refresh county thresholds when DOR publishes them (see the maintenance steps in [exemption-screener.md](tools/exemption-screener.md)).

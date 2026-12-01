@@ -1,7 +1,7 @@
 # Sales Ratio Analysis
 
 **Live:** [/sales-ratio/](https://mav2clu50.github.io/WSACA/sales-ratio/)
-**Full documentation:** [User and Methodology Guide](https://mav2clu50.github.io/WSACA/sales-ratio/manual.html) (guide v1.3, matches tool v1.3, updated November 2026)
+**Full documentation:** [User and Methodology Guide](https://mav2clu50.github.io/WSACA/sales-ratio/manual.html) (guide v1.4, matches tool v1.4, updated November 2026)
 **Audience:** county analysts, appraisal managers, assessors
 
 The User and Methodology Guide is the authoritative documentation for this tool. It walks every step, statistic, setting, and decision rule, with "For managers" boxes for the person who has to defend the output. This page is a short catalog entry and a record of how the tool was validated.
@@ -26,9 +26,12 @@ It supports the assessor's own analysis and modifier decisions. It does not repl
 
 ## Defaults
 
-The shipped defaults are Skagit County's working theory, not an IAAO or DOR rule (Guide, Section 8). Examples: low COD target 0.97 at COD 5 or below, high COD target 0.90 at COD 20 or above, target final overall ratio 0.93. Each county should review them and save its own configuration.
+The shipped defaults are Skagit County's working theory, not an IAAO or DOR rule (Guide, Section 8). They aim between 90 and 100 percent of market value, the working goal among Washington assessors. Examples: low COD target 0.97 at COD 5 or below, high COD target 0.90 at COD 20 or above, target final overall ratio 0.93. A built-in preset, "Full market value (100% target)", aims every neighborhood at 100 percent in one click. Each county should review the rules and save its own configuration.
 
 ## Validation history
+
+**v1.4:** reviewed against simulated files with planted answers, cross checked against independent Python, and audited for accessibility. The full record, including what was not tested and what we learned, is in [sales-ratio-v1.4-validation.md](sales-ratio-v1.4-validation.md). The generator for the test files is in `sales-ratio/validation/`. Every change is listed in the repository [CHANGELOG](../../CHANGELOG.md).
+
 
 - Modifier suggestions compared against Skagit County appraisal staff's independent proposals on real Skagit data.
 - Reviewed by Yakima, Clark, and Whatcom counties.
@@ -36,6 +39,8 @@ The shipped defaults are Skagit County's working theory, not an IAAO or DOR rule
 - Shown at the IAAO Annual Conference in Calgary, October 2026.
 
 ## Release notes
+
+**v1.4 (November 2026).** Changes some results; the default rules and the 90 to 100 cent public standard are unchanged. Secondary levers rebuilt: each code is compared with the other sales in its neighborhoods, tested with a rank-sum test under false discovery control, land tables are settled before plats, and each factor carries a 90 percent interval and, for a land table, its meaning on land alone. Codes that miss the flag but sit at least 10 percent off their neighbors are listed as leads to review, which roughly doubles the share of small plats caught without adding any factor to the study figures. COD interval changed to a log-scale basic bootstrap that holds its coverage in small samples. PRB uses a Student t p-value and a 90 percent interval. The land and improvement split is fit on the ratio scale. Duplicate rows are dropped and reported. Both January 1 valuation dates are one click, and the time step checks whether neighborhoods moved at different rates. Outlier fences can be set within each neighborhood. Reports: Pacific time dates fixed, BOE compliance table with intervals and VEI, optional neighborhood detail in the BOE packet, a printed study that fits the page with a full cover, Sales and Time Trend sheets in Excel, and a public page that cannot contradict the technical findings. Fonts embedded and WCAG AA accessibility fixes. A built-in 100 percent target preset. Tested against simulated files with planted answers; see the guide's "What is new in v1.4".
 
 **v1.3 (November 2026).** Bootstrap intervals on COD and PRD, slope test and confidence band on the time trend, up to three custom stratifiers, run manifest, filter bars and a COD by stratum chart, and support for files above roughly 65,000 sales. Additive; no change to the earlier workflow.
 
