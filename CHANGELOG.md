@@ -1,0 +1,56 @@
+# Changelog
+
+Changes to the tools in this repository, newest first. Each entry says what changed, whether results change, and where the evidence is.
+
+## Sales Ratio Analysis Tool v1.4 (November 30, 2026)
+
+**Results change.** A v1.4 run will not match a v1.3 run in the places listed under "Changes that move a number". The default decision rules, the target ratio curve, and the 90 to 100 cent public standard are unchanged, and default modifier results were verified identical to v1.3 on the sample file.
+
+Full test record and what we learned: [docs/tools/sales-ratio-v1.4-validation.md](docs/tools/sales-ratio-v1.4-validation.md).
+
+**Released December 5, 2026.** Before release, v1.4 was run side by side with v1.3 on a fictional file shaped like a Skagit residential study. The User and Methodology Guide was updated the same day with a "Known limits of version 1.4" section and reading notes on the neighborhood trend check and the "both" lever projection. No tool code changed.
+
+### Changes that move a number
+
+- **Secondary levers rebuilt.** A land table or plat is compared with the other sales in the same neighborhoods, never with a median that contains its own sales. Flags must pass a rank sum test (Mann Whitney in one neighborhood, van Elteren across several) under a 5 percent false discovery rate and be at least 5 percent off. Land tables are settled before plats. A code needs 5 sales to be tested (was 2). The flag gap default is 5 percent (was 10 percent, scaled by sale count).
+- **Review list.** Codes that miss the flag but sit at least 10 percent off their neighbors with a p value under 0.05 are listed as leads. No factor from the list enters any figure.
+- **COD interval.** Basic bootstrap on the log scale replaces the percentile interval. PRD keeps the percentile interval.
+- **PRB.** Student t p value with n minus 2 degrees of freedom and a 90 percent interval (was normal and 95 percent).
+- **Duplicate rows.** A row repeating an earlier row's parcel, sale date, and sale price is dropped and counted.
+- **Land and improvement split.** Fit on the ratio scale so each sale counts once (was in dollars).
+- **Scoreboard sample tile.** Passes on the measured width of the median interval, not on a count of 30 sales.
+
+### Fixes
+
+- Dates in the BOE packet, presentation view, synopsis, and deep dive no longer show one day early in Pacific time.
+- One VEI verdict drives the scoreboard, the diagnostics table, and the synopsis. The synopsis no longer says "deciles" when the sample uses quartiles or halves.
+- BOE compliance table: intervals added, VEI added, "not conclusive" finding when an interval reaches back into the range, Spearman shown without a pass or fail because the standard sets no range for it.
+- Presentation view ranks homes by the IAAO value proxy and will not report a fairness gap that PRB and VEI call acceptable.
+- Advisories compare a land table with its own neighbors in each neighborhood, so differences in level between neighborhoods no longer read as a problem with the table.
+- A returning visitor no longer finds Run analysis hidden inside a collapsed step.
+- Printed study fits a letter page. Run manifest prints small p values correctly.
+- CSV exports neutralize cells that a spreadsheet would run as a formula.
+
+### Additions
+
+- Valuation date: both candidate January 1 dates are one click, with a notice citing RCW 84.40.020 when sales run into the last quarter.
+- Built in preset "Full market value (100% target)".
+- Time step checks whether neighborhoods moved at different rates.
+- Outlier fences can be set inside each neighborhood with 20 or more sales.
+- Lever factors carry a 90 percent interval and, for a land table, the factor on land alone.
+- Thin plat note recommending a longer sales window.
+- BOE packet: optional neighborhood detail with that neighborhood's sales, and a caution box.
+- Printed study cover: jurisdiction, preparer, valuation date, sales window.
+- Excel: Sales sheet and Time Trend sheet. Workbook is compressed.
+- Every report says so when a significant market trend was left unapplied.
+- Mapping step: checkbox for whether a slash in a code marks a multi parcel sale.
+- Fonts embedded; the page makes no outside request and works offline.
+- Accessibility: named controls, keyboard sorting with announced sort state, glossary definitions read aloud, WCAG AA text contrast. Automated audit went from seven kinds of violation to none.
+
+### Not done
+
+Sold versus unsold comparison, sale validity filter, before and after mode, downloadable template, and tagged releases. See [docs/roadmap.md](docs/roadmap.md).
+
+## Sales Ratio Analysis Tool v1.3 (November 2026)
+
+Bootstrap intervals on COD and PRD, slope test and confidence band on the time trend, up to three custom stratifiers, run manifest. See the guide's "What is new in v1.3".

@@ -4,6 +4,8 @@ Working list of planned and possible work. Dates are targets, not commitments.
 
 ## Near term
 
+- **Sales ratio tool v1.4.1: fixes from the December 2026 pre-release check.** Size neighborhood modifiers after land table factors in the "both" projection; test neighborhood trends after land tables are settled and name a change in sales mix as a possible cause; report one countywide annual rate or label both; require more than a single row before the day first date notice; add `initial_imp_av` to the column aliases; add a study stage setting (initial or final values) to the printed study. Each is described in the guide under "Known limits of version 1.4".
+- **Sales ratio tool: carried over from the v1.4 review.** Sold versus unsold comparison to detect sales chasing; filter on a sale validity column; before and after mode for prior and proposed values; downloadable template file; tagged releases; time adjustment by market area where neighborhoods move at different rates.
 - **Sales ratio tool: "wildcard" data analysis.** Next feature update, late 2026.
 - **Sales ratio tool: four hour hands on CE training.** Late 2026 or early 2027. Built around IAAO 330 and 333 statistical material. Needs DOR approval for continuing education credit.
 - **Exemption screener: 2028 threshold update.** Refresh county thresholds when DOR publishes them (see the maintenance steps in [exemption-screener.md](tools/exemption-screener.md)).
