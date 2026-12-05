@@ -55,7 +55,7 @@ Three versions are available. The current version reflects multiple rounds of fe
 
 *For assessor offices.* A self-contained sales ratio analysis tool for assessor staff to use during the assessment cycle, before certified values are finalized.
 
-Upload a validated sales file and the tool produces IAAO 2025-grounded ratio statistics, vertical equity diagnostics, and modifier recommendations. It is built to support in-cycle analysis and is **not a substitute for the official vertical equity report**.
+Upload a validated sales file and the tool produces ratio statistics, vertical equity diagnostics, and modifier recommendations. Methods follow the IAAO Standard on Ratio Studies (2013, the approved edition) and the IAAO's draft revision (exposure drafts of 2025 and May 2026, not yet adopted), which is the source of the Vertical Equity Indicator and of the section numbers the tool cites. It is built to support in-cycle analysis and is **not a substitute for the official vertical equity report**.
 
 - Accepts CSV or Excel (.xlsx) sales files with automatic column mapping
 - Level, uniformity, and vertical equity: median, COD, PRD, and PRB with HC3 standard errors, with 90 percent intervals so borderline results are marked not conclusive
