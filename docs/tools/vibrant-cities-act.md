@@ -10,7 +10,7 @@
 
 The Vibrant Cities Act (draft of September 15, 2026) would let a city, county, school district, or PUD exempt buildings from a property tax levy, so the same levy falls on land. This page:
 
-- shows what that would do in Mount Vernon, using Skagit County's 2026 assessment roll (summary figures and charts only);
+- shows what that would do in Mount Vernon, using Skagit County's 2026 assessment roll (summary figures and charts only), switchable between the three designs and the bill as written;
 - gives any county a calculator to run its own city from one CSV pulled from its CAMA system;
 - runs the draft as written on the same roll (a city regular levy, and a city reaching the school district's enrichment levy) and lists each section the assessor could not administer, with the amendment that fixes it;
 - includes the full analysis (administrability, Assessor's Office cost, Mount Vernon results) and proposed amendments that would let assessors administer the bill.
