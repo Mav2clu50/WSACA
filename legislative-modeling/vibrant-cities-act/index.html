@@ -571,6 +571,13 @@ body{overflow-x:clip}
 .card h3{font-family:var(--serif);font-weight:600;font-size:18.5px;color:var(--wsaca-green-deep);margin:0 0 4px;line-height:1.3}
 .note{font-size:14px;color:var(--ink-mute)}
 .card .note{margin:0 0 10px}
+.sev{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.03em;padding:2px 8px;border-radius:3px;white-space:nowrap;border:1px solid}
+.sev.cant{background:#f6e7dc;color:#7a3f14;border-color:#d9b393}
+.sev.norule{background:#f3efd9;color:#5e4f12;border-color:#d6cb94}
+.sev.twice{background:#e4ebf0;color:#2f4656;border-color:#b6c5d0}
+.sev.over{background:#e6efe8;color:#24492f;border-color:#a9c4b0}
+.issue-table td:first-child{white-space:nowrap;font-weight:700}
+.issue-table td:nth-child(4){white-space:nowrap}
 .findings{margin:20px 0 0;padding-left:20px;max-width:80ch;color:var(--ink-soft)}
 .findings li{margin:8px 0}
 .findings strong{color:var(--ink)}
@@ -688,6 +695,60 @@ details.doc[open] .doc-title::before{content:"▾ "}
         <li><strong>Cities would go to voters every year.</strong> A city operating excess levy needs 60 percent approval and lasts one year (Const. art. VII, sec. 2(a); RCW 84.52.052).</li>
         <li><strong>The cost repeats for each city.</strong> Defending land values, added appeals and an extra levy calculation recur for every city that adopts.</li>
       </ul>
+    </section>
+
+
+    <section class="step" id="as-written" aria-labelledby="aw-h">
+      <div class="step-number">As written</div>
+      <h2 class="step-title" id="aw-h">The bill as written, and where it breaks</h2>
+      <p class="step-intro">The findings above model the bill amended so assessors could run it. This section runs the draft of September 15, 2026 as written, on the same Mount Vernon roll. As written, a city can exempt buildings from its regular levy and can reach a school district's levies. Each place where the assessor would have no rule to follow, or could not do the work at all, is listed below with the amendment that fixes it.</p>
+
+      <div class="card">
+        <h3>Scenario W1: every building exempt from the city's regular levy</h3>
+        <p class="note">Section 3(1)(a) allows it. The city's 2026 regular levy of $14.0 million, collected from land instead of land and buildings. State assessed property held harmless (Sec. 6); business personal property gets no exemption (Sec. 4(2)).</p>
+        <div class="summary-grid four">
+          <div class="summary-stat"><div class="summary-stat-label">Moved to land</div><div class="summary-stat-value">$2.17M</div><div class="summary-stat-sub">a year, 3.6 times the amended test</div></div>
+          <div class="summary-stat"><div class="summary-stat-label">Accounts paying more</div><div class="summary-stat-value">5,697</div><div class="summary-stat-sub">6,463 pay less</div></div>
+          <div class="summary-stat"><div class="summary-stat-label">City levy rate</div><div class="summary-stat-value">$2.20 to $4.99</div><div class="summary-stat-sub">per $1,000 of taxable value left</div></div>
+          <div class="summary-stat"><div class="summary-stat-label">$5.90 limit</div><div class="summary-stat-value">Within cents</div><div class="summary-stat-sub">3 cents under on this roll, 9 over at the certified rate</div></div>
+        </div>
+        <div class="grid2">
+          <div class="card"><h3>Who pays more and who pays less</h3><p class="note">Net yearly change by type of property.</p><div class="fig" id="awClass"></div></div>
+          <div class="card"><h3>The pattern for homes is nearly four times as steep</h3><p class="note">Change in the whole tax bill for each tenth of homes, sorted by value. The lowest tenth pays 6.7 percent more; the highest pays 5.5 percent less.</p><div class="fig" id="awDec"></div></div>
+        </div>
+        <p class="finding" style="margin-top:14px">Whether Section 8 is triggered cannot be known until levies are certified in December. On this roll the city and county levies add to $5.87, three cents under $5.90. At the rate the city actually certified, they reach $5.99, and the assessor must then cut the exemption with no formula, choosing between the base and the percentage, in time for tax statements.</p>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <h3>Scenario W2: the city reaches the school district's levy</h3>
+        <p class="note">The appendix lets a city apply its exemption to a school district that extends beyond the city, holding parcels outside the city harmless. Mount Vernon School District's enrichment levy is about $24.5 million for 2027, at the $2.50 per $1,000 cap (RCW 84.52.0531).</p>
+        <div class="summary-grid four">
+          <div class="summary-stat"><div class="summary-stat-label">Building value exempted</div><div class="summary-stat-value">$3.53B</div><div class="summary-stat-sub">inside the city, every building</div></div>
+          <div class="summary-stat"><div class="summary-stat-label">Levy capacity at risk</div><div class="summary-stat-value">$8.8M</div><div class="summary-stat-sub">a year, at least, if the cap counts value after the exemption</div></div>
+          <div class="summary-stat"><div class="summary-stat-label">Share of the levy</div><div class="summary-stat-value">36%</div><div class="summary-stat-sub">of about $24.5 million</div></div>
+          <div class="summary-stat"><div class="summary-stat-label">Who decides</div><div class="summary-stat-value">City council</div><div class="summary-stat-sub">not the school board or its voters</div></div>
+        </div>
+        <p class="finding" style="margin-top:14px">The cap is $2.50 per $1,000 of "the assessed value of property in the school district," and the bill never says whether that is measured before or after the building exemption. Read after, every $1,000 of building value exempted takes $2.50 of capacity from a levy the district's voters approved. The equalization exemptions for parcels outside the city would take more. Read before, the district keeps its capacity but the rate on what is left of the city rises well above $2.50. Either way a city council has changed who pays a school levy without the school board's consent.</p>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <h3>Where the draft breaks, and the fix</h3>
+        <p class="note"><span class="sev cant">Cannot be done</span> no county could do it on time or in any tax roll system. <span class="sev norule">No rule</span> the draft does not say how, so each county would guess differently. <span class="sev twice">Double work</span> a second roll kept every year, forever. <span class="sev over">Overrides others</span> changes a levy someone else approved.</p>
+        <div class="scroll"><table class="doc-table issue-table">
+          <thead><tr><th>Section</th><th>What the draft requires</th><th>Why the assessor cannot do it</th><th>Problem</th><th>Amendment</th></tr></thead>
+          <tbody>
+            <tr><td>12</td><td>Applies to taxes collected in 2027.</td><td>2027 taxes rest on values as of January 1, 2026 (RCW 84.40.020) and levies certified to the assessor by November 30 and December 15, 2026 (RCW 84.52.070). A bill passed in 2027 takes effect 90 days after the session (Const. art. II, sec. 1(c)), after the first half is due April 30 (RCW 84.56.020).</td><td><span class="sev cant">Cannot be done</span></td><td>First collection year at least 24 months after DOR adopts rules (Secs. 12, 13).</td></tr>
+            <tr><td>7</td><td>Separate land and building appeals, for exempt levies only.</td><td>A board decision could set one land value for the city's levy and another for every other levy on the same parcel. Tax rolls carry one value per parcel.</td><td><span class="sev cant">Cannot be done</span></td><td>Strike. Appeals of total value continue under RCW 84.40.038.</td></tr>
+            <tr><td>3, 8</td><td>Exemption on regular levies; when the $5.90 or 1 percent limit is exceeded, the assessor cuts the exemption "in the manner the assessor determines to be most administrable."</td><td>No formula. The assessor picks base or percentage and splits cuts among districts, changing every bill in the tax code area. Once one levy runs on a smaller base, the "aggregate rate" is no longer one number. In Mount Vernon the trigger turns on cents (W1).</td><td><span class="sev norule">No rule</span></td><td>Excess levies only (Sec. 3); they sit outside both limits (RCW 84.52.043, 84.52.050). Strike Sec. 8.</td></tr>
+            <tr><td>6</td><td>Equalization exemption backed out so each protected parcel's tax matches a hypothetical; "any method that produces this result."</td><td>With Sec. 8, the protected amount depends on a rate that depends on the cut, which depends on the protected amount. It is circular, and counties would solve it differently.</td><td><span class="sev norule">No rule</span></td><td>A stated two rate formula, one calculation per levy (Sec. 6(2), (3)).</td></tr>
+            <tr><td>4</td><td>Base exemption for "each taxable building," but "applied separately to each separately assessed unit or account."</td><td>445 Mount Vernon accounts carry two or more building records, mostly apartment complexes and commercial sites. With a $250,000 base, reading it per building instead of per account exempts $38 million more and moves $34,000 a year. Building records do not map cleanly to buildings.</td><td><span class="sev norule">No rule</span></td><td>Base applies once to each account (Sec. 4(4)).</td></tr>
+            <tr><td>9</td><td>Levy limit and new construction computed as though no exemption existed.</td><td>Two complete rolls and two rates for every adopting district, every year: one to bill, one to set next year's limit.</td><td><span class="sev twice">Double work</span></td><td>Excess levies only; chapter 84.55 RCW governs regular levies. Strike Sec. 9.</td></tr>
+            <tr><td>10</td><td>Tax increment revenue computed as though no exemption existed, as a first claim on the district's collections.</td><td>A third shadow calculation for every increment area, with any shortfall pushed onto the district's other collections.</td><td><span class="sev twice">Double work</span></td><td>Excess levies only; increment revenue excludes them (RCW 39.114.010). Strike Sec. 10.</td></tr>
+            <tr><td>2, appendix</td><td>A city may apply its exemption to other districts' levies, and through the appendix to a school district reaching beyond the city.</td><td>A city council changes who pays a levy the school board set and its voters approved; in Mount Vernon at least $8.8 million of enrichment capacity is at risk (W2).</td><td><span class="sev over">Overrides others</span></td><td>Each district acts only on its own excess levies; drop the appendix; measure the enrichment cap on full taxable value.</td></tr>
+            <tr><td>3, 4</td><td>Any voted levy or bond may be covered, named only in the ordinance, adopted at any time.</td><td>Voters approved those levies without it. The ordinance can change who pays partway through a levy's term, and nothing tells the assessor before values are certified.</td><td><span class="sev over">Overrides others</span></td><td>Ballot must state the exemption; fixed for the levy's term; certified to the assessor by December 1 (Secs. 3(2), 3(3), 4(3)).</td></tr>
+          </tbody>
+        </table></div>
+      </div>
     </section>
 
     <section class="step" id="calc" aria-labelledby="s1-h">
@@ -852,7 +913,7 @@ details.doc[open] .doc-title::before{content:"▾ "}
 <tr><td>1</td><td>Defines building, eligible districts, state assessed property</td><td>Adds "excess levy" and "full taxable value"</td><td>The rest of the bill turns on both terms</td></tr>
 <tr><td>2</td><td>City may extend its exemption to districts inside it; CBEE appendix reaches school districts</td><td>Each district adopts for its own excess levies only; no extension to other districts; CBEE appendix dropped</td><td>A city council should not change who pays a school district's voter approved levy without the school board's consent. The district's voters approved that levy, and its board answers for it</td></tr>
 <tr><td>3</td><td>Any levy, regular or voted, named in the ordinance</td><td>Excess levies only, and only a levy whose ballot measure stated the exemption</td><td>Removes the rate limit, levy limit and tax increment problems; voters know what they approve</td></tr>
-<tr><td>4</td><td>Base amount plus percentage, set by ordinance</td><td>Unchanged in form; fixed for the levy's whole term and filed with the Assessor by a deadline</td><td>Settings are known before values are certified</td></tr>
+<tr><td>4</td><td>Base amount plus percentage, set by ordinance</td><td>Unchanged in form; applied once per account; fixed for the levy's whole term and filed with the Assessor by a deadline</td><td>The draft says both "each building" and "each account"; settings are known before values are certified</td></tr>
 <tr><td>5</td><td>Other exemptions first, applied to building value before land</td><td>Unchanged; senior and disabled participants confirmed outside it</td><td>They are already exempt from excess levies</td></tr>
 <tr><td>6</td><td>Equalization exemption solved backward to match a hypothetical tax</td><td>A stated two rate formula</td><td>One calculation per levy, no iteration, checkable by anyone</td></tr>
 <tr><td>7</td><td>Separate land and building appeals</td><td>Deleted; existing appeal of total value stands</td><td>Avoids appeals on the least supportable number</td></tr>
@@ -880,6 +941,7 @@ details.doc[open] .doc-title::before{content:"▾ "}
 <h4>Sec. 4, amount</h4>
 <p>Keep subsections (1) and (2). Add:</p>
 <p class="statute">(3) The adopting district must certify to the county assessor, on a form prescribed by the department, the ordinance or resolution, the levy or levies covered, the base exemption, and the percentage exemption, within ten days after certification of the election approving the levy and in no case later than December 1 of the year before collection.</p>
+<p class="statute">(4) The base exemption and the percentage exemption apply once to each account, to the combined assessed value of all buildings on that account.</p>
 <h4>Sec. 5, order of exemptions</h4>
 <p>Keep as drafted. Add: <span class="statute-inline">"Exemptions under RCW 84.36.381 are applied before the building exemption."</span></p>
 <h4>Sec. 6, hold harmless</h4>
@@ -1169,7 +1231,11 @@ $('btnExample').onclick = () => {
 // ---------- Mount Vernon summary charts (aggregate results, not parcel data) ----------
 const MV_CLASS = [["Business personal property",135978],["Vacant land",84957],["Multifamily and MH parks",81908],["Mobile home, owned land",13951],["Transport, utility, parking",8247],["Recreation, cultural, church",909],["Current use, ag, open space",715],["Industrial",-7298],["Condominium",-11279],["Residential 2 to 4 units",-23797],["Mobile home, leased land",-28419],["Commercial",-64361],["Single family",-191693]];
 const MV_DEC = [["D1",0.018,261000],["D2",0.0117,389000],["D3",0.007,432000],["D4",0.0027,466000],["D5",-0.0012,502000],["D6",-0.0045,536000],["D7",-0.007,571000],["D8",-0.0098,609000],["D9",-0.0106,671000],["D10",-0.015,858000]];
+const AW_CLASS = [["Business personal property",464793],["Vacant land",290341],["Multifamily and MH parks",277794],["Mobile home, owned land",49004],["Transport, utility, parking",27888],["Recreation, cultural, church",2577],["Current use, ag, open space",2374],["Industrial",-26040],["Condominium",-34442],["Residential 2 to 4 units",-85112],["Mobile home, leased land",-100207],["Commercial",-238570],["Single family",-625730]];
+const AW_DEC = [["D1",0.0674,262000],["D2",0.0443,389000],["D3",0.028,432000],["D4",0.0107,466000],["D5",-0.0039,502000],["D6",-0.015,536000],["D7",-0.025,571000],["D8",-0.0352,609000],["D9",-0.0386,671000],["D10",-0.0549,858000]];
 function renderMV() {
+  barsH($('awClass'), AW_CLASS.map(([k, v]) => ({label: k, v, tip: [k, 'Net change ' + signed(v) + ' a year']})));
+  barsV($('awDec'), AW_DEC.map(([k, v, avg]) => ({label: k, v, avg, n: null})));
   barsH($('mvClass'), MV_CLASS.map(([k, v]) => ({label: k, v, tip: [k, 'Net change ' + signed(v) + ' a year']})));
   const dec = MV_DEC.map(([k, v, avg]) => ({label: k, v, avg, n: null}));
   barsV($('mvDec'), dec);

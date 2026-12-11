@@ -12,6 +12,7 @@ The Vibrant Cities Act (draft of September 15, 2026) would let a city, county, s
 
 - shows what that would do in Mount Vernon, using Skagit County's 2026 assessment roll (summary figures and charts only);
 - gives any county a calculator to run its own city from one CSV pulled from its CAMA system;
+- runs the draft as written on the same roll (a city regular levy, and a city reaching the school district's enrichment levy) and lists each section the assessor could not administer, with the amendment that fixes it;
 - includes the full analysis (administrability, Assessor's Office cost, Mount Vernon results) and proposed amendments that would let assessors administer the bill.
 
 It is the first page in `legislative-modeling/`, a folder for modeling the effects of proposed legislation. Each bill gets its own subfolder.
@@ -49,7 +50,16 @@ Property types follow the first two digits of the DOR land use code, so the calc
 - **Roll tie out.** The Mount Vernon roll ties to the county's total taxable value for the city to the dollar ($6,359,538,720).
 - **Collections check.** Every design collects exactly the levy amount, and held harmless accounts change by $0.00.
 - **Statutes.** Every citation on the page was checked against the RCW, the Constitution, DOR, or the State Auditor's revenue guide in December 2026. The amendments' conforming changes are flagged for confirmation with the Code Reviser.
+- **As written.** W1 was recomputed independently from the prepared roll without the model code: same rates, same counts, dollars moved within $1. The per building test used the county's improvement records, one value per improvement record.
 - **Not tested.** No county other than Skagit has run the calculator yet. Land and building splits carry no separate tax weight today and are the least tested numbers in most rolls; results inherit their quality.
+
+## The bill as written
+
+Two scenarios on the Mount Vernon roll, plus a table of where the draft breaks.
+
+- **W1, city regular levy, every building exempt (Sec. 3(1)(a)).** $2,167,418 a year moves to land; 5,697 accounts pay more and 6,463 less; the city rate goes from $2.2048 to $4.9928 per $1,000. With the county current expense levy the $5.90 stack is $5.87 on this roll and $5.99 scaled to the rate the city certified (2.2537), so whether Sec. 8 triggers turns on cents. Lowest tenth of homes +6.7 percent of the whole bill, highest tenth −5.5 percent.
+- **W2, the appendix reaching Mount Vernon School District.** $3,531,674,909 of city building value exempted from the excess levy base. RCW 84.52.0531(1) caps enrichment levies at $2.50 per $1,000 of "the assessed value of property in the school district" and does not say whether that is before or after an exemption. Read after, at least $8.8 million a year of capacity is lost, about 36 percent of the district's estimated $24.5 million 2027 levy (district levy page). The outside parcels' equalization exemptions would add to that loss; the page reports only the lower bound.
+- **Sec. 4, per building or per account.** 445 Mount Vernon accounts carry two or more improvement records. With a $250,000 base on the $4.0 million excess levy, reading the base per improvement record instead of per account exempts $37,975,600 more and moves $34,340 a year to 10,500 accounts; 262 accounts gain, mostly apartment complexes. The amendments now add Sec. 4(4): the base applies once per account.
 
 ## Data on the page
 
