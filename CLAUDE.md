@@ -22,6 +22,7 @@ This repository holds free, open source tools for county assessors, published by
 | `skagit/levytrends/` | Tax District Levy Trends, Skagit County |
 | `skagit/remodel/` | Remodel and Addition Worksheet, Skagit County |
 | `skagit/AllStaffAgendaBuilder/` | All Staff Agenda Builder, Skagit County |
+| `legislative-modeling/vibrant-cities-act/` | Vibrant Cities Act Impact Calculator (independent analysis, not a WSACA position) |
 | `docs/` | Library documentation |
 
 ## Rules

@@ -11,6 +11,9 @@ This folder is the reference shelf for the WSACA tool library. Each tool lives a
 | Tax District Levy Trends (Skagit) | Public | Live, updated each year after certification | [/skagit/levytrends/](https://mav2clu50.github.io/WSACA/skagit/levytrends/) | [levy-trends.md](tools/levy-trends.md) |
 | Remodel and Addition Worksheet (Skagit) | Appraisers | Internal, v1.4.0, in calibration | [/skagit/remodel/](https://mav2clu50.github.io/WSACA/skagit/remodel/) | [remodel-worksheet.md](tools/remodel-worksheet.md) |
 | All Staff Agenda Builder (Skagit) | Office staff | Internal utility | [/skagit/AllStaffAgendaBuilder/](https://mav2clu50.github.io/WSACA/skagit/AllStaffAgendaBuilder/) | [all-staff-agenda-builder.md](tools/all-staff-agenda-builder.md) |
+| Vibrant Cities Act Impact Calculator | Legislators, cities, assessors | Independent analysis, not a WSACA position | [/legislative-modeling/vibrant-cities-act/](https://mav2clu50.github.io/WSACA/legislative-modeling/vibrant-cities-act/) | [vibrant-cities-act.md](tools/vibrant-cities-act.md) |
+
+Pages under `/legislative-modeling/` model the effects of proposed legislation. They are independent analysis by their authors, not WSACA positions.
 
 Tools under `/skagit/` were built for the Skagit County Assessor's Office first. They are published here so any county can adapt them, but they carry Skagit data and Skagit conventions until another county forks them.
 
