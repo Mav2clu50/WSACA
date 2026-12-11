@@ -678,19 +678,21 @@ details.doc[open] .doc-title::before{content:"▾ "}
     <section class="step" id="findings" aria-labelledby="findings-h">
       <div class="step-number">Findings</div>
       <h2 class="step-title" id="findings-h">What it shows in Mount Vernon</h2>
-      <p class="step-intro">Skagit County's 2026 assessment roll for the City of Mount Vernon, all 13,895 accounts. Mount Vernon has no excess levy today, so the test assumes voters approve a new one of $4.0 million, about the size of the city's 2025 lid lift, with every building exempt.</p>
+      <p class="step-intro">Skagit County's 2026 assessment roll for the City of Mount Vernon, all 13,895 accounts. Mount Vernon has no excess levy today, so the test assumes voters approve a new one of $4.0 million, about the size of the city's 2025 lid lift. Choose a design to see who pays more and who pays less under it.</p>
+      <div class="tabs" role="tablist" id="mvTabs" aria-label="Exemption design"></div>
+      <p class="finding" id="mvLead" aria-live="polite"></p>
       <div class="summary-grid four">
-        <div class="summary-stat"><div class="summary-stat-label">Moved to land</div><div class="summary-stat-value">$606,000</div><div class="summary-stat-sub">a year, from buildings to land</div></div>
-        <div class="summary-stat"><div class="summary-stat-label">Accounts paying more</div><div class="summary-stat-value">5,196</div><div class="summary-stat-sub">6,288 pay less</div></div>
-        <div class="summary-stat"><div class="summary-stat-label">Incentive to build</div><div class="summary-stat-value">$64</div><div class="summary-stat-sub">a year per $100,000 of new building</div></div>
-        <div class="summary-stat"><div class="summary-stat-label">Assessor cost</div><div class="summary-stat-value">$401,000</div><div class="summary-stat-sub">over ten years, for one city</div></div>
+        <div class="summary-stat"><div class="summary-stat-label">Moved to land</div><div class="summary-stat-value" id="mvMoved"></div><div class="summary-stat-sub">a year, from buildings to land</div></div>
+        <div class="summary-stat"><div class="summary-stat-label">Accounts paying more</div><div class="summary-stat-value" id="mvMore"></div><div class="summary-stat-sub" id="mvLess"></div></div>
+        <div class="summary-stat"><div class="summary-stat-label">Tax on new building</div><div class="summary-stat-value" id="mvInc"></div><div class="summary-stat-sub" id="mvIncSub"></div></div>
+        <div class="summary-stat"><div class="summary-stat-label">Assessor cost</div><div class="summary-stat-value" id="mvCost"></div><div class="summary-stat-sub" id="mvCostSub"></div></div>
       </div>
       <div class="grid2">
         <div class="card"><h3>Who pays more and who pays less</h3><p class="note">Net yearly change by type of property.</p><div class="fig" id="mvClass"></div></div>
-        <div class="card"><h3>Lower value homes pay more, higher value homes pay less</h3><p class="note">Change in the whole tax bill for each tenth of homes, sorted by value. Average value under each bar.</p><div class="fig" id="mvDec"></div></div>
+        <div class="card"><h3 id="mvDecH"></h3><p class="note">Change in the whole tax bill for each tenth of homes, sorted by value. Average value under each bar.</p><div class="fig" id="mvDec"></div></div>
       </div>
       <ul class="findings">
-        <li><strong>The incentive is small.</strong> A new $400,000 home saves about $254 a year, under 1 percent of its construction cost over 20 years.</li>
+        <li><strong>The incentive is small.</strong> Even with every building exempt, a new $400,000 home saves about $254 a year, under 1 percent of its construction cost over 20 years.</li>
         <li><strong>The design changes who pays.</strong> Exempting only the first $250,000 of each building reverses the pattern for homes, but moves the burden onto commercial and apartment buildings and raises the tax on new building above the base from $64 to $97 per $100,000.</li>
         <li><strong>Cities would go to voters every year.</strong> A city operating excess levy needs 60 percent approval and lasts one year (Const. art. VII, sec. 2(a); RCW 84.52.052).</li>
         <li><strong>The cost repeats for each city.</strong> Defending land values, added appeals and an extra levy calculation recur for every city that adopts.</li>
@@ -1233,14 +1235,56 @@ const MV_CLASS = [["Business personal property",135978],["Vacant land",84957],["
 const MV_DEC = [["D1",0.018,261000],["D2",0.0117,389000],["D3",0.007,432000],["D4",0.0027,466000],["D5",-0.0012,502000],["D6",-0.0045,536000],["D7",-0.007,571000],["D8",-0.0098,609000],["D9",-0.0106,671000],["D10",-0.015,858000]];
 const AW_CLASS = [["Business personal property",464793],["Vacant land",290341],["Multifamily and MH parks",277794],["Mobile home, owned land",49004],["Transport, utility, parking",27888],["Recreation, cultural, church",2577],["Current use, ag, open space",2374],["Industrial",-26040],["Condominium",-34442],["Residential 2 to 4 units",-85112],["Mobile home, leased land",-100207],["Commercial",-238570],["Single family",-625730]];
 const AW_DEC = [["D1",0.0674,262000],["D2",0.0443,389000],["D3",0.028,432000],["D4",0.0107,466000],["D5",-0.0039,502000],["D6",-0.015,536000],["D7",-0.025,571000],["D8",-0.0352,609000],["D9",-0.0386,671000],["D10",-0.0549,858000]];
+const MV_SCEN = {
+  A1: {tab: 'Every building exempt', cls: MV_CLASS, dec: MV_DEC, moved: '$606,000', more: '5,196', less: '6,288 pay less', inc: '$64 to $0', incSub: 'a year per $100,000 of new building', cost: '$401,000', costSub: 'over ten years, for one city',
+       decH: 'Lower value homes pay more, higher value homes pay less',
+       lead: 'Every building exempt from the new $4.0 million levy. The lowest value tenth of homes pays 1.8 percent more on its whole bill and the highest pays 1.5 percent less.'},
+  A2: {tab: '$100,000 plus half', cls: [["Business personal property",58953],["Multifamily and MH parks",45761],["Vacant land",37001],["Commercial",15475],["Transport, utility, parking",3992],["Mobile home, owned land",3114],["Recreation, cultural, church",1704],["Current use, ag, open space",267],["Industrial",33],["Residential 2 to 4 units",-7726],["Condominium",-11844],["Mobile home, leased land",-22090],["Single family",-124716]],
+       dec: [["D1",0.0005,261000],["D2",-0.0002,389000],["D3",-0.0008,432000],["D4",-0.0016,466000],["D5",-0.0023,502000],["D6",-0.0029,536000],["D7",-0.0033,571000],["D8",-0.0038,609000],["D9",-0.0035,671000],["D10",-0.0036,858000]],
+       moved: '$226,000', more: '3,609', less: '7,874 pay less', inc: '$64 to $49', incSub: 'a year per $100,000 of new building', cost: '$401,000', costSub: 'over ten years, for one city',
+       decH: 'Nearly flat across homes',
+       lead: 'The first $100,000 of each building exempt, plus half of the rest. The shift is about a third as large, and nearly flat across homes; business personal property, apartments and vacant land pay more.'},
+  A3: {tab: '$250,000 base only', cls: [["Commercial",168881],["Multifamily and MH parks",79346],["Business personal property",56491],["Vacant land",36559],["Industrial",11444],["Recreation, cultural, church",6507],["Transport, utility, parking",6141],["Current use, ag, open space",245],["Mobile home, owned land",-1450],["Residential 2 to 4 units",-3888],["Mobile home, leased land",-28079],["Condominium",-28258],["Single family",-304010]],
+       dec: [["D1",-0.005,261000],["D2",-0.0094,389000],["D3",-0.0123,432000],["D4",-0.0135,466000],["D5",-0.0122,502000],["D6",-0.0097,536000],["D7",-0.0074,571000],["D8",-0.0051,609000],["D9",-0.002,671000],["D10",0.0047,858000]],
+       moved: '$432,000', more: '3,099', less: '8,385 pay less', inc: '$64 to $97', incSub: 'a year per $100,000 above the first $250,000', cost: '$401,000', costSub: 'over ten years, for one city',
+       decH: 'Most homes pay less; the highest value tenth pays more',
+       lead: 'Only the first $250,000 of each building exempt. Every tenth of homes but the highest pays less; commercial and apartment buildings pay more, and building above the base is taxed more heavily than today.'},
+  W1: {tab: 'As written: city regular levy', cls: AW_CLASS, dec: AW_DEC, moved: '$2.17M', more: '5,697', less: '6,463 pay less', inc: '$220 to $0', incSub: 'a year per $100,000 of new building, city levy only', cost: 'Not estimated', costSub: 'adds a second roll every year; see the next section',
+       decH: 'The same pattern, nearly four times as steep',
+       lead: 'The bill as written: every building exempt from the city\'s $14.0 million regular levy instead of a new excess levy. The lowest value tenth of homes pays 6.7 percent more and the highest pays 5.5 percent less. The next section shows where this version breaks.'}
+};
+let mvCur = 'A1';
 function renderMV() {
+  const sc = MV_SCEN[mvCur];
+  $('mvLead').textContent = sc.lead;
+  $('mvMoved').textContent = sc.moved; $('mvMore').textContent = sc.more; $('mvLess').textContent = sc.less;
+  $('mvInc').textContent = sc.inc; $('mvIncSub').textContent = sc.incSub;
+  $('mvCost').textContent = sc.cost; $('mvCostSub').textContent = sc.costSub;
+  $('mvDecH').textContent = sc.decH;
+  barsH($('mvClass'), sc.cls.map(([k, v]) => ({label: k, v, tip: [k, 'Net change ' + signed(v) + ' a year']})));
+  barsV($('mvDec'), sc.dec.map(([k, v, avg]) => ({label: k, v, avg, n: null})));
   barsH($('awClass'), AW_CLASS.map(([k, v]) => ({label: k, v, tip: [k, 'Net change ' + signed(v) + ' a year']})));
   barsV($('awDec'), AW_DEC.map(([k, v, avg]) => ({label: k, v, avg, n: null})));
-  barsH($('mvClass'), MV_CLASS.map(([k, v]) => ({label: k, v, tip: [k, 'Net change ' + signed(v) + ' a year']})));
-  const dec = MV_DEC.map(([k, v, avg]) => ({label: k, v, avg, n: null}));
-  barsV($('mvDec'), dec);
-  const dd = $('docDec'); if (dd && dd.clientWidth) barsV(dd, dec);
+  const dd = $('docDec'); if (dd && dd.clientWidth) barsV(dd, MV_DEC.map(([k, v, avg]) => ({label: k, v, avg, n: null})));
 }
+(function mvTabs() {
+  const box = $('mvTabs'); const keys = Object.keys(MV_SCEN);
+  keys.forEach((k) => {
+    const b = document.createElement('button'); b.className = 'tab'; b.type = 'button'; b.setAttribute('role', 'tab');
+    b.id = 'mvTab' + k; b.textContent = MV_SCEN[k].tab; b.setAttribute('aria-selected', k === mvCur ? 'true' : 'false'); b.tabIndex = k === mvCur ? 0 : -1;
+    b.addEventListener('click', () => select(k));
+    b.addEventListener('keydown', (e) => {
+      const i = keys.indexOf(k);
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); const n = keys[(i + (e.key === 'ArrowRight' ? 1 : keys.length - 1)) % keys.length]; select(n); $('mvTab' + n).focus(); }
+    });
+    box.appendChild(b);
+  });
+  function select(k) {
+    mvCur = k;
+    keys.forEach((x) => { const t = $('mvTab' + x); t.setAttribute('aria-selected', x === k ? 'true' : 'false'); t.tabIndex = x === k ? 0 : -1; });
+    renderMV();
+  }
+})();
 $('docFindings').addEventListener('toggle', () => renderMV());
 
 // ---------- the math ----------

@@ -2,6 +2,10 @@
 
 Changes to the tools in this repository, newest first. Each entry says what changed, whether results change, and where the evidence is.
 
+## Vibrant Cities Act Impact Calculator: switch designs in the findings (December 11, 2026)
+
+The Mount Vernon findings now switch between the three amended designs and the bill as written, with the summary figures, charts and lead sentence for each. Figures come from the same model run; no calculator logic changed.
+
 ## Vibrant Cities Act Impact Calculator: the bill as written (December 11, 2026)
 
 Added a section running the draft as written on the Mount Vernon roll (city regular levy; city reaching the school district's enrichment levy) and a table of each section the assessor could not administer, with the fixing amendment. Added amendment Sec. 4(4): the base exemption applies once per account. No calculator logic changed. Test record: [docs/tools/vibrant-cities-act.md](docs/tools/vibrant-cities-act.md).
