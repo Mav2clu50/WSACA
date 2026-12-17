@@ -2,6 +2,10 @@
 
 Changes to the tools in this repository, newest first. Each entry says what changed, whether results change, and where the evidence is.
 
+## Vibrant Cities Act Impact Calculator: reads more file formats (December 17, 2026)
+
+**Fix.** A file with correct column names could be refused as "missing columns" when Excel saved it as tab delimited text, "Unicode Text" (UTF-16), or with semicolons, or when a title row sat above the column names. The calculator now detects the delimiter and encoding, finds the header row among the first ten rows, ignores punctuation in column names, accepts a few common alternate names (for example "Parcel Number", "Improvement Value"), lists the columns it found when one is missing, and says plainly when a file is an Excel workbook rather than a CSV. No calculation changed; the Mount Vernon regression is unchanged to the cent.
+
 ## Vibrant Cities Act Impact Calculator: switch designs in the findings (December 11, 2026)
 
 The Mount Vernon findings now switch between the three amended designs and the bill as written, with the summary figures, charts and lead sentence for each. Figures come from the same model run; no calculator logic changed.
