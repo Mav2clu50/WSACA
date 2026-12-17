@@ -2,6 +2,10 @@
 
 Changes to the tools in this repository, newest first. Each entry says what changed, whether results change, and where the evidence is.
 
+## Vibrant Cities Act Impact Calculator: visual report (December 17, 2026)
+
+New download: a self contained visual report (.html) with the same charts as the page, for each design: who pays more and who pays less, homes by value, land share, the incentive to build, a comparison table and plain language findings, plus the disclosures and method. It opens in any browser and its Print button saves a PDF; colors print as shown. Suggested by Whatcom County after running Bellingham. Built in the browser; no library, no network. No calculation changed.
+
 ## Vibrant Cities Act Impact Calculator: results workbook (December 17, 2026)
 
 The summary download is now a formatted Excel workbook in place of a plain CSV. Six sheets: Summary (the levy tested, every measure side by side for the three designs, and a plain language paragraph for each), By property type, Homes by value (tenths), By land share, Accounts (every account with filters), and How it works (method, assumptions, citations and disclosures). Paying more shows in red and paying less in green. The workbook is built in the browser with the built in compressor: no library, nothing sent anywhere. The per account CSV download stays. No calculation changed; the Mount Vernon figures read back from the workbook match the regression.

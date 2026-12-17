@@ -852,7 +852,8 @@ details.doc[open] .doc-title::before{content:"▾ "}
       <div class="card" style="margin-top:16px"><h3>Detail by type of property</h3><p class="note">Percent change is of the whole bill plus the new levy.</p><div class="scroll"><table class="doc-table" id="classTbl"></table></div></div>
       <div class="card" style="margin-top:16px" id="draftCard" hidden><h3>The bill as drafted: the city's regular levy</h3><p class="finding" id="draftFind"></p></div>
       <div class="row" style="margin-top:16px">
-        <button class="btn-secondary first" id="btnSummary" type="button">Download the results workbook (Excel)</button>
+        <button class="btn-secondary first" id="btnReport" type="button">Download the visual report (prints to PDF)</button>
+        <button class="btn-secondary" id="btnSummary" type="button">Download the results workbook (Excel)</button>
         <button class="btn-secondary" id="btnAccounts" type="button">Download every account's result (CSV)</button>
         <span class="note" id="dlMsg" aria-live="polite"></span>
       </div>
@@ -1936,6 +1937,114 @@ async function exportWorkbook() {
 
   return buildWorkbook(sheets);
 }
+// ---------- visual report (.html, printable to PDF) ----------
+// A self contained page with the same charts, drawn from the results already on screen. Nothing is sent anywhere.
+function offscreenFig(width) {
+  const d = document.createElement('div'); d.className = 'fig';
+  d.style.cssText = `position:absolute;left:-20000px;top:0;width:${width}px`;
+  document.body.appendChild(d); return d;
+}
+function svgOf(draw, width) {
+  const f = offscreenFig(width); draw(f);
+  const s = f.querySelector('svg'); const out = s ? s.outerHTML : ''; f.remove(); return out;
+}
+function reportItems(res) {
+  const cls = groupBy(res, r => r.cls).filter(g => g.k !== 'State assessed').sort((a, b) => b.ch - a.ch);
+  const dec = decileData(res).map(d => ({label: 'D' + d.q, v: d.before ? d.ch / d.before : 0, avg: d.n ? d.mkt / d.n : 0, n: d.n}));
+  const bands = ['0 to 20%', '20 to 40%', '40 to 60%', '60 to 80%', '80 to 100%'];
+  const bg = groupBy(res, (r, i) => { const s = results.P[i].landShare; if (r.type !== 'R' || s == null) return null; return bands[Math.min(4, Math.floor(s * 5 - 1e-9 < 0 ? 0 : s * 5 - 1e-9))]; });
+  return {cls, dec, band: bands.map(b => bg.find(g => g.k === b)).filter(Boolean)};
+}
+function exportReport() {
+  const R = results, today = new Date().toLocaleDateString('en-US', {year: 'numeric', month: 'long', day: 'numeric'});
+  const name = (srcName || '').replace(/\.[^.]+$/, '') || 'your city';
+  const sumTax = rows.reduce((a, r) => a + r.tax, 0);
+  const nSen = rows.filter(r => r.sen).length, nS = rows.filter(r => r.type === 'S').length, nP = rows.filter(r => r.type === 'P').length;
+  const W = 700;
+  const h = [];
+  h.push(`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VCA impact report: ${esc(name)}</title><style>
+:root{--up:#a86838;--down:#a3b1bb;--accent:#2d5e40;--ink:#1b1d1b;--ink-mute:#5c6058;--rule:#d4d2c8;--rule-soft:#e6e4d9;--paper:#fff;--warm:#fbfaf5;--cedar-bg:#f6ede4;color-scheme:light}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}body{margin:0;background:var(--warm);color:var(--ink);font:15px/1.5 "Segoe UI",-apple-system,Roboto,Helvetica,Arial,sans-serif}
+.page{max-width:780px;margin:0 auto;padding:32px 24px 48px;background:var(--paper)}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;color:var(--accent);line-height:1.2}
+h1{font-size:30px;margin:6px 0 4px}h2{font-size:22px;margin:34px 0 8px;padding-top:8px;border-top:2px solid var(--accent)}h3{font-size:17px;margin:22px 0 4px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-mute)}
+.disc{background:var(--cedar-bg);border-left:4px solid var(--up);padding:10px 14px;margin:14px 0;font-size:13.5px}
+.lead{font-size:16.5px}.note{font-size:13px;color:var(--ink-mute)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule-soft);border:1px solid var(--rule);border-radius:3px;overflow:hidden;margin:12px 0 16px}
+.kpi{background:var(--paper);padding:10px 12px}.kpi .l{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-mute)}
+.kpi .v{font-family:Georgia,serif;font-size:21px;font-weight:600;color:var(--accent);white-space:nowrap}.kpi .s{font-size:12px;color:var(--ink-mute)}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:8px 0 14px;font-variant-numeric:tabular-nums}
+th,td{padding:5px 7px;border-bottom:1px solid var(--rule-soft);text-align:left;vertical-align:top}th{background:var(--accent);color:#fff;font-weight:600}
+td.n,th.n{text-align:right}td.up{color:#8a4f22;font-weight:600}td.dn{color:var(--accent)}
+.fig svg{display:block;width:100%;height:auto;overflow:visible}.fig text{fill:var(--ink-mute);font-size:12px;font-family:"Segoe UI",Roboto,Arial,sans-serif}.fig .vl{fill:var(--ink)}
+.chart{border:1px solid var(--rule-soft);border-radius:3px;padding:12px 14px;margin:10px 0 14px;break-inside:avoid}
+.key{font-size:12.5px;color:var(--ink-mute);margin:4px 0 0}.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 4px 0 10px;vertical-align:-1px}
+.printbar{position:sticky;top:0;background:var(--accent);color:#fff;padding:8px 16px;display:flex;gap:12px;align-items:center;justify-content:center;font-size:14px}
+.printbar button{font:inherit;font-weight:600;background:#fff;color:var(--accent);border:0;border-radius:3px;padding:6px 14px;cursor:pointer}
+.printbar button:focus-visible{outline:3px solid #f2c94c;outline-offset:2px}
+footer{margin-top:30px;font-size:12.5px;color:var(--ink-mute);border-top:1px solid var(--rule);padding-top:10px}
+section.design{break-before:page}
+@media (max-width:640px){.kpis{grid-template-columns:repeat(2,1fr)}.page{padding:20px 16px}}
+@media print{.printbar{display:none}body{background:#fff}.page{max-width:none;padding:0}@page{margin:.6in .55in}h2{break-after:avoid}}
+</style></head><body>
+<div class="printbar" role="region" aria-label="Print"><span>To save as PDF, print and choose "Save as PDF."</span><button type="button" onclick="window.print()">Print or save as PDF</button></div>
+<main class="page">`);
+  h.push(`<div class="eyebrow">Vibrant Cities Act impact report</div><h1>${esc(name)}</h1><div class="note">${esc(today)} · ${fmt0(rows.length)} accounts · VCA impact calculator</div>`);
+  h.push(`<div class="disc"><strong>Not a WSACA position and not an official determination.</strong> Independent analysis that shows what the draft Vibrant Cities Act (September 15, 2026) would do to who pays a levy, limited to excess levies as the proposed amendments would require. Built with substantial help from AI. Check every figure before you rely on it.</div>`);
+
+  h.push(`<h2>The levy tested</h2><p>A new voter approved excess levy of <strong>${money(R.L)}</strong> a year on ${money(sumTax)} of taxable value. The city collects exactly that amount under every design; the exemption changes only who pays it.</p>`);
+  h.push(`<table><tbody><tr><td>Senior and disabled participants, who pay no excess levy (RCW 84.36.381)</td><td class="n">${fmt0(nSen)}</td></tr><tr><td>Business personal property accounts, which get no building exemption (Sec. 4(2))</td><td class="n">${fmt0(nP)}</td></tr><tr><td>State assessed accounts, held harmless (Sec. 6)</td><td class="n">${fmt0(nS)}</td></tr></tbody></table>`);
+
+  // at a glance
+  h.push(`<h2>Three designs at a glance</h2><table><thead><tr><th></th>${R.map(r => `<th class="n">Design ${r.d.id}<br><span style="font-weight:400">${esc(designLabel(r.d))}</span></th>`).join('')}</tr></thead><tbody>`);
+  const decs = R.map(decileData);
+  const row = (label, f) => h.push(`<tr><td>${esc(label)}</td>${R.map((r, i) => `<td class="n">${f(r, i)}</td>`).join('')}</tr>`);
+  row('Moved from buildings to land, per year', r => money(r.moved));
+  row('Accounts paying more', r => fmt0(r.more));
+  row('Accounts paying less', r => fmt0(r.less));
+  row('Levy rate per $1,000, without and with', r => '$' + (r.R0 * 1000).toFixed(2) + ' to $' + (r.R1 * 1000).toFixed(2));
+  row('Tax on $100,000 of new building, without and with', r => money(r.b100) + ' to ' + money(r.a100));
+  row('Lowest value tenth of homes', (r, i) => decs[i].length ? pctS(decs[i][0].ch / decs[i][0].before) : '');
+  row('Highest value tenth of homes', (r, i) => decs[i].length ? pctS(decs[i][9].ch / decs[i][9].before) : '');
+  h.push('</tbody></table>');
+  h.push(`<div class="chart"><h3 style="margin-top:0">The incentive to build</h3><div class="note">Yearly tax on $100,000 of new building, without and with each design.</div><div class="fig">${svgOf(f => incentive(f), W)}</div></div>`);
+
+  R.forEach(res => {
+    const it = reportItems(res);
+    h.push(`<section class="design"><h2>Design ${res.d.id}: ${esc(designLabel(res.d))}</h2><p class="lead">${esc(plainWords(res))}</p>`);
+    h.push(`<div class="kpis">${[
+      [short(res.moved), 'Moved to land', 'per year'],
+      [fmt0(res.more), 'Paying more', fmt0(res.less) + ' pay less'],
+      ['$' + (res.R0 * 1000).toFixed(2) + ' → $' + (res.R1 * 1000).toFixed(2), 'Levy rate', 'per $1,000'],
+      [money(res.b100) + ' → ' + money(res.a100), 'New building', 'tax per $100,000']
+    ].map(([v, l, s]) => `<div class="kpi"><div class="l">${esc(l)}</div><div class="v">${esc(v)}</div><div class="s">${esc(s)}</div></div>`).join('')}</div>`);
+    const key = '<p class="key"><span class="sw" style="background:var(--up);opacity:.75;margin-left:0"></span>pays more<span class="sw" style="background:var(--down)"></span>pays less</p>';
+    h.push(`<div class="chart"><h3 style="margin-top:0">Who pays more and who pays less</h3><div class="note">Net yearly change by type of property.</div><div class="fig">${svgOf(f => barsH(f, it.cls.map(g => ({label: g.k, v: g.ch, tip: []}))), W)}</div>${key}</div>`);
+    if (it.dec.length) h.push(`<div class="chart"><h3 style="margin-top:0">Homes by value</h3><div class="note">Change in the whole tax bill for each tenth of homes, lowest value on the left. Average value under each bar.</div><div class="fig">${svgOf(f => barsV(f, it.dec), W)}</div>${key}</div>`);
+    if (it.band.length) h.push(`<div class="chart"><h3 style="margin-top:0">Land share</h3><div class="note">Real property grouped by how much of its value is land. The higher the land share, the more of the levy moves onto it.</div><div class="fig">${svgOf(f => bandChart(f, it.band), W)}</div></div>`);
+    h.push(`<h3>By type of property</h3><table><thead><tr><th>Type of property</th><th class="n">Accounts</th><th class="n">Land share</th><th class="n">Net change</th><th class="n">% of bill</th><th class="n">Paying more</th></tr></thead><tbody>`);
+    it.cls.slice().sort((a, b) => b.pct - a.pct).forEach(g => { const c = g.ch > 0.5 ? 'up' : g.ch < -0.5 ? 'dn' : ''; h.push(`<tr><td>${esc(g.k)}</td><td class="n">${fmt0(g.n)}</td><td class="n">${Math.round(g.landShare * 100)}%</td><td class="n ${c}">${signed(g.ch)}</td><td class="n ${c}">${pctS(g.pct)}</td><td class="n">${Math.round(g.share * 100)}%</td></tr>`); });
+    h.push('</tbody></table></section>');
+  });
+
+  if (R.draft) {
+    const d = R.draft;
+    h.push(`<h2>The bill as drafted: the city's regular levy</h2><p>Exempting every building from the city's regular levy would raise its rate from $${d.R0.toFixed(2)} to $${d.R1.toFixed(2)} per $1,000. With the other levies entered ($${d.other.toFixed(4)}), the $5.90 stack (RCW 84.52.043) would be $${d.stack.toFixed(2)}: ${d.stack > 5.9 ? 'over the limit, which triggers the Section 8 cutback, with no formula for the assessor to follow.' : Math.round((5.9 - d.stack) * 100) + ' cents under the limit.'}</p>`);
+  }
+  h.push(`<h2>How these numbers were made</h2><p>The levy rate without the exemption is the levy divided by the taxable value of every account that pays it. With the exemption, held harmless accounts pay at the rate without, and the rest of the levy is divided by the taxable value left after the building exemption. Each account's exemption is the base (up to its building value) plus the percentage of building value above the base; other exemptions come off building value first (Sec. 5). "% of bill" compares the change with the account's whole current tax bill plus this levy. Property types follow the first digits of the DOR land use code. Results depend on the land and building split in the roll, the least tested number in most files.</p>`);
+  h.push(`<footer>Made with the VCA impact calculator in the WSACA Tools library, https://mav2clu50.github.io/WSACA/legislative-modeling/vibrant-cities-act/. Independent analysis by Danny Hagen, Skagit County Assessor; not a WSACA position and not endorsed by WSACA. Built with substantial help from AI. Not an official determination of any tax; final responsibility for any published figure rests with the assessor who publishes it.</footer></main></body></html>`);
+  return h.join('\n');
+}
+$('btnReport').onclick = async () => {
+  $('dlMsg').textContent = 'Building the report…';
+  try {
+    const html = exportReport();
+    const base = (srcName || 'city').replace(/\.[^.]+$/, '').replace(/[^A-Za-z0-9 _.-]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 60) || 'city';
+    await save('VCA report ' + base + '.html', new Blob([html], {type: 'text/html'}), $('dlMsg'), 'text/html');
+    if ($('dlMsg').textContent === 'Building the report…') $('dlMsg').textContent = 'Open the report in any browser; its Print button saves a PDF.';
+  } catch (e) { $('dlMsg').textContent = 'Could not build the report: ' + (e.message || e); }
+};
 $('btnSummary').onclick = async () => {
   $('dlMsg').textContent = 'Building the workbook…';
   try {
