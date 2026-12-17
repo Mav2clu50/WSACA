@@ -760,7 +760,7 @@ details.doc[open] .doc-title::before{content:"▾ "}
       <p class="step-intro">Run the same analysis for any Washington city. Pull one file from your CAMA system, load it below, and enter a levy amount. Everything runs in your browser; your data never leaves your computer.</p>
       <div class="upload-data-requirements">
         <h3 class="udr-title">What data this tool expects</h3>
-        <p class="udr-intro">One row per account for every account inside the city limits, including exempt accounts, business personal property and mobile homes on the personal property roll, saved as CSV. Capitals and spaces in the column names don't matter, and extra columns are ignored.</p>
+        <p class="udr-intro">One row per account for every account inside the city limits, including exempt accounts, business personal property and mobile homes on the personal property roll, saved as CSV. Capitals, spaces and punctuation in the column names don't matter, and extra columns are ignored. Save it as CSV from Excel; tab delimited text works too, but an Excel workbook (.xlsx) does not.</p>
         <div class="udr-grid">
           <div class="udr-group">
             <div class="udr-group-label udr-required">Required <span class="udr-group-sub">all five needed</span></div>
@@ -796,7 +796,7 @@ details.doc[open] .doc-title::before{content:"▾ "}
         <div class="upload-icon">⤴</div>
         <div class="upload-label">Click to choose a file, or drag one here</div>
         <div class="upload-hint">Accepted: .csv · processed entirely in your browser · no data leaves your device</div>
-        <input type="file" id="file" accept=".csv,text/csv">
+        <input type="file" id="file" accept=".csv,.txt,.tsv,text/csv,text/plain">
       </label>
       <div class="demo-data-row">
         <button type="button" class="btn-demo-data" id="btnExample"><span class="btn-demo-icon">▶</span> Try with sample data</button>
@@ -1093,21 +1093,48 @@ $('btnCopy').onclick = async () => {
 };
 
 // ---------- CSV ----------
-function parseCSV(text) {
+function sniffDelim(text) {
+  const first = text.slice(0, text.search(/\r|\n/) < 0 ? text.length : text.search(/\r|\n/));
+  let best = ',', n = -1;
+  for (const d of [',', '\t', ';', '|']) { let k = 0, q = false; for (const c of first) { if (c === '"') q = !q; else if (!q && c === d) k++; } if (k > n) { n = k; best = d; } }
+  return best;
+}
+function parseCSV(text, d) {
+  d = d || sniffDelim(text);
   const out = []; let row = [], f = '', q = false;
   for (let i = 0; i < text.length; i++) {
     const c = text[i];
     if (q) { if (c === '"') { if (text[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
     else if (c === '"') q = true;
-    else if (c === ',') { row.push(f); f = ''; }
+    else if (c === d) { row.push(f); f = ''; }
     else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; row.push(f); f = ''; if (row.length > 1 || row[0] !== '') out.push(row); row = []; }
     else f += c;
   }
   if (f !== '' || row.length) { row.push(f); out.push(row); }
   return out;
 }
+// Read a file as text whatever Excel saved it as: UTF-8, UTF-16 ("Unicode Text") or Windows-1252.
+async function readFile(f) {
+  const b = new Uint8Array(await f.arrayBuffer());
+  if (b[0] === 0x50 && b[1] === 0x4B) return {excel: true};
+  if (b[0] === 0xD0 && b[1] === 0xCF) return {excel: true};
+  if (b[0] === 0xFF && b[1] === 0xFE) return {text: new TextDecoder('utf-16le').decode(b.subarray(2))};
+  if (b[0] === 0xFE && b[1] === 0xFF) return {text: new TextDecoder('utf-16be').decode(b.subarray(2))};
+  try { return {text: new TextDecoder('utf-8', {fatal: true}).decode(b)}; }
+  catch (e) { return {text: new TextDecoder('windows-1252').decode(b)}; }
+}
+async function openFile(f) {
+  if (!f) return;
+  const r = await readFile(f);
+  if (r.excel) { showCheck(null, ['This is an Excel workbook, not a CSV. In Excel, choose File, Save As, and pick "CSV UTF-8 (Comma delimited)", then load that file.']); return; }
+  load(r.text, f.name);
+}
 const num = s => { if (s == null) return NaN; const t = String(s).replace(/[$,\s]/g, ''); return t === '' ? 0 : +t; };
-const norm = h => h.trim().toLowerCase().replace(/[\s\-]+/g, '_').replace(/^﻿/, '');
+const norm = h => String(h).replace(/^\ufeff/, '').trim().toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+const ALIAS = {parcel_id: 'account_id', parcel_number: 'account_id', parcel: 'account_id', account: 'account_id', prop_id: 'account_id',
+  land: 'land_value', land_market_value: 'land_value', building: 'building_value', improvement_value: 'building_value', improvements_value: 'building_value', impr_value: 'building_value',
+  taxable: 'taxable_value', type: 'account_type', senior: 'senior_exempt', senior_exemption: 'senior_exempt', land_use: 'land_use_code', total_taxes: 'total_tax'};
+const canon = h => { const n = norm(h); return COLS.includes(n) ? n : (ALIAS[n] || n); };
 
 function classify(code, type) {
   if (type === 'P') return 'Business personal property';
@@ -1132,15 +1159,24 @@ function classify(code, type) {
 const RESIDENTIAL = new Set(['Single family', 'Residential 2 to 4 units', 'Condominium', 'Other residential']);
 
 function load(text, label) {
-  const t = parseCSV(text);
+  let t = parseCSV(text);
   const msgs = [];
-  if (t.length < 2) { showCheck(null, ['This file has no data rows.']); return; }
-  const head = t[0].map(norm), idx = {};
+  // The header is the first of the top ten rows that names the most required columns (skips title rows above it).
+  let hr = 0, hits = -1;
+  t.slice(0, 10).forEach((r, i) => { const h = r.map(canon); const k = REQUIRED.filter(c => h.includes(c)).length; if (k > hits) { hits = k; hr = i; } });
+  if (t.length < hr + 2) { showCheck(null, ['This file has no data rows.']); return; }
+  const head = t[hr].map(canon), idx = {};
   COLS.forEach(c => idx[c] = head.indexOf(c));
   const missing = REQUIRED.filter(c => idx[c] < 0);
-  if (missing.length) { showCheck(null, ['Missing column' + (missing.length > 1 ? 's' : '') + ': ' + missing.join(', ') + '. Check the column names in step 1.']); return; }
+  if (missing.length) {
+    const found = t[hr].map(h => String(h).trim()).filter(Boolean);
+    showCheck(null, ['Missing column' + (missing.length > 1 ? 's' : '') + ': ' + missing.join(', ') + '. Check the column names in step 1.',
+      'Columns found in the file' + (hr ? ' (row ' + (hr + 1) + ')' : '') + ': ' + (found.length ? found.slice(0, 15).join(' | ') + (found.length > 15 ? ' ...' : '') : 'none') + '.']);
+    return;
+  }
+  if (hr) msgs.push('Read column names from row ' + (hr + 1) + '; the rows above it were skipped.');
   const out = []; let bad = 0, badType = 0, neg = 0;
-  for (let i = 1; i < t.length; i++) {
+  for (let i = hr + 1; i < t.length; i++) {
     const r = t[i], g = c => idx[c] >= 0 ? r[idx[c]] : '';
     let type = String(g('account_type')).trim().toUpperCase().charAt(0);
     if (!'RPMS'.includes(type) || !type) { badType++; type = 'R'; }
@@ -1186,11 +1222,11 @@ function showCheck(out, msgs, label) {
   $('btnRun').disabled = false;
 }
 
-$('file').onchange = e => { const f = e.target.files[0]; if (!f) return; f.text().then(t => load(t, f.name)); };
+$('file').onchange = e => openFile(e.target.files[0]);
 const drop = $('drop');
 drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('dragging'); });
 drop.addEventListener('dragleave', () => drop.classList.remove('dragging'));
-drop.addEventListener('drop', e => { e.preventDefault(); drop.classList.remove('dragging'); const f = e.dataTransfer.files[0]; if (f) f.text().then(t => load(t, f.name)); });
+drop.addEventListener('drop', e => { e.preventDefault(); drop.classList.remove('dragging'); openFile(e.dataTransfer.files[0]); });
 function sampleCity() {
   // A made up city, generated in the browser. Not real assessor data.
   let s = 20261211; const rnd = () => (s = s * 16807 % 2147483647) / 2147483647;
