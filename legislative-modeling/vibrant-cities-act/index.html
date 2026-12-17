@@ -1984,9 +1984,9 @@ td.n,th.n{text-align:right}td.up{color:#8a4f22;font-weight:600}td.dn{color:var(-
 .printbar button{font:inherit;font-weight:600;background:#fff;color:var(--accent);border:0;border-radius:3px;padding:6px 14px;cursor:pointer}
 .printbar button:focus-visible{outline:3px solid #f2c94c;outline-offset:2px}
 footer{margin-top:30px;font-size:12.5px;color:var(--ink-mute);border-top:1px solid var(--rule);padding-top:10px}
-section.design{break-before:page}
-@media (max-width:640px){.kpis{grid-template-columns:repeat(2,1fr)}.page{padding:20px 16px}}
-@media print{.printbar{display:none}body{background:#fff}.page{max-width:none;padding:0}@page{margin:.6in .55in}h2{break-after:avoid}}
+section.design{break-before:page}section.tables{break-before:page}section.design h2,section.tables h2{margin-top:0;border-top:0;padding-top:0;border-bottom:2px solid var(--accent);padding-bottom:6px}.pair{display:grid;grid-template-columns:1.05fr 1fr;gap:12px;align-items:start;break-inside:avoid}.pair .chart{margin:0 0 10px}tr{break-inside:avoid}.tablewrap{overflow-x:auto}@media print{section.tables td.n{white-space:nowrap}section.tables table{font-size:12.5px}section.tables td{padding:3px 5px}}
+@media (max-width:640px){.kpis{grid-template-columns:repeat(2,1fr)}.page{padding:20px 16px}.pair{grid-template-columns:1fr}}
+@media print{.printbar{display:none}body{background:#fff;font-size:13px}.page{max-width:none;padding:0}@page{margin:.5in .5in}h2{break-after:avoid;margin-top:14px}h1{font-size:26px}.disc{margin:10px 0;padding:8px 12px}.lead{font-size:14px}table{font-size:12px}th,td{padding:3px 6px}.chart{padding:8px 10px;margin:6px 0 10px}}
 </style></head><body>
 <div class="printbar" role="region" aria-label="Print"><span>To save as PDF, print and choose "Save as PDF."</span><button type="button" onclick="window.print()">Print or save as PDF</button></div>
 <main class="page">`);
@@ -1994,7 +1994,7 @@ section.design{break-before:page}
   h.push(`<div class="disc"><strong>Not a WSACA position and not an official determination.</strong> Independent analysis that shows what the draft Vibrant Cities Act (September 15, 2026) would do to who pays a levy, limited to excess levies as the proposed amendments would require. Built with substantial help from AI. Check every figure before you rely on it.</div>`);
 
   h.push(`<h2>The levy tested</h2><p>A new voter approved excess levy of <strong>${money(R.L)}</strong> a year on ${money(sumTax)} of taxable value. The city collects exactly that amount under every design; the exemption changes only who pays it.</p>`);
-  h.push(`<table><tbody><tr><td>Senior and disabled participants, who pay no excess levy (RCW 84.36.381)</td><td class="n">${fmt0(nSen)}</td></tr><tr><td>Business personal property accounts, which get no building exemption (Sec. 4(2))</td><td class="n">${fmt0(nP)}</td></tr><tr><td>State assessed accounts, held harmless (Sec. 6)</td><td class="n">${fmt0(nS)}</td></tr></tbody></table>`);
+  h.push(`<p class="note">Not affected by design: ${fmt0(nSen)} senior and disabled participants, who pay no excess levy (RCW 84.36.381), and ${fmt0(nS)} state assessed accounts, held harmless (Sec. 6). ${fmt0(nP)} business personal property accounts get no building exemption (Sec. 4(2)), so they pay more under every design.</p>`);
 
   // at a glance
   h.push(`<h2>Three designs at a glance</h2><table><thead><tr><th></th>${R.map(r => `<th class="n">Design ${r.d.id}<br><span style="font-weight:400">${esc(designLabel(r.d))}</span></th>`).join('')}</tr></thead><tbody>`);
@@ -2020,13 +2020,23 @@ section.design{break-before:page}
       [money(res.b100) + ' → ' + money(res.a100), 'New building', 'tax per $100,000']
     ].map(([v, l, s]) => `<div class="kpi"><div class="l">${esc(l)}</div><div class="v">${esc(v)}</div><div class="s">${esc(s)}</div></div>`).join('')}</div>`);
     const key = '<p class="key"><span class="sw" style="background:var(--up);opacity:.75;margin-left:0"></span>pays more<span class="sw" style="background:var(--down)"></span>pays less</p>';
-    h.push(`<div class="chart"><h3 style="margin-top:0">Who pays more and who pays less</h3><div class="note">Net yearly change by type of property.</div><div class="fig">${svgOf(f => barsH(f, it.cls.map(g => ({label: g.k, v: g.ch, tip: []}))), W)}</div>${key}</div>`);
-    if (it.dec.length) h.push(`<div class="chart"><h3 style="margin-top:0">Homes by value</h3><div class="note">Change in the whole tax bill for each tenth of homes, lowest value on the left. Average value under each bar.</div><div class="fig">${svgOf(f => barsV(f, it.dec), W)}</div>${key}</div>`);
-    if (it.band.length) h.push(`<div class="chart"><h3 style="margin-top:0">Land share</h3><div class="note">Real property grouped by how much of its value is land. The higher the land share, the more of the levy moves onto it.</div><div class="fig">${svgOf(f => bandChart(f, it.band), W)}</div></div>`);
-    h.push(`<h3>By type of property</h3><table><thead><tr><th>Type of property</th><th class="n">Accounts</th><th class="n">Land share</th><th class="n">Net change</th><th class="n">% of bill</th><th class="n">Paying more</th></tr></thead><tbody>`);
-    it.cls.slice().sort((a, b) => b.pct - a.pct).forEach(g => { const c = g.ch > 0.5 ? 'up' : g.ch < -0.5 ? 'dn' : ''; h.push(`<tr><td>${esc(g.k)}</td><td class="n">${fmt0(g.n)}</td><td class="n">${Math.round(g.landShare * 100)}%</td><td class="n ${c}">${signed(g.ch)}</td><td class="n ${c}">${pctS(g.pct)}</td><td class="n">${Math.round(g.share * 100)}%</td></tr>`); });
-    h.push('</tbody></table></section>');
+    h.push('<div class="pair">');
+    h.push(`<div class="chart"><h3 style="margin-top:0">Who pays more and who pays less</h3><div class="note">Net yearly change by type of property.</div><div class="fig">${svgOf(f => barsH(f, it.cls.map(g => ({label: g.k, v: g.ch, tip: []}))), 400)}</div>${key}</div>`);
+    h.push('<div>');
+    if (it.dec.length) h.push(`<div class="chart"><h3 style="margin-top:0">Homes by value</h3><div class="note">Change in the whole bill for each tenth of homes, lowest value on the left.</div><div class="fig">${svgOf(f => barsV(f, it.dec), 380)}</div></div>`);
+    if (it.band.length) h.push(`<div class="chart"><h3 style="margin-top:0">Land share</h3><div class="note">Real property by how much of its value is land, with the share paying more.</div><div class="fig">${svgOf(f => bandChart(f, it.band), 380)}</div></div>`);
+    h.push('</div></div></section>');
   });
+
+  // one combined table for every design
+  const groups = R.map(r => groupBy(r, x => x.cls).filter(g => g.k !== 'State assessed'));
+  const ks = groups[0].slice().sort((a, b) => b.before - a.before).map(g => g.k);
+  h.push(`<section class="tables"><h2>By type of property</h2><p class="note">Net yearly change for each type of property under each design, with the change as a share of the group's whole tax bill. Every column nets to zero.</p><div class="tablewrap"><table><thead><tr><th>Type of property</th><th class="n">Accounts</th><th class="n">Land share</th>${R.map(r => `<th class="n">Design ${r.d.id}</th>`).join('')}</tr></thead><tbody>`);
+  ks.forEach(k => {
+    const g0 = groups[0].find(g => g.k === k);
+    h.push(`<tr><td>${esc(k)}</td><td class="n">${fmt0(g0.n)}</td><td class="n">${Math.round(g0.landShare * 100)}%</td>${groups.map(gs => { const g = gs.find(x => x.k === k) || {ch: 0, pct: 0}; const c = g.ch > 0.5 ? 'up' : g.ch < -0.5 ? 'dn' : ''; return `<td class="n ${c}">${signed(g.ch)} <span class="note">(${pctS(g.pct)})</span></td>`; }).join('')}</tr>`);
+  });
+  h.push('</tbody></table></div></section>');
 
   if (R.draft) {
     const d = R.draft;

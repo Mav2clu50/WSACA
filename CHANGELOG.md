@@ -4,7 +4,7 @@ Changes to the tools in this repository, newest first. Each entry says what chan
 
 ## Vibrant Cities Act Impact Calculator: visual report (December 17, 2026)
 
-New download: a self contained visual report (.html) with the same charts as the page, for each design: who pays more and who pays less, homes by value, land share, the incentive to build, a comparison table and plain language findings, plus the disclosures and method. It opens in any browser and its Print button saves a PDF; colors print as shown. Suggested by Whatcom County after running Bellingham. Built in the browser; no library, no network. No calculation changed.
+New download: a self contained visual report (.html) with the same charts as the page, for each design: who pays more and who pays less, homes by value, land share, the incentive to build, a comparison table and plain language findings, plus the disclosures and method. It opens in any browser and its Print button saves a PDF of five Letter pages: the overview, one full page per design with its charts side by side, and one combined property type table with the method. Colors print as shown. Suggested by Whatcom County after running Bellingham. Built in the browser; no library, no network. No calculation changed.
 
 ## Vibrant Cities Act Impact Calculator: results workbook (December 17, 2026)
 
