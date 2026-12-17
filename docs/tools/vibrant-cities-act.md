@@ -32,7 +32,7 @@ One row per account, every account inside the city limits, saved as CSV.
 | `land_use_code` | DOR land use code, used only to group results |
 | `total_tax` | Optional: total tax on the current statement |
 
-File format: CSV from Excel ("CSV UTF-8" or plain CSV), tab delimited text, or Excel's "Unicode Text" all load; the calculator detects the delimiter and encoding and finds the header row among the first ten rows. Capitals, spaces and punctuation in column names are ignored, and a few alternate names are accepted (Parcel Number for account_id, Improvement Value for building_value, Taxable for taxable_value). An Excel workbook (.xlsx) is refused with instructions to save it as CSV.
+File format: an Excel workbook (.xlsx), CSV from Excel ("CSV UTF-8" or plain CSV), tab delimited text, or Excel's "Unicode Text" all load. A workbook is unzipped in the browser with its built in decompressor, and the calculator reads the sheet with the most of the required columns, telling the user which one. Text files have their delimiter and encoding detected. In every format the header row is found among the first ten rows, capitals, spaces and punctuation in column names are ignored, and a few alternate names are accepted (Parcel Number for account_id, Improvement Value for building_value, Taxable for taxable_value). An older .xls file is refused with instructions to save it as .xlsx or CSV.
 
 ## Method
 
@@ -54,6 +54,7 @@ Property types follow the first two digits of the DOR land use code, so the calc
 - **Statutes.** Every citation on the page was checked against the RCW, the Constitution, DOR, or the State Auditor's revenue guide in December 2026. The amendments' conforming changes are flagged for confirmation with the Code Reviser.
 - **As written.** W1 was recomputed independently from the prepared roll without the model code: same rates, same counts, dollars moved within $1. The per building test used the county's improvement records, one value per improvement record.
 - **File formats.** Nine fictional 300 account files (plain CSV, CSV with a byte order mark, a title row with punctuated column names, UTF-16 tab delimited, semicolon, tab delimited with alternate names, Windows-1252, an Excel workbook, and wrong names) were loaded before and after the fix. Before, four valid files were refused as missing columns; after, all seven valid files load to identical totals, the workbook gets a Save As message, and the wrong file lists the columns found.
+- **Excel workbooks.** Six workbooks were loaded: written by openpyxl, xlsxwriter and LibreOffice, one with a title row and the data on its second sheet, one with 12 digit numeric parcel IDs and a blank column, and an old .xls. All five .xlsx files load to the same totals as the CSV, and the .xls gets a Save As message. The full Mount Vernon roll saved as a workbook gives the same results as the CSV to the cent. No file written by Microsoft Excel itself was available to test.
 - **Not tested.** No county other than Skagit has run the calculator yet. Land and building splits carry no separate tax weight today and are the least tested numbers in most rolls; results inherit their quality.
 
 ## The bill as written
