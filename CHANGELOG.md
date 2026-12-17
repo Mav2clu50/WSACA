@@ -2,6 +2,10 @@
 
 Changes to the tools in this repository, newest first. Each entry says what changed, whether results change, and where the evidence is.
 
+## Vibrant Cities Act Impact Calculator: results workbook (December 17, 2026)
+
+The summary download is now a formatted Excel workbook in place of a plain CSV. Six sheets: Summary (the levy tested, every measure side by side for the three designs, and a plain language paragraph for each), By property type, Homes by value (tenths), By land share, Accounts (every account with filters), and How it works (method, assumptions, citations and disclosures). Paying more shows in red and paying less in green. The workbook is built in the browser with the built in compressor: no library, nothing sent anywhere. The per account CSV download stays. No calculation changed; the Mount Vernon figures read back from the workbook match the regression.
+
 ## Vibrant Cities Act Impact Calculator: reads Excel workbooks (December 17, 2026)
 
 The calculator now reads an Excel workbook (.xlsx) directly, the format most counties export to. It unzips the workbook with the browser's own decompressor (no added library, nothing leaves the browser) and reads the sheet that has the most of the required columns, saying which sheet it used. Older .xls files get a Save As message. No calculation changed; Mount Vernon loaded from a workbook matches the CSV regression to the cent.

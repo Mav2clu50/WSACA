@@ -852,7 +852,7 @@ details.doc[open] .doc-title::before{content:"▾ "}
       <div class="card" style="margin-top:16px"><h3>Detail by type of property</h3><p class="note">Percent change is of the whole bill plus the new levy.</p><div class="scroll"><table class="doc-table" id="classTbl"></table></div></div>
       <div class="card" style="margin-top:16px" id="draftCard" hidden><h3>The bill as drafted: the city's regular levy</h3><p class="finding" id="draftFind"></p></div>
       <div class="row" style="margin-top:16px">
-        <button class="btn-secondary first" id="btnSummary" type="button">Download the summary (CSV)</button>
+        <button class="btn-secondary first" id="btnSummary" type="button">Download the results workbook (Excel)</button>
         <button class="btn-secondary" id="btnAccounts" type="button">Download every account's result (CSV)</button>
         <span class="note" id="dlMsg" aria-live="polite"></span>
       </div>
@@ -1059,7 +1059,7 @@ DESIGNS.forEach((d, i) => {
 // ---------- downloads ----------
 let dl = null;
 try { window.claude?.use?.('downloads').then(x => { dl = x; }).catch(() => {}); } catch (e) {}
-async function save(filename, text, msgEl) {
+async function save(filename, text, msgEl, mime) {
   msgEl.textContent = '';
   if (dl) {
     try { await dl.save({filename, data: text}); msgEl.textContent = 'Saved.'; } catch (e) { if (e && e.code !== 'declined') msgEl.textContent = 'Could not save here: ' + (e.message || e.code); }
@@ -1067,7 +1067,7 @@ async function save(filename, text, msgEl) {
   }
   try {
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([text], {type: 'text/csv'}));
+    a.href = URL.createObjectURL(text instanceof Blob ? text : new Blob([text], {type: mime || 'text/csv'}));
     a.download = filename; document.body.appendChild(a); a.click();
     setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
   } catch (e) { msgEl.textContent = 'Downloads are not available in this view.'; }
@@ -1238,7 +1238,9 @@ function classify(code, type) {
 }
 const RESIDENTIAL = new Set(['Single family', 'Residential 2 to 4 units', 'Condominium', 'Other residential']);
 
+let srcName = '';
 function load(text, label, note) {
+  srcName = label && label !== 'test' ? label : srcName;
   let t = Array.isArray(text) ? text : parseCSV(text);
   const msgs = note ? [note] : [];
   // The header is the first of the top ten rows that names the most required columns (skips title rows above it).
@@ -1609,13 +1611,339 @@ function bandChart(fig, items) {
 
 // ---------- exports ----------
 const csvCell = v => { const s = String(v); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
-$('btnSummary').onclick = () => {
-  const lines = [['design', 'base_exemption', 'percent_exempt', 'levy_amount', 'rate_without_per_1000', 'rate_with_per_1000', 'dollars_moved', 'accounts_paying_more', 'accounts_paying_less', 'tax_per_100k_new_building_without', 'tax_per_100k_new_building_with', 'collected_check'].join(',')];
-  results.forEach(r => lines.push([r.d.id, r.d.base, r.d.pct, results.L, (r.R0 * 1000).toFixed(4), (r.R1 * 1000).toFixed(4), r.moved.toFixed(2), r.more, r.less, r.b100.toFixed(2), r.a100.toFixed(2), r.coll.toFixed(2)].join(',')));
-  lines.push('');
-  lines.push(['design', 'property_type', 'accounts', 'net_change', 'pct_of_bill', 'share_paying_more', 'median_change'].join(','));
-  results.forEach(r => groupBy(r, x => x.cls).forEach(g => lines.push([r.d.id, csvCell(g.k), g.n, g.ch.toFixed(2), g.pct.toFixed(5), g.share.toFixed(4), g.median.toFixed(2)].join(','))));
-  save('vca_summary.csv', lines.join('\n') + '\n', $('dlMsg'));
+// ---------- results workbook (.xlsx) ----------
+// Written in the browser: plain XML parts zipped with the browser's own compressor. No library, nothing sent anywhere.
+const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+const crc32 = b => { let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = CRC[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+async function deflate(b) {
+  if (typeof CompressionStream === 'undefined') return null;
+  try { return new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer()); } catch (e) { return null; }
+}
+async function zipFiles(files) {
+  const enc = new TextEncoder(), parts = [], central = []; let off = 0;
+  for (const f of files) {
+    const name = enc.encode(f.name), raw = typeof f.data === 'string' ? enc.encode(f.data) : f.data;
+    const crc = crc32(raw), z = await deflate(raw), method = z ? 8 : 0, body = z || raw;
+    const h = new DataView(new ArrayBuffer(30));
+    h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint16(8, method, true);
+    h.setUint16(10, 0, true); h.setUint16(12, 0x21, true); h.setUint32(14, crc, true); h.setUint32(18, body.length, true); h.setUint32(22, raw.length, true);
+    h.setUint16(26, name.length, true); h.setUint16(28, 0, true);
+    parts.push(new Uint8Array(h.buffer), name, body);
+    const c = new DataView(new ArrayBuffer(46));
+    c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true); c.setUint16(10, method, true);
+    c.setUint16(12, 0, true); c.setUint16(14, 0x21, true); c.setUint32(16, crc, true); c.setUint32(20, body.length, true); c.setUint32(24, raw.length, true);
+    c.setUint16(28, name.length, true); c.setUint32(42, off, true);
+    central.push(new Uint8Array(c.buffer), name);
+    off += 30 + name.length + body.length;
+  }
+  const csize = central.reduce((a, b) => a + b.length, 0);
+  const e = new DataView(new ArrayBuffer(22));
+  e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, csize, true); e.setUint32(16, off, true);
+  return new Blob([...parts, ...central, new Uint8Array(e.buffer)], {type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+const xe = s => String(s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const colName = i => { let s = ''; i++; while (i) { const m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - 1) / 26); } return s; };
+// Style ids (cellXfs order below)
+const X = {txt: 0, title: 1, note: 2, head: 3, wrap: 4, int: 5, usd: 6, usdS: 7, usd2: 8, pct: 9, pctS: 10, rate: 11, bold: 12, usdB: 13, section: 14, usd2S: 15, pct0: 16, intB: 17, key: 18, keyUsd: 19, keyInt: 20, keyPct: 21, keyRate: 22, keyUsdS: 23, keyPctS: 24, headL: 25, boldTop: 26};
+const SIGNED = new Set([7, 10, 15, 23, 24]);
+const STYLES = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+<numFmts count="8">
+<numFmt numFmtId="164" formatCode="&quot;$&quot;#,##0"/>
+<numFmt numFmtId="165" formatCode="+&quot;$&quot;#,##0;-&quot;$&quot;#,##0;&quot;$&quot;0"/>
+<numFmt numFmtId="166" formatCode="&quot;$&quot;#,##0.00"/>
+<numFmt numFmtId="167" formatCode="0.0%"/>
+<numFmt numFmtId="168" formatCode="+0.0%;-0.0%;0.0%"/>
+<numFmt numFmtId="169" formatCode="&quot;$&quot;0.0000"/>
+<numFmt numFmtId="170" formatCode="+&quot;$&quot;#,##0.00;-&quot;$&quot;#,##0.00;&quot;$&quot;0.00"/>
+<numFmt numFmtId="171" formatCode="0%"/>
+</numFmts>
+<fonts count="6">
+<font><sz val="11"/><name val="Calibri"/></font>
+<font><b/><sz val="11"/><name val="Calibri"/></font>
+<font><b/><sz val="16"/><color rgb="FF2D5E40"/><name val="Calibri"/></font>
+<font><i/><sz val="10"/><color rgb="FF5C6058"/><name val="Calibri"/></font>
+<font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font>
+<font><b/><sz val="12"/><color rgb="FF2D5E40"/><name val="Calibri"/></font>
+</fonts>
+<fills count="4">
+<fill><patternFill patternType="none"/></fill>
+<fill><patternFill patternType="gray125"/></fill>
+<fill><patternFill patternType="solid"><fgColor rgb="FF2D5E40"/><bgColor indexed="64"/></patternFill></fill>
+<fill><patternFill patternType="solid"><fgColor rgb="FFEEF3EF"/><bgColor indexed="64"/></patternFill></fill>
+</fills>
+<borders count="2">
+<border><left/><right/><top/><bottom/><diagonal/></border>
+<border><left/><right/><top style="thin"><color rgb="FF8A9A8E"/></top><bottom/><diagonal/></border>
+</borders>
+<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>
+<cellXfs count="27">
+<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>
+<xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1"/>
+<xf numFmtId="0" fontId="3" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment wrapText="1" vertical="top"/></xf>
+<xf numFmtId="0" fontId="4" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>
+<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment wrapText="1" vertical="top"/></xf>
+<xf numFmtId="3" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
+<xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
+<xf numFmtId="165" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
+<xf numFmtId="166" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
+<xf numFmtId="167" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
+<xf numFmtId="168" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
+<xf numFmtId="169" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/>
+<xf numFmtId="164" fontId="1" fillId="3" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1"/>
+<xf numFmtId="0" fontId="5" fillId="0" borderId="0" xfId="0" applyFont="1"/>
+<xf numFmtId="170" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
+<xf numFmtId="171" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
+<xf numFmtId="3" fontId="1" fillId="3" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1"/>
+<xf numFmtId="0" fontId="1" fillId="3" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment wrapText="1" vertical="top"/></xf>
+<xf numFmtId="164" fontId="0" fillId="3" borderId="0" xfId="0" applyNumberFormat="1" applyFill="1"/>
+<xf numFmtId="3" fontId="0" fillId="3" borderId="0" xfId="0" applyNumberFormat="1" applyFill="1"/>
+<xf numFmtId="167" fontId="0" fillId="3" borderId="0" xfId="0" applyNumberFormat="1" applyFill="1"/>
+<xf numFmtId="169" fontId="0" fillId="3" borderId="0" xfId="0" applyNumberFormat="1" applyFill="1"/>
+<xf numFmtId="165" fontId="0" fillId="3" borderId="0" xfId="0" applyNumberFormat="1" applyFill="1"/>
+<xf numFmtId="168" fontId="0" fillId="3" borderId="0" xfId="0" applyNumberFormat="1" applyFill="1"/>
+<xf numFmtId="0" fontId="4" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment vertical="top"/></xf>
+</cellXfs>
+<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>
+<dxfs count="2"><dxf><font><b/><color rgb="FF9A4F1C"/></font></dxf><dxf><font><color rgb="FF2D5E40"/></font></dxf></dxfs>
+</styleSheet>`;
+// A cell is a value, or {v, s} with a style id, or {v, s, n: true} for a number shown as text.
+function sheetXml(sh) {
+  const out = ['<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr>'];
+  out.push('<sheetViews><sheetView workbookViewId="0"' + (sh.grid === false ? ' showGridLines="0"' : '') + '>');
+  if (sh.freeze) { const [c, r] = sh.freeze; out.push(`<pane ${c ? `xSplit="${c}" ` : ''}ySplit="${r}" topLeftCell="${colName(c)}${r + 1}" activePane="${c ? 'bottomRight' : 'bottomLeft'}" state="frozen"/>`); }
+  out.push('</sheetView></sheetViews><sheetFormatPr defaultRowHeight="15"/>');
+  if (sh.cols) out.push('<cols>' + sh.cols.map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`).join('') + '</cols>');
+  out.push('<sheetData>');
+  const signed = new Map();
+  sh.rows.forEach((row, ri) => {
+    if (!row) return;
+    const ht = sh.heights && sh.heights[ri] ? ` ht="${sh.heights[ri]}" customHeight="1"` : '';
+    let s = `<row r="${ri + 1}"${ht}>`;
+    row.forEach((cell, ci) => {
+      if (cell == null || cell === '') return;
+      const o = typeof cell === 'object' ? cell : {v: cell};
+      if (o.v == null || o.v === '' || (typeof o.v === 'number' && !isFinite(o.v))) { if (o.s) s += `<c r="${colName(ci)}${ri + 1}" s="${o.s}"/>`; return; }
+      const st = o.s ? ` s="${o.s}"` : '';
+      if (SIGNED.has(o.s) && typeof o.v === 'number') { let a = signed.get(ci); if (!a) signed.set(ci, a = []); a.push(ri + 1); }
+      if (typeof o.v === 'number') s += `<c r="${colName(ci)}${ri + 1}"${st}><v>${o.v}</v></c>`;
+      else s += `<c r="${colName(ci)}${ri + 1}"${st} t="inlineStr"><is><t xml:space="preserve">${xe(o.v)}</t></is></c>`;
+    });
+    out.push(s + '</row>');
+  });
+  out.push('</sheetData>');
+  if (sh.filter) out.push(`<autoFilter ref="${sh.filter}"/>`);
+  if (sh.merges && sh.merges.length) out.push(`<mergeCells count="${sh.merges.length}">` + sh.merges.map(m => `<mergeCell ref="${m}"/>`).join('') + '</mergeCells>');
+  // Red for paying more, green for paying less, as conditional formats (read the same in Excel, Google Sheets and LibreOffice).
+  const refs = [];
+  for (const [ci, rs] of signed) { let a = rs[0], b = rs[0]; for (let k = 1; k <= rs.length; k++) { if (rs[k] === b + 1) { b = rs[k]; continue; } refs.push(a === b ? colName(ci) + a : colName(ci) + a + ':' + colName(ci) + b); a = b = rs[k]; } }
+  if (refs.length) out.push(`<conditionalFormatting sqref="${refs.join(' ')}"><cfRule type="cellIs" dxfId="0" priority="1" operator="greaterThan"><formula>0.004</formula></cfRule><cfRule type="cellIs" dxfId="1" priority="2" operator="lessThan"><formula>-0.004</formula></cfRule></conditionalFormatting>`);
+  out.push('<pageMargins left="0.5" right="0.5" top="0.6" bottom="0.6" header="0.3" footer="0.3"/>');
+  out.push(`<pageSetup orientation="${sh.portrait ? 'portrait' : 'landscape'}" fitToWidth="1" fitToHeight="0"/>`);
+  out.push('</worksheet>');
+  return out.join('');
+}
+async function buildWorkbook(sheets) {
+  const files = [
+    {name: '[Content_Types].xml', data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sheets.map((s, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>`},
+    {name: '_rels/.rels', data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/></Relationships>`},
+    {name: 'docProps/core.xml', data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><dc:title>Vibrant Cities Act impact results</dc:title><dc:creator>VCA impact calculator</dc:creator><dcterms:created xsi:type="dcterms:W3CDTF">${new Date().toISOString().slice(0, 19)}Z</dcterms:created></cp:coreProperties>`},
+    {name: 'xl/workbook.xml', data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><bookViews><workbookView/></bookViews><sheets>${sheets.map((s, i) => `<sheet name="${xe(s.name)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join('')}</sheets><definedNames>${sheets.map((s, i) => s.filter ? `<definedName name="_xlnm._FilterDatabase" localSheetId="${i}" hidden="1">'${xe(s.name)}'!$${s.filter.replace(':', ':$').replace(/([A-Z]+)(\d+)/g, '$1$$$2')}</definedName>` : '').join('')}</definedNames></workbook>`},
+    {name: 'xl/_rels/workbook.xml.rels', data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((s, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join('')}<Relationship Id="rId${sheets.length + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`},
+    {name: 'xl/styles.xml', data: STYLES},
+    ...sheets.map((s, i) => ({name: `xl/worksheets/sheet${i + 1}.xml`, data: sheetXml(s)}))
+  ];
+  return zipFiles(files);
+}
+
+const designLabel = d => d.pct === 100 && d.base === 0 ? 'Every building exempt' : (d.base ? '$' + fmt0(d.base) + ' base' : '') + (d.base && d.pct ? ' plus ' + d.pct + '% of the rest' : '') + (d.pct && !d.base ? d.pct + '% of each building' : '') + (!d.pct && d.base ? ' only' : '') + (!d.pct && !d.base ? 'No exemption' : '');
+function decileData(res) {
+  const resIdx = rows.map((r, i) => i).filter(i => RESIDENTIAL.has(rows[i].cls));
+  resIdx.sort((a, b) => results.P[a].mkt - results.P[b].mkt);
+  const per = resIdx.length / 10, out = [];
+  for (let q = 0; q < 10 && resIdx.length >= 10; q++) {
+    const part = resIdx.slice(Math.round(q * per), Math.round((q + 1) * per)).filter(i => res.before[i] > 0 || rows[i].bill > 0);
+    let before = 0, ch = 0, mkt = 0, lo = Infinity, hi = 0;
+    part.forEach(i => { before += res.before[i] + rows[i].bill; ch += res.change[i]; const m = results.P[i].mkt; mkt += m; lo = Math.min(lo, m); hi = Math.max(hi, m); });
+    out.push({q: q + 1, n: part.length, before, ch, mkt, lo: part.length ? lo : 0, hi});
+  }
+  return out;
+}
+function plainWords(res) {
+  const cls = groupBy(res, r => r.cls).filter(g => g.k !== 'State assessed').sort((a, b) => b.ch - a.ch);
+  const up = cls.filter(g => g.ch > 0.5).slice(0, 3), dn = cls.filter(g => g.ch < -0.5).slice(-2).reverse();
+  const dec = decileData(res);
+  let s = `${money(res.moved)} a year moves off buildings and onto land; ${fmt0(res.more)} accounts pay more and ${fmt0(res.less)} pay less. `;
+  if (up.length) s += `The largest increases fall on ${up.map(g => g.k.toLowerCase() + ' (' + signed(g.ch) + ')').join(', ')}. `;
+  if (dn.length) s += `The largest decreases go to ${dn.map(g => g.k.toLowerCase() + ' (' + signed(g.ch) + ')').join(' and ')}. `;
+  if (dec.length === 10) { const lo = dec[0].ch / dec[0].before, hi = dec[9].ch / dec[9].before; s += `Among homes, the lowest value tenth changes ${pctS(lo)} and the highest ${pctS(hi)}` + (lo > hi ? ', so the shift moves tax toward lower value homes. ' : ', so the shift favors lower value homes. '); }
+  s += res.a100 > res.b100 ? `Tax on new building above the base rises from ${money(res.b100)} to ${money(res.a100)} per $100,000, so this design taxes added building more.` : `Tax on $100,000 of new building drops from ${money(res.b100)} to ${money(res.a100)} a year; that drop is the incentive to build.`;
+  return s;
+}
+async function exportWorkbook() {
+  const R = results, nD = R.length, today = new Date().toLocaleDateString('en-US', {year: 'numeric', month: 'long', day: 'numeric'});
+  const sumTax = rows.reduce((a, r) => a + r.tax, 0), sumB = rows.reduce((a, r) => a + r.bldg + (r.type === 'M' ? r.land : 0), 0), sumL = rows.reduce((a, r) => a + (r.type === 'M' ? 0 : r.land), 0);
+  const nSen = rows.filter(r => r.sen).length, nS = rows.filter(r => r.type === 'S').length, nP = rows.filter(r => r.type === 'P').length;
+  const disclaimer = 'Independent analysis, not a WSACA position and not an official determination of any tax. Built with substantial help from AI. Check every figure before you rely on it.';
+  const D = R.map(r => ({v: 'Design ' + r.d.id + ': ' + designLabel(r.d), s: X.head}));
+
+  // 1. Summary
+  const S = [], H = {}, M = [];
+  const add = (row, h) => { S.push(row); if (h) H[S.length - 1] = h; };
+  add([{v: 'Vibrant Cities Act impact: ' + ((srcName || '').replace(/\.[^.]+$/, '') || 'your city'), s: X.title}], 26);
+  add([{v: 'Made ' + today + ' with the VCA impact calculator, from ' + fmt0(rows.length) + ' accounts in ' + (srcName || 'the loaded file') + '. ' + disclaimer, s: X.note}], 32); M.push('A2:' + colName(nD) + '2');
+  add([]);
+  add([{v: 'The levy tested', s: X.section}]);
+  add([{v: 'Levy amount (collected in full under every design)', s: X.txt}, {v: R.L, s: X.usd}]);
+  add([{v: 'Accounts in the file', s: X.txt}, {v: rows.length, s: X.int}]);
+  add([{v: 'Total taxable value', s: X.txt}, {v: sumTax, s: X.usd}]);
+  add([{v: 'Land value', s: X.txt}, {v: sumL, s: X.usd}]);
+  add([{v: 'Building value', s: X.txt}, {v: sumB, s: X.usd}]);
+  add([{v: 'Senior and disabled participants (pay no excess levy, RCW 84.36.381)', s: X.txt}, {v: nSen, s: X.int}]);
+  add([{v: 'Business personal property accounts (no building exemption, Sec. 4(2))', s: X.txt}, {v: nP, s: X.int}]);
+  add([{v: 'State assessed accounts (held harmless, Sec. 6)', s: X.txt}, {v: nS, s: X.int}]);
+  add([]);
+  add([{v: 'Results by design', s: X.section}]);
+  add([{v: 'Measure', s: X.headL}, ...D], 32);
+  const share = r => r.more / Math.max(1, r.more + r.less);
+  const maxUp = r => { let m = 0; for (const c of r.change) if (c > m) m = c; return m; };
+  const medUp = r => { const a = Array.from(r.change).filter(c => c > 0.005).sort((a, b) => a - b); return a.length ? a[Math.floor(a.length / 2)] : 0; };
+  const decs = R.map(decileData);
+  const meas = [
+    ['Base exemption per building', r => ({v: r.d.base, s: X.usd})],
+    ['Share of building value above the base that is exempt', r => ({v: r.d.pct / 100, s: X.pct0})],
+    ['Levy rate without the exemption, per $1,000', r => ({v: r.R0 * 1000, s: X.rate})],
+    ['Levy rate with the exemption, per $1,000', r => ({v: r.R1 * 1000, s: X.rate})],
+    ['Change in the levy rate', r => ({v: r.R0 ? r.R1 / r.R0 - 1 : 0, s: X.pctS})],
+    ['Dollars moved from buildings to land, per year', r => ({v: r.moved, s: X.keyUsd}), true],
+    ['Accounts paying more', r => ({v: r.more, s: X.keyInt}), true],
+    ['Accounts paying less', r => ({v: r.less, s: X.int})],
+    ['Share of changed accounts paying more', r => ({v: share(r), s: X.pct})],
+    ['Median increase, for accounts paying more', r => ({v: medUp(r), s: X.usd2})],
+    ['Largest single increase', r => ({v: maxUp(r), s: X.usd})],
+    ['Tax on $100,000 of new building, without the exemption', r => ({v: r.b100, s: X.usd2})],
+    ['Tax on $100,000 of new building, with it (above the base)', r => ({v: r.a100, s: X.keyUsd}), true],
+    ['Lowest value tenth of homes, change in whole bill', (r, i) => ({v: decs[i].length ? decs[i][0].ch / decs[i][0].before : '', s: X.pctS})],
+    ['Highest value tenth of homes, change in whole bill', (r, i) => ({v: decs[i].length ? decs[i][9].ch / decs[i][9].before : '', s: X.pctS})],
+    ['Collected (check: equals the levy amount)', r => ({v: r.coll, s: X.usd2})]
+  ];
+  meas.forEach(([label, f, key]) => add([{v: label, s: key ? X.key : X.wrap}, ...R.map((r, i) => { const c = f(r, i); if (key && c.s === X.usd) c.s = X.keyUsd; return c; })]));
+  add([]);
+  add([{v: 'In plain words', s: X.section}]);
+  R.forEach(r => { add([{v: 'Design ' + r.d.id, s: X.boldTop}, {v: plainWords(r), s: X.wrap}], 80); M.push(`B${S.length}:${colName(nD)}${S.length}`); });
+  if (R.draft) {
+    const d = R.draft;
+    add([]);
+    add([{v: 'The bill as drafted: city regular levy test', s: X.section}]);
+    add([{v: 'City regular levy rate without the exemption, per $1,000', s: X.wrap}, {v: d.R0, s: X.rate}]);
+    add([{v: 'With every building exempt, per $1,000', s: X.wrap}, {v: d.R1, s: X.rate}]);
+    add([{v: 'Other levies under the $5.90 limit you entered, per $1,000', s: X.wrap}, {v: d.other, s: X.rate}]);
+    add([{v: 'Total against the $5.90 limit (RCW 84.52.043)', s: X.key}, {v: d.stack, s: X.keyRate}]);
+    add([{v: d.stack > 5.9 ? 'Over the limit: Section 8 of the draft would require the assessor to cut the exemption, with no formula.' : Math.round((5.9 - d.stack) * 100) + ' cents under the limit.', s: X.note}]); M.push(`A${S.length}:${colName(nD)}${S.length}`);
+  }
+  const sheets = [{name: 'Summary', rows: S, heights: H, cols: [58, ...R.map(() => 30)], merges: M, grid: false, freeze: [1, 0]}];
+  sheets[0].freeze = null;
+
+  // 2. By property type
+  const groups = R.map(r => groupBy(r, x => x.cls));
+  const keys = [...new Set(groups.flat().map(g => g.k))];
+  const g0 = k => groups[0].find(g => g.k === k);
+  keys.sort((a, b) => (g0(b) ? g0(b).before : 0) - (g0(a) ? g0(a).before : 0));
+  const T = [[{v: 'Who pays more and who pays less, by type of property', s: X.title}], [{v: 'Net change is the yearly change in tax for the whole group. % of bill compares it with the group\'s whole tax bill today. Red pays more; green pays less.', s: X.note}], []];
+  const h1 = [{v: '', s: X.head}, {v: '', s: X.head}, {v: '', s: X.head}, {v: '', s: X.head}], h2 = [{v: 'Type of property', s: X.headL}, {v: 'Accounts', s: X.head}, {v: 'Land share of value', s: X.head}, {v: 'Tax today (whole bill)', s: X.head}];
+  const TM = ['A4:A5', 'B4:B5', 'C4:C5', 'D4:D5'];
+  R.forEach((r, i) => { const c = 4 + i * 4; h1.push({v: 'Design ' + r.d.id + ': ' + designLabel(r.d), s: X.head}, {v: '', s: X.head}, {v: '', s: X.head}, {v: '', s: X.head}); TM.push(`${colName(c)}4:${colName(c + 3)}4`); h2.push({v: 'Net change', s: X.head}, {v: '% of bill', s: X.head}, {v: 'Share paying more', s: X.head}, {v: 'Median change per account', s: X.head}); });
+  h1[0].v = 'Type of property'; h1[1].v = 'Accounts'; h1[2].v = 'Land share of value'; h1[3].v = 'Tax today (whole bill)';
+  T.push(h1, h2);
+  keys.forEach(k => {
+    const a = g0(k) || groups.map(gs => gs.find(g => g.k === k)).find(Boolean);
+    const row = [{v: k, s: X.txt}, {v: a.n, s: X.int}, {v: a.landShare, s: X.pct0}, {v: a.before, s: X.usd}];
+    groups.forEach(gs => { const g = gs.find(x => x.k === k) || {ch: 0, pct: 0, share: 0, median: 0}; row.push({v: g.ch, s: X.usdS}, {v: g.pct, s: X.pctS}, {v: g.share, s: X.pct0}, {v: g.median, s: X.usd2S}); });
+    T.push(row);
+  });
+  const tot = [{v: 'All property', s: X.key}, {v: groups[0].reduce((a, g) => a + g.n, 0), s: X.intB}, {v: '', s: X.key}, {v: groups[0].reduce((a, g) => a + g.before, 0), s: X.usdB}];
+  groups.forEach(gs => tot.push({v: Math.round(gs.reduce((a, g) => a + g.ch, 0)) || 0, s: X.keyUsdS}, {v: '', s: X.key}, {v: '', s: X.key}, {v: '', s: X.key}));
+  T.push(tot);
+  T.push([], [{v: 'Net changes add to zero within each design: the city collects the same levy, only who pays it moves.', s: X.note}]);
+  TM.push('A' + T.length + ':' + colName(3 + nD * 4) + T.length);
+  TM.push('A2:' + colName(3 + nD * 4) + '2');
+  sheets.push({name: 'By property type', rows: T, heights: {0: 24, 1: 32, 3: 30, 4: 46}, cols: [30, 10, 11, 15, ...R.flatMap(() => [14, 10, 11, 13])], merges: TM, freeze: [1, 5], landscape: true});
+
+  // 3. Homes by value
+  const V = [[{v: 'Homes by value', s: X.title}], [{v: 'Homes (single family, condominiums, 2 to 4 units and other residential) sorted by market value and split into ten equal groups. The change is in the whole tax bill, including other levies. Red pays more; green pays less.', s: X.note}], []];
+  const vh = [{v: 'Tenth of homes', s: X.headL}, {v: 'Homes', s: X.head}, {v: 'Lowest value', s: X.head}, {v: 'Highest value', s: X.head}, {v: 'Average value', s: X.head}, {v: 'Average tax today', s: X.head}];
+  R.forEach(r => vh.push({v: 'Design ' + r.d.id + ': average change', s: X.head}, {v: 'Design ' + r.d.id + ': % of bill', s: X.head}));
+  V.push(vh);
+  (decs[0] || []).forEach((d0, q) => {
+    const row = [{v: q === 0 ? '1 (lowest)' : q === 9 ? '10 (highest)' : String(q + 1), s: X.txt}, {v: d0.n, s: X.int}, {v: d0.lo, s: X.usd}, {v: d0.hi, s: X.usd}, {v: d0.n ? d0.mkt / d0.n : 0, s: X.usd}, {v: d0.n ? d0.before / d0.n : 0, s: X.usd}];
+    decs.forEach(ds => { const d = ds[q]; row.push({v: d.n ? d.ch / d.n : 0, s: X.usd2S}, {v: d.before ? d.ch / d.before : 0, s: X.pctS}); });
+    V.push(row);
+  });
+  if (!decs[0] || !decs[0].length) V.push([{v: 'Not enough residential accounts to split into tenths. Check land_use_code.', s: X.note}]);
+  sheets.push({name: 'Homes by value', rows: V, merges: ['A2:' + colName(5 + nD * 2) + '2'], heights: {0: 24, 1: 34, 3: 46}, cols: [14, 9, 13, 13, 13, 14, ...R.flatMap(() => [15, 12])], freeze: [1, 4]});
+
+  // 4. By land share
+  const bands = ['0 to 20%', '20 to 40%', '40 to 60%', '60 to 80%', '80 to 100%'];
+  const bkey = (r, i) => { const s = results.P[i].landShare; if (r.type !== 'R' || s == null) return null; return bands[Math.min(4, Math.floor(s * 5 - 1e-9 < 0 ? 0 : s * 5 - 1e-9))]; };
+  const bg = R.map(r => groupBy(r, bkey));
+  const B = [[{v: 'Real property by land share', s: X.title}], [{v: 'Land share is land value divided by land plus building value. The higher the land share, the more of the levy moves onto the account. Real property only.', s: X.note}], []];
+  const bh = [{v: 'Land share', s: X.headL}, {v: 'Accounts', s: X.head}, {v: 'Tax today (whole bill)', s: X.head}];
+  R.forEach(r => bh.push({v: 'Design ' + r.d.id + ': net change', s: X.head}, {v: 'Design ' + r.d.id + ': share paying more', s: X.head}));
+  B.push(bh);
+  bands.forEach(b => {
+    const a = bg[0].find(g => g.k === b); if (!a) return;
+    const row = [{v: b, s: X.txt}, {v: a.n, s: X.int}, {v: a.before, s: X.usd}];
+    bg.forEach(gs => { const g = gs.find(x => x.k === b) || {ch: 0, share: 0}; row.push({v: g.ch, s: X.usdS}, {v: g.share, s: X.pct0}); });
+    B.push(row);
+  });
+  sheets.push({name: 'By land share', rows: B, merges: ['A2:' + colName(2 + nD * 2) + '2'], heights: {0: 24, 1: 34, 3: 46}, cols: [14, 10, 16, ...R.flatMap(() => [15, 14])], freeze: [1, 4]});
+
+  // 5. Accounts
+  const A = [[{v: 'Every account', s: X.title}], [{v: 'Tax on this levy only, without and with each design. Change = with minus without. Use the filter arrows to sort or find an account.', s: X.note}], []];
+  const ah = ['Account', 'Type of property', 'Account type', 'Senior or disabled', 'Land value', 'Building value', 'Taxable value', 'Land share', 'Tax on this levy without the exemption'].map((v, i) => ({v, s: i ? X.head : X.headL}));
+  R.forEach(r => ah.push({v: 'Design ' + r.d.id + ': tax with', s: X.head}, {v: 'Design ' + r.d.id + ': change', s: X.head}));
+  A.push(ah);
+  const TYPE = {R: 'Real', P: 'Personal', M: 'Mobile home (personal roll)', S: 'State assessed'};
+  rows.forEach((x, i) => {
+    const row = [{v: x.id, s: X.txt}, {v: x.cls, s: X.txt}, {v: TYPE[x.type] || x.type, s: X.txt}, {v: x.sen ? 'Yes' : '', s: X.txt}, {v: x.land, s: X.usd}, {v: x.bldg, s: X.usd}, {v: x.tax, s: X.usd}, {v: results.P[i].landShare == null ? '' : results.P[i].landShare, s: X.pct0}, {v: Math.round(R[0].before[i] * 100) / 100, s: X.usd2}];
+    R.forEach(r => row.push({v: Math.round(r.after[i] * 100) / 100, s: X.usd2}, {v: Math.round(r.change[i] * 100) / 100, s: X.usd2S}));
+    A.push(row);
+  });
+  const lastCol = colName(8 + nD * 2);
+  sheets.push({name: 'Accounts', rows: A, merges: ['A2:' + lastCol + '2'], heights: {0: 24, 1: 20, 3: 46}, cols: [16, 26, 16, 9, 13, 13, 14, 9, 14, ...R.flatMap(() => [13, 12])], freeze: [1, 4], filter: `A4:${lastCol}${A.length}`});
+
+  // 6. About
+  const N = [[{v: 'How these numbers were made', s: X.title}], []];
+  [
+    ['What was tested', 'A new voter approved excess levy of the amount entered, with a building exemption under each design. This follows the Vibrant Cities Act draft of September 15, 2026, limited to excess levies as the proposed amendments would require.'],
+    ['Levy rate without', 'Levy amount divided by the taxable value of every account that pays the levy.'],
+    ['Levy rate with', 'The levy amount, less what held harmless accounts pay at the rate without, divided by the taxable value left after the building exemption on every other account. Every design collects exactly the levy amount.'],
+    ['Building exemption', 'Each account\'s exemption is the base (up to its building value) plus the percentage of building value above the base. Other exemptions come off building value first (Sec. 5).'],
+    ['Senior and disabled persons', 'Participants pay no excess levies on their residence (RCW 84.36.381), so they neither gain nor lose.'],
+    ['Business personal property', 'Gets no building exemption (Sec. 4(2)), so it pays more under every design.'],
+    ['Mobile homes on the personal property roll', 'The whole value is treated as building, so these accounts pay less under every design.'],
+    ['State assessed property', 'Held harmless (Sec. 6): pays what it would pay without the exemption.'],
+    ['Tax today (whole bill)', 'The total_tax column from your file plus this levy without the exemption. Used for "% of bill."'],
+    ['Property types', 'Grouped by the first digits of the DOR land use code in your file.'],
+    ['Data quality', 'Results depend on the land and building split in your roll, which carries no separate tax weight today and is the least tested number in most files.'],
+    ['Responsibility', disclaimer + ' Final responsibility for any published figure rests with the assessor who publishes it.'],
+    ['Source', 'VCA impact calculator, WSACA Tools library: https://mav2clu50.github.io/WSACA/legislative-modeling/vibrant-cities-act/']
+  ].forEach(([a, b]) => N.push([{v: a, s: X.bold}, {v: b, s: X.wrap}]));
+  const NH = {0: 24}; N.forEach((r, i) => { if (i > 1) NH[i] = 48; });
+  sheets.push({name: 'How it works', rows: N, heights: NH, cols: [34, 100], grid: false, portrait: true});
+
+  return buildWorkbook(sheets);
+}
+$('btnSummary').onclick = async () => {
+  $('dlMsg').textContent = 'Building the workbook…';
+  try {
+    const blob = await exportWorkbook();
+    const base = (srcName || 'city').replace(/\.[^.]+$/, '').replace(/[^A-Za-z0-9 _.-]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 60) || 'city';
+    await save('VCA results ' + base + '.xlsx', blob, $('dlMsg'), 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+    if ($('dlMsg').textContent === 'Building the workbook…') $('dlMsg').textContent = '';
+  } catch (e) { $('dlMsg').textContent = 'Could not build the workbook: ' + (e.message || e); }
 };
 $('btnAccounts').onclick = () => {
   const head = ['account_id', 'property_type', 'account_type', 'land_share', 'tax_without_exemption', ...results.map(r => 'change_design_' + r.d.id)];
