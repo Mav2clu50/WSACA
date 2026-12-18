@@ -2,6 +2,10 @@
 
 Changes to the tools in this repository, newest first. Each entry says what changed, whether results change, and where the evidence is.
 
+## Vibrant Cities Act Impact Calculator: fix stale results after loading a new file (December 18, 2026)
+
+**Fix.** After running one file, loading a second file without pressing Run again left the first file's results on screen, and the downloads combined them with the second file's accounts. Found when a Spokane Valley workbook carried the City of Spokane's results. Loading any file now clears earlier results, and every download checks that its results were computed from the file now loaded. No calculation changed; the Mount Vernon regression is unchanged.
+
 ## Vibrant Cities Act Impact Calculator: visual report (December 17, 2026)
 
 New download: a self contained visual report (.html) with the same charts as the page, for each design: who pays more and who pays less, homes by value, land share, the incentive to build, a comparison table and plain language findings, plus the disclosures and method. It opens in any browser and its Print button saves a PDF of five Letter pages: the overview, one full page per design with its charts side by side, and one combined property type table with the method. Colors print as shown. Suggested by Whatcom County after running Bellingham. Built in the browser; no library, no network. No calculation changed.

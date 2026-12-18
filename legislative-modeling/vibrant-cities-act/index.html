@@ -1240,7 +1240,14 @@ function classify(code, type) {
 const RESIDENTIAL = new Set(['Single family', 'Residential 2 to 4 units', 'Condominium', 'Other residential']);
 
 let srcName = '';
+function clearResults() {
+  // A new file makes any earlier results meaningless: hide them so they can't be read or downloaded against the wrong roll.
+  results = null; active = 0;
+  if ($('results')) $('results').hidden = true;
+  if ($('dlMsg')) $('dlMsg').textContent = '';
+}
 function load(text, label, note) {
+  clearResults();
   srcName = label && label !== 'test' ? label : srcName;
   let t = Array.isArray(text) ? text : parseCSV(text);
   const msgs = note ? [note] : [];
@@ -1454,6 +1461,7 @@ function run() {
     const s = solve(reg, T0r, BTr, S, 0, 1);
     results.draft = {R0: s.R0 * 1000, R1: s.R1 * 1000, other, stack: s.R1 * 1000 + other};
   } else results.draft = null;
+  results.rows = rows;
   $('results').hidden = false;
   renderTabs(); render();
   $('results').scrollIntoView({behavior: 'smooth', block: 'start'});
@@ -1759,6 +1767,7 @@ async function buildWorkbook(sheets) {
   return zipFiles(files);
 }
 
+const resultsMatch = () => !!(results && rows && results.length && results[0].change && results[0].change.length === rows.length && results.rows === rows);
 const designLabel = d => d.pct === 100 && d.base === 0 ? 'Every building exempt' : (d.base ? '$' + fmt0(d.base) + ' base' : '') + (d.base && d.pct ? ' plus ' + d.pct + '% of the rest' : '') + (d.pct && !d.base ? d.pct + '% of each building' : '') + (!d.pct && d.base ? ' only' : '') + (!d.pct && !d.base ? 'No exemption' : '');
 function decileData(res) {
   const resIdx = rows.map((r, i) => i).filter(i => RESIDENTIAL.has(rows[i].cls));
@@ -1784,6 +1793,7 @@ function plainWords(res) {
   return s;
 }
 async function exportWorkbook() {
+  if (!resultsMatch()) throw new Error('the results do not match the loaded file. Press Run again.');
   const R = results, nD = R.length, today = new Date().toLocaleDateString('en-US', {year: 'numeric', month: 'long', day: 'numeric'});
   const sumTax = rows.reduce((a, r) => a + r.tax, 0), sumB = rows.reduce((a, r) => a + r.bldg + (r.type === 'M' ? r.land : 0), 0), sumL = rows.reduce((a, r) => a + (r.type === 'M' ? 0 : r.land), 0);
   const nSen = rows.filter(r => r.sen).length, nS = rows.filter(r => r.type === 'S').length, nP = rows.filter(r => r.type === 'P').length;
@@ -1956,6 +1966,7 @@ function reportItems(res) {
   return {cls, dec, band: bands.map(b => bg.find(g => g.k === b)).filter(Boolean)};
 }
 function exportReport() {
+  if (!resultsMatch()) throw new Error('the results do not match the loaded file. Press Run again.');
   const R = results, today = new Date().toLocaleDateString('en-US', {year: 'numeric', month: 'long', day: 'numeric'});
   const name = (srcName || '').replace(/\.[^.]+$/, '') || 'your city';
   const sumTax = rows.reduce((a, r) => a + r.tax, 0);
@@ -2065,6 +2076,7 @@ $('btnSummary').onclick = async () => {
   } catch (e) { $('dlMsg').textContent = 'Could not build the workbook: ' + (e.message || e); }
 };
 $('btnAccounts').onclick = () => {
+  if (!resultsMatch()) { $('dlMsg').textContent = 'The results do not match the loaded file. Press Run again.'; return; }
   const head = ['account_id', 'property_type', 'account_type', 'land_share', 'tax_without_exemption', ...results.map(r => 'change_design_' + r.d.id)];
   const lines = [head.join(',')];
   rows.forEach((x, i) => lines.push([csvCell(x.id), csvCell(x.cls), x.type, results.P[i].landShare == null ? '' : results.P[i].landShare.toFixed(3), results[0].before[i].toFixed(2), ...results.map(r => r.change[i].toFixed(2))].join(',')));
