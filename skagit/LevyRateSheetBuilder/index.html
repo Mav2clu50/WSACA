@@ -21,141 +21,207 @@ button,input,select,textarea{font:inherit;color:inherit}
 <body>
 <style>
 header{background:var(--blue);color:#fff}
-header .in{max-width:1240px;margin:auto;padding:28px 20px 22px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center}
-header p{margin:0;opacity:.9;max-width:68ch}
-header img{width:88px;height:88px;border-radius:50%;background:#fff}
-nav.steps{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--rule)}
-nav.steps .in{max-width:1240px;margin:auto;padding:0 20px;display:flex;gap:4px;overflow-x:auto}
-nav.steps a{flex:none;padding:12px 14px;color:var(--mute);text-decoration:none;font-weight:600;border-bottom:3px solid transparent}
-nav.steps a.on{color:var(--ink);border-color:var(--blue)}
-main{max-width:1240px;margin:auto;padding:20px}
-section.card{background:var(--panel);border:1px solid var(--rule);padding:20px;margin-bottom:20px}
-.lead{color:var(--mute);margin:0 0 14px}
-.btn{min-height:44px;padding:0 18px;border:1px solid var(--rule);background:var(--panel);cursor:pointer;font-weight:600}
+header .in{max-width:1000px;margin:auto;padding:24px 20px 20px;display:flex;gap:18px;align-items:center}
+header img{width:72px;height:72px;border-radius:50%;background:#fff;flex:none}
+header h1{font-size:clamp(26px,4vw,38px)}
+header p{margin:0;opacity:.92}
+ol.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--panel);border-bottom:1px solid var(--rule)}
+ol.steps button{width:100%;min-height:58px;border:0;border-bottom:4px solid transparent;background:none;cursor:pointer;text-align:left;padding:8px 14px;display:flex;gap:10px;align-items:center;color:var(--mute);font-weight:600}
+ol.steps button b{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--zebra);color:var(--mute);font-size:15px}
+ol.steps button[aria-current=step]{color:var(--ink);border-color:var(--blue)}
+ol.steps button[aria-current=step] b{background:var(--blue);color:#fff}
+ol.steps button.done b{background:var(--ok);color:#fff}
+ol.steps button:disabled{cursor:default;opacity:.55}
+@media(max-width:640px){ol.steps button span{display:none}ol.steps button{justify-content:center}}
+main{max-width:1000px;margin:auto;padding:24px 20px}
+section.step{background:var(--panel);border:1px solid var(--rule);padding:24px}
+section.step h2{font-size:26px;margin-bottom:6px}
+.lead{color:var(--mute);margin:0 0 18px;max-width:70ch}
+.btn{min-height:46px;padding:0 20px;border:1px solid var(--rule);background:var(--panel);cursor:pointer;font-weight:600;font-size:16px}
 .btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.big{min-height:54px;font-size:18px;padding:0 26px}
 .btn:disabled{opacity:.45;cursor:default}
+.link{background:none;border:0;padding:0;color:var(--blueink);text-decoration:underline;cursor:pointer;font-size:15px}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:26px;padding-top:18px;border-top:1px solid var(--rule);flex-wrap:wrap}
 :focus-visible{outline:3px solid #e0a526;outline-offset:2px}
+.hint{font-size:14px;color:var(--mute);margin:0}
 </style>
-<header><div class="in"><div><h1>Levy Rate Sheet Builder</h1><p>Upload the PACS reports, check the draft, then create the 11x17 rate sheet and the letter size copy for recording with the Auditor. Everything stays on this computer.</p></div><img id="seal" alt="Skagit County seal"></div></header>
-<nav class="steps" aria-label="Steps"><div class="in"><a href="#upload" class="on">1. Upload</a><a href="#questions">2. Questions</a><a href="#review">3. Review data</a><a href="#create">4. Create documents</a></div></nav>
+<header><div class="in"><img id="seal" alt=""><div><h1>Levy Rate Sheet Builder</h1><p>Make this year's levy rate sheet and the copy for the Auditor in four steps.</p></div></div></header>
+<nav aria-label="Steps"><ol class="steps">
+ <li><button data-go="1" aria-current="step"><b>1</b><span>Add the PACS reports</span></button></li>
+ <li><button data-go="2" disabled><b>2</b><span>Answer a few questions</span></button></li>
+ <li><button data-go="3" disabled><b>3</b><span>Check the draft</span></button></li>
+ <li><button data-go="4" disabled><b>4</b><span>Download</span></button></li>
+</ol></nav>
 <main>
 
 <style>
-.drops{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
-.drop{border:2px dashed var(--rule);padding:16px;display:grid;gap:6px;align-content:start;min-height:130px;cursor:pointer;position:relative}
+.drops{display:grid;gap:12px}
+.drop{border:2px dashed var(--rule);padding:16px 18px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 14px;align-items:center;cursor:pointer;position:relative;background:var(--panel)}
+.drop:hover{border-color:var(--blue)}
+.drop .ic{grid-row:span 3;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--zebra);font-weight:700;font-size:20px;color:var(--mute)}
 .drop.got{border-style:solid;border-color:var(--ok)}
-.drop b{font-size:16px}.drop small{color:var(--mute)}
+.drop.got .ic{background:var(--ok);color:#fff}
+.drop b{font-size:17px}.drop small{color:var(--mute);font-size:14px}
 .drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
-.drop .st{font-size:14px;font-weight:600;color:var(--ok)}
+.drop .st{font-size:15px;font-weight:600;color:var(--ok)}
 .drop .st.bad{color:var(--warn)}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
-.row span{color:var(--mute);font-size:14px}
+.drop .opt{font-weight:400;color:var(--mute);font-size:14px}
 </style>
-<section class="card" id="upload">
-<h2>1. Upload the PACS reports</h2>
-<p class="lead">Drop each PDF on its box, or click a box to pick the file. The reports are read right here in the browser.</p>
+<section class="step" id="s1" aria-labelledby="h1">
+<h2 id="h1" tabindex="-1">Add the PACS reports</h2>
+<p class="lead">After levies are certified, run these three reports in PACS and save each one as a PDF. Then drop each file on its box below, or click a box to choose the file.</p>
 <div class="drops">
- <label class="drop" id="d-cert"><b>Certification of Levies Report</b><small>Every district levy, with values, rates, and taxes</small><span class="st" role="status"></span><input type="file" accept="application/pdf" data-kind="cert"></label>
- <label class="drop" id="d-tca"><b>Levy Rates Report</b><small>Total rate for each levy code (tax area)</small><span class="st" role="status"></span><input type="file" accept="application/pdf" data-kind="tca"></label>
- <label class="drop" id="d-sa"><b>Special Assessment Comparison Report</b><small>Totals for dikes, drainage, and other assessments</small><span class="st" role="status"></span><input type="file" accept="application/pdf" data-kind="sa"></label>
+ <label class="drop" id="d-cert"><span class="ic" aria-hidden="true">1</span><b>Certification of Levies Report</b><small>Every district's levy, value, rate, and taxes.</small><span class="st" role="status">Not added yet</span><input type="file" accept="application/pdf" data-kind="cert"></label>
+ <label class="drop" id="d-tca"><span class="ic" aria-hidden="true">2</span><b>Levy Rates Report <span class="opt">(levy code rates)</span></b><small>The total tax rate for each levy code.</small><span class="st" role="status">Not added yet</span><input type="file" accept="application/pdf" data-kind="tca"></label>
+ <label class="drop" id="d-sa"><span class="ic" aria-hidden="true">3</span><b>Special Assessment Comparison Report</b><small>Dike, drainage, and other assessment totals.</small><span class="st" role="status">Not added yet</span><input type="file" accept="application/pdf" data-kind="sa"></label>
 </div>
-<div class="row"><button class="btn" id="sample">Load the 2026 reports as an example</button><span id="upmsg" role="status"></span></div>
+<p class="hint" style="margin-top:14px">The files are read right here on this computer. Nothing is sent anywhere. <button class="link" id="sample">Practice with last year's reports</button> <span id="upmsg" role="status"></span></p>
+<div class="nav"><span></span><button class="btn pri big" data-next="2" id="n1" disabled>Next: answer a few questions</button></div>
 </section>
 
 <style>
-.qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:18px 26px}
-fieldset{border:0;padding:0;margin:0;display:grid;gap:8px;align-content:start}
-legend{font-weight:700;font-size:16px;margin-bottom:6px;padding:0}
-label.f{display:grid;gap:3px;font-size:14px;color:var(--mute)}
-label.f input,label.f textarea{font-size:16px;padding:8px 10px;border:1px solid var(--rule);background:transparent;color:var(--ink);width:100%}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.qs{display:grid;gap:22px}
+fieldset{border:1px solid var(--rule);padding:16px 18px 18px;margin:0;display:grid;gap:10px}
+legend{font-weight:700;font-size:18px;padding:0 6px}
+label.f{display:grid;gap:4px;font-size:15px;font-weight:600}
+label.f input{font-size:17px;font-weight:400;padding:10px 12px;border:1px solid #8a8f94;background:var(--panel);color:var(--ink);width:100%}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px 18px}
 .money{text-align:right;font-variant-numeric:tabular-nums}
-.hint{font-size:13px;color:var(--mute);margin:0}
+.yearrow{display:flex;gap:14px;align-items:end;flex-wrap:wrap}
+.yearrow label{max-width:200px}
+details.more{border-top:1px solid var(--rule);padding-top:10px}
+details.more summary{cursor:pointer;font-weight:600;color:var(--blueink);min-height:32px}
 </style>
-<section class="card" id="questions">
-<h2>2. Questions</h2>
-<p class="lead">These do not come from PACS. Names and contact details are remembered for next year on this computer.</p>
+<section class="step" id="s2" aria-labelledby="h2" hidden>
+<h2 id="h2" tabindex="-1">Answer a few questions</h2>
+<p class="lead">These numbers aren't in the PACS reports. Names and contact details are remembered on this computer for next year.</p>
 <div class="qs">
-<fieldset><legend>Year</legend>
- <label class="f">Levy year (taxes payable)<input id="q-year" type="number" inputmode="numeric"></label>
- <p class="hint" id="q-yearhint"></p>
- <legend style="margin-top:12px">Values by class</legend>
- <p class="hint">From the tax roll recap. They print on the rate sheet and the recording certificate.</p>
- <div class="two"><label class="f">Real property value<input id="q-v-real" class="money" inputmode="decimal"></label><label class="f">Real property taxes<input id="q-t-real" class="money" inputmode="decimal"></label></div>
- <div class="two"><label class="f">Personal property value<input id="q-v-pers" class="money" inputmode="decimal"></label><label class="f">Personal property taxes<input id="q-t-pers" class="money" inputmode="decimal"></label></div>
- <div class="two"><label class="f">Utilities value (DOR)<input id="q-v-util" class="money" inputmode="decimal"></label><label class="f">Utilities taxes<input id="q-t-util" class="money" inputmode="decimal"></label></div>
+<fieldset><legend>Which year?</legend>
+ <div class="yearrow"><label class="f">Taxes payable in<input id="q-year" type="number" inputmode="numeric"></label><p class="hint" id="q-yearhint" style="padding-bottom:10px"></p></div>
 </fieldset>
-<fieldset><legend>Officials</legend>
- <div class="two"><label class="f">Assessor<input id="q-assessor"></label><label class="f">Title<input id="q-assessorTitle"></label></div>
- <div class="two"><label class="f">Chief Deputy<input id="q-deputy"></label><label class="f">Title<input id="q-deputyTitle"></label></div>
- <div class="two"><label class="f">Treasurer<input id="q-treasurer"></label><label class="f">Auditor<input id="q-auditor"></label></div>
- <label class="f">Certificate date (leave blank to date it by hand)<input id="q-certdate" type="date"></label>
+<fieldset><legend>Values and taxes by type of property</legend>
+ <p class="hint">From the tax roll recap. Enter whole dollars for values and dollars and cents for taxes.</p>
+ <div class="grid3">
+  <label class="f">Real property value<input id="q-v-real" class="money" inputmode="decimal"></label>
+  <label class="f">Personal property value<input id="q-v-pers" class="money" inputmode="decimal"></label>
+  <label class="f">Utilities value (from DOR)<input id="q-v-util" class="money" inputmode="decimal"></label>
+  <label class="f">Real property taxes<input id="q-t-real" class="money" inputmode="decimal"></label>
+  <label class="f">Personal property taxes<input id="q-t-pers" class="money" inputmode="decimal"></label>
+  <label class="f">Utilities taxes<input id="q-t-util" class="money" inputmode="decimal"></label>
+ </div>
 </fieldset>
-<fieldset><legend>Office contact</legend>
- <label class="f">Office name<input id="q-office"></label>
- <label class="f">Building and room<input id="q-bldg"></label>
- <label class="f">Street<input id="q-street"></label>
- <label class="f">City, state, ZIP<input id="q-city"></label>
- <div class="two"><label class="f">Phone<input id="q-phone"></label><label class="f">Fax (optional)<input id="q-fax"></label></div>
- <label class="f">Email<input id="q-email"></label>
+<fieldset><legend>Who signs</legend>
+ <div class="grid3">
+  <label class="f">Assessor<input id="q-assessor"></label>
+  <label class="f">Treasurer<input id="q-treasurer"></label>
+  <label class="f">Auditor<input id="q-auditor"></label>
+ </div>
+ <label class="f" style="max-width:260px">Date to print on the certificate<input id="q-certdate" type="date"></label>
+ <p class="hint">Leave the date blank to write it in by hand when signing.</p>
 </fieldset>
+<details class="more"><summary>Letterhead and office contact (change only when something changes)</summary>
+ <div class="grid3" style="margin-top:12px">
+  <label class="f">Assessor's title<input id="q-assessorTitle"></label>
+  <label class="f">Chief Deputy<input id="q-deputy"></label>
+  <label class="f">Chief Deputy's title<input id="q-deputyTitle"></label>
+  <label class="f">Office name<input id="q-office"></label>
+  <label class="f">Building and room<input id="q-bldg"></label>
+  <label class="f">Street<input id="q-street"></label>
+  <label class="f">City, state, ZIP<input id="q-city"></label>
+  <label class="f">Phone<input id="q-phone"></label>
+  <label class="f">Fax (optional)<input id="q-fax"></label>
+  <label class="f">Email<input id="q-email"></label>
+ </div>
+</details>
 </div>
+<div class="nav"><button class="btn" data-next="1">Back</button><button class="btn pri big" data-next="3">Next: check the draft</button></div>
 </section>
 
 <style>
-#checks{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:6px}
-#checks li{padding:8px 12px;border-left:4px solid var(--ok);background:var(--zebra);font-size:15px}
-#checks li.w{border-color:var(--warn);background:var(--warnbg)}
-#checks li b{margin-right:6px}
-.sec{margin-top:22px}
-.sec h3{display:flex;gap:10px;align-items:baseline;border-bottom:2px solid var(--blue);padding-bottom:4px}
-.sec h3 small{font-weight:400;color:var(--mute);font-size:13px}
+#attn{display:grid;gap:10px;margin:0 0 22px;padding:0;list-style:none}
+#attn li{padding:12px 16px;border-left:5px solid var(--warn);background:var(--warnbg)}
+#attn li.okk{border-color:var(--ok);background:var(--zebra)}
+#attn li b{display:block;font-size:16px}
+#attn li span{font-size:15px}
+#attnHead{font-size:19px;margin:0 0 10px}
+.pv{display:flex;gap:10px;overflow-x:auto;padding:4px 0 10px}
+.pv canvas{flex:none;border:1px solid var(--rule);background:#fff;height:340px;width:auto;cursor:zoom-in}
+.pv canvas.big{height:auto;width:min(100%,900px);cursor:zoom-out}
+.pvbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:4px 0 6px}
+.sec{border:1px solid var(--rule);margin-top:10px}
+.sec>summary{cursor:pointer;padding:12px 16px;font-weight:700;font-size:16px;display:flex;justify-content:space-between;gap:10px;min-height:48px;align-items:center}
+.sec>summary small{font-weight:400;color:var(--mute);font-size:14px}
+.sec[open]>summary{border-bottom:1px solid var(--rule);background:var(--zebra)}
+.sec .body{padding:10px 12px 14px}
 .scroll{overflow-x:auto}
-table.ed{border-collapse:collapse;width:100%;min-width:640px;font-size:14px}
-table.ed th{text-align:right;font-size:12px;text-transform:uppercase;color:var(--mute);padding:4px 6px;border-bottom:1px solid var(--rule)}
+table.ed{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
+table.ed th{text-align:right;font-size:13px;color:var(--mute);padding:6px;border-bottom:1px solid var(--rule);font-weight:600}
 table.ed th:first-child,table.ed th:nth-child(2){text-align:left}
 table.ed td{padding:2px 4px;border-bottom:1px solid var(--rule);vertical-align:middle}
-table.ed td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;padding-right:8px}
-table.ed input[type=text]{width:100%;font-size:14px;padding:5px 6px;border:1px solid transparent;background:transparent;color:var(--ink)}
+table.ed td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;padding-right:10px}
+table.ed input[type=text]{width:100%;font-size:15px;padding:6px 8px;border:1px solid transparent;background:transparent;color:var(--ink)}
 table.ed input[type=text]:hover{border-color:var(--rule)}
 table.ed input[type=text]:focus{border-color:var(--blue);background:var(--panel)}
 table.ed input.num{text-align:right;font-variant-numeric:tabular-nums}
 table.ed tr.g td{background:var(--zebra);font-weight:700}
 table.ed tr.t td{font-weight:700;color:var(--blueink)}
-table.ed tr.off td{opacity:.45}
-table.ed td.src{font-size:12px;color:var(--mute);white-space:nowrap;max-width:220px;overflow:hidden;text-overflow:ellipsis}
+table.ed tr.off td{opacity:.5}
+table.ed .src{font-size:12px;color:var(--mute);white-space:nowrap;max-width:200px;overflow:hidden;text-overflow:ellipsis}
+body:not(.tech) .src{display:none}
 .cb{width:22px;height:22px}
-.codes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:4px 14px;font-size:14px}
+.codes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:4px 14px;font-size:15px}
 .code{display:flex;gap:8px;align-items:center;padding:3px 6px;font-variant-numeric:tabular-nums;border-bottom:1px solid var(--rule)}
 .code.new{background:var(--warnbg);color:var(--warn)}
-.code input[type=text]{font-size:14px;padding:5px 6px;border:1px solid var(--rule);background:var(--panel);color:var(--ink)}
+.code input[type=text]{font-size:15px;padding:5px 6px;border:1px solid var(--rule);background:var(--panel);color:var(--ink)}
 .code input.city{width:110px}
-.code input.rate{width:86px;margin-left:auto;text-align:right;font-variant-numeric:tabular-nums}
-.empty{color:var(--mute);padding:20px;text-align:center;border:1px dashed var(--rule)}
+.code input.rate{width:86px;margin-left:auto;text-align:right}
+.tools{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:22px}
+.tools h3{margin:0;font-size:19px}
+.tools label{font-size:14px;color:var(--mute);display:flex;gap:6px;align-items:center}
 </style>
-<section class="card" id="review">
-<h2>3. Review data</h2>
-<p class="lead">Every label, value, rate, and amount can be changed here. Unticked lines do not print. Totals add up by themselves. Rates print to four decimals, cut off rather than rounded, as on past sheets.</p>
-<ul id="checks"></ul>
-<div id="editor"><div class="empty">Upload the reports, or load the 2026 example, to see the draft.</div></div>
+<section class="step" id="s3" aria-labelledby="h3" hidden>
+<h2 id="h3" tabindex="-1">Check the draft</h2>
+<p class="lead">Look over the items below and the preview of the rate sheet. If something is wrong, open its section under "Make a correction" and type over it.</p>
+<p id="attnHead"></p>
+<ul id="attn"></ul>
+<div class="pvbar"><h3 style="margin:0;font-size:19px">Rate sheet preview</h3><button class="link" id="pvgo">Refresh preview</button><span class="hint" id="pvmsg" role="status"></span></div>
+<p class="hint">Click a page to see it larger.</p>
+<div class="pv" id="pv"></div>
+<div class="tools"><h3>Make a correction</h3><label><input type="checkbox" id="tech"> Show the PACS line names</label></div>
+<p class="hint">Untick a line to leave it off the sheet. Totals add up by themselves.</p>
+<div id="editor"></div>
+<details class="more" style="margin-top:16px"><summary>How the numbers are figured</summary>
+ <p class="hint" style="margin-top:8px">Rates print to four decimals and are cut off, not rounded, the same way past sheets were done. Each line's taxes are rounded to the whole dollar, and totals add up the rounded lines. Timber tax (TAV) amounts are added to the levy they belong to.</p>
+</details>
+<div class="nav"><button class="btn" data-next="2">Back</button><button class="btn pri big" data-next="4">Next: download</button></div>
 </section>
 
 <style>
-.outs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px;margin-top:16px}
-.out{border:1px solid var(--rule);padding:14px;display:grid;gap:10px;align-content:start}
-.out h3{margin:0}
+.outs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px}
+.out{border:1px solid var(--rule);padding:16px;display:grid;gap:10px;align-content:start}
+.out h3{margin:0;font-size:19px}
 .thumbs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
-.thumbs canvas{flex:none;border:1px solid var(--rule);background:#fff;height:300px;width:auto}
+.thumbs canvas{flex:none;border:1px solid var(--rule);background:#fff;height:220px;width:auto}
 #cmsg{font-weight:600}
+.next{margin:22px 0 0;padding-left:22px}
+.next li{margin:4px 0}
 </style>
-<section class="card" id="create">
-<h2>4. Create documents</h2>
-<p class="lead">Builds both PDFs from the reviewed data. Look them over below, then download each one.</p>
-<div class="row" style="margin-top:0"><button class="btn pri" id="go" disabled>Create both documents</button><span id="cmsg"></span></div>
+<section class="step" id="s4" aria-labelledby="h4" hidden>
+<h2 id="h4" tabindex="-1">Download</h2>
+<p class="lead" id="cmsg" role="status">Building the documents…</p>
 <div class="outs">
- <div class="out"><h3>Levy rate sheet, 11x17</h3><div class="thumbs" id="th-sheet"></div><button class="btn" id="dl-sheet" disabled>Download rate sheet PDF</button></div>
- <div class="out"><h3>Recording copy, letter</h3><p class="hint">Page 1 is the RCW 84.52.080 certificate with a clear 3 inch top margin. Sign, then record.</p><div class="thumbs" id="th-rec"></div><button class="btn" id="dl-rec" disabled>Download recording copy PDF</button></div>
+ <div class="out"><h3>Levy rate sheet (11 x 17)</h3><p class="hint">Three pages. Print on 11 x 17 paper.</p><div class="thumbs" id="th-sheet"></div><button class="btn pri" id="dl-sheet" disabled>Download rate sheet</button></div>
+ <div class="out"><h3>Copy for recording (letter)</h3><p class="hint">Page 1 is the certificate for the Assessor, Treasurer, and Auditor to sign.</p><div class="thumbs" id="th-rec"></div><button class="btn pri" id="dl-rec" disabled>Download recording copy</button></div>
 </div>
+<h3 style="margin-top:24px;font-size:19px">What to do next</h3>
+<ol class="next">
+ <li>Print the rate sheet on 11 x 17 paper. Page 1 is the one that gets framed.</li>
+ <li>Print the recording copy on letter paper and sign the certificate on page 1.</li>
+ <li>Have the Treasurer and the Auditor sign and date it.</li>
+ <li>Record it with the Auditor, using their blank cover sheet if one is needed.</li>
+</ol>
+<div class="nav"><button class="btn" data-next="3">Back to the draft</button><span></span></div>
 </section>
 </main>
 
@@ -167,7 +233,7 @@ footer.about a{color:var(--blueink)}
 </style>
 <footer class="about">
 <h2>About this tool</h2>
-<p>Version 1.0.0, December 2026. Built for the Skagit County Assessor's Office with substantial help from AI. It formats figures from PACS; it is not an official determination. The documents become official only when the Assessor certifies and signs them, so check the draft against the PACS reports before signing.</p>
+<p>Version 1.1.0, December 2026. Built for the Skagit County Assessor's Office with substantial help from AI. It formats figures from PACS; it is not an official determination. The documents become official only when the Assessor certifies and signs them, so check the draft against the PACS reports before signing.</p>
 <p>The recording copy's first page is the delivery of the tax rolls under <a href="https://app.leg.wa.gov/RCW/default.aspx?cite=84.52.080">RCW 84.52.080</a>. Its layout follows the Skagit County Auditor's <a href="https://www.skagitcountywa.gov/government/auditor-s-office/recording-department/document-standards-guide/">Document Standards Guide</a>: 3 inch top margin on page 1, 1 inch margins elsewhere, nothing smaller than 8 point type. "Voted (RCW 84.36.381)" lines are the levies PACS reports for property in the senior and disabled exemption program under <a href="https://app.leg.wa.gov/RCW/default.aspx?cite=84.36.381">RCW 84.36.381</a>.</p>
 <p>Nothing leaves this browser: the PDFs are read and built on this computer, and settings are saved only in this browser. Documentation: <a href="https://github.com/Mav2clu50/WSACA/blob/main/docs/tools/levy-rate-sheet.md">docs/tools/levy-rate-sheet.md</a>.</p>
 </footer>
@@ -340,9 +406,9 @@ $("seal").src = LOGO;
 // ---------------- remembered settings ----------------
 const DEFAULTS = {
   assessor: "Danny Hagen", assessorTitle: "Assessor", deputy: "Annette M. DeVoe", deputyTitle: "Chief Deputy Assessor",
-  treasurer: "Jackie Brunson", auditor: "Sandra Perkins",
+  treasurer: "Jackie Brunson", auditor: "Jeremy Harrison-Smith",
   office: "Office of the Assessor", bldg: "Administration Building, Room 204", street: "700 South 2nd Street",
-  city: "Mount Vernon, WA 98273", phone: "(360) 416-1780", fax: "", email: "assessor@co.skagit.wa.us",
+  city: "Mount Vernon, WA 98273", phone: "(360) 416-1780", fax: "", email: "assessor@skagitcountywa.gov",
   lastYear: 2026,
   printed: "0900 0901 0905 0910 0915 0920 0925 0930 0931 0932 0933 0934 0935 1100 1105 1110 1112 1115 1117 1120 1125 1135 1137 1140 1142 1145 1150 1151 1155 1175 1195 1196 1210 1300 1325 1327 1330 1335 1340 1450 1455 1457 1460 1470 1480 1485 1490 1495 1500 1505 1550 1555 1560 1565 1570 1575 1580 1585 1590 1595 1650 1700 1705 1710 1715 1790 1795 1800 1805 2305 2307 2310 2315 2320 2610 2655 2660 2665 2670 2675 2725 2730 2740 2755 2765 2770 2775 2780 2805 3220 3350 3352 3360 3365 3400 3402 3405 3406 3415 3417 3418 3825 3850 3855 3860 3861 3865".split(" "),
   ignored: "1130 1720 1810 1815 2170 2760 3195 3355 3410 901 9901 9999 R".split(" "),
@@ -352,6 +418,9 @@ const DEFAULTS = {
 let S;
 try { S = { ...DEFAULTS, ...JSON.parse(localStorage.getItem("levySheet.v1") || "{}") }; } catch { S = { ...DEFAULTS }; }
 const save = () => { try { localStorage.setItem("levySheet.v1", JSON.stringify(S)); } catch {} };
+// January 2027: new Auditor and the county's new email domain replace the old defaults if they were never changed
+if (S.auditor === "Sandra Perkins") S.auditor = DEFAULTS.auditor;
+if (S.email === "assessor@co.skagit.wa.us") S.email = DEFAULTS.email;
 
 // ---------------- number helpers ----------------
 const tr4 = x => Math.floor(Math.round(x * 1e8) / 1e4 + 1e-6) / 1e4;   // sheet convention: cut off at four decimals
@@ -522,19 +591,19 @@ function A() {
   o.taxes = { real: pn(v("t-real")), pers: pn(v("t-pers")), util: pn(v("t-util")) };
   return o;
 }
-document.querySelector("#questions").addEventListener("input", e => {
+document.querySelector("#s2").addEventListener("input", e => {
   const k = e.target.id.replace(/^q-/, "");
   if (REMEMBER.includes(k)) { S[k] = e.target.value; save(); }
-  $("q-yearhint").textContent = `Prints as "${(+$("q-year").value || 0) - 1} property tax assessments and levies payable in ${$("q-year").value}".`;
+  yearHint();
   if (M) renderChecks();
 });
-document.querySelectorAll("#questions .money").forEach(i => i.addEventListener("change", () => { const n = pn(i.value); if (n != null) i.value = n.toLocaleString("en-US", { maximumFractionDigits: 2 }); if (M) renderChecks(); }));
+document.querySelectorAll("#s2 .money").forEach(i => i.addEventListener("change", () => { const n = pn(i.value); if (n != null) i.value = n.toLocaleString("en-US", { maximumFractionDigits: 2 }); if (M) renderChecks(); }));
 
 // ---------------- uploads ----------------
 const got = {};
 async function readFile(kind, file) {
   const st = $("d-" + kind).querySelector(".st");
-  st.className = "st"; st.textContent = "Reading…";
+  st.className = "st"; st.textContent = "Reading the file…";
   try {
     const pages = await pdfPages(new Uint8Array(await file.arrayBuffer()));
     const res = kind === "cert" ? parseCertification(pages) : kind === "tca" ? parseTcaRates(pages) : parseSpecial(pages);
@@ -542,10 +611,10 @@ async function readFile(kind, file) {
     if (!n) throw new Error("nothing found");
     got[kind] = res;
     $("d-" + kind).classList.add("got");
-    st.textContent = `${file.name}: ${n} ${kind === "cert" ? "levy lines" : kind === "tca" ? "levy codes" : "assessments"} read`;
+    st.textContent = `Ready. Found ${n} ${kind === "cert" ? "levy lines" : kind === "tca" ? "levy codes" : "assessments"} in ${file.name}.`;
     rebuild();
   } catch (e) {
-    st.className = "st bad"; st.textContent = "Could not read this file as the " + $("d-" + kind).querySelector("b").textContent + ".";
+    st.className = "st bad"; st.textContent = "This file doesn't look like the " + $("d-" + kind).querySelector("b").firstChild.textContent.trim() + ". Check that the right report was saved as a PDF and try again.";
   }
 }
 document.querySelectorAll(".drop input").forEach(inp => inp.addEventListener("change", () => inp.files[0] && readFile(inp.dataset.kind, inp.files[0])));
@@ -555,33 +624,35 @@ document.querySelectorAll(".drop").forEach(d => {
 });
 $("sample").addEventListener("click", () => {
   got.cert = SAMPLE.cert; got.tca = SAMPLE.tca; got.sa = SAMPLE.sa;
-  for (const k of ["cert", "tca", "sa"]) { $("d-" + k).classList.add("got"); $("d-" + k).querySelector(".st").textContent = "2026 example loaded"; }
+  for (const k of ["cert", "tca", "sa"]) { $("d-" + k).classList.add("got"); $("d-" + k).querySelector(".st").textContent = "Practice copy of last year's report"; }
   $("q-year").value = 2026;
   const set = (id, v) => { $("q-" + id).value = v.toLocaleString("en-US", { maximumFractionDigits: 2 }); };
   set("v-real", 33655337462); set("v-pers", 1005250000); set("v-util", 623995226);
   set("t-real", 296872616.02); set("t-pers", 8484014.28); set("t-util", 5686615.35);
-  $("upmsg").textContent = "Example uses the 2026 reports and the values from the January 2026 certificate.";
+  $("upmsg").textContent = "Loaded the 2026 reports and last January's values for practice.";
   rebuild();
 });
 
 function rebuild() {
-  if (!got.cert) { $("go").disabled = true; return; }
+  if (!got.cert) return;
   M = buildModel(got.cert, got.tca || {}, got.sa || []);
   renderEditor(); renderChecks();
-  $("go").disabled = false;
+  $("n1").disabled = false;
+  document.querySelectorAll("[data-go]").forEach(b => b.disabled = false);
 }
 
 // ---------------- editor ----------------
 function renderEditor() {
   let h = "";
   for (const s of M.sections) {
-    h += `<div class="sec"><h3>${esc(s.title)}</h3><div class="scroll"><table class="ed"><thead><tr><th>Print</th><th>Label</th><th>Valuation</th><th>Levy rate</th><th>Total taxes</th><th>PACS line</th></tr></thead><tbody>`;
+    const nOn = s.groups.reduce((a, g) => a + g.rows.filter(r => r.show).length, 0);
+    h += `<details class="sec" data-sec="${s.id}" ${OPEN.has(s.id) ? "open" : ""}><summary>${esc(cap(s.title))}<small>${nOn} line${nOn === 1 ? "" : "s"} on the sheet</small></summary><div class="body scroll"><table class="ed"><thead><tr><th>Show</th><th>Name on the sheet</th><th>Valuation</th><th>Rate</th><th>Taxes</th><th class="src">PACS line</th></tr></thead><tbody>`;
     s.groups.forEach((g, gi) => {
       const multi = g.rows.length > 1 || g.name;
       if (multi) h += `<tr class="g"><td></td><td><input type="text" value="${esc(g.name)}" data-g="${s.id}|${gi}" data-f="name" aria-label="District name"></td><td colspan="3"><input type="text" value="${esc(g.note)}" placeholder="Note (optional)" data-g="${s.id}|${gi}" data-f="note" aria-label="Note"></td><td></td></tr>`;
       g.rows.forEach((r, ri) => {
         const p = `${s.id}|${gi}|${ri}`;
-        h += `<tr class="${r.show ? "" : "off"}"><td><input type="checkbox" class="cb" ${r.show ? "checked" : ""} data-r="${p}" data-f="show" aria-label="Print this line"></td>
+        h += `<tr class="${r.show ? "" : "off"}"><td><input type="checkbox" class="cb" ${r.show ? "checked" : ""} data-r="${p}" data-f="show" aria-label="Show this line on the sheet"></td>
         <td><input type="text" value="${esc(r.label)}" data-r="${p}" data-f="label" style="${multi ? "padding-left:18px" : ""}"></td>
         <td><input type="text" class="num" value="${r.av == null ? "" : Math.round(r.av).toLocaleString("en-US")}" data-r="${p}" data-f="av"></td>
         <td><input type="text" class="num" value="${fR(r.rate)}" data-r="${p}" data-f="rate"></td>
@@ -589,21 +660,27 @@ function renderEditor() {
         <td class="src" title="${esc(r.src)}">${esc(r.src)}</td></tr>`;
       });
       const t = totals(g);
-      if (t.n > 1 || (/^sd-/.test(g.id) && t.n)) h += `<tr class="t"><td></td><td style="padding-left:24px">${esc(g.totalLabel)}</td><td class="n">${g.sumAv ? fD(t.av) : ""}</td><td class="n">${fR(t.rate)}</td><td class="n">${fD(t.tax)}</td><td></td></tr>`;
+      if (t.n > 1 || (/^sd-/.test(g.id) && t.n)) h += `<tr class="t"><td></td><td style="padding-left:24px">${esc(g.totalLabel)}</td><td class="n">${g.sumAv ? fD(t.av) : ""}</td><td class="n">${fR(t.rate)}</td><td class="n">${fD(t.tax)}</td><td class="src"></td></tr>`;
     });
-    h += `</tbody></table></div></div>`;
+    h += `</tbody></table></div></details>`;
   }
   // codes
-  h += `<div class="sec"><h3>CONSOLIDATED LEVY RATES <small>${M.codes.filter(c => c.show).length} codes print. Rates and city names can be edited. Highlighted codes are new in PACS; tick to print them.</small></h3><div class="codes">`;
+  const nNew = M.codes.filter(c => c.isNew && !c.show).length;
+  h += `<details class="sec" data-sec="codes" ${OPEN.has("codes") ? "open" : ""}><summary>Levy code rates<small>${M.codes.filter(c => c.show).length} codes on the sheet${nNew ? `, ${nNew} new to decide` : ""}</small></summary><div class="body"><p class="hint" style="margin:0 0 8px">Highlighted codes are new in PACS. Tick one to put it on the sheet.</p><div class="codes">`;
   for (const c of M.codes) h += `<div class="code ${c.isNew ? "new" : ""}"><input type="checkbox" class="cb" data-c="${c.code}" ${c.show ? "checked" : ""} aria-label="Print ${c.code}"><b>${c.code}</b>${/^09/.test(c.code) ? `<input type="text" class="city" value="${esc(S.cities[c.code] || "")}" data-city="${c.code}" placeholder="City" aria-label="City for ${c.code}">` : ""}<input type="text" class="rate" value="${fR(c.rate)}" data-crate="${c.code}" inputmode="decimal" aria-label="Tax rate for ${c.code}"></div>`;
-  h += `</div></div>`;
+  h += `</div></div></details>`;
   // special
-  h += `<div class="sec"><h3>SPECIAL ASSESSMENTS <small>Rate sheet only</small></h3><div class="scroll"><table class="ed" style="min-width:420px"><thead><tr><th>Print</th><th>Label</th><th>Total taxes</th><th>PACS code</th></tr></thead><tbody>`;
-  M.special.forEach((r, i) => { h += `<tr class="${r.show ? "" : "off"}"><td><input type="checkbox" class="cb" ${r.show ? "checked" : ""} data-s="${i}" data-f="show"></td><td><input type="text" value="${esc(r.label)}" data-s="${i}" data-f="label"></td><td><input type="text" class="num" value="${(+r.tax).toLocaleString("en-US", { minimumFractionDigits: 2 })}" data-s="${i}" data-f="tax"></td><td class="src">${esc(r.src)}</td></tr>`; });
-  h += `</tbody></table></div></div>`;
+  h += `<details class="sec" data-sec="special" ${OPEN.has("special") ? "open" : ""}><summary>Special assessments<small>rate sheet only</small></summary><div class="body scroll"><table class="ed" style="min-width:420px"><thead><tr><th>Show</th><th>Name on the sheet</th><th>Taxes</th><th class="src">PACS code</th></tr></thead><tbody>`;
+  M.special.forEach((r, i) => { h += `<tr class="${r.show ? "" : "off"}"><td><input type="checkbox" class="cb" ${r.show ? "checked" : ""} data-s="${i}" data-f="show" aria-label="Show this line on the sheet"></td><td><input type="text" value="${esc(r.label)}" data-s="${i}" data-f="label"></td><td><input type="text" class="num" value="${(+r.tax).toLocaleString("en-US", { minimumFractionDigits: 2 })}" data-s="${i}" data-f="tax"></td><td class="src">${esc(r.src)}</td></tr>`; });
+  h += `</tbody></table></div></details>`;
   $("editor").innerHTML = h;
 }
 const sec = id => M.sections.find(s => s.id === id);
+const OPEN = new Set();   // keeps open sections open when the editor redraws
+const SMALL = new Set(["and", "of", "in"]);
+const cap = t => t.toLowerCase().replace(/\b[a-z]+/g, w => SMALL.has(w) ? w : w[0].toUpperCase() + w.slice(1));
+$("editor").addEventListener("toggle", e => { const d = e.target; if (d.dataset && d.dataset.sec) d.open ? OPEN.add(d.dataset.sec) : OPEN.delete(d.dataset.sec); }, true);
+$("tech").addEventListener("change", e => document.body.classList.toggle("tech", e.target.checked));
 $("editor").addEventListener("change", e => {
   const t = e.target, f = t.dataset.f;
   if (t.dataset.r) {
@@ -624,30 +701,39 @@ $("editor").addEventListener("change", e => {
     const r = M.special[+t.dataset.s];
     if (f === "show") { r.show = t.checked; S.hidden[r.k] = !t.checked; } else if (f === "label") { r.label = t.value; S.labels[r.k] = t.value; } else r.tax = pn(t.value);
   }
-  save(); renderEditor(); renderChecks();
+  save(); renderEditor(); renderChecks(); stale = true;
 });
 
-// ---------------- checks ----------------
+// ---------------- checks, in plain language ----------------
 function renderChecks() {
   const a = A(), out = [];
-  const add = (ok, t) => out.push([ok, t]);
+  const add = (ok, title, text, go) => out.push({ ok, title, text, go });
   const vSum = (a.vals.real || 0) + (a.vals.pers || 0) + (a.vals.util || 0);
   const tSum = (a.taxes.real || 0) + (a.taxes.pers || 0) + (a.taxes.util || 0);
   const adval = M.pacs.tax - M.pacs.tav;
-  if (a.vals.real == null || a.vals.pers == null || a.vals.util == null) add(false, "Values by class: enter real, personal, and utilities values in Questions.");
-  else add(Math.abs(vSum - M.pacs.countyAv) < 0.5, `Total taxable value ${fD(vSum)} ${Math.abs(vSum - M.pacs.countyAv) < 0.5 ? "matches" : "does not match"} the PACS county value ${fD(M.pacs.countyAv)}.`);
-  if (a.taxes.real == null || a.taxes.pers == null || a.taxes.util == null) add(false, "Taxes by class: enter real, personal, and utilities taxes in Questions for the recording certificate.");
-  else add(Math.abs(tSum - adval) < 0.005, `Taxes by class total ${fC(tSum)}; PACS shows ${fC(adval)} before TAV${Math.abs(tSum - adval) < 0.005 ? "." : `, a difference of ${fC(tSum - adval)}.`}`);
-  add(true, `Timber assessed value (TAV) distribution from PACS: ${fC(M.pacs.tav)}. Order of levy: ${fC((a.taxes.real != null ? tSum : adval) + M.pacs.tav)}.`);
+  if (a.vals.real == null || a.vals.pers == null || a.vals.util == null) add(false, "Values are missing", "Enter the real property, personal property, and utilities values.", 2);
+  else if (Math.abs(vSum - M.pacs.countyAv) < 0.5) add(true, "Values match PACS", `The values you entered add up to ${fD(vSum)}, the same as the county's taxable value in PACS.`);
+  else add(false, "Values don't match PACS", `The values you entered add up to ${fD(vSum)}, but PACS shows ${fD(M.pacs.countyAv)} for the county. Check the numbers on step 2.`, 2);
+  if (a.taxes.real == null || a.taxes.pers == null || a.taxes.util == null) add(false, "Taxes are missing", "Enter the real property, personal property, and utilities taxes. They go on the certificate.", 2);
+  else if (Math.abs(tSum - adval) < 0.005) add(true, "Taxes match PACS", `The taxes you entered add up to ${fC(tSum)}, the same as PACS.`);
+  else add(false, "Taxes don't match PACS", `The taxes you entered add up to ${fC(tSum)}, but PACS shows ${fC(adval)}, a difference of ${fC(tSum - adval)}. Find the difference before the certificate is signed.`, 2);
+  add(true, "Order of levy", `Timber tax (TAV) from PACS is ${fC(M.pacs.tav)}, so the order of levy on the certificate is ${fC((a.taxes.real != null ? tSum : adval) + M.pacs.tav)}.`);
   const nw = M.codes.filter(c => c.isNew && !c.show);
-  if (nw.length) add(false, `New levy codes in PACS not printing yet: ${nw.map(c => c.code).join(", ")}. Tick them under Consolidated Levy Rates if they belong on the sheet.`);
-  if (M.missing.length) add(false, `Codes printed last year but not in this Levy Rates Report: ${M.missing.join(", ")}. They will not print.`);
-  if (!got.tca) add(false, "No Levy Rates Report uploaded, so the consolidated levy rates will be empty.");
-  if (!got.sa) add(false, "No Special Assessment report uploaded, so special assessments will be empty on the rate sheet.");
-  if (M.pacs.unmapped) add(false, `${M.pacs.unmapped} PACS line(s) did not match a known district and are listed under Other Levies. Check them before printing.`);
-  for (const k of ["assessor", "treasurer", "auditor"]) if (!a[k]) add(false, `Enter the ${k} name in Questions.`);
-  $("checks").innerHTML = out.map(([ok, t]) => `<li class="${ok ? "" : "w"}"><b>${ok ? "OK" : "Check"}</b>${esc(t)}</li>`).join("");
+  if (nw.length) add(false, `${nw.length} new levy code${nw.length === 1 ? "" : "s"} to decide on`, `PACS has ${nw.map(c => c.code).join(" and ")}, which ${nw.length === 1 ? "wasn't" : "weren't"} on last year's sheet. Open Levy code rates below and tick any that belong on the sheet.`, "codes");
+  if (M.missing.length) add(false, "Levy codes no longer in PACS", `${M.missing.join(", ")} were on last year's sheet but aren't in this report, so they won't print.`);
+  if (!got.tca) add(false, "Levy Rates Report not added", "Without it, the levy code rates on page 1 will be empty.", 1);
+  if (!got.sa) add(false, "Special Assessment report not added", "Without it, special assessments will be empty on page 3.", 1);
+  if (M.pacs.unmapped) add(false, "Lines that need a home", `${M.pacs.unmapped} line(s) in the report didn't match a district this tool knows. They are under Other Levies below. Check them before printing.`, "other");
+  for (const k of ["assessor", "treasurer", "auditor"]) if (!a[k]) add(false, `${k[0].toUpperCase() + k.slice(1)} name missing`, "Enter it on step 2.", 2);
+  const bad = out.filter(o => !o.ok);
+  $("attnHead").textContent = bad.length ? `${bad.length} thing${bad.length === 1 ? "" : "s"} to look at` : "Everything checks out";
+  $("attn").innerHTML = [...bad, ...out.filter(o => o.ok)].map((o, i) => `<li class="${o.ok ? "okk" : ""}"><b>${o.ok ? "OK: " : ""}${esc(o.title)}</b><span>${esc(o.text)}</span>${o.go ? ` <button class="link" data-fix="${o.go}">${typeof o.go === "number" ? "Go to step " + o.go : "Show me"}</button>` : ""}</li>`).join("");
 }
+$("attn").addEventListener("click", e => {
+  const f = e.target.dataset.fix; if (!f) return;
+  if (/^\d$/.test(f)) return go(+f);
+  OPEN.add(f); renderEditor(); const d = document.querySelector(`[data-sec="${f}"]`); if (d) d.scrollIntoView({ block: "start" });
+});
 
 // ---------------- PDFs (pdfmake) ----------------
 pdfMake.vfs = { "PS-R.ttf": FONTS.Regular, "PS-B.ttf": FONTS.Bold, "PS-S.ttf": FONTS.SemiBold };
@@ -801,11 +887,11 @@ function recordDoc(a) {
 // ---------------- create, preview, download ----------------
 let blobs = {};
 const getBlob = def => new Promise((res, rej) => { try { pdfMake.createPdf(def).getBlob(res); } catch (e) { rej(e); } });
-async function thumbs(blob, el) {
+async function thumbs(blob, el, scale = 1.1) {
   el.innerHTML = "";
   const doc = await pdfjsLib.getDocument({ data: new Uint8Array(await blob.arrayBuffer()) }).promise;
   for (let p = 1; p <= doc.numPages; p++) {
-    const page = await doc.getPage(p), vp = page.getViewport({ scale: 1.1 });
+    const page = await doc.getPage(p), vp = page.getViewport({ scale });
     const cv = document.createElement("canvas"); cv.width = vp.width; cv.height = vp.height;
     cv.setAttribute("aria-label", "Page " + p);
     await page.render({ canvasContext: cv.getContext("2d"), viewport: vp }).promise;
@@ -813,23 +899,46 @@ async function thumbs(blob, el) {
   }
   return doc.numPages;
 }
-$("go").addEventListener("click", async () => {
+let stale = true;
+async function preview() {
+  if (!M) return;
+  $("pvmsg").textContent = "Drawing the preview…";
+  try { blobs.sheet = await getBlob(sheetDoc(A())); const n = await thumbs(blobs.sheet, $("pv"), 1.6); $("pvmsg").textContent = n === 3 ? "" : `The rate sheet ran to ${n} pages instead of 3. Leave off a line or shorten a name.`; stale = false; }
+  catch (e) { $("pvmsg").textContent = "The preview could not be drawn: " + e.message; }
+}
+$("pvgo").addEventListener("click", preview);
+$("pv").addEventListener("click", e => { if (e.target.tagName === "CANVAS") e.target.classList.toggle("big"); });
+async function buildAll() {
   const a = A(), msg = $("cmsg");
-  msg.textContent = "Building…"; $("go").disabled = true;
+  msg.textContent = "Building the documents…"; $("dl-sheet").disabled = $("dl-rec").disabled = true;
   try {
     blobs.sheet = await getBlob(sheetDoc(a)); blobs.rec = await getBlob(recordDoc(a));
     const n1 = await thumbs(blobs.sheet, $("th-sheet")), n2 = await thumbs(blobs.rec, $("th-rec"));
     S.lastYear = Math.max(S.lastYear, a.year - 1); save();
-    msg.textContent = n1 === 3 ? `Done. Rate sheet: 3 pages. Recording copy: ${n2} pages.` : `Rate sheet ran to ${n1} pages instead of 3. Untick lines or shorten labels, then create again.`;
+    msg.textContent = n1 === 3 ? `Both documents are ready: the rate sheet is 3 pages and the recording copy is ${n2}.` : `The rate sheet ran to ${n1} pages instead of 3. Go back to the draft and leave off a line or shorten a name.`;
     $("dl-sheet").disabled = $("dl-rec").disabled = false;
-  } catch (e) { msg.textContent = "Could not build the PDFs: " + e.message; }
-  $("go").disabled = false;
-});
+  } catch (e) { msg.textContent = "The documents could not be built: " + e.message; }
+}
+// steps
+let cur = 1;
+function go(n) {
+  if (n > 1 && !M) return;
+  cur = n;
+  for (let i = 1; i <= 4; i++) $("s" + i).hidden = i !== n;
+  document.querySelectorAll("[data-go]").forEach(b => { const i = +b.dataset.go; b.toggleAttribute("aria-current", i === n); if (i === n) b.setAttribute("aria-current", "step"); b.classList.toggle("done", i < n); });
+  window.scrollTo(0, 0); $("h" + n).focus();
+  if (n === 3) { renderChecks(); if (stale) preview(); }
+  if (n === 4) buildAll();
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-go],[data-next]"); if (b && !b.disabled) go(+(b.dataset.go || b.dataset.next)); });
+document.querySelector("#s2").addEventListener("change", () => { stale = true; });
+
 let dl = null;
 (window.claude?.use ? window.claude.use("downloads") : Promise.resolve(null)).then(d => { dl = d; }).catch(() => {});
 async function download(which) {
   const a = A(), name = which === "sheet" ? `Skagit_Levy_Rate_Sheet_Payable_${a.year}.pdf` : `Skagit_Levy_Recording_Copy_Payable_${a.year}.pdf`;
   const msg = $("cmsg");
+  if (!blobs[which]) return;
   if (dl) { try { await dl.save({ filename: name, data: blobs[which] }); msg.textContent = "Saved " + name; } catch { msg.textContent = "The download was not saved."; } return; }
   try { const u = URL.createObjectURL(blobs[which]); const l = document.createElement("a"); l.href = u; l.download = name; document.body.appendChild(l); l.click(); l.remove(); }
   catch { msg.textContent = "Downloads are not available in this view. Open the page from its own link."; }
@@ -837,13 +946,9 @@ async function download(which) {
 $("dl-sheet").addEventListener("click", () => download("sheet"));
 $("dl-rec").addEventListener("click", () => download("rec"));
 
-// steps nav highlight
-const links = [...document.querySelectorAll("nav.steps a")];
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(l => l.classList.toggle("on", l.getAttribute("href") === "#" + e.target.id)); }), { rootMargin: "-40% 0px -55% 0px" });
-document.querySelectorAll("main section").forEach(s => io.observe(s));
-
 fillQuestions();
-$("q-yearhint").textContent = `Prints as "${S.lastYear} property tax assessments and levies payable in ${S.lastYear + 1}".`;
+function yearHint() { const y = +$("q-year").value || 0; $("q-yearhint").textContent = y ? `The sheet will say "${y - 1} property tax assessments and levies payable in ${y}".` : ""; }
+yearHint();
 window.__app = { get M() { return M; }, A, sheetDoc, recordDoc, getBlob, buildModel };
 }
 </script>
