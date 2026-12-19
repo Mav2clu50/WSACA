@@ -2,6 +2,8 @@
 
 Any assessor's office, in Washington or elsewhere, can use these tools. There are four ways to do it, from least to most effort.
 
+For step by step instructions written for office staff, including how to build a new tool with AI, see the plain guide [Make Your Own Version](https://mav2clu50.github.io/WSACA/build-your-own/) (`build-your-own/index.html`).
+
 ## 1. Link to the live tool
 
 Link from your county website straight to the hosted page, for example:

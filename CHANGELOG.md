@@ -2,6 +2,16 @@
 
 Changes to the tools in this repository, newest first. Each entry says what changed, whether results change, and where the evidence is.
 
+## Make Your Own Version guide and Skagit page sharing (December 18, 2026)
+
+**New page:** [/build-your-own/](https://mav2clu50.github.io/WSACA/build-your-own/), a plain guide for other offices with three paths: copy one tool (no GitHub account), make your own copy of the library (fork and publish with GitHub Pages, click by click), and build a new tool with AI, using the All Staff Agenda Builder as the example. It closes with the rules to keep before sharing (AI disclosure, citations, no real records, checked numbers, MIT notice and credit). Same look as the Skagit page; one self contained file with no network requests.
+
+**Skagit page:** added a "Make your own version" section at the bottom with links to the guide and the GitHub repository, so the page can be shared with other offices as a starting point. Added link preview tags so the link shows a title, description, and the Skagit Valley photo when pasted into email or Teams. The preview image is a separate file, `skagit/share.jpg` (1200 by 630, no camera or location data), because preview services need an image address; the page itself does not load it.
+
+**Links:** the main library page, README.md, docs/README.md, and docs/adopting.md now point to the guide. No existing file or folder was moved or renamed, and no tool or number changed.
+
+**Checked:** no outside requests at load on either page; no sideways scrolling at 360, 390, 800, and 1280 pixels; header text contrast against the photo 6.9 to 1 or better at every width; every relative link resolves to a file in the repository. GitHub menu names in the guide (Fork, Create fork, Settings, Pages, Deploy from a branch, Add file, Upload files, Commit changes, Sync fork) were written from current GitHub labels and should be rechecked if GitHub changes its layout. Lesson learned: a page meant to be shared outside the office needs link preview tags, or it arrives as a bare address.
+
 ## Levy Rate Sheet Builder 1.2.0: recording copy first (December 18, 2026)
 
 The recording copy can now be made from the Certification of Levies alone, because the January 2026 recorded copy carries no special assessments or levy code rates, and the Special Assessment report is usually not ready until the Treasurer's Office creates tax statements. The rate sheet is offered once all three reports are added. **No number changed:** with the 2026 reports, the recording copy made from two reports and the rate sheet made after adding the third match version 1.1.0 number by number. Docs: [docs/tools/levy-rate-sheet.md](docs/tools/levy-rate-sheet.md).
