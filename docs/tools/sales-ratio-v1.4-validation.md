@@ -16,7 +16,7 @@ The review and the code changes were done with an AI assistant (Claude) working 
 ## What held up in v1.3
 
 - Median, COD, PRD, PRB with HC3 standard errors, and Spearman matched independent Python to 10 or more digits.
-- The median confidence interval equaled the tightest exact binomial interval at every sample size tested from 6 to 101.
+- The median confidence interval equaled the tightest exact binomial interval at the sample sizes tested from 6 to 101. Correction, December 2026: this was not true at n = 95, where the v1.4 interval was one rank too narrow on each side. v1.4.1 computes the ranks exactly; see [sales-ratio-v1.4.1-validation.md](sales-ratio-v1.4.1-validation.md).
 - Dollar signs, thousands separators, and timestamped dates parsed correctly.
 - Hostile neighborhood names (markup, formulas, quotes, leading zeros, accents) were escaped correctly in every HTML report and in Excel.
 - 60,000 sales analyzed in about 7 seconds.

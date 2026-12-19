@@ -20,3 +20,9 @@ df.to_csv("test.csv", index=False)
 `truth` records what was planted and where. Useful arguments: `s` (ratio dispersion; 0.15 gives a COD near 12, 0.25 near 20), `trend` (annual market rate), `days` (length of the sales window), `split_lt` (a land table that is off in only one of its neighborhoods), `overlap` (planted plats placed inside the planted land table).
 
 The results of running these against v1.3 and v1.4 are in [../../docs/tools/sales-ratio-v1.4-validation.md](../../docs/tools/sales-ratio-v1.4-validation.md). Any change to the lever engine, the intervals, or the reports should be rerun against them before release.
+
+## v1.4.1 note (December 2026)
+
+v1.4.1 changed one calculation: the two ranks behind the 90 percent interval on the median now come straight from the binomial distribution. `check_median_interval.py` in this folder works those ranks out with SciPy, which shares no code with the tool, and lists the 257 sample sizes from 6 to 3,000 where the interval is one rank wider on each side than in v1.4 (the first is 95). It reads no sales data.
+
+For that release the three generator calls above (seeds 1, 2, and 3) and three more fictional files were run through v1.4 and v1.4.1 side by side, and the Excel workbooks were compared cell by cell. The record, including what was not tested, is in [../../docs/tools/sales-ratio-v1.4.1-validation.md](../../docs/tools/sales-ratio-v1.4.1-validation.md).
