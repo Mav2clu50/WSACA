@@ -2,7 +2,7 @@
 
 **Live:** [/skagit/LevyRateSheetBuilder/](https://mav2clu50.github.io/WSACA/skagit/LevyRateSheetBuilder/)
 **Audience:** the Assessor's levy staff, once a year after certification
-**Status:** version 1.1.0, December 2026. Replaces the Microsoft Publisher file the office used to lay out the sheet by hand.
+**Status:** version 1.2.0, December 2026. Replaces the Microsoft Publisher file the office used to lay out the sheet by hand.
 
 ## What it does
 
@@ -17,10 +17,10 @@ One data load produces both, so the public sheet and the recorded copy can no lo
 
 The page walks staff through four steps, one screen at a time.
 
-1. **Add the PACS reports.** Drop each of the three reports (below) on its box. They are read in the browser; nothing is sent anywhere. "Practice with last year's reports" loads the 2026 reports for training.
+1. **Add the PACS reports.** Drop each report (below) on its box. The Certification of Levies alone is enough for the recording copy, which is recorded first; the rate sheet needs all three. The Special Assessment report is usually not ready until the Treasurer's Office creates tax statements, so the office can make the recording copy first and come back for the rate sheet. They are read in the browser; nothing is sent anywhere. "Practice with last year's reports" loads the 2026 reports for training.
 2. **Answer a few questions.** Levy year; real property, personal property, and utilities values and the taxes on each (from the tax roll recap, not in the PACS reports); Assessor, Treasurer, and Auditor names; an optional certificate date. The letterhead and office contact block sit behind a "change only when something changes" link. Names and contact details are remembered in that browser for next year.
 3. **Check the draft.** A plain language list of anything that needs attention (values or taxes that don't match PACS, new levy codes, missing reports), each with a link to the fix, then a preview of the three rate sheet pages. "Make a correction" opens one section at a time: every name, valuation, rate, and amount can be typed over, and any line can be unticked so it does not print. The PACS line names are hidden unless "Show the PACS line names" is ticked.
-4. **Download.** Builds both PDFs, shows each page, offers each download, and lists what to do next (print, sign, collect the Treasurer's and Auditor's signatures, record).
+4. **Download.** With only the Certification of Levies (or without the Special Assessment report), builds the recording copy and says the rate sheet waits for all three reports. With all three, builds both PDFs, shows each page, offers each download, and lists what to do next (print, sign, collect the Treasurer's and Auditor's signatures, record).
 
 Defaults: Treasurer Jackie Brunson, Auditor Jeremy Harrison-Smith, office email assessor@skagitcountywa.gov. A browser that saved the earlier defaults (Auditor Sandra Perkins, assessor@co.skagit.wa.us) picks up the new ones; anything typed in by hand is kept.
 
