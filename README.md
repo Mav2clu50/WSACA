@@ -72,7 +72,7 @@ Tools built for the Skagit County Assessor's Office and published so other count
 
 **Skagit page:** [/skagit/](https://mav2clu50.github.io/WSACA/skagit/) lists every tool the Skagit office uses, including the two statewide tools above, grouped by who uses them, with each tool's status.
 
-**Make your own version:** [/build-your-own/](https://mav2clu50.github.io/WSACA/build-your-own/) is a plain guide for offices that want to copy a tool, make their own copy of the library, or build a new tool with AI.
+**Make your own version:** the Skagit page links a plain guide, [/skagit/build-your-own/](https://mav2clu50.github.io/WSACA/skagit/build-your-own/), for offices that want to copy a tool, make their own copy of the library, or build a new tool with AI. Questions go to Danny Hagen, Skagit County Assessor.
 
 - **[Tax District Levy Trends](https://mav2clu50.github.io/WSACA/skagit/levytrends/).** Every Skagit taxing district, every year since 2010, from the certified levy sheets, with the reason behind each notable change. Includes an annual update runbook another county can follow. [Docs](docs/tools/levy-trends.md)
 - **[Remodel and Addition Worksheet](https://mav2clu50.github.io/WSACA/skagit/remodel/).** Suggested effective age, condition, and quality after a remodel or addition, using IAAO weighted effective age. Internal, in calibration. [Docs](docs/tools/remodel-worksheet.md)
