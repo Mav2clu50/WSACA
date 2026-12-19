@@ -4,7 +4,7 @@
 
 Every tool in the library follows the same pattern, because it is the one a small office can host, audit, and maintain:
 
-- **A single HTML file.** Markup, styles, and script in one file. Libraries the tool needs (for example SheetJS for Excel files in the sales ratio tool) are embedded, not loaded from elsewhere.
+- **A single HTML file.** Markup, styles, and script in one file. Libraries and fonts the tool needs (for example SheetJS for Excel files in the sales ratio tool) are embedded, not loaded from elsewhere, so the page makes no outside requests. Each one is listed with its license in [THIRD-PARTY-NOTICES.md](../THIRD-PARTY-NOTICES.md).
 - **No backend.** Nothing is sent to a server. Hosting is any static web host, including GitHub Pages or a county website.
 - **No install.** It runs in any current browser.
 - **Accessible.** Semantic headings, keyboard focus indicators, screen reader announcements, and WCAG AA color contrast. The exemption screener's v3 release brought these up to standard after member feedback.
@@ -28,7 +28,20 @@ Before a tool is offered to other counties it has to pass these checks.
 2. **Real data test.** The tool is run on real county data and its results compared against an independent professional result. For the sales ratio tool that meant comparing its modifier suggestions against what Skagit's own appraisal staff proposed independently.
 3. **Outside county review.** At least one county other than the builder's runs it and reports back. The exemption screener went through rounds with Whatcom, Thurston, Spokane, Pierce, Skamania, Yakima, San Juan, and Grays Harbor. The sales ratio tool was reviewed by Yakima, Clark, and Whatcom.
 4. **Edge cases written down.** When feedback exposes a confusing result, the fix is recorded next to the code so the reason survives. Example: after Grays Harbor feedback in November 2026, the screener now states which deduction it applied and why, because a rental income entry that correctly changed nothing looked like a broken field.
-5. **Disclosure.** The tool states that it was built with AI help and that its result is not an official determination.
+5. **Disclosure.** The tool states that it was built with substantial help from AI and that its result is not an official determination. The standard sentence is: "This tool was built with substantial help from AI. Its results are not an official determination;" followed by who makes the official determination for that tool. It appears on the page and on every printed or downloaded report.
+
+### Pre release checklist
+
+Run this short list before every release. It comes from the December 2026 audit of the library.
+
+- [ ] The outside request log is empty: load the page and use every button in a browser with the network log open (or with the network off), and nothing is requested from another site.
+- [ ] The disclosure sentence is on the page and on every export (print, PDF, Excel, packet).
+- [ ] Small and blank groups are flagged, never dropped without a word.
+- [ ] Dates on screens, reports, and file names are in Pacific time.
+- [ ] Keyboard focus is visible on every link, button, and upload box.
+- [ ] No sideways scroll at 360 px wide.
+- [ ] Versions agree in the tool, its `docs/tools/` page, the catalog in `docs/README.md`, the main `README.md`, and the Skagit page.
+- [ ] `CHANGELOG.md` has an entry: what changed, whether results change, where the evidence is.
 
 ## Maintaining a tool
 

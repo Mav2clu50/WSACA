@@ -62,6 +62,7 @@ footer p{margin:0 0 10px;max-width:75ch;color:#e4ebf2}
 footer a{color:#fff}
 .byo{background:var(--panel);border:1px solid var(--rule);border-left:5px solid var(--orange);border-radius:4px;padding:20px 22px 12px}
 .byo p{margin:6px 0 4px;max-width:70ch}
+@media print{:root{color-scheme:light}body{background:#fff;color:#000}.skip{display:none}header{background:none;color:#000;border-bottom:2px solid #0c2d4e}header::before{display:none}header .in{padding-bottom:14px}header p,header h1{text-shadow:none;color:#000;opacity:1}header nav a{color:#000}footer{color:#000}footer .edge{display:none}footer .in{background:none;border-top:1px solid #999}footer p,footer a{color:#000}.card,.step,.byo{break-inside:avoid}main a[href^="http"]::after{content:" (" attr(href) ")";font-weight:400;font-size:13px;overflow-wrap:anywhere}}
 </style>
 </head>
 <body>
@@ -80,18 +81,18 @@ footer a{color:#fff}
 <p class="lead">Open to anyone who wants to understand property taxes in Skagit County.</p>
 <ul class="cards">
 <li class="card">
-<div class="tags"><span class="tag s-live">Live</span></div>
+<div class="tags"><span class="tag s-live">Live, v1.1</span></div>
 <h3>Tax District Levy Trends</h3>
 <p>See where Skagit County property tax goes and why it changes from year to year, for every taxing district since 2010. Look up your own levy code to see what makes up your tax rate.</p>
 <p class="who">For residents, local officials, and front counter staff. Updated each year after levies are certified.</p>
-<div class="links"><a class="open" href="levytrends/">Open the tool</a><a href="https://github.com/Mav2clu50/WSACA/blob/main/docs/tools/levy-trends.md">How it works</a></div>
+<div class="links"><a class="open" href="levytrends/" aria-label="Open the tool: Tax District Levy Trends">Open the tool</a><a href="https://github.com/Mav2clu50/WSACA/blob/main/docs/tools/levy-trends.md" aria-label="How it works: Tax District Levy Trends">How it works</a></div>
 </li>
 <li class="card">
-<div class="tags"><span class="tag s-live">Live, version 3</span><span class="tag s-state">Statewide</span></div>
+<div class="tags"><span class="tag s-live">Current: v3.1</span><span class="tag s-state">Statewide</span></div>
 <h3>Property Tax Exemption Screening Tool</h3>
-<p>Helps a homeowner see whether they may qualify for the property tax exemption for seniors and people with disabilities, roughly what they could save, and what to bring to the office. It is a screening, not an official decision.</p>
+<p>Helps a homeowner see whether they may qualify for the property tax exemption for seniors and people with disabilities, at what level, and what to bring to the office. It does not estimate a dollar amount. It is a screening, not an official decision.</p>
 <p class="who">For homeowners, and the front counter staff who help them. Works for any Washington county.</p>
-<div class="links"><a class="open" href="../v3/">Open the tool</a><a href="https://github.com/Mav2clu50/WSACA/blob/main/docs/tools/exemption-screener.md">How it works</a></div>
+<div class="links"><a class="open" href="../v3/" aria-label="Open the tool: Property Tax Exemption Screening Tool">Open the tool</a><a href="https://github.com/Mav2clu50/WSACA/blob/main/docs/tools/exemption-screener.md" aria-label="How it works: Property Tax Exemption Screening Tool">How it works</a></div>
 </li>
 </ul>
 </section>
@@ -99,35 +100,35 @@ footer a{color:#fff}
 <section aria-labelledby="h-staff">
 <h2 id="h-staff">For office staff</h2>
 <p class="lead">Working tools for the Assessor's Office. They are posted publicly so other counties can see how they work and adapt them.</p>
-<p class="note"><strong>Internal</strong> means a tool is used by office staff, not a service for the public. Results from every tool here are checked by staff and are not official determinations.</p>
+<p class="note"><strong>Internal</strong> means a tool is used by office staff, not a service for the public. <strong>Current</strong> and <strong>Live</strong> mean the tool is in use, and the number is its version. Results from every tool here are checked by staff and are not official determinations.</p>
 <ul class="cards">
 <li class="card">
-<div class="tags"><span class="tag s-live">Live, version 1.4</span><span class="tag s-state">Statewide</span></div>
+<div class="tags"><span class="tag s-live">Current: v1.4.1</span><span class="tag s-state">Statewide</span></div>
 <h3>Sales Ratio Analysis</h3>
 <p>Compares assessed values with recent sale prices to check that values are on target and that higher and lower value homes are treated evenly, before values are set. Suggests neighborhood adjustments for appraisers to review.</p>
 <p class="who">For appraisers, analysts, and appraisal managers.</p>
-<div class="links"><a class="open" href="../sales-ratio/">Open the tool</a><a href="https://github.com/Mav2clu50/WSACA/blob/main/docs/tools/sales-ratio.md">How it works</a><a href="../sales-ratio/manual.html">User guide</a></div>
+<div class="links"><a class="open" href="../sales-ratio/" aria-label="Open the tool: Sales Ratio Analysis">Open the tool</a><a href="https://github.com/Mav2clu50/WSACA/blob/main/docs/tools/sales-ratio.md" aria-label="How it works: Sales Ratio Analysis">How it works</a><a href="../sales-ratio/manual.html" aria-label="User guide: Sales Ratio Analysis">User guide</a></div>
 </li>
 <li class="card">
-<div class="tags"><span class="tag s-cal">Internal, in calibration</span></div>
+<div class="tags"><span class="tag s-cal">Internal, v1.4.1, in calibration</span></div>
 <h3>Remodel and Addition Worksheet</h3>
 <p>Helps an appraiser estimate how a remodel or an addition changes a home's effective age, condition, and quality. Every suggestion is confirmed by the appraiser.</p>
 <p class="who">For residential appraisers. Settings are still being tuned.</p>
-<div class="links"><a class="open" href="remodel/">Open the tool</a><a href="https://github.com/Mav2clu50/WSACA/blob/main/docs/tools/remodel-worksheet.md">How it works</a></div>
+<div class="links"><a class="open" href="remodel/" aria-label="Open the tool: Remodel and Addition Worksheet">Open the tool</a><a href="https://github.com/Mav2clu50/WSACA/blob/main/docs/tools/remodel-worksheet.md" aria-label="How it works: Remodel and Addition Worksheet">How it works</a></div>
 </li>
 <li class="card">
-<div class="tags"><span class="tag s-int">Internal</span></div>
+<div class="tags"><span class="tag s-int">Internal, v1.3.0</span></div>
 <h3>Levy Rate Sheet Builder</h3>
 <p>Turns the levy reports from the office's property system into the yearly levy rate sheet and the official copy recorded with the Auditor, from the same numbers.</p>
 <p class="who">For levy staff, once a year after levies are certified.</p>
-<div class="links"><a class="open" href="LevyRateSheetBuilder/">Open the tool</a><a href="https://github.com/Mav2clu50/WSACA/blob/main/docs/tools/levy-rate-sheet.md">How it works</a></div>
+<div class="links"><a class="open" href="LevyRateSheetBuilder/" aria-label="Open the tool: Levy Rate Sheet Builder">Open the tool</a><a href="https://github.com/Mav2clu50/WSACA/blob/main/docs/tools/levy-rate-sheet.md" aria-label="How it works: Levy Rate Sheet Builder">How it works</a></div>
 </li>
 <li class="card">
-<div class="tags"><span class="tag s-int">Internal</span><span class="tag s-ex">Example of what's possible</span></div>
+<div class="tags"><span class="tag s-int">Internal, v1.1</span><span class="tag s-ex">Example of what's possible</span></div>
 <h3>All Staff Agenda Builder</h3>
 <p>Builds a one page, printable agenda for the monthly all staff meeting, including work anniversaries and a trivia question. The Assessor uses it every month.</p>
 <p class="who">Shared to show the kind of everyday office task a small tool like this can take on. Any office can copy it and make it its own.</p>
-<div class="links"><a class="open" href="AllStaffAgendaBuilder/">Open the tool</a><a href="https://github.com/Mav2clu50/WSACA/blob/main/docs/tools/all-staff-agenda-builder.md">How it works</a></div>
+<div class="links"><a class="open" href="AllStaffAgendaBuilder/" aria-label="Open the tool: All Staff Agenda Builder">Open the tool</a><a href="https://github.com/Mav2clu50/WSACA/blob/main/docs/tools/all-staff-agenda-builder.md" aria-label="How it works: All Staff Agenda Builder">How it works</a></div>
 </li>
 </ul>
 </section>

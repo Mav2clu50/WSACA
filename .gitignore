@@ -1,0 +1,18 @@
+# Local and generated files that should never be committed
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*~
+node_modules/
+
+# Data files. Real county sales files, taxpayer records, and parcel data must never be
+# committed (CLAUDE.md rule 3). Test data is generated, not stored.
+*.csv
+*.xlsx
+*.xls
+*.tsv
