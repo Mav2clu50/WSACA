@@ -70,11 +70,11 @@ section.step h2{font-size:26px;margin-bottom:6px}
 </style>
 <section class="step" id="s1" aria-labelledby="h1">
 <h2 id="h1" tabindex="-1">Add the PACS reports</h2>
-<p class="lead">After levies are certified, run these three reports in PACS and save each one as a PDF. Then drop each file on its box below, or click a box to choose the file.</p>
+<p class="lead">After levies are certified, run these reports in PACS and save each one as a PDF. Then drop each file on its box below, or click a box to choose the file. The first report is enough to make the recording copy; the rate sheet needs all three.</p>
 <div class="drops">
  <label class="drop" id="d-cert"><span class="ic" aria-hidden="true">1</span><b>Certification of Levies Report</b><small>Every district's levy, value, rate, and taxes.</small><span class="st" role="status">Not added yet</span><input type="file" accept="application/pdf" data-kind="cert"></label>
  <label class="drop" id="d-tca"><span class="ic" aria-hidden="true">2</span><b>Levy Rates Report <span class="opt">(levy code rates)</span></b><small>The total tax rate for each levy code.</small><span class="st" role="status">Not added yet</span><input type="file" accept="application/pdf" data-kind="tca"></label>
- <label class="drop" id="d-sa"><span class="ic" aria-hidden="true">3</span><b>Special Assessment Comparison Report</b><small>Dike, drainage, and other assessment totals.</small><span class="st" role="status">Not added yet</span><input type="file" accept="application/pdf" data-kind="sa"></label>
+ <label class="drop" id="d-sa"><span class="ic" aria-hidden="true">3</span><b>Special Assessment Comparison Report</b><small>Dike, drainage, and other assessment totals. Usually ready after the Treasurer's Office creates tax statements. Only the rate sheet needs it, so the recording copy can be made without it.</small><span class="st" role="status">Not added yet</span><input type="file" accept="application/pdf" data-kind="sa"></label>
 </div>
 <p class="hint" style="margin-top:14px">The files are read right here on this computer. Nothing is sent anywhere. <button class="link" id="sample">Practice with last year's reports</button> <span id="upmsg" role="status"></span></p>
 <div class="nav"><span></span><button class="btn pri big" data-next="2" id="n1" disabled>Next: answer a few questions</button></div>
@@ -185,7 +185,7 @@ body:not(.tech) .src{display:none}
 <p class="lead">Look over the items below and the preview of the rate sheet. If something is wrong, open its section under "Make a correction" and type over it.</p>
 <p id="attnHead"></p>
 <ul id="attn"></ul>
-<div class="pvbar"><h3 style="margin:0;font-size:19px">Rate sheet preview</h3><button class="link" id="pvgo">Refresh preview</button><span class="hint" id="pvmsg" role="status"></span></div>
+<div class="pvbar"><h3 style="margin:0;font-size:19px" id="pvtitle">Rate sheet preview</h3><button class="link" id="pvgo">Refresh preview</button><span class="hint" id="pvmsg" role="status"></span></div>
 <p class="hint">Click a page to see it larger.</p>
 <div class="pv" id="pv"></div>
 <div class="tools"><h3>Make a correction</h3><label><input type="checkbox" id="tech"> Show the PACS line names</label></div>
@@ -211,7 +211,7 @@ body:not(.tech) .src{display:none}
 <h2 id="h4" tabindex="-1">Download</h2>
 <p class="lead" id="cmsg" role="status">Building the documents…</p>
 <div class="outs">
- <div class="out"><h3>Levy rate sheet (11 x 17)</h3><p class="hint">Three pages. Print on 11 x 17 paper.</p><div class="thumbs" id="th-sheet"></div><button class="btn pri" id="dl-sheet" disabled>Download rate sheet</button></div>
+ <div class="out"><h3>Levy rate sheet (11 x 17)</h3><p class="hint">Three pages. Print on 11 x 17 paper.</p><div class="thumbs" id="th-sheet"></div><p class="hint" id="sheetwait" hidden></p><button class="btn pri" id="dl-sheet" disabled>Download rate sheet</button></div>
  <div class="out"><h3>Copy for recording (letter)</h3><p class="hint">Page 1 is the certificate for the Assessor, Treasurer, and Auditor to sign.</p><div class="thumbs" id="th-rec"></div><button class="btn pri" id="dl-rec" disabled>Download recording copy</button></div>
 </div>
 <h3 style="margin-top:24px;font-size:19px">What to do next</h3>
@@ -233,7 +233,7 @@ footer.about a{color:var(--blueink)}
 </style>
 <footer class="about">
 <h2>About this tool</h2>
-<p>Version 1.1.0, December 2026. Built for the Skagit County Assessor's Office with substantial help from AI. It formats figures from PACS; it is not an official determination. The documents become official only when the Assessor certifies and signs them, so check the draft against the PACS reports before signing.</p>
+<p>Version 1.2.0, December 2026. Built for the Skagit County Assessor's Office with substantial help from AI. It formats figures from PACS; it is not an official determination. The documents become official only when the Assessor certifies and signs them, so check the draft against the PACS reports before signing.</p>
 <p>The recording copy's first page is the delivery of the tax rolls under <a href="https://app.leg.wa.gov/RCW/default.aspx?cite=84.52.080">RCW 84.52.080</a>. Its layout follows the Skagit County Auditor's <a href="https://www.skagitcountywa.gov/government/auditor-s-office/recording-department/document-standards-guide/">Document Standards Guide</a>: 3 inch top margin on page 1, 1 inch margins elsewhere, nothing smaller than 8 point type. "Voted (RCW 84.36.381)" lines are the levies PACS reports for property in the senior and disabled exemption program under <a href="https://app.leg.wa.gov/RCW/default.aspx?cite=84.36.381">RCW 84.36.381</a>.</p>
 <p>Nothing leaves this browser: the PDFs are read and built on this computer, and settings are saved only in this browser. Documentation: <a href="https://github.com/Mav2clu50/WSACA/blob/main/docs/tools/levy-rate-sheet.md">docs/tools/levy-rate-sheet.md</a>.</p>
 </footer>
@@ -636,7 +636,7 @@ $("sample").addEventListener("click", () => {
 function rebuild() {
   if (!got.cert) return;
   M = buildModel(got.cert, got.tca || {}, got.sa || []);
-  renderEditor(); renderChecks();
+  renderEditor(); renderChecks(); stale = true;
   $("n1").disabled = false;
   document.querySelectorAll("[data-go]").forEach(b => b.disabled = false);
 }
@@ -670,7 +670,7 @@ function renderEditor() {
   for (const c of M.codes) h += `<div class="code ${c.isNew ? "new" : ""}"><input type="checkbox" class="cb" data-c="${c.code}" ${c.show ? "checked" : ""} aria-label="Print ${c.code}"><b>${c.code}</b>${/^09/.test(c.code) ? `<input type="text" class="city" value="${esc(S.cities[c.code] || "")}" data-city="${c.code}" placeholder="City" aria-label="City for ${c.code}">` : ""}<input type="text" class="rate" value="${fR(c.rate)}" data-crate="${c.code}" inputmode="decimal" aria-label="Tax rate for ${c.code}"></div>`;
   h += `</div></div></details>`;
   // special
-  h += `<details class="sec" data-sec="special" ${OPEN.has("special") ? "open" : ""}><summary>Special assessments<small>rate sheet only</small></summary><div class="body scroll"><table class="ed" style="min-width:420px"><thead><tr><th>Show</th><th>Name on the sheet</th><th>Taxes</th><th class="src">PACS code</th></tr></thead><tbody>`;
+  h += `<details class="sec" data-sec="special" ${OPEN.has("special") ? "open" : ""}><summary>Special assessments<small>${got.sa ? "rate sheet only" : "report not added yet"}</small></summary><div class="body scroll"><table class="ed" style="min-width:420px"><thead><tr><th>Show</th><th>Name on the sheet</th><th>Taxes</th><th class="src">PACS code</th></tr></thead><tbody>`;
   M.special.forEach((r, i) => { h += `<tr class="${r.show ? "" : "off"}"><td><input type="checkbox" class="cb" ${r.show ? "checked" : ""} data-s="${i}" data-f="show" aria-label="Show this line on the sheet"></td><td><input type="text" value="${esc(r.label)}" data-s="${i}" data-f="label"></td><td><input type="text" class="num" value="${(+r.tax).toLocaleString("en-US", { minimumFractionDigits: 2 })}" data-s="${i}" data-f="tax"></td><td class="src">${esc(r.src)}</td></tr>`; });
   h += `</tbody></table></div></details>`;
   $("editor").innerHTML = h;
@@ -721,8 +721,7 @@ function renderChecks() {
   const nw = M.codes.filter(c => c.isNew && !c.show);
   if (nw.length) add(false, `${nw.length} new levy code${nw.length === 1 ? "" : "s"} to decide on`, `PACS has ${nw.map(c => c.code).join(" and ")}, which ${nw.length === 1 ? "wasn't" : "weren't"} on last year's sheet. Open Levy code rates below and tick any that belong on the sheet.`, "codes");
   if (M.missing.length) add(false, "Levy codes no longer in PACS", `${M.missing.join(", ")} were on last year's sheet but aren't in this report, so they won't print.`);
-  if (!got.tca) add(false, "Levy Rates Report not added", "Without it, the levy code rates on page 1 will be empty.", 1);
-  if (!got.sa) add(false, "Special Assessment report not added", "Without it, special assessments will be empty on page 3.", 1);
+  if (!canSheet()) add(true, "Recording copy only for now", `The ${[!got.tca && "Levy Rates Report", !got.sa && "Special Assessment report"].filter(Boolean).join(" and ")} ${!got.tca && !got.sa ? "aren't" : "isn't"} added yet, so this round makes the recording copy only. Come back with all three reports to make the rate sheet; the special assessment report is usually ready after the Treasurer's Office creates tax statements.`, 1);
   if (M.pacs.unmapped) add(false, "Lines that need a home", `${M.pacs.unmapped} line(s) in the report didn't match a district this tool knows. They are under Other Levies below. Check them before printing.`, "other");
   for (const k of ["assessor", "treasurer", "auditor"]) if (!a[k]) add(false, `${k[0].toUpperCase() + k.slice(1)} name missing`, "Enter it on step 2.", 2);
   const bad = out.filter(o => !o.ok);
@@ -900,10 +899,15 @@ async function thumbs(blob, el, scale = 1.1) {
   return doc.numPages;
 }
 let stale = true;
+function canSheet() { return !!(got.cert && got.tca && got.sa); }   // the recording copy needs only the Certification of Levies
 async function preview() {
   if (!M) return;
   $("pvmsg").textContent = "Drawing the preview…";
-  try { blobs.sheet = await getBlob(sheetDoc(A())); const n = await thumbs(blobs.sheet, $("pv"), 1.6); $("pvmsg").textContent = n === 3 ? "" : `The rate sheet ran to ${n} pages instead of 3. Leave off a line or shorten a name.`; stale = false; }
+  $("pvtitle").textContent = canSheet() ? "Rate sheet preview" : "Recording copy preview";
+  try {
+    if (canSheet()) { blobs.sheet = await getBlob(sheetDoc(A())); const n = await thumbs(blobs.sheet, $("pv"), 1.6); $("pvmsg").textContent = n === 3 ? "" : `The rate sheet ran to ${n} pages instead of 3. Leave off a line or shorten a name.`; }
+    else { blobs.rec = await getBlob(recordDoc(A())); await thumbs(blobs.rec, $("pv"), 1.6); $("pvmsg").textContent = ""; }
+    stale = false; }
   catch (e) { $("pvmsg").textContent = "The preview could not be drawn: " + e.message; }
 }
 $("pvgo").addEventListener("click", preview);
@@ -912,11 +916,22 @@ async function buildAll() {
   const a = A(), msg = $("cmsg");
   msg.textContent = "Building the documents…"; $("dl-sheet").disabled = $("dl-rec").disabled = true;
   try {
-    blobs.sheet = await getBlob(sheetDoc(a)); blobs.rec = await getBlob(recordDoc(a));
-    const n1 = await thumbs(blobs.sheet, $("th-sheet")), n2 = await thumbs(blobs.rec, $("th-rec"));
+    blobs.rec = await getBlob(recordDoc(a));
+    const n2 = await thumbs(blobs.rec, $("th-rec"));
+    $("dl-rec").disabled = false;
     S.lastYear = Math.max(S.lastYear, a.year - 1); save();
+    const ok = canSheet(), wait = $("sheetwait");
+    wait.hidden = ok; $("dl-sheet").hidden = !ok;
+    if (!ok) {
+      blobs.sheet = null; $("th-sheet").innerHTML = "";
+      wait.textContent = "Needs all three PACS reports. Come back after the Treasurer's Office creates tax statements and the Special Assessment report is ready.";
+      msg.textContent = `The recording copy is ready (${n2} pages). The rate sheet will be made once all three reports are added.`;
+      return;
+    }
+    blobs.sheet = await getBlob(sheetDoc(a));
+    const n1 = await thumbs(blobs.sheet, $("th-sheet"));
     msg.textContent = n1 === 3 ? `Both documents are ready: the rate sheet is 3 pages and the recording copy is ${n2}.` : `The rate sheet ran to ${n1} pages instead of 3. Go back to the draft and leave off a line or shorten a name.`;
-    $("dl-sheet").disabled = $("dl-rec").disabled = false;
+    $("dl-sheet").disabled = false;
   } catch (e) { msg.textContent = "The documents could not be built: " + e.message; }
 }
 // steps

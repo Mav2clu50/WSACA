@@ -2,6 +2,10 @@
 
 Changes to the tools in this repository, newest first. Each entry says what changed, whether results change, and where the evidence is.
 
+## Levy Rate Sheet Builder 1.2.0: recording copy first (December 18, 2026)
+
+The recording copy can now be made from the Certification of Levies alone, because the January 2026 recorded copy carries no special assessments or levy code rates, and the Special Assessment report is usually not ready until the Treasurer's Office creates tax statements. The rate sheet is offered once all three reports are added. **No number changed:** with the 2026 reports, the recording copy made from two reports and the rate sheet made after adding the third match version 1.1.0 number by number. Docs: [docs/tools/levy-rate-sheet.md](docs/tools/levy-rate-sheet.md).
+
 ## Skagit County landing page (December 18, 2026)
 
 **New page:** [/skagit/](https://mav2clu50.github.io/WSACA/skagit/). The address had no page; it now lists every tool the Skagit office uses in one place for staff and the public. Tools are grouped "For the public" (Levy Trends, the Exemption Screening Tool) and "For office staff" (Sales Ratio Analysis, Remodel Worksheet, Levy Rate Sheet Builder, All Staff Agenda Builder), each with a plain description, its status as shown in [docs/README.md](docs/README.md), and links to the tool and its documentation. The internal tools are listed and marked internal; the All Staff Agenda Builder is marked as an example of what's possible. Theme follows Skagit County colors, with the Skagit seal, Public Sans, and a header photo of the Skagit Valley and Mount Baker by Danny Hagen (cropped, compressed, and stripped of camera and location data). Everything is embedded in the one file; the page makes no network requests and has no analytics. The main library page, README.md, docs/README.md, and the CLAUDE.md layout table now link to it. Also corrected the Levy Rate Sheet Builder's version in the docs/README.md catalog from v1.0.0 to v1.1.0, to match this changelog and its docs page.
