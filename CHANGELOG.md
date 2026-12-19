@@ -2,6 +2,10 @@
 
 Changes to the tools in this repository, newest first. Each entry says what changed, whether results change, and where the evidence is.
 
+## Levy Rate Sheet Builder (December 18, 2026)
+
+**New tool:** [/skagit/LevyRateSheetBuilder/](https://mav2clu50.github.io/WSACA/skagit/LevyRateSheetBuilder/). Replaces the Publisher file Skagit used to lay out its annual levy rate sheet. Reads the PACS Certification of Levies, Levy Rates, and Special Assessment reports, shows an editable draft with checks, and creates the 11x17 rate sheet and the letter size RCW 84.52.080 recording copy from the same data. Embeds pdf.js and pdfmake; no network requests. Checked against the certified 2026 sheet number by number; the differences are corrections toward PACS and are listed with the test record in [docs/tools/levy-rate-sheet.md](docs/tools/levy-rate-sheet.md). No other tool changed.
+
 ## Vibrant Cities Act Impact Calculator: fix stale results after loading a new file (December 18, 2026)
 
 **Fix.** After running one file, loading a second file without pressing Run again left the first file's results on screen, and the downloads combined them with the second file's accounts. Found when a Spokane Valley workbook carried the City of Spokane's results. Loading any file now clears earlier results, and every download checks that its results were computed from the file now loaded. No calculation changed; the Mount Vernon regression is unchanged.
