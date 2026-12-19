@@ -2,6 +2,10 @@
 
 Changes to the tools in this repository, newest first. Each entry says what changed, whether results change, and where the evidence is.
 
+## Levy Rate Sheet Builder 1.1.0: guided steps for office staff (December 18, 2026)
+
+The page now walks staff through four steps one screen at a time (add the reports, answer a few questions, check the draft, download) in plain language. The checks read as a short list of things to look at, each linked to its fix; the rate sheet preview shows before download; corrections open one section at a time; PACS line names are hidden unless asked for. New defaults: Auditor Jeremy Harrison-Smith and office email assessor@skagitcountywa.gov. **No number changed:** the 2026 reports produce the same figures in both PDFs as version 1.0.0, compared number by number. Docs: [docs/tools/levy-rate-sheet.md](docs/tools/levy-rate-sheet.md).
+
 ## Levy Rate Sheet Builder (December 18, 2026)
 
 **New tool:** [/skagit/LevyRateSheetBuilder/](https://mav2clu50.github.io/WSACA/skagit/LevyRateSheetBuilder/). Replaces the Publisher file Skagit used to lay out its annual levy rate sheet. Reads the PACS Certification of Levies, Levy Rates, and Special Assessment reports, shows an editable draft with checks, and creates the 11x17 rate sheet and the letter size RCW 84.52.080 recording copy from the same data. Embeds pdf.js and pdfmake; no network requests. Checked against the certified 2026 sheet number by number; the differences are corrections toward PACS and are listed with the test record in [docs/tools/levy-rate-sheet.md](docs/tools/levy-rate-sheet.md). No other tool changed.
