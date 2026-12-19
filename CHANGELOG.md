@@ -2,6 +2,14 @@
 
 Changes to the tools in this repository, newest first. Each entry says what changed, whether results change, and where the evidence is.
 
+## Skagit County landing page (December 18, 2026)
+
+**New page:** [/skagit/](https://mav2clu50.github.io/WSACA/skagit/). The address had no page; it now lists every tool the Skagit office uses in one place for staff and the public. Tools are grouped "For the public" (Levy Trends, the Exemption Screening Tool) and "For office staff" (Sales Ratio Analysis, Remodel Worksheet, Levy Rate Sheet Builder, All Staff Agenda Builder), each with a plain description, its status as shown in [docs/README.md](docs/README.md), and links to the tool and its documentation. The internal tools are listed and marked internal; the All Staff Agenda Builder is marked as an example of what's possible. Theme follows Skagit County colors, with the Skagit seal, Public Sans, and a header photo of the Skagit Valley and Mount Baker by Danny Hagen (cropped, compressed, and stripped of camera and location data). Everything is embedded in the one file; the page makes no network requests and has no analytics. The main library page, README.md, docs/README.md, and the CLAUDE.md layout table now link to it. Also corrected the Levy Rate Sheet Builder's version in the docs/README.md catalog from v1.0.0 to v1.1.0, to match this changelog and its docs page.
+
+**No tool changed and no number changed.** No existing file or folder was moved or renamed.
+
+**Checked:** no requests to any outside host when the page loads (Chrome, desktop and phone widths); no sideways scrolling from 320 to 1920 pixels wide; header text contrast measured against the photo pixels behind it at nine widths, lowest 6.9 to 1 (AA needs 4.5); status labels, links, and buttons at AA or better in light and dark mode; visible keyboard focus and a skip link. Lesson learned: a photo header needs its contrast measured at narrow widths too. The first overlay passed on desktop but fell to about 3 to 1 on a 360 pixel phone, where the subtitle wraps lower onto the lighter part of the photo.
+
 ## Levy Rate Sheet Builder 1.1.0: guided steps for office staff (December 18, 2026)
 
 The page now walks staff through four steps one screen at a time (add the reports, answer a few questions, check the draft, download) in plain language. The checks read as a short list of things to look at, each linked to its fix; the rate sheet preview shows before download; corrections open one section at a time; PACS line names are hidden unless asked for. New defaults: Auditor Jeremy Harrison-Smith and office email assessor@skagitcountywa.gov. **No number changed:** the 2026 reports produce the same figures in both PDFs as version 1.0.0, compared number by number. Docs: [docs/tools/levy-rate-sheet.md](docs/tools/levy-rate-sheet.md).

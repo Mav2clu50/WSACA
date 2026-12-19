@@ -19,6 +19,7 @@ This repository holds free, open source tools for county assessors, published by
 |---|---|
 | `v3/` (with `v1/`, `v2/` kept live) | Property Tax Exemption Screening Tool |
 | `sales-ratio/` | Sales Ratio Analysis, with `manual.html` |
+| `skagit/` (`skagit/index.html`) | Skagit County landing page: lists every tool the Skagit office uses, with status. Update it when a Skagit tool is added or its status changes. |
 | `skagit/levytrends/` | Tax District Levy Trends, Skagit County |
 | `skagit/remodel/` | Remodel and Addition Worksheet, Skagit County |
 | `skagit/AllStaffAgendaBuilder/` | All Staff Agenda Builder, Skagit County |
