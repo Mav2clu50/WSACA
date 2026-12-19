@@ -1,7 +1,7 @@
 # Sales Ratio Analysis
 
 **Live:** [/sales-ratio/](https://mav2clu50.github.io/WSACA/sales-ratio/)
-**Full documentation:** [User and Methodology Guide](https://mav2clu50.github.io/WSACA/sales-ratio/manual.html) (guide v1.4, matches tool v1.4, updated December 2026)
+**Full documentation:** [User and Methodology Guide](https://mav2clu50.github.io/WSACA/sales-ratio/manual.html) (guide v1.4.1, matches tool v1.4.1, updated December 2026)
 **Audience:** county analysts, appraisal managers, assessors
 
 The User and Methodology Guide is the authoritative documentation for this tool. It walks every step, statistic, setting, and decision rule, with "For managers" boxes for the person who has to defend the output. This page is a short catalog entry and a record of how the tool was validated.
@@ -10,19 +10,28 @@ The User and Methodology Guide is the authoritative documentation for this tool.
 
 Runs a complete ratio study from one validated sales file, in the browser, during the assessment cycle and before values are certified:
 
-- **Level:** median ratio with a rank based confidence interval.
-- **Uniformity:** COD with a bootstrap 90 percent interval, against the IAAO range for the selected property class.
+- **Level:** median ratio with a rank based 90 percent confidence interval. Since v1.4.1 the ranks are taken exactly from the binomial distribution. No interval is given under 6 sales.
+- **Uniformity:** COD with a bootstrap 90 percent interval, against the IAAO range for residential improved property. The tool has no on-screen control for property class; another class takes effect only through a saved configuration file.
 - **Vertical equity:** PRD, PRB with HC3 heteroscedasticity consistent standard errors (Gloudemans 2011), Spearman rho, and VEI on the full sample. A 15 sale floor applies before PRB or rho is reported for a stratum.
 - **Time adjustment:** log linear trend with a significance test on the slope and a confidence band.
 - **Stratification:** by neighborhood, characteristic, or up to three custom columns.
-- **Modifier engine:** bounded, editable neighborhood recommendations with a COD aware target curve, caps and floors, and exact calibration to a target overall ratio.
+- **Modifier engine:** bounded, editable neighborhood recommendations with a COD aware target curve, caps and floors, and calibration to a target overall ratio, landing within a tenth of a point of the target.
 - **Outputs:** printed study, Excel workbook, Board of Equalization evidence packet, a plain language presentation view, and a run manifest (input file hash, every setting, bootstrap seed, headline results) so a study can be reproduced.
 
-Pass or fail results are marked **not conclusive** when the 90 percent interval crosses the IAAO boundary.
+Pass or fail results are marked **not conclusive** when the 90 percent interval crosses the IAAO boundary. Groups are never dropped without a word: sales with no neighborhood appear as one flagged row, neighborhoods too small to draw or judge are listed and marked, and a file with fewer than 6 sales gets numbers but no pass or fail.
+
+## Which IAAO standard it follows
+
+The tool follows the **September 2025 exposure draft** of the IAAO Standard on Ratio Studies, and since v1.4.1 every citation in the tool, the guide, and the reports says so. IAAO approved the final standard in September 2026. The December 2026 audit found two differences that matter here, and neither has been changed yet:
+
+1. **COD lower bounds.** The approved table keeps every upper bound and the residential improved range of 5 to 15, and changes the lower bound for the other six property classes.
+2. **VEI significance step.** The approved standard replaced the draft's test (comparing the intervals of two group medians) with a confidence interval on the VEI itself.
+
+Both are scheduled for v1.5. The audit read the approved document through a text summary, so the approved table and the new VEI procedure must be checked against the IAAO document by eye before the code changes. The level range (0.90 to 1.10), PRD range (0.98 to 1.03), PRB range (plus or minus 0.05), and VEI range (plus or minus 10 percent) are the same in both editions. Details are in the guide under "Known limits of version 1.4.1".
 
 ## What it is not
 
-It supports the assessor's own analysis and modifier decisions. It does not replace the Department of Revenue's ratio study, which remains the official county ratio for equalization, and it does not change the roll.
+This tool was built with substantial help from AI. Its results are not an official determination; the Department of Revenue's ratio study remains the official county ratio. That sentence is on the page at all times and in every report the tool produces. The tool supports the assessor's own analysis and modifier decisions. It does not replace the Department of Revenue's ratio study, which remains the official county ratio for equalization, and it does not change the roll.
 
 ## Defaults
 
@@ -30,9 +39,11 @@ The shipped defaults are Skagit County's working theory, not an IAAO or DOR rule
 
 ## Validation history
 
+**v1.4.1 (December 18, 2026):** an outside audit recomputed every headline statistic independently and found the arithmetic right; it also found that the median interval was a normal approximation described as exact, that some reports dropped or misjudged small and blank groups, that dates on some outputs were a day ahead in the evening, and that the IAAO edition was not labeled. v1.4.1 fixes those. The release was run side by side with v1.4 on fictional files and the Excel workbooks were compared cell by cell: the only numbers that moved were median intervals at the listed sample sizes. The record, including what was not tested, is in [sales-ratio-v1.4.1-validation.md](sales-ratio-v1.4.1-validation.md).
+
 **v1.4:** reviewed against simulated files with planted answers, cross checked against independent Python, and audited for accessibility. The full record, including what was not tested and what we learned, is in [sales-ratio-v1.4-validation.md](sales-ratio-v1.4-validation.md). The generator for the test files is in `sales-ratio/validation/`. Every change is listed in the repository [CHANGELOG](../../CHANGELOG.md).
 
-**v1.4 pre-release check (December 5, 2026):** run side by side with v1.3 on a fictional 2,300 sale file shaped like a Skagit residential study, with a land table and a plat planted low and ordinary export errors. v1.4 removed all 35 duplicate rows, found the land table (+14.5 percent against a true +13.6 percent, inside its 90 percent interval), drew no false lever flags where v1.3 drew seven, and matched v1.3's default neighborhood modifiers exactly on the clean file. Core statistics agreed with independent Python to 14 digits. Known limits found in that run are listed in the guide under "Known limits of version 1.4".
+**v1.4 pre-release check (December 5, 2026):** run side by side with v1.3 on a fictional 2,300 sale file shaped like a Skagit residential study, with a land table and a plat planted low and ordinary export errors. v1.4 removed all 35 duplicate rows, found the land table (+14.5 percent against a true +13.6 percent, inside its 90 percent interval), drew no false lever flags where v1.3 drew seven, and matched v1.3's default neighborhood modifiers exactly on the clean file. Core statistics agreed with independent Python to 14 digits. Known limits found in that run are listed in the guide under "Known limits of version 1.4.1".
 
 
 - Modifier suggestions compared against Skagit County appraisal staff's independent proposals on real Skagit data.
@@ -41,6 +52,8 @@ The shipped defaults are Skagit County's working theory, not an IAAO or DOR rule
 - Shown at the IAAO Annual Conference in Calgary, October 2026.
 
 ## Release notes
+
+**v1.4.1 (December 2026).** A correction release. One number can change: the 90 percent interval on the median is now exact (ranks from the binomial distribution). It is one rank wider on each side at 257 sample sizes between 95 and 3,000, the first being 95, and unchanged at every other size. Everything else the tool computes is identical to v1.4 on the same file. Sales with no neighborhood are shown as a flagged row in every neighborhood table and export. The presentation view lists the neighborhoods it does not draw, and the BOE packet marks a neighborhood with fewer than 6 sales "too few sales to judge" where v1.4 counted it as outside the range. The Prepared date and download file names use the local date. Citations name the 2025 exposure draft, and a note explains what the approved 2026 standard changed. The AI and not official statement is always on the page and in every report. Screen reader announcements, focus after a run, a visible focus ring, and no sideways scroll at 360 pixels. The guide embeds its fonts and makes no outside request. Dashes removed from the page and reports.
 
 **v1.4 (November 2026).** Changes some results; the default rules and the 90 to 100 cent public standard are unchanged. Secondary levers rebuilt: each code is compared with the other sales in its neighborhoods, tested with a rank-sum test under false discovery control, land tables are settled before plats, and each factor carries a 90 percent interval and, for a land table, its meaning on land alone. Codes that miss the flag but sit at least 10 percent off their neighbors are listed as leads to review, which roughly doubles the share of small plats caught without adding any factor to the study figures. COD interval changed to a log-scale basic bootstrap that holds its coverage in small samples. PRB uses a Student t p-value and a 90 percent interval. The land and improvement split is fit on the ratio scale. Duplicate rows are dropped and reported. Both January 1 valuation dates are one click, and the time step checks whether neighborhoods moved at different rates. Outlier fences can be set within each neighborhood. Reports: Pacific time dates fixed, BOE compliance table with intervals and VEI, optional neighborhood detail in the BOE packet, a printed study that fits the page with a full cover, Sales and Time Trend sheets in Excel, and a public page that cannot contradict the technical findings. Fonts embedded and WCAG AA accessibility fixes. A built-in 100 percent target preset. Tested against simulated files with planted answers; see the guide's "What is new in v1.4".
 
