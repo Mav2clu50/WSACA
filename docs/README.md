@@ -16,6 +16,8 @@ This folder is the reference shelf for the WSACA tool library. Each tool lives a
 
 Pages under `/legislative-modeling/` model the effects of proposed legislation. They are independent analysis by their authors, not WSACA positions.
 
+The [Skagit County page](https://mav2clu50.github.io/WSACA/skagit/) (`skagit/index.html`) lists every tool the Skagit office uses, the Skagit tools and the two statewide tools, grouped by who uses them, with the same status labels as this catalog. When a Skagit tool is added or its status changes, update that page in the same change.
+
 Tools under `/skagit/` were built for the Skagit County Assessor's Office first. They are published here so any county can adapt them, but they carry Skagit data and Skagit conventions until another county forks them.
 
 ## Library guides

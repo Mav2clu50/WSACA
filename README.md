@@ -70,9 +70,11 @@ Upload a validated sales file and the tool produces ratio statistics, vertical e
 
 Tools built for the Skagit County Assessor's Office and published so other counties can adapt them.
 
+**Skagit page:** [/skagit/](https://mav2clu50.github.io/WSACA/skagit/) lists every tool the Skagit office uses, including the two statewide tools above, grouped by who uses them, with each tool's status.
+
 - **[Tax District Levy Trends](https://mav2clu50.github.io/WSACA/skagit/levytrends/).** Every Skagit taxing district, every year since 2010, from the certified levy sheets, with the reason behind each notable change. Includes an annual update runbook another county can follow. [Docs](docs/tools/levy-trends.md)
 - **[Remodel and Addition Worksheet](https://mav2clu50.github.io/WSACA/skagit/remodel/).** Suggested effective age, condition, and quality after a remodel or addition, using IAAO weighted effective age. Internal, in calibration. [Docs](docs/tools/remodel-worksheet.md)
-- **[All Staff Agenda Builder](https://mav2clu50.github.io/WSACA/skagit/AllStaffAgendaBuilder/).** A one page printable monthly staff meeting agenda. [Docs](docs/tools/all-staff-agenda-builder.md)
+- **[All Staff Agenda Builder](https://mav2clu50.github.io/WSACA/skagit/AllStaffAgendaBuilder/).** A one page printable monthly staff meeting agenda, shared as an example of what a small office tool can do. [Docs](docs/tools/all-staff-agenda-builder.md)
 - **[Levy Rate Sheet Builder](https://mav2clu50.github.io/WSACA/skagit/LevyRateSheetBuilder/).** Reads three PACS reports and builds the 11x17 levy rate sheet and the letter size RCW 84.52.080 recording copy from the same data, with an editable draft and checks. [Docs](docs/tools/levy-rate-sheet.md)
 
 ## How these tools are built
