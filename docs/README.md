@@ -18,6 +18,8 @@ Pages under `/legislative-modeling/` model the effects of proposed legislation. 
 
 The [Skagit County page](https://mav2clu50.github.io/WSACA/skagit/) (`skagit/index.html`) lists every tool the Skagit office uses, the Skagit tools and the two statewide tools, grouped by who uses them, with the same status labels as this catalog. When a Skagit tool is added or its status changes, update that page in the same change.
 
+The Skagit page's [Make Your Own Version](https://mav2clu50.github.io/WSACA/skagit/build-your-own/) guide (`skagit/build-your-own/index.html`), maintained by the Skagit County Assessor's Office, is the plain language companion to [adopting.md](adopting.md), for offices that want to copy a tool, fork the library, or build a new tool with AI. When the steps in adopting.md change, update the guide in the same change.
+
 Tools under `/skagit/` were built for the Skagit County Assessor's Office first. They are published here so any county can adapt them, but they carry Skagit data and Skagit conventions until another county forks them.
 
 ## Library guides
