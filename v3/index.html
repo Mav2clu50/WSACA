@@ -1219,6 +1219,10 @@
     .income-bar-marker.marker-left .income-bar-marker-label::after { left: 0; transform: none; }
     .axis-tick { font-size: 11px; }
     .axis-tick small { font-size: 10px; }
+    /* v3.1: on a phone the three threshold labels ran into each other ("$58,000$68,000$78,000").
+       The middle label drops to a second row, with a longer tick line so it still points at its mark. */
+    .income-bar-axis { height: 68px; }
+    .axis-tick:nth-child(3)::before { height: 37px; }
   }
 
   /* ===== PRINT VIEW (hidden on screen; revealed when body.printing) ===== */
@@ -2436,7 +2440,7 @@ const COUNTY_LINKS = {
   "Adams":        { url: "https://www.co.adams.wa.gov/254/Forms-Publications", phone: "509-659-3200", openDate: null },
   "Asotin":       { url: "https://www.asotincountywa.gov/159/Assessor", phone: "509-243-2016", openDate: null },
   "Benton":       { url: "https://www.bentoncountywa.gov/government/elected_officials/assessor/tax_relief.php", phone: "509-735-2394", openDate: "January 2027" },
-  "Chelan":       { url: "https://www.co.chelan.wa.us/assessor/pages/seniordisabled-exemptions", phone: null, openDate: null },
+  "Chelan":       { url: "https://www.co.chelan.wa.us/assessor/pages/seniordisabled-exemptions", phone: "509-667-6364", openDate: null },
   "Clallam":      { url: "https://www.clallamcountywa.gov/1086/Tax-Forms", phone: "360-417-2505", openDate: null },
   "Clark":        { url: "https://assessor-property-tax-exemption-program-clarkcountywa.hub.arcgis.com/", phone: "564-397-2391", openDate: "February 2027" },
   "Columbia":     { url: "https://www.columbiaco.com/15", phone: "509-382-2131", openDate: "Currently accepting applications for 2027" },
@@ -2444,12 +2448,12 @@ const COUNTY_LINKS = {
   "Douglas":      { url: "https://www.douglascountywa.gov/162/Assessor", phone: "509-745-8521", openDate: "February 2027" },
   "Ferry":        { url: "https://www.ferrycounty.gov/departments/assessor/tax_relief.php", phone: "509-775-5225 ext 2502", openDate: "Currently accepting applications for 2027" },
   "Franklin":     { url: "https://www.franklincountywa.gov/439/Tax-Relief", phone: "509-545-3506", openDate: null },
-  "Garfield":     { url: "https://www.garfieldcountywa.gov/assessor", phone: null, openDate: null },
+  "Garfield":     { url: "https://www.garfieldcountywa.gov/assessor", phone: "509-843-3631", openDate: null },
   "Grant":        { url: "https://www.grantcountywa.gov/248/Assessor", phone: "509-754-2011 ext 2601", openDate: null },
   "Grays Harbor": { url: "https://www.graysharbor.us/government/assessor/index.php", phone: "360-249-4121", openDate: null },
   "Island":       { url: "https://www.islandcountywa.gov/269/Exemptions", phone: "360-678-7853", openDate: "January 2027" },
   "Jefferson":    { url: "https://www.co.jefferson.wa.us/157/Senior-Disabled-Exemption", phone: "360-385-9105", openDate: null },
-  "King":         { url: "https://kingcounty.gov/en/dept/assessor/buildings-and-property/property-taxes/tax-relief/senior-or-disabled-exemptions", phone: null, openDate: null },
+  "King":         { url: "https://kingcounty.gov/en/dept/assessor/buildings-and-property/property-taxes/tax-relief/senior-or-disabled-exemptions", phone: "206-296-3920", openDate: null },
   "Kitsap":       { url: "https://www.kitsap.gov/assessor/Pages/SeniorDisabledExemptionDeferral.aspx", phone: null, openDate: null },
   "Kittitas":     { url: "https://www.co.kittitas.wa.us/assessor/exemption/exemptinfo.aspx", phone: "509-962-7635", openDate: null },
   "Klickitat":    { url: "https://www.klickitatcounty.gov/224/Senior-Disabled-Exemption", phone: "509-773-3715", openDate: null },
