@@ -7,7 +7,7 @@ Changes to the tools in this repository, newest first. Each entry says what chan
 Small fixes approved by Danny Hagen while reviewing pull request 23. **No published number changes.**
 
 **What changed.**
-- `LICENSE`: a note after the MIT text says the Skagit County seal, the WSACA logo, and the photographs are not covered, and points to README.md and THIRD-PARTY-NOTICES.md. The MIT text itself is unchanged.
+- `LICENSE`: a note after the MIT text, saying the seal, logo, and photographs are not covered, was added and then removed in this round. Any added text stops GitHub from recognizing the file as the MIT License (it reported NOASSERTION). The exclusion stays in README.md (License) and THIRD-PARTY-NOTICES.md; LICENSE is the plain MIT text again.
 - Levy Rate Sheet Builder: the "next steps" list now ends with the January 15 delivery date for the tax rolls (to the Treasurer) and the abstract (to the Auditor), citing RCW 84.52.080(4).
 - `README.md` and `docs/tools/levy-rate-sheet.md`: the letter size output is described as the copy recorded with the Auditor that carries the RCW 84.52.080 certificate. The statute requires the certificate and the January 15 delivery; it does not require recording, which is Skagit practice.
 - Exemption screener v3.1: phone numbers added for Chelan (509-667-6364), Garfield (509-843-3631), and King (206-296-3920). Each was read on that county's own assessor page on December 20, 2026. On screens 520 px wide or less, the middle threshold label under the income bar drops to a second row so the three labels no longer run together.
