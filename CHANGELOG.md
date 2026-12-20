@@ -2,6 +2,21 @@
 
 Changes to the tools in this repository, newest first. Each entry says what changed, whether results change, and where the evidence is.
 
+## Follow up fixes after the pre merge review (December 20, 2026)
+
+Small fixes approved by Danny Hagen while reviewing pull request 23. **No published number changes.**
+
+**What changed.**
+- `LICENSE`: a note after the MIT text says the Skagit County seal, the WSACA logo, and the photographs are not covered, and points to README.md and THIRD-PARTY-NOTICES.md. The MIT text itself is unchanged.
+- Levy Rate Sheet Builder: the "next steps" list now ends with the January 15 delivery date for the tax rolls (to the Treasurer) and the abstract (to the Auditor), citing RCW 84.52.080(4).
+- `README.md` and `docs/tools/levy-rate-sheet.md`: the letter size output is described as the copy recorded with the Auditor that carries the RCW 84.52.080 certificate. The statute requires the certificate and the January 15 delivery; it does not require recording, which is Skagit practice.
+- Exemption screener v3.1: phone numbers added for Chelan (509-667-6364), Garfield (509-843-3631), and King (206-296-3920). Each was read on that county's own assessor page on December 20, 2026. On screens 520 px wide or less, the middle threshold label under the income bar drops to a second row so the three labels no longer run together.
+- Vibrant Cities Act page: the multi year levy sentence now names Amendment 64 (approved November 2, 1976) and Amendment 95 (approved November 5, 2002), as listed in the notes to Article VII, section 2 on the Legislature's site.
+
+**Evidence.** Axis labels: the income bar was drawn for all 39 counties at a 360 px viewport. Before, the threshold labels touched or overlapped in all 39 (worst overlap 4 px, King). After, the smallest gap between labels on the same row is 35 px, the page does not scroll sideways, and the page made no outside requests. Wider screens are unchanged (the rule sits inside the existing 520 px media query).
+
+**Not tested.** Real phones, Safari, and Firefox. The new phone numbers appear only in the printed result; the print window was not opened for these three counties.
+
 ## December 2026 library audit (December 19, 2026)
 
 Every tool, page, and document in the library was audited against CLAUDE.md and docs/principles.md. Independent calculations on fictional data matched every tool's numbers. The entries below record the fixes that followed, tool by tool. Each says what changed, whether results change, and where the evidence is. Items left for the maintainer to decide are listed in the pull request for this change.
