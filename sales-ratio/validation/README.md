@@ -21,6 +21,20 @@ df.to_csv("test.csv", index=False)
 
 The results of running these against v1.3 and v1.4 are in [../../docs/tools/sales-ratio-v1.4-validation.md](../../docs/tools/sales-ratio-v1.4-validation.md). Any change to the lever engine, the intervals, or the reports should be rerun against them before release.
 
+## The sample files in Step 1
+
+`generate_samples.py` builds the two made up counties behind the sample buttons. Its opening note lists what is off in them and why. Run `python generate_samples.py OUTPUT_FOLDER` to get the CSV files. The tool carries the same text, base64 encoded, in `SAMPLES`. The random draw was chosen so the planted story shows clearly at these sample sizes.
+
+## v1.5 checks
+
+`check_standard.py` recomputes, without using any of the tool's code, the statistics v1.5 took from the IAAO Standard on Ratio Studies approved in September 2026: the median interval (Appendix D) and the VEI with its interval (Appendix E). Run it on any file you also ran through the tool and compare:
+
+```
+python check_standard.py my_sales.csv --price "Sale Price" --value "Total AV"
+```
+
+To repeat the check against the standard's own example, type its Table 10.1 (54 sales) into a CSV. The standard publishes a median of 0.8678 with a 90 percent interval of 0.7867 to 0.9840, a COD of 24.65, and a VEI of 48.53 percent with an interval of 29.52 to 67.54 percent.
+
 ## v1.4.1 note (December 2026)
 
 v1.4.1 changed one calculation: the two ranks behind the 90 percent interval on the median now come straight from the binomial distribution. `check_median_interval.py` in this folder works those ranks out with SciPy, which shares no code with the tool, and lists the 257 sample sizes from 6 to 3,000 where the interval is one rank wider on each side than in v1.4 (the first is 95). It reads no sales data.

@@ -53,7 +53,7 @@ No login, no data collection, no installation. It runs in any browser and points
 
 Upload a validated sales file and the tool produces ratio statistics, vertical equity diagnostics, and modifier recommendations. It is built to support in-cycle analysis. It is **not a substitute for the official vertical equity report**, and it does not replace the Department of Revenue's ratio study, which remains the official county ratio.
 
-**Which IAAO standard it follows.** IAAO approved its updated Standard on Ratio Studies in September 2026. Version 1.4.1 of this tool still follows the September 2025 exposure draft of that standard, which is the source of the Vertical Equity Indicator and of the section numbers the tool cites, and it labels its citations that way. Version 1.5 will move the COD lower bounds and the VEI significance step to the approved standard after the maintainer checks the approved text. Until then the tool does not claim to meet the approved standard.
+**Which IAAO standard it follows.** The IAAO Standard on Ratio Studies approved in September 2026, since version 1.5. COD ranges follow Table 11.1, the Vertical Equity Indicator and its interval follow Appendix E, and median intervals follow Appendix D. On the standard's own 54 sale example the tool reproduces the published median, COD, PRD, PRB, and VEI.
 
 - Accepts CSV or Excel (.xlsx) sales files with automatic column mapping
 - Level, uniformity, and vertical equity: median, COD, PRD, and PRB with HC3 standard errors, with 90 percent intervals so borderline results are marked not conclusive. Small and blank groups are flagged, not dropped
@@ -62,7 +62,7 @@ Upload a validated sales file and the tool produces ratio statistics, vertical e
 - Printed study, Excel workbook, Board of Equalization packet, presentation view, and a reproducible run manifest
 - Runs entirely in the browser; no data leaves the analyst's machine
 
-**Current version:** v1.4.1 · **Tool:** [/sales-ratio/](https://mav2clu50.github.io/WSACA/sales-ratio/) · **User and Methodology Guide:** [/sales-ratio/manual.html](https://mav2clu50.github.io/WSACA/sales-ratio/manual.html)
+**Current version:** v1.5 · **Tool:** [/sales-ratio/](https://mav2clu50.github.io/WSACA/sales-ratio/) · **User and Methodology Guide:** [/sales-ratio/manual.html](https://mav2clu50.github.io/WSACA/sales-ratio/manual.html)
 
 ### County built tools (Skagit)
 
