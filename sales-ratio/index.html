@@ -1377,32 +1377,9 @@
   }
 
   /* ===== HISTOGRAM ===== */
-  .histogram {
-    height: 120px;
-    display: flex;
-    align-items: flex-end;
-    gap: 1px;
-    padding: 12px 0 4px;
-    border-bottom: 1px solid var(--rule-soft);
-    position: relative;
-  }
-  .histogram-bar {
-    flex: 1;
-    background: var(--wsaca-green-mid);
-    min-height: 1px;
-    transition: background 0.15s;
-    position: relative;
-  }
-  .histogram-bar:hover { background: var(--wsaca-cedar); }
-  .histogram-bar.median-band { background: var(--wsaca-green-deep); }
-  .histogram-axis {
-    display: flex;
-    justify-content: space-between;
-    font-size: 11.5px;
-    color: var(--ink-mute);
-    font-family: var(--mono);
-    padding: 4px 0;
-  }
+  .chart-mount { width: 100%; }
+  .chart-mount svg text { font-family: var(--sans); }
+  .chart-scroll { max-height: 700px; overflow-y: auto; border: 1px solid var(--rule-soft); border-radius: 3px; padding: 6px; }
   .histogram-legend {
     font-size: 12.5px;
     color: var(--ink-mute);
@@ -1599,11 +1576,6 @@
     padding: 18px 18px 12px;
     margin-bottom: 18px;
   }
-  .trend-chart {
-    width: 100%;
-    height: 260px;
-    display: block;
-  }
   .trend-axis-text {
     font-family: var(--mono);
     font-size: 10.5px;
@@ -1625,6 +1597,9 @@
   }
   .trend-band { fill: var(--wsaca-cedar); opacity: 0.13; stroke: none; }
   .trend-ci-whisker { stroke: var(--wsaca-green-deep); stroke-width: 1.2; opacity: 0.55; }
+  .low-n-flag { display: block; margin-top: 4px; font-size: 12px; color: var(--wsaca-cedar-deep); }
+  .mod-chart-block { border: 1px solid var(--rule); border-radius: 3px; padding: 16px 18px; margin: 0 0 18px; }
+  .cov-limit-settings { margin: 10px 0 0 30px; max-width: 460px; }
   .strat-cod-chart-wrap { margin-top: 14px; }
   /* Table filter bar: shared by the modifier table and each stratification block */
   .table-filter-bar {
@@ -3758,7 +3733,7 @@
     <div class="hero-content">
       <div class="agency-line">Assessor Tool · Sales Ratio Analysis</div>
       <h1 class="hero-title">Sales Ratio Analysis</h1>
-      <p class="hero-lede">A complete ratio study from one sales file, run entirely in your browser. Measures assessment level, uniformity, and vertical equity against the IAAO Standard on Ratio Studies, with confidence intervals on every pass or fail. Stratifies by neighborhood, characteristic, or any column you choose, recommends neighborhood modifiers and land table or plat adjustments, and produces a printed study, an Excel workbook, a Board of Equalization packet, and a plain language view for commissioners and the public. <strong>Methods follow the September 2025 exposure draft of the IAAO Standard on Ratio Studies; the note in Step 5 lists the two places where the standard IAAO approved in September 2026 differs. Results support the assessor's own analysis and modifier decisions during the cycle; they do not replace the Department of Revenue's ratio study, which remains the official county ratio for equalization.</strong></p>
+      <p class="hero-lede">A complete ratio study from one sales file, run entirely in your browser. Measures assessment level, uniformity, and vertical equity against the IAAO Standard on Ratio Studies, with confidence intervals on every pass or fail. Stratifies by neighborhood, characteristic, or any column you choose, recommends neighborhood modifiers and land table or plat adjustments, and produces a printed study, an Excel workbook, a Board of Equalization packet, and a plain language view for commissioners and the public. <strong>Methods follow the IAAO Standard on Ratio Studies approved in September 2026; the note in Step 5 says what changed from earlier versions. Results support the assessor's own analysis and modifier decisions during the cycle; they do not replace the Department of Revenue's ratio study, which remains the official county ratio for equalization.</strong></p>
       <p class="hero-disclosure" id="ai-disclosure">This tool was built with substantial help from AI. Its results are not an official determination; the Department of Revenue's ratio study remains the official county ratio.</p>
       <p class="hero-manual">New here, or need the methodology behind a number? The <a href="manual.html">user and methodology guide</a> walks through every step, every statistic, and every setting, and each step below links to its section.</p>
     </div>
@@ -3779,7 +3754,7 @@
     <div id="scoreboard" class="scoreboard hidden" role="group" aria-label="Headline results"></div>
 
     <p class="phase-note" id="phase-note">
-      <strong>Free, open-source, and private by design.</strong> Distributed by the Washington State Association of County Assessors for all 39 counties. One self-contained HTML file: no installation, no backend, and your sales data never leaves your browser. Methods follow the September 2025 exposure draft of the IAAO Standard on Ratio Studies; every decision rule is editable, every number is exportable, and a run manifest lets a second analyst reproduce the study to the digit. Built with substantial help from AI. <strong>Version <span class="phase-note-version"></span></strong> makes the median confidence interval exact, reports sales with no neighborhood and neighborhoods with very few sales in every table and report, and uses this computer's date on every output. <a href="manual.html" class="phase-note-link">Read the user and methodology guide</a> for a walkthrough of every step and the reasoning behind each statistic; every step also links to its own section.
+      <strong>Free, open-source, and private by design.</strong> Distributed by the Washington State Association of County Assessors for all 39 counties. One self-contained HTML file: no installation, no backend, and your sales data never leaves your browser. Methods follow the IAAO Standard on Ratio Studies approved in September 2026; every decision rule is editable, every number is exportable, and a run manifest lets a second analyst reproduce the study to the digit. Built with substantial help from AI. <strong>Version <span class="phase-note-version"></span></strong> makes the median confidence interval exact, reports sales with no neighborhood and neighborhoods with very few sales in every table and report, and uses this computer's date on every output. <a href="manual.html" class="phase-note-link">Read the user and methodology guide</a> for a walkthrough of every step and the reasoning behind each statistic; every step also links to its own section.
       <button type="button" id="help-restore-btn" class="help-restore-link" onclick="window.restoreAllHelp && window.restoreAllHelp()" style="display: none; margin-left: 8px;">Restore help tips</button>
       <button type="button" id="phase-note-dismiss" class="phase-note-dismiss" title="Hide this banner: you can restore it from the footer">×</button>
     </p>
@@ -3904,9 +3879,9 @@
       <div class="step-number">Step 5</div>
       <h2 class="step-title" id="step-diagnostics-heading">Overall ratio diagnostics</h2>
       <p class="step-intro">
-        Ratio study statistics for the full sample, following the September 2025 exposure draft of the IAAO Standard on Ratio Studies. These numbers describe the appraisal level (median, mean, weighted mean), uniformity (COD, PRD), and vertical equity (the Vertical Equity Indicator from the 2025 exposure draft) of your current assessments relative to the sales in your file.
+        Ratio study statistics for the full sample, following the IAAO Standard on Ratio Studies approved in September 2026. These numbers describe the appraisal level (median, mean, weighted mean), uniformity (COD, PRD), and vertical equity (the Vertical Equity Indicator, the measure the standard prefers) of your current assessments relative to the sales in your file.
       </p>
-      <p class="standard-note" role="note" id="standard-note"><strong>Which IAAO standard this version follows.</strong> IAAO approved a revised Standard on Ratio Studies in September 2026. This version of the tool still follows the September 2025 exposure draft in two places: the lower bounds of the COD ranges by property class, and the significance step used when the VEI is outside plus or minus 10 percent. Both will be updated to the approved 2026 standard in v1.5. The residential improved COD range of 5 to 15, the level range of 90 to 110 percent, the PRD and PRB ranges, and the plus or minus 10 percent VEI range are the same in both. Until v1.5, check the approved standard before relying on a low COD reading for any other property class or on a VEI significance result.</p>
+      <p class="standard-note" role="note" id="standard-note"><strong>Which IAAO standard this version follows.</strong> The Standard on Ratio Studies approved in September 2026. Results can differ from v1.4.1, which followed the 2025 exposure draft: the VEI groups sales by the method in the approved standard and is judged by its own 90 percent interval, median intervals for 30 or fewer sales are interpolated, and six COD ranges have new lower bounds. The residential improved range of 5 to 15 did not change.</p>
 
       <div id="applied-banner-overall"></div>
 
@@ -3916,7 +3891,7 @@
             <tr>
               <th>Metric</th>
               <th>Value</th>
-              <th>IAAO range or method (2025 exposure draft)</th>
+              <th>IAAO range or method (2026 standard)</th>
               <th>Result</th>
             </tr>
           </thead>
@@ -3927,28 +3902,27 @@
       <div id="diag-synopsis"></div>
 
       <details class="iaao-reference">
-        <summary>IAAO COD reference ranges by property class (2025 exposure draft)</summary>
+        <summary>IAAO COD reference ranges by property class (Table 11.1, 2026 standard)</summary>
         <table class="iaao-ref-table">
           <thead><tr><th>Property class</th><th>Acceptable COD range</th></tr></thead>
           <tbody id="iaao-ref-body"></tbody>
         </table>
-        <p class="iaao-ref-note">Result evaluations above use the <strong>Residential improved</strong> range (5.0 to 15.0), the most common class. Compare your COD against the appropriate row above if your sample is dominated by a different class. These ranges come from Table 7 of the September 2025 exposure draft. The standard IAAO approved in September 2026 kept every upper bound and the residential improved range, and changed the lower bound for the other six classes. The table will be updated in v1.5.</p>
+        <p class="iaao-ref-note">Result evaluations above use the <strong>Residential improved</strong> range (5.0 to 15.0), the most common class. Compare your COD against the appropriate row above if your sample is dominated by a different class. These ranges come from Table 11.1 of the IAAO Standard on Ratio Studies approved in September 2026. The standard describes them as guidance. A COD below the lower bound is a warning sign to look into (possible sales chasing, a sample that does not represent the county, or an overfitted model), not proof of a problem.</p>
       </details>
 
       <div style="margin-top: 28px;">
         <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 0 8px; flex-wrap: wrap;">
           <div>
             <h3 style="font-family: var(--serif); color: var(--wsaca-green-deep); margin: 0 0 4px; font-size: 17px;">Ratio distribution</h3>
-            <p style="font-size: 14px; color: var(--ink-mute); margin: 0;">Histogram of computed sale ratios. The darker band marks the bin containing the median.</p>
+            <p style="font-size: 14px; color: var(--ink-mute); margin: 0;">How many sales sit at each ratio. Green bars are inside the IAAO level range.</p>
           </div>
           <div class="histogram-bin-toggle" role="radiogroup" aria-label="Histogram bin width">
             <span class="histogram-bin-toggle-label">Bin width:</span>
-            <button type="button" class="histogram-bin-btn" data-bin="0.05" id="bin-btn-5">5%</button>
-            <button type="button" class="histogram-bin-btn active" data-bin="0.10" id="bin-btn-10">10%</button>
+            <button type="button" class="histogram-bin-btn active" data-bin="0.05" id="bin-btn-5">5%</button>
+            <button type="button" class="histogram-bin-btn" data-bin="0.10" id="bin-btn-10">10%</button>
           </div>
         </div>
-        <div class="histogram" id="histogram" role="img" aria-label="Ratio distribution histogram. The median, COD, and quartiles are reported in the statistics cards above."></div>
-        <div class="histogram-axis" id="histogram-axis"></div>
+        <div id="histogram"></div>
         <p class="histogram-legend" id="histogram-legend"></p>
       </div>
     </section>
@@ -4049,7 +4023,7 @@
         <a href="manual.html">User manual</a> &nbsp;·&nbsp; <a href="../">All WSACA Tools</a>
       </div>
     </div>
-    <p class="foot-disclosure">This tool was built with substantial help from AI. Its results are not an official determination; the Department of Revenue's ratio study remains the official county ratio. Methods follow the September 2025 exposure draft of the IAAO Standard on Ratio Studies.</p>
+    <p class="foot-disclosure">This tool was built with substantial help from AI. Its results are not an official determination; the Department of Revenue's ratio study remains the official county ratio. Methods follow the IAAO Standard on Ratio Studies approved in September 2026.</p>
   </div>
 </footer>
 
@@ -4428,12 +4402,13 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
   // Tool version: stamped on the page footer, the printable report cover,
   // and the Excel export so any archived output can be traced to the build
   // that produced it. Bump on every meaningful release.
-  const TOOL_VERSION = 'v1.4.1';
+  const TOOL_VERSION = 'v1.5';
   // Standard disclosure. Shown on the page at all times and written into every report.
   const DISCLOSURE_TEXT = "This tool was built with substantial help from AI. Its results are not an official determination; the Department of Revenue's ratio study remains the official county ratio.";
   // Which edition of the IAAO standard this version follows, said plainly.
-  const STANDARD_EDITION = 'IAAO Standard on Ratio Studies, September 2025 exposure draft';
-  const STANDARD_NOTE = 'IAAO approved a revised Standard on Ratio Studies in September 2026. This version of the tool still follows the September 2025 exposure draft in two places: the lower bounds of the COD ranges by property class, and the significance step used when the VEI is outside plus or minus 10 percent. Both will be updated to the approved 2026 standard in v1.5.';
+  const CSV_NOTE = 'CSV files hold data only; the AI and not official statement is in the Excel and printed reports.';
+  const STANDARD_EDITION = 'IAAO Standard on Ratio Studies, approved September 2026';
+  const STANDARD_NOTE = 'COD ranges follow Table 11.1. The VEI and its 90 percent interval follow Appendix E, with sales grouped by the R7 method. Median intervals follow Appendix D. COD intervals use the bootstrap, which Appendix D allows.';
   {
     document.querySelectorAll('.phase-note-version').forEach(el => { el.textContent = TOOL_VERSION; });
     const vEl = document.getElementById('tool-version');
@@ -4505,7 +4480,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     slashMeansMultiParcel: true,     // a '/' in neighborhood or use code marks a multi-parcel row to drop
     preparedBy: '',
     currentPreset: '__default__',
-    histogramBinWidth: 0.10,    // 10% bins by default; toggleable to 0.05 (5%)
+    histogramBinWidth: 0.05,    // 5% bins by default; toggleable to 0.10 (10%)
     printSections: {            // user-selectable sections in the printable report
       diagnostics: true,
       verticalEquity: true,
@@ -4560,6 +4535,10 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     // move too small to be worth the mailing and the appeals it can generate.
     // A 91% neighborhood the curve only pulls to 93% is held; one it pulls to
     // 95% moves. Expressed as a percent; 0 disables the rule.
+    // Since v1.5 the rule runs only when limitCovNotices is on. It is off by
+    // default because many counties mail notices to everyone anyway. The 3%
+    // stays here as the value shown when the switch is turned on.
+    limitCovNotices:   false,
     minChangePct:      3,
     // Optional stricter test, off by default. When on, a neighborhood is held
     // at no change while the 90% confidence interval on its median still
@@ -4715,7 +4694,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       // Conservative caps: keep changes modest, no surprises in the report.
       downwardFloor:     0.92,
       maxChangePct:      10,
-      // Hold small moves not worth a change-of-value notice.
+      // Used only when "Limit change of value notices" is turned on.
       minChangePct:      3,
       overallMedianCeiling: 0.95,
       // Single-modifier mode is the simple/defensible default. Counties that
@@ -4740,19 +4719,23 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     },
   };
 
-  // COD acceptable ranges by property class, from Table 7 (Section 11.2.2) of the
-  // September 2025 exposure draft of the IAAO Standard on Ratio Studies. The
-  // standard approved in September 2026 changed the lower bound for six of the
-  // seven classes. These values are left as they were in v1.4 on purpose and
-  // are scheduled to change in v1.5, after the approved table is checked by eye.
+  // COD acceptable ranges by property class, from Table 11.1 (Section 11.2.2)
+  // of the IAAO Standard on Ratio Studies approved in September 2026, checked
+  // by eye against the published table in December 2026. The first seven keys
+  // are the ones earlier versions used, so saved configurations still load.
   const IAAO_COD_CLASSES = [
     { key: 'residential-improved', label: 'Residential improved (single family, condos, mobile, 2 to 4 unit)', min: 5, max: 15 },
-    { key: 'residential-newer',    label: 'Residential improved: newer or more homogeneous', min: 5, max: 10 },
-    { key: 'residential-rural',    label: 'Residential: rural, seasonal, or mobile homes',  min: 5, max: 20 },
-    { key: 'multi-family',         label: 'Multi-family',                                      min: 5, max: 20 },
-    { key: 'commercial-industrial',label: 'Commercial, industrial, retail, warehouse',        min: 5, max: 25 },
-    { key: 'vacant-land',          label: 'Vacant land',                                       min: 5, max: 20 },
-    { key: 'agricultural',         label: 'Agricultural land',                                 min: 5, max: 25 },
+    { key: 'residential-newer',    label: 'Residential improved: newer or more homogeneous areas, such as condominiums', min: 4, max: 10 },
+    { key: 'residential-rural',    label: 'Residential improved: rural, seasonally occupied, or manufactured homes', min: 10, max: 20 },
+    { key: 'multi-family',         label: 'Multi-unit apartments', min: 7, max: 20 },
+    { key: 'multi-family-rural',   label: 'Multi-unit apartments: rural jurisdictions', min: 10, max: 25 },
+    { key: 'commercial-industrial',label: 'Commercial, industrial, retail, warehouse', min: 10, max: 25 },
+    { key: 'commercial-condo',     label: 'Commercial and industrial condominiums', min: 5, max: 15 },
+    { key: 'commercial-less-active', label: 'Commercial and industrial: less active markets, small sample', min: 10, max: 30 },
+    { key: 'vacant-land',          label: 'Vacant land', min: 10, max: 20 },
+    { key: 'vacant-less-active',   label: 'Vacant land: less active markets, small sample', min: 10, max: 25 },
+    { key: 'vacant-rural',         label: 'Vacant land: rural jurisdictions', min: 10, max: 30 },
+    { key: 'agricultural',         label: 'Agricultural land', min: 10, max: 25 },
   ];
   function getCodRange() {
     return IAAO_COD_CLASSES.find(c => c.key === state.propertyClass) || IAAO_COD_CLASSES[0];
@@ -5467,7 +5450,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     state.secondaryExpandAll = false;
     state.outlierTrimRule = 'keep';
     state.currentPreset = '__default__';
-    state.histogramBinWidth = 0.10;
+    state.histogramBinWidth = 0.05;
     state.printSections = { diagnostics: true, verticalEquity: true, stratification: true, modifier: true };
     state.printSortStrat = 'n';
     state.printSortModifier = 'neighborhood';
@@ -6512,7 +6495,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
   // Returns each row with .effective_price and .effective_ratio, applied or not based on state.
   //
   // The active outlier trim rule (state.outlierTrimRule) is GLOBAL: fences are
-  // computed once on the whole dataset's effective ratios (per IAAO §6.3 Tukey
+  // computed once on the whole dataset's effective ratios (per Appendix C of the standard, Tukey
   // fences) and the trim flows through every downstream statistic: ratio study,
   // vertical equity, stratification, modifier engine, secondary levers, and the
   // three audience views: because they all draw rows from effectiveRows(). Pass
@@ -6522,8 +6505,8 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     if (rule !== 'tukey3' && rule !== 'tukey15') return null;
     if (effRows.length < 4) return null;
     const ratios = effRows.map(r => r.effective_ratio).slice().sort((a, b) => a - b);
-    const q1 = percentile(ratios, 0.25);
-    const q3 = percentile(ratios, 0.75);
+    const q1 = fenceQuartile(ratios, 0.25);
+    const q3 = fenceQuartile(ratios, 0.75);
     const iqr = q3 - q1;
     const k = rule === 'tukey15' ? 1.5 : 3;
     return { q1, q3, iqr, k, lowFence: q1 - k * iqr, highFence: q3 + k * iqr };
@@ -6796,7 +6779,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     // Warnings if anomalies look meaningful
     let warnHtml = '';
     if (totalOut < 30) {
-      warnHtml += `<div class="summary-warning"><strong>Small sample.</strong> IAAO sets no minimum sale count for a ratio study. Adequacy is judged by the width of the confidence interval around the median, shown in the diagnostics below, not by hitting a target number. With n = ${totalOut}, expect a wider interval and treat the point estimates as indicative rather than precise. A thin market with a full study period is still a valid study, and the honest move is to state the limitation. If the interval is too wide to act on, IAAO's remedies in order are: combine similar strata into a broader group, extend the sales period and apply the time adjustment in Step 4, or revalidate sales you previously rejected. Do not add older sales without time adjustment simply to raise the count.</div>`;
+      warnHtml += `<div class="summary-warning"><strong>Small sample.</strong> The IAAO standard sets no fixed minimum sale count (Section 9.2). Adequacy is judged by the width of the confidence interval around the median, shown in the diagnostics below, not by hitting a target number. With n = ${totalOut}, expect a wider interval and treat the point estimates as indicative rather than precise. A thin market with a full study period is still a valid study, and the honest move is to state the limitation. If the interval is too wide to act on, IAAO's remedies in order are: combine similar strata into a broader group, extend the sales period and apply the time adjustment in Step 4, or revalidate sales you previously rejected. Do not add older sales without time adjustment simply to raise the count.</div>`;
     }
     if (droppedDuplicate > 0) {
       warnHtml += `<div class="summary-warning"><strong>${droppedDuplicate.toLocaleString()} duplicate row${droppedDuplicate === 1 ? '' : 's'} removed.</strong> ${droppedDuplicate === 1 ? 'This row repeats' : 'These rows repeat'} the parcel, sale date, and sale price of an earlier row${duplicateExample ? ` (for example parcel "${escapeHtml(duplicateExample)}")` : ''}, so only the first was kept. This usually comes from an export that writes one row per land or improvement segment.${duplicateConflicts > 0 ? ` <strong>${duplicateConflicts.toLocaleString()} of them carried a different assessed value than the row that was kept</strong>, which means the export may be splitting one parcel's value across rows. The ratios for those sales are probably wrong; fix the export so each sale is one row with its total value.` : ''}</div>`;
@@ -6890,7 +6873,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     }
     warns.innerHTML = dsSynopsis + warnHtml;
 
-    // Outlier detection (Tukey fences, IAAO §6.3: extreme outliers >3*IQR from quartiles)
+    // Outlier detection (IQR fences, Appendix C of the 2026 standard: extreme outliers >3*IQR from quartiles)
     renderOutlierPanel();
 
     // Preview
@@ -6898,15 +6881,15 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
   }
 
   // Tukey-fence outlier detection on the raw (pre-time-adjustment) ratios.
-  // IAAO §6.3 distinguishes mild outliers (>1.5×IQR beyond Q1/Q3) from extreme
+  // Appendix C.1 names two common multipliers: mild (>1.5×IQR beyond Q1/Q3) and extreme
   // outliers (>3×IQR). We flag extreme outliers: the most common interpretation
   // for "potentially bad sales worth re-examining." Sales aren't removed
   // automatically; the analyst reviews and decides.
   function computeExtremeOutliers(rows) {
     if (rows.length < 4) return { fence: null, sales: [] };
     const ratios = rows.map(r => r.ratio).slice().sort((a, b) => a - b);
-    const q1 = percentile(ratios, 0.25);
-    const q3 = percentile(ratios, 0.75);
+    const q1 = fenceQuartile(ratios, 0.25);
+    const q3 = fenceQuartile(ratios, 0.75);
     const iqr = q3 - q1;
     const lowFence = q1 - 3 * iqr;
     const highFence = q3 + 3 * iqr;
@@ -6972,7 +6955,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
 
     return `
       <div class="trim-control">
-        <div class="trim-control-head">Outlier handling (IAAO §6.3)</div>
+        <div class="trim-control-head">Outlier handling (2026 IAAO standard, Appendix C)</div>
         <div class="trim-opts">
           ${opt('keep', 'Keep all sales', 'Flag but never remove. Review and decide. IAAO-preferred default.')}
           ${opt('tukey3', 'Trim extreme outliers', 'Remove sales beyond 3 × IQR (Tukey extreme fence).')}
@@ -7015,7 +6998,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       panel.innerHTML = `
         ${trimControl}
         <div class="outlier-panel-empty">
-          <strong>✓ No extreme outliers detected.</strong> Every sale's ratio falls within 3 × IQR of the quartiles (Tukey fences, IAAO §6.3 methodology).
+          <strong>✓ No extreme outliers detected.</strong> Every sale's ratio falls within 3 × IQR of the quartiles (IQR method, Appendix C of the 2026 IAAO standard).
         </div>`;
       wireTrimControl();
       return;
@@ -7057,7 +7040,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
         </summary>
         <p style="margin: 8px 0 0;"><button class="btn-csv" id="btn-outlier-csv" type="button">Download CSV</button></p>
         <p class="outlier-explainer">
-          Sales with ratios more than 3 × IQR beyond the lower or upper quartile (Tukey-fence extreme outliers, per IAAO §6.3). These often indicate sales validation issues (non-arms-length transactions, property characteristics that changed between assessment and sale, or data entry errors) and are worth manual review before they distort your statistics. Not automatically removed; the analyst decides.
+          Sales with ratios more than 3 × IQR beyond the lower or upper quartile (extreme outliers by the IQR method, Appendix C of the 2026 IAAO standard). These often indicate sales validation issues (non-arms-length transactions, property characteristics that changed between assessment and sale, or data entry errors) and are worth manual review before they distort your statistics. Not automatically removed; the analyst decides.
         </p>
         <p class="outlier-fence-detail">
           Q1 = ${pct(result.q1)} · Q3 = ${pct(result.q3)} · IQR = ${pct(result.iqr)} · Fences: ${pct(result.lowFence)} to ${pct(result.highFence)}
@@ -7221,6 +7204,16 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     return a[lo] + (a[hi] - a[lo]) * (idx - lo);
   }
 
+  // Quartiles for the outlier fences, located the way Appendix C.4 of the 2026
+  // IAAO standard locates them: rank p * (n + 1), interpolated. On the
+  // standard's 14 ratio example this gives its trim points, 0.238 and 1.818.
+  function fenceQuartile(arr, p) {
+    const a = arr.slice().sort((x, y) => x - y);
+    const h = Math.min(a.length, Math.max(1, p * (a.length + 1)));
+    const lo = Math.floor(h), hi = Math.ceil(h);
+    return a[lo - 1] + (a[hi - 1] - a[lo - 1]) * (h - lo);
+  }
+
   // Display helpers (Phase 5 formatting standard).
   // Ratios are displayed as percentages with 2 decimal places (equivalent to 4 decimals in
   // ratio form). Non-ratio decimals (PRD, PRB, ρ, etc.) use up to 4 decimal places.
@@ -7257,44 +7250,30 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     return v.toFixed(decimals);
   }
 
-  // Median 90% confidence interval by the rank (order statistic) method.
-  // The method is the one named in the IAAO Standard on Ratio Studies
-  // (Section 7.5.3 of the September 2025 exposure draft). Since v1.4.1 the two
-  // ranks are taken straight from the binomial distribution instead of the
-  // normal approximation formula, so the interval is exact: it is the
-  // tightest pair of ranks, equally far from each end, that covers the true
-  // median at least 90% of the time.
-  // Returns {median, lower, upper}. lower and upper are null below 6 sales.
-  const MEDIAN_CI_RANK_CACHE = new Map();
-  // Lower rank k (counting from 1) for a sample of n. The interval runs from
-  // the k-th smallest ratio to the k-th largest. Its coverage is the chance
-  // that between k and n - k of n fair coin flips land heads.
+  // Median 90% confidence interval, Appendix D of the IAAO Standard on Ratio
+  // Studies approved in September 2026.
+  //   5 to 30 sales: Table D.4.1. Each limit is a weighted average of two
+  //     neighboring ranks, w * R(k) + (1 - w) * R(k + 1), mirrored at the top.
+  //   More than 30 sales: Section D.2. Count j ranks out from the median,
+  //     where j = 1.645 * sqrt(n) / 2 for odd n, plus 0.5 for even n, rounded
+  //     up. For even n the count starts at the nearer of the two middle ranks.
+  // v1.4.1 used whole binomial ranks at every size. Above 30 sales the two
+  // agree at all but 16 of the 2,970 sizes from 31 to 3,000, where this
+  // interval is one rank wider on each side.
+  // Returns {median, lower, upper}. lower and upper are null below 5 sales,
+  // the smallest size in the table. The standard advises caution at 5 to 7
+  // sales, where the limits lean on the lowest and highest ratios.
+  const MEDIAN_CI90_SMALL = {   // n: [w, k]
+    5: [0.8800, 1], 6: [0.6333, 1], 7: [0.2286, 1], 8: [0.8643, 2], 9: [0.5667, 2], 10: [0.1067, 2],
+    11: [0.7855, 3], 12: [0.4282, 3], 13: [0.9558, 4], 14: [0.6511, 4], 15: [0.2217, 4], 16: [0.8261, 5],
+    17: [0.4603, 5], 18: [0.9735, 6], 19: [0.6480, 6], 20: [0.2072, 6], 21: [0.8048, 7], 22: [0.4156, 7],
+    23: [0.9413, 8], 24: [0.5884, 8], 25: [0.1203, 8], 26: [0.7371, 9], 27: [0.3161, 9], 28: [0.8687, 10],
+    29: [0.4831, 10], 30: [0.9876, 11],
+  };
+  // Lower rank, counting from 1, for more than 30 sales.
   function medianCI90LowerRank(n) {
-    const hit = MEDIAN_CI_RANK_CACHE.get(n);
-    if (hit !== undefined) return hit;
-    const m = Math.floor(n / 2);
-    // Probability of exactly m heads in n flips, built on the log scale so
-    // large samples do not overflow.
-    // The running total is compensated (Neumaier summation) so rounding does
-    // not build up over tens of thousands of terms.
-    let sum = (n % 2) ? -Math.LN2 : 0, comp = 0;
-    for (let j = 1; j <= m; j++) {
-      const term = Math.log((n - m + j) / (4 * j));
-      const t = sum + term;
-      comp += Math.abs(sum) >= Math.abs(term) ? (sum - t) + term : (term - t) + sum;
-      sum = t;
-    }
-    let p = Math.exp(sum + comp);
-    let k = m;
-    let cover = (n % 2) ? 2 * p : p;
-    // Step outward one rank at a time until coverage reaches 90%.
-    while (cover < 0.90 && k > 1) {
-      p = p * k / (n - k + 1);
-      k -= 1;
-      cover += 2 * p;
-    }
-    MEDIAN_CI_RANK_CACHE.set(n, k);
-    return k;
+    const half = 1.645 * Math.sqrt(n) / 2;
+    return n % 2 ? (n + 1) / 2 - Math.ceil(half) : n / 2 + 1 - Math.ceil(half + 0.5);
   }
   function medianCI90(arr) {
     return medianCI90Sorted(arr.slice().sort((x, y) => x - y));
@@ -7304,7 +7283,11 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     const n = a.length;
     if (n === 0) return { median: null, lower: null, upper: null };
     const med = n % 2 ? a[(n - 1) / 2] : (a[n / 2 - 1] + a[n / 2]) / 2;
-    if (n < 6) return { median: med, lower: null, upper: null };
+    if (n < MIN_N_FOR_INTERVAL) return { median: med, lower: null, upper: null };
+    if (n <= 30) {
+      const [w, k] = MEDIAN_CI90_SMALL[n];
+      return { median: med, lower: w * a[k - 1] + (1 - w) * a[k], upper: w * a[n - k] + (1 - w) * a[n - k - 1] };
+    }
     const k = medianCI90LowerRank(n);
     return { median: med, lower: a[k - 1], upper: a[n - k] };
   }
@@ -7312,8 +7295,8 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
   // ============================================================
   // BOOTSTRAP CONFIDENCE INTERVALS FOR COD AND PRD
   // ============================================================
-  // The median has an exact rank-based interval (above).
-  // COD and PRD have no closed-form interval, so the 2025 exposure draft (§7.5) points to the
+  // The median has a rank-based interval (above).
+  // COD and PRD have no closed-form interval, so the standard (Section 7.5.1) points to the
   // bootstrap: resample the sales with replacement, recompute the statistic
   // each time, and build a 90% interval from the 5th and 95th percentiles of
   // the replicate distribution (percentile method for PRD; for COD the
@@ -7524,10 +7507,10 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     return (lo + hi) / 2;
   }
 
-  // Vertical Equity Indicator as written in §8.2.1 of the September 2025
-  // exposure draft. The approved 2026 standard replaced the significance step
-  // (see STANDARD_NOTE). Left unchanged in v1.4.1 on purpose; update planned for v1.5.
-  // Returns null if sample size is too small to run the test (n < 20 or < 10 per group).
+  // Vertical Equity Indicator, Appendix E of the IAAO Standard on Ratio Studies
+  // approved in September 2026. Checked against the standard's worked example
+  // (54 sales, Table 10.1): VEI 48.53 percent, 90 percent interval 29.52 to
+  // 67.54 percent (Tables E.6.1 and E.6.2).
   function computeVEI(rows) {
     const n = rows.length;
     if (n < 20) return null;
@@ -7542,16 +7525,17 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       proxy: 0.5 * r.sale_price + 0.5 * (r.total_av / sampleMedian),
     }));
     tagged.sort((a, b) => a.proxy - b.proxy);
-    // Split into k groups; distribute remainder to the first `extra` groups
-    const base = Math.floor(n / k);
-    const extra = n % k;
+    // Split into k groups with the R7 rule (Appendix E.5): group i ends at
+    // rank floor((i / k) * (n - 1)) + 1. R7 is the method the standard uses in
+    // its worked example and is Excel's default. It matters only when the
+    // sales do not divide evenly.
     const groups = [];
-    let i = 0;
-    for (let g = 0; g < k; g++) {
-      const sz = base + (g < extra ? 1 : 0);
-      if (sz < 10) return null; // IAAO requires ≥10 per group
-      groups.push(tagged.slice(i, i + sz));
-      i += sz;
+    let start = 0;
+    for (let g = 1; g <= k; g++) {
+      const end = g === k ? n : Math.floor(g * (n - 1) / k) + 1;
+      if (end - start < 10) return null; // the standard requires 10 per group
+      groups.push(tagged.slice(start, end));
+      start = end;
     }
     // Per-group median and 90% CI, plus the actual group count and the value
     // range the group spans. Sales are sorted by the market value proxy, so the
@@ -7562,6 +7546,9 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       stat.n = slice.length;
       stat.proxyMin = slice[0].proxy;
       stat.proxyMax = slice[slice.length - 1].proxy;
+      stat.proxyMed = median(slice.map(x => x.proxy));
+      stat.ratios = slice.map(x => x.ratio).sort((x, y) => x - y);
+      stat.cod = 100 * mean(stat.ratios.map(x => Math.abs(x - stat.median))) / stat.median;
       return stat;
     });
     const firstMed = groupStats[0].median;
@@ -7569,28 +7556,26 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     // VEI point estimate
     const vei = 100 * (lastMed - firstMed) / sampleMedian;
     const withinRange = vei >= -10 && vei <= 10;
-    let veiSig = null, sigOverlap = null, sigHighIdx = null, sigLowIdx = null;
-    if (!withinRange) {
-      // Identify groups with highest and lowest medians (may not be first/last)
-      let hiIdx = 0, loIdx = 0;
-      for (let g = 1; g < groupStats.length; g++) {
-        if (groupStats[g].median > groupStats[hiIdx].median) hiIdx = g;
-        if (groupStats[g].median < groupStats[loIdx].median) loIdx = g;
-      }
-      sigHighIdx = hiIdx; sigLowIdx = loIdx;
-      const hi = groupStats[hiIdx], lo = groupStats[loIdx];
-      // 90% CI overlap check
-      if (hi.lower != null && lo.upper != null) {
-        const overlap = !(hi.lower > lo.upper || lo.lower > hi.upper);
-        sigOverlap = overlap;
-        if (!overlap) {
-          veiSig = 100 * (hi.lower - lo.upper) / sampleMedian;
-        }
-      }
-    }
+    // 90% interval on the VEI (Appendix E.3, step 6). Standard error of each end
+    // group's median on the log scale, sqrt(pi / 2) * SD(ln ratio) / sqrt(n),
+    // carried back to the ratio scale, then combined for the difference.
+    // Assumes ratios are roughly lognormal within a group. Fragile when the
+    // end groups are small or hold outliers, because SD(ln ratio) drives it.
+    const seRaw = (g) => {
+      const ln = g.ratios.map(Math.log);
+      const m = mean(ln);
+      const sd = Math.sqrt(ln.reduce((s, x) => s + (x - m) ** 2, 0) / (ln.length - 1));
+      return g.median * Math.sqrt(Math.PI / 2) * sd / Math.sqrt(ln.length);
+    };
+    const seDiff = Math.hypot(seRaw(groupStats[0]), seRaw(groupStats[groupStats.length - 1]));
+    const margin = 100 * 1.645 * seDiff / sampleMedian;
+    const ciLo = vei - margin, ciHi = vei + margin;
+    // Table E.7.1: unacceptable only when the point estimate is outside
+    // plus or minus 10 and the whole interval is beyond the same edge.
+    const acceptable = withinRange || !(ciHi < -10 || ciLo > 10);
     return {
       n, k, sampleMedian, groups: groupStats, vei, withinRange,
-      veiSig, sigOverlap, sigHighIdx, sigLowIdx,
+      ciLo, ciHi, acceptable,
       firstMedian: firstMed, lastMedian: lastMed,
     };
   }
@@ -7605,11 +7590,11 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     },
     prd: {
       full: 'Price-Related Differential',
-      def: 'Mean ratio divided by sales-weighted mean ratio. Measures whether higher-value properties are systematically under- or over-assessed relative to lower-value ones. 1.00 is neutral; above 1.03 is regressive; below 0.98 is progressive.',
+      def: 'Mean ratio divided by sales-weighted mean ratio. Measures whether higher-value properties are systematically under- or over-assessed relative to lower-value ones. 1.00 is neutral; above 1.03 is regressive; below 0.98 is progressive. The 2026 IAAO standard keeps this range but says it is the last edition to accept the PRD as a compliance measure.',
     },
     vei: {
       full: 'Vertical Equity Indicator',
-      def: 'Metric from the September 2025 exposure draft of the IAAO Standard on Ratio Studies. It compares the median ratios of the lowest and highest value groups to the sample median. Acceptable range is ±10%. A VEI outside that range is then put through a significance step before it counts as a finding. The standard IAAO approved in September 2026 replaced that significance step; this tool still uses the draft version and will be updated in v1.5.',
+      def: 'The vertical equity measure the 2026 IAAO standard prefers (Section 11.2.6, Appendix E). It subtracts the median ratio of the lowest value group from that of the highest value group and divides by the sample median. Negative leans regressive, positive leans progressive. Acceptable range is ±10%. Outside that range, the result fails only when its whole 90% interval is beyond 10%.',
     },
     prb: {
       full: 'Coefficient of Price-Related Bias',
@@ -7637,7 +7622,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     },
     bootstrap: {
       full: 'Bootstrap 90% Confidence Interval',
-      def: 'COD and PRD have no exact formula for a confidence interval, so the sales are resampled with replacement 1,000 times, the statistic is recomputed on each resample, and the 5th and 95th percentiles of those results form the interval (2025 exposure draft of the IAAO standard, §7.5). For COD the two percentiles are reflected around the sample COD, which corrects the tendency of a small sample to understate its own dispersion. The random stream is seeded, so the same file and settings always give the same interval. If the interval crosses the edge of the IAAO range, the pass or fail shown for the point estimate is not conclusive.',
+      def: 'COD and PRD have no exact formula for a confidence interval, so the sales are resampled with replacement 1,000 times, the statistic is recomputed on each resample, and the 5th and 95th percentiles of those results form the interval (2026 IAAO standard, Section 7.5.1). For COD the two percentiles are reflected around the sample COD, which corrects the tendency of a small sample to understate its own dispersion. The random stream is seeded, so the same file and settings always give the same interval. If the interval crosses the edge of the IAAO range, the pass or fail shown for the point estimate is not conclusive.',
     },
     confidence: {
       full: 'Confidence Grade',
@@ -7706,7 +7691,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
 
     const codRange = getCodRange();
     const codInRange = cod >= codRange.min && cod <= codRange.max;
-    // Under 6 sales there is no interval on the median, so the table and the
+    // Under 5 sales there is no interval on the median, so the table and the
     // scoreboard show the numbers but give no pass or fail reading.
     const tooFew = n < MIN_N_FOR_INTERVAL;
     const TOO_FEW_CHECK = { txt: `Too few sales to judge (fewer than ${MIN_N_FOR_INTERVAL})`, cls: 'iaao-na' };
@@ -7759,7 +7744,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       {
         name: '↳ Median 90% CI',
         value: medCI.lower != null ? `${pct(medCI.lower)} to ${pct(medCI.upper)}` : 'n/a',
-        iaao: 'Rank method, exact binomial ranks (2025 exposure draft §7.5.3)',
+        iaao: 'Rank method (Appendix D)',
         check: ciCheckText(ciVerdict(medCI.lower, medCI.upper, 0.90, 1.10), 'level'),
       },
       {
@@ -7791,7 +7776,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       {
         nameHtml: tip('PRD (price-related differential)', 'prd'),
         value: prd.toFixed(4),
-        iaao: '0.98 to 1.03',
+        iaao: '0.98 to 1.03 (last edition to accept it)',
         check: tooFew ? TOO_FEW_CHECK : (prd >= 0.98 && prd <= 1.03)
           ? { txt: 'No significant vertical inequity', cls: 'iaao-pass' }
           : { txt: prd > 1.03 ? 'Regressive: higher-value props under-assessed relative to lower' : 'Progressive: lower-value props under-assessed relative to higher', cls: 'iaao-fail' }
@@ -7804,7 +7789,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       },
     ];
 
-    // VEI per the 2025 exposure draft §8.2.1. Uses effective ratios and effective prices.
+    // VEI per Appendix E of the 2026 standard. Uses effective ratios and effective prices.
     const veiResult = computeVEI(eff.map(r => ({ ratio: r.effective_ratio, sale_price: r.effective_price, total_av: r.total_av })));
     if (veiResult) {
       const groupLabel = veiResult.k === 10 ? 'deciles' : veiResult.k === 4 ? 'quartiles' : 'halves';
@@ -7813,21 +7798,21 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       if (veiResult.withinRange) {
         veiCheck = { txt: `Within IAAO ±10%: vertical equity acceptable`, cls: 'iaao-pass' };
       } else {
-        if (veiResult.sigOverlap === true) {
-          veiCheck = { txt: `Outside ±10% but group CIs overlap: difference not statistically significant`, cls: 'iaao-pass' };
-        } else if (veiResult.veiSig != null && veiResult.veiSig <= 10) {
-          veiCheck = { txt: `Outside ±10% but Significance ${veiResult.veiSig.toFixed(2)}%: fails to reject null`, cls: 'iaao-pass' };
-        } else if (veiResult.veiSig != null && veiResult.veiSig > 10) {
-          veiCheck = { txt: `Significance ${veiResult.veiSig.toFixed(2)}% > 10%: vertical inequity statistically demonstrated`, cls: 'iaao-fail' };
-        } else {
-          veiCheck = { txt: `Outside ±10%: significance test inconclusive`, cls: 'iaao-fail' };
-        }
+        veiCheck = veiResult.acceptable
+          ? { txt: 'Outside ±10%, but the interval reaches back inside: acceptable under the standard', cls: 'iaao-pass' }
+          : { txt: `Whole interval beyond ${veiResult.vei < 0 ? '−10%: regressive' : '+10%: progressive'}, does not meet the standard`, cls: 'iaao-fail' };
       }
       rows.push({
         nameHtml: tip('VEI (IAAO Vertical Equity Indicator)', 'vei'),
         value: veiTxt,
         iaao: `−10% to +10%`,
         check: veiCheck,
+      });
+      rows.push({
+        name: '↳ VEI 90% CI',
+        value: veiCiText(veiResult),
+        iaao: 'Appendix E.3, step 6',
+        check: { txt: veiResult.withinRange ? 'Shown for reference: a VEI inside ±10% is acceptable without it' : 'Decides the result above', cls: 'iaao-na' },
       });
       rows.push({
         name: '↳ VEI inputs',
@@ -7910,10 +7895,14 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
   // { paragraphs, hasFailures }. The narrative leads with overall character,
   // interprets the dominant pattern, calls out where PRD and VEI agree or
   // disagree, and ends with a concrete next step.
-  // Single source of truth for whether a VEI result passes (2025 exposure draft §8.2.1):
+  // Single source of truth for whether a VEI result passes (Table E.7.1 of the 2026 standard):
   // inside ±10%, or outside it without statistical confirmation.
+  function veiCiText(v) {
+    const f = (x) => (x >= 0 ? '+' : '−') + Math.abs(x).toFixed(2) + '%';
+    return `${f(v.ciLo)} to ${f(v.ciHi)}`;
+  }
   function veiVerdictPass(v) {
-    return !!(v.withinRange || v.sigOverlap === true || (v.veiSig != null && v.veiSig <= 10));
+    return !!v.acceptable;
   }
 
   function buildNarrative({ n, med, cod, prd, codRange, vei }) {
@@ -7927,8 +7916,8 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     const codPass = cod >= codRange.min && cod <= codRange.max;
     const prdPass = prd >= 0.98 && prd <= 1.03;
     // Same verdict the diagnostics table and scoreboard use: a VEI outside
-    // ±10% only counts as a failure when the group intervals do not overlap
-    // and the significance figure exceeds 10.
+    // ±10% only counts as a failure when its whole 90% interval is beyond
+    // the same edge.
     const veiPass = vei ? veiVerdictPass(vei) : null;
     const veiGroupWord = vei ? (vei.k === 10 ? 'deciles' : vei.k === 4 ? 'quartiles' : 'halves') : 'groups';
     const failures = [!medPass, !codPass, !prdPass, vei && !veiPass].filter(Boolean).length;
@@ -7984,7 +7973,8 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     if (vei) {
       if (!prdPass && !veiPass) {
         // Both agree there's vertical inequity
-        const sameDir = (prd > 1.03 && vei.vei > 0) || (prd < 0.98 && vei.vei < 0);
+        // PRD above 1.03 is regressive; a negative VEI is regressive.
+        const sameDir = (prd > 1.03 && vei.vei < 0) || (prd < 0.98 && vei.vei > 0);
         if (sameDir) {
           const dirWord = prd > 1.03 ? 'regressive' : 'progressive';
           const detail = prd > 1.03
@@ -7997,7 +7987,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       } else if (!prdPass && veiPass) {
         // PRD fails but VEI passes: bias spread linearly but extremes are OK
         const dirWord = prd > 1.03 ? 'regressive' : 'progressive';
-        paragraphs.push(`PRD flags a ${dirWord} pattern, but the VEI, which looks specifically at the top and bottom value groups, ${vei.withinRange ? 'is inside its range' : 'is outside its range without clearing the significance step'}. That combination usually means the bias is spread through the value range without a dramatic gap at the extremes. Note it in your report, and read the Step 6 synopsis before deciding how much weight to give it: Step 6 tests the same question on every sale with PRB and Spearman, and its verdict can be firmer than this one.`);
+        paragraphs.push(`PRD flags a ${dirWord} pattern, but the VEI, which looks specifically at the top and bottom value groups, ${vei.withinRange ? 'is inside its range' : 'is outside its range but its interval reaches back inside'}. That combination usually means the bias is spread through the value range without a dramatic gap at the extremes. Note it in your report, and read the Step 6 synopsis before deciding how much weight to give it: Step 6 tests the same question on every sale with PRB and Spearman, and its verdict can be firmer than this one.`);
       } else if (prdPass && !veiPass) {
         // VEI fails but PRD passes: the most interesting case, common with our sample data
         const dir = vei.vei > 0
@@ -8005,7 +7995,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
           : 'low-value strata are over-assessed relative to high-value strata';
         paragraphs.push(`This is the more interesting case: PRD looks fine, but the VEI flags an issue (${dir}). PRD averages across the whole sample using means, so it can mask bias that's concentrated at one or both extremes. VEI looks at ${veiGroupWord}, so it catches extreme-end disparities that PRD smooths over. <strong>Practical read:</strong> the middle of your value range is well-calibrated, but the top or bottom decile is pulling away. Review the vertical-equity chart on the next step (that's where the disparity will be visible) and check the outlier panel for high-value sales that may need re-validation.`);
       } else if (prdPass && veiPass && !vei.withinRange) {
-        paragraphs.push(`VEI is ${(vei.vei >= 0 ? '+' : '') + vei.vei.toFixed(1)}%, outside the ±10% guide, but the ${veiGroupWord} confidence intervals overlap, so the difference is not statistically confirmed. Treat it as something to watch on the vertical-equity chart, not as a finding.`);
+        paragraphs.push(`VEI is ${(vei.vei >= 0 ? '+' : '') + vei.vei.toFixed(1)}%, outside the ±10% guide, but its 90% interval (${veiCiText(vei)}) reaches back inside, so the standard counts it as acceptable. Treat it as something to watch on the vertical-equity chart, not as a finding.`);
       }
       // If both pass, we don't add a paragraph for them (no story to tell)
     } else {
@@ -8289,64 +8279,316 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     `;
   }
 
+  // ============================================================
+  // SHARED CHARTS (v1.5)
+  // Each function returns a complete SVG string drawn for a given pixel
+  // width, with every color and size written on the marks. The same function
+  // serves the page, the printed study, the BOE packet, and the public page,
+  // so a chart cannot lose its styling in a report window. On the page,
+  // chartMount() leaves a placeholder and mountCharts() draws it at the real
+  // width and again when that width changes, so text stays readable on phones.
+  // ============================================================
+  const CH = { green: '#2d5e40', cedar: '#a86838', red: '#963232', gray: '#8a8e85', soft: '#4a4e48', ink: '#1b1d1b',
+               band: '#e1ede4', grid: '#e6e4d9', paper: '#ffffff', low: '#4a90d0', high: '#1b3a5c' };
+  const CHARTS = new Map();
+  function chartMount(key, draw) {
+    CHARTS.set(key, draw);
+    return `<div class="chart-mount" data-chart="${escapeAttr(key)}"></div>`;
+  }
+  function drawMount(el) {
+    const draw = CHARTS.get(el.dataset.chart);
+    const w = Math.round(el.clientWidth);
+    if (!draw || !w || el._chartW === w) return;   // width 0 means the step is collapsed
+    el._chartW = w;
+    el.innerHTML = draw(w);
+  }
+  const chartObserver = (typeof ResizeObserver === 'function')
+    ? new ResizeObserver(entries => { requestAnimationFrame(() => entries.forEach(e => drawMount(e.target))); }) : null;
+  if (!chartObserver) window.addEventListener('resize', () => document.querySelectorAll('.chart-mount').forEach(drawMount));
+  function mountCharts(root) {
+    (root || document).querySelectorAll('.chart-mount').forEach(el => {
+      el._chartW = null;
+      drawMount(el);
+      if (chartObserver) chartObserver.observe(el);
+    });
+  }
+  // Round axis marks: steps of 1, 2, or 5 times a power of ten.
+  function niceTicks(lo, hi, count) {
+    const raw = Math.max(hi - lo, 1e-9) / Math.max(1, count);
+    const mag = Math.pow(10, Math.floor(Math.log10(raw)));
+    const step = [1, 2, 5, 10].map(m => m * mag).find(s => s >= raw * 0.999);
+    const ticks = [];
+    for (let i = Math.ceil(lo / step - 1e-9); i * step <= hi + step * 1e-9; i++) ticks.push(i * step + 0);
+    return { step, ticks, digits: Math.max(0, -Math.floor(Math.log10(step) + 1e-9)) };
+  }
+  const chLine = (x1, y1, x2, y2, c, w = 1, extra = '') => `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${c}" stroke-width="${w}" ${extra}/>`;
+  const chText = (x, y, t, anchor = 'middle', extra = '') => `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anchor}" fill="${CH.soft}" ${extra}>${escapeHtml(t)}</text>`;
+  const chBold = `font-weight="600" style="fill:${CH.ink}"`;
+  const chDot = (x, y, r, c, extra = '') => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${c}" ${extra}/>`;
+  const chRing = `stroke="${CH.paper}" stroke-width="1.5"`;
+  const chDiamond = (x, y, r, c) => `<path d="M${x.toFixed(1)} ${(y - r).toFixed(1)}l${r} ${r}l${-r} ${r}l${-r} ${-r}z" fill="${c}" ${chRing}/>`;
+  const chBand = (x1, x2, y1, y2) => `<rect x="${Math.min(x1, x2).toFixed(1)}" y="${Math.min(y1, y2).toFixed(1)}" width="${Math.abs(x2 - x1).toFixed(1)}" height="${Math.abs(y2 - y1).toFixed(1)}" fill="${CH.band}"/>`;
+  const chHover = (x, y, w, h, title) => `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" fill="transparent"><title>${escapeHtml(title)}</title></rect>`;
+  const chSvg = (w, h, label, body) => `<svg class="wchart" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" style="display:block;max-width:100%;height:auto" font-size="12" role="img" aria-label="${escapeAttr(label)}">${body}</svg>`;
+  const chPct = (v, digits = 0) => (v * 100).toFixed(digits) + '%';
+  const chMoney = (v) => v >= 1000 && v < 20000 && Math.round(v / 100) % 10 ? '$' + (v / 1000).toFixed(1) + 'K' : v >= 999500 ? '$' + (v / 1e6).toFixed(1) + 'M' : v >= 1000 ? '$' + Math.round(v / 1000) + 'K' : '$' + Math.round(v);
+  // Room for row names, and names cut to fit it (the full name is in the hover text).
+  function chNames(rows, w) {
+    const longest = rows.reduce((m, r) => Math.max(m, String(r.name).length), 0);
+    const width = Math.min(w < 520 ? 96 : 170, longest * 6.8 + 14);
+    const max = Math.floor((width - 14) / 6.6);
+    // When names must be cut, drop whole words every name shares first, so
+    // "Residential Area N101" and "Residential Area N102" stay tellable apart.
+    const names = rows.map(r => String(r.name));
+    let pre = 0, post = 0;
+    if (names.length > 1 && longest > max + 1) {
+      const parts = names.map(s => s.split(/(?<=[\s_-])/));
+      const least = Math.min(...parts.map(p => p.length)) - 1;
+      while (pre < least && parts.every(p => p[pre] === parts[0][pre])) pre++;
+      while (post < least - pre && parts.every(p => p[p.length - 1 - post] === parts[0][parts[0].length - 1 - post])) post++;
+    }
+    const trim = (s) => { if (!pre && !post) return s; const p = s.split(/(?<=[\s_-])/); return p.slice(pre, p.length - post).join('').trim() || s; };
+    return { width, fit: (t) => { const s = trim(String(t)); return s.length > max + 1 ? s.slice(0, max) + '\u2026' : s; } };
+  }
+  const chKey = (items) => `<div class="chart-key" style="display:flex;flex-wrap:wrap;gap:2px 16px;font-size:12.5px;color:${CH.soft};margin:6px 0;">${items.map(([mark, t]) => `<span><svg width="14" height="12" viewBox="0 0 14 12" aria-hidden="true" style="vertical-align:-1px;margin-right:5px;">${mark}</svg>${escapeHtml(t)}</span>`).join('')}</div>`;
+  const KEY = { dot: (c) => chDot(7, 6, 4.5, c), ring: chDot(7, 6, 4, '#fff', `stroke="${CH.gray}" stroke-width="2"`), diamond: (c) => chDiamond(7, 6, 5.5, c) };
+  // Tall charts scroll inside a box on the page instead of being cut short.
+  const chScroll = (rows, label, inner) => rows > 45 ? `<div class="chart-scroll" tabindex="0" role="region" aria-label="${escapeAttr(label)}, scrollable">${inner}</div>` : inner;
+  // A report page cannot split one drawing, so long lists print in blocks of
+  // equal length, and the heading stays on the same page as the first block.
+  const CHART_ROWS_PER_PAGE = 40;
+  function printBlocks(rows, draw, head = '') {
+    const size = Math.ceil(rows.length / Math.ceil(rows.length / CHART_ROWS_PER_PAGE));
+    const out = [];
+    for (let i = 0; i < rows.length; i += size) out.push(`<div class="no-break">${i ? '' : head}<div class="chart-wrap">${draw(rows.slice(i, i + size), rows)}</div></div>`);
+    return out.join('');
+  }
+
+  // Histogram of ratios: sale counts on the axis, the IAAO level range shaded,
+  // and the median drawn where it falls.
+  function chartHistogram(ratios, med, binW, w) {
+    const H = 250, l = 42, r = 12, top = 30, b = 28;
+    const lo = Math.max(0.30, Math.floor(arrMin(ratios) / binW + 1e-9) * binW);
+    const hi = Math.max(lo + binW, Math.min(1.80, Math.ceil(arrMax(ratios) / binW - 1e-9) * binW));
+    const n = Math.max(1, Math.round((hi - lo) / binW));
+    const bins = new Array(n).fill(0);
+    let below = 0, above = 0;
+    for (const x of ratios) {
+      if (x < lo - 1e-9) { below++; continue; }
+      const i = Math.floor((x - lo) / binW + 1e-9);
+      if (i >= n) { if (x > hi + 1e-9) above++; else bins[n - 1]++; continue; }
+      bins[Math.max(0, i)]++;
+    }
+    const yT = niceTicks(0, Math.max(1, arrMax(bins)), 4);
+    const yMax = Math.max(arrMax(bins), yT.ticks[yT.ticks.length - 1]);
+    const X = v => l + (v - lo) / (hi - lo) * (w - l - r), Y = c => H - b - c / yMax * (H - b - top);
+    let s = '';
+    const bLo = Math.max(lo, 0.90), bHi = Math.min(hi, 1.10);
+    if (bHi > bLo) s += chBand(X(bLo), X(bHi), top, H - b);
+    for (const t of yT.ticks) if (Number.isInteger(+t.toFixed(6))) s += chLine(l, Y(t), w - r, Y(t), CH.grid) + chText(l - 6, Y(t) + 4, Math.round(t).toLocaleString(), 'end');
+    bins.forEach((c, i) => {
+      const v0 = lo + i * binW, v1 = v0 + binW, inside = v0 > 0.90 - 1e-6 && v1 < 1.10 + 1e-6;
+      const h = Y(0) - Y(c), bw = Math.max(1, X(v1) - X(v0) - 2);
+      if (c) s += `<rect x="${(X(v0) + 1).toFixed(1)}" y="${Y(c).toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(1, h).toFixed(1)}" fill="${inside ? CH.green : CH.gray}" rx="${Math.min(2, h / 2).toFixed(1)}"><title>${chPct(v0)} to ${chPct(v1)}: ${c.toLocaleString()} sale${c === 1 ? '' : 's'}</title></rect>`;
+    });
+    for (const t of niceTicks(lo, hi, Math.floor((w - l) / 62)).ticks) s += chText(X(t), H - 9, chPct(t));
+    if (med >= lo && med <= hi) {
+      s += chLine(X(med), top - 6, X(med), H - b, CH.ink, 1.5, 'stroke-dasharray="6 4"');
+      const near = X(med) < l + 60 ? 'start' : X(med) > w - 70 ? 'end' : 'middle';
+      s += chText(X(med), top - 12, `median ${chPct(med, 1)}`, near, chBold);
+    }
+    return { svg: chSvg(w, H, 'Histogram of assessment ratios with sale counts, the IAAO level range of 90 to 110 percent shaded, and the median marked.', s), below, above, lo, hi };
+  }
+
+  // Every sale: ratio against the IAAO value proxy, with group medians on top.
+  // Sale price alone is never the horizontal axis, because it is also the
+  // ratio's denominator and would tilt the cloud downward by construction.
+  const SCATTER_MAX_DOTS = 4000;
+  function chartSalesScatter(eff, vei, w) {
+    const m = vei.sampleMedian;
+    let pts = eff.map(r => [0.5 * r.effective_price + 0.5 * r.total_av / m, r.effective_ratio]).sort((a, b) => a[0] - b[0]);
+    const total = pts.length;
+    if (total > SCATTER_MAX_DOTS) { const k = total / SCATTER_MAX_DOTS; pts = Array.from({ length: SCATTER_MAX_DOTS }, (_, i) => pts[Math.floor(i * k)]); }
+    const ys = pts.map(p => p[1]);
+    const lo = Math.max(0.30, Math.min(0.85, arrMin(ys)) - 0.03), hi = Math.min(1.80, Math.max(1.15, arrMax(ys)) + 0.03);
+    const H = 340, l = 48, r = 12, top = 12, b = 42;
+    const x0 = Math.log(pts[0][0] * 0.95), x1 = Math.log(pts[pts.length - 1][0] * 1.05);
+    const X = v => l + (Math.log(v) - x0) / (x1 - x0) * (w - l - r), Y = v => top + (hi - v) / (hi - lo) * (H - top - b);
+    let s = chBand(l, w - r, Y(1.10), Y(0.90));
+    for (const t of niceTicks(lo, hi, 9).ticks) s += chLine(l, Y(t), w - r, Y(t), CH.grid) + chText(l - 7, Y(t) + 4, chPct(t), 'end');
+    let lastX = -99;
+    for (let k = -14; k <= 16; k++) {
+      const v = 100000 * Math.pow(2, k), x = Math.log(v);
+      if (x < x0 || x > x1 || X(v) - lastX < 52 || X(v) > w - 20) continue;
+      lastX = X(v); s += chText(X(v), H - 24, chMoney(v));
+    }
+    s += chText(l + (w - l - r) / 2, H - 7, w < 520 ? 'Value proxy, doubling scale' : 'Value proxy (half sale price, half assessed value divided by the median ratio), doubling scale');
+    let off = 0;
+    s += '<g opacity="0.5">';
+    for (const [x, y] of pts) { if (y < lo || y > hi) { off++; continue; } s += `<circle cx="${X(x).toFixed(1)}" cy="${Y(y).toFixed(1)}" r="2" fill="${CH.gray}"/>`; }
+    s += '</g>';
+    s += `<path d="${vei.groups.map((g, i) => (i ? 'L' : 'M') + X(g.proxyMed).toFixed(1) + ' ' + Y(g.median).toFixed(1)).join('')}" fill="none" stroke="${CH.cedar}" stroke-width="2"/>`;
+    vei.groups.forEach((g, i) => {
+      if (g.lower != null) s += chLine(X(g.proxyMed), Y(g.lower), X(g.proxyMed), Y(g.upper), CH.cedar, 2);
+      s += chDot(X(g.proxyMed), Y(g.median), 5, CH.cedar, chRing) + chHover(X(g.proxyMed) - 10, Y(g.median) - 14, 20, 28, `Group ${i + 1}: median ${chPct(g.median, 1)}${g.lower != null ? `, 90% interval ${chPct(g.lower, 1)} to ${chPct(g.upper, 1)}` : ''}`);
+    });
+    return { svg: chSvg(w, H, 'Scatter of every sale: assessment ratio against the value proxy, with the median of each value group. Group values are in the table below.', s),
+             note: `${total > SCATTER_MAX_DOTS ? `Drawn from ${SCATTER_MAX_DOTS.toLocaleString()} of ${total.toLocaleString()} sales, spaced evenly by value. ` : ''}${off ? `${off.toLocaleString()} sale${off === 1 ? '' : 's'} beyond the vertical scale ${off === 1 ? 'is' : 'are'} not drawn but ${off === 1 ? 'is' : 'are'} counted in every statistic.` : ''}` };
+  }
+
+  // Box plot by value group, the graph the standard recommends (Appendix E.4,
+  // Table E.6.3). Box: middle half. Whiskers: furthest sale within 1.5 box
+  // lengths. Dots: sales beyond that.
+  function chartValueBoxes(vei, w) {
+    const G = vei.groups, H = 300, l = 48, r = 12, top = 14, b = 42;
+    const st = G.map(g => {
+      const q1 = percentile(g.ratios, 0.25), q3 = percentile(g.ratios, 0.75), k = 1.5 * (q3 - q1);
+      return { q1, q3, lo: g.ratios.find(v => v >= q1 - k), hi: g.ratios.filter(v => v <= q3 + k).pop(), out: g.ratios.filter(v => v < q1 - k || v > q3 + k) };
+    });
+    const lo = Math.max(0.30, Math.min(0.85, arrMin(G.map(g => g.ratios[0]))) - 0.03), hi = Math.min(1.80, Math.max(1.15, arrMax(G.map(g => g.ratios[g.ratios.length - 1]))) + 0.03);
+    const Y = v => top + (hi - Math.max(lo, Math.min(hi, v))) / (hi - lo) * (H - top - b), bw = (w - l - r) / G.length, box = Math.min(26, bw * 0.55);
+    let s = chBand(l, w - r, Y(1.10), Y(0.90)), off = 0;
+    for (const t of niceTicks(lo, hi, 9).ticks) s += chLine(l, Y(t), w - r, Y(t), CH.grid) + chText(l - 7, Y(t) + 4, chPct(t), 'end');
+    const every = Math.ceil(46 / bw);
+    G.forEach((g, i) => {
+      const x = l + bw * (i + 0.5), a = st[i];
+      s += chLine(x, Y(a.hi), x, Y(a.q3), CH.green, 1.5) + chLine(x, Y(a.q1), x, Y(a.lo), CH.green, 1.5);
+      s += `<rect x="${(x - box / 2).toFixed(1)}" y="${Y(a.q3).toFixed(1)}" width="${box.toFixed(1)}" height="${Math.max(1, Y(a.q1) - Y(a.q3)).toFixed(1)}" fill="${CH.green}" rx="2"/>` + chLine(x - box / 2, Y(g.median), x + box / 2, Y(g.median), CH.paper, 2.5);
+      for (const v of a.out) { if (v < lo || v > hi) { off++; continue; } s += chDot(x, Y(v), 2.2, CH.gray); }
+      if (i % every === 0) s += chText(x, H - 24, chMoney(g.proxyMed));
+      s += chHover(x - bw / 2, top, bw, H - top - b, `Group ${i + 1}, ${chMoney(g.proxyMin)} to ${chMoney(g.proxyMax)}: median ${chPct(g.median, 1)}, middle half ${chPct(a.q1, 1)} to ${chPct(a.q3, 1)}, COD ${g.cod.toFixed(1)}, ${g.n} sales`);
+    });
+    s += chLine(l, Y(vei.sampleMedian), w - r, Y(vei.sampleMedian), CH.cedar, 1.5, 'stroke-dasharray="6 4"');
+    s += chText(l + (w - l - r) / 2, H - 7, 'Median value of each group');
+    return { svg: chSvg(w, H, 'Box plot of assessment ratios by value group, with the sample median as a dashed line and the IAAO level range shaded.', s), off };
+  }
+
+  // Group medians with 90% intervals and the fitted line through them.
+  function chartGroupMedians(vei, w) {
+    const G = vei.groups, k = G.length, H = 290, l = 48, r = 14, top = 16, b = 42;
+    const lows = G.map(g => g.lower ?? g.median), highs = G.map(g => g.upper ?? g.median);
+    const T = niceTicks(Math.min(0.85, ...lows), Math.max(1.10, ...highs), 6);
+    const lo = Math.min(0.85, ...lows, T.ticks[0]) - 0.005, hi = Math.max(1.10, ...highs, T.ticks[T.ticks.length - 1]) + 0.005;
+    const X = i => l + (w - l - r) * (i + 0.5) / k, Y = v => top + (hi - v) / (hi - lo) * (H - top - b);
+    let s = chBand(l, w - r, Y(1.10), Y(0.90));
+    for (const t of T.ticks) s += chLine(l, Y(t), w - r, Y(t), CH.grid) + chText(l - 7, Y(t) + 4, chPct(t), 'end');
+    s += chLine(l, Y(vei.sampleMedian), w - r, Y(vei.sampleMedian), CH.gray, 1.5, 'stroke-dasharray="6 4"');
+    let note = '';
+    if (k >= 3) {
+      const ys = G.map(g => Math.log(g.median)), mx = (k - 1) / 2, my = mean(ys);
+      let num = 0, den = 0;
+      ys.forEach((y, i) => { num += (i - mx) * (y - my); den += (i - mx) ** 2; });
+      const a = Math.exp(my - num / den * mx), z = Math.exp(my + num / den * mx), d = (z - a) * 100;
+      s += chLine(X(0), Y(a), X(k - 1), Y(z), CH.cedar, 2.5);
+      note = `The fitted line ${Math.abs(d) < 0.5 ? 'is close to flat' : d < 0 ? 'falls' : 'rises'} (${d >= 0 ? '+' : '\u2212'}${Math.abs(d).toFixed(1)} points from the lowest value group to the highest).`;
+    }
+    const every = Math.ceil(46 / ((w - l - r) / k));
+    G.forEach((g, i) => {
+      if (g.lower != null) s += chLine(X(i), Y(g.lower), X(i), Y(g.upper), CH.green, 1.5) + chLine(X(i) - 5, Y(g.lower), X(i) + 5, Y(g.lower), CH.green, 1.5) + chLine(X(i) - 5, Y(g.upper), X(i) + 5, Y(g.upper), CH.green, 1.5);
+      s += chDot(X(i), Y(g.median), 5, CH.green, chRing);
+      if (i % every === 0) s += chText(X(i), H - 24, chMoney(g.proxyMed));
+      s += chHover(X(i) - 14, top, 28, H - top - b, `Group ${i + 1}, ${presFmtMoney(g.proxyMin)} to ${presFmtMoney(g.proxyMax)}: median ${pct(g.median)}${g.lower != null ? `, 90% interval ${pct(g.lower)} to ${pct(g.upper)}` : ''}`);
+    });
+    s += chText(l + (w - l - r) / 2, H - 7, w < 460 ? 'Median value of each group' : 'Median value of each group, lowest to highest');
+    return { svg: chSvg(w, H, 'Median assessment ratio by value group with 90 percent intervals, the sample median, and a fitted line. The data is in the table below this chart.', s), note };
+  }
+  const groupMediansKey = (vei) => chKey([
+    [KEY.dot(CH.green), 'Group median and 90% interval'],
+    [chLine(0, 6, 14, 6, CH.cedar, 2.5), 'Fitted line through the medians'],
+    [chLine(0, 6, 14, 6, CH.gray, 2, 'stroke-dasharray="4 3"'), `Sample median (${pct(vei.sampleMedian)})`],
+    [`<rect width="14" height="12" fill="${CH.band}"/>`, 'IAAO level range, 90% to 110%']]);
+
+  // Level by group: median with its 90% interval against 90 to 110 percent.
+  // Shape and color both carry the reading.
+  function levelState(r) {
+    if (r.lo == null || r.hi == null) return 'thin';
+    if (r.med >= 0.90 && r.med <= 1.10) return 'in';
+    return ciVerdict(r.lo, r.hi, 0.90, 1.10) === 'outside' ? 'out' : 'soft';
+  }
+  function chartLevel(rows, all, w) {
+    const nm = chNames(all, w), l = nm.width, r = 50, rh = 17, top = 34;
+    const vals = all.flatMap(x => [x.med, x.lo, x.hi]).filter(v => v != null);
+    const lo = Math.max(0.4, Math.min(0.88, arrMin(vals)) - 0.01), hi = Math.min(1.7, Math.max(1.12, arrMax(vals)) + 0.01);
+    const cl = v => Math.max(lo, Math.min(hi, v)), X = v => l + (cl(v) - lo) / (hi - lo) * (w - l - r), H = top + rows.length * rh + 26, end = H - 24;
+    let s = chBand(X(0.90), X(1.10), top - 6, end) + chText(w, 12, 'median', 'end');
+    for (const t of niceTicks(lo, hi, Math.floor((w - l - r) / 60)).ticks) s += chLine(X(t), top - 6, X(t), end, CH.grid) + chText(X(t), top - 11, chPct(t)) + chText(X(t), H - 8, chPct(t));
+    rows.forEach((x, i) => {
+      const y = top + i * rh + rh / 2, st = levelState(x);
+      s += chText(l - 8, y + 4, nm.fit(x.name), 'end');
+      if (x.lo != null) s += chLine(X(x.lo), y, X(x.hi), y, CH.gray, 1.5);
+      s += st === 'in' ? chDot(X(x.med), y, 4.5, CH.green, chRing) : st === 'out' ? chDiamond(X(x.med), y, 6, CH.red) : chDot(X(x.med), y, 4, CH.paper, `stroke="${st === 'thin' ? CH.gray : CH.cedar}" stroke-width="2"`);
+      s += chText(w, y + 4, chPct(x.med, 1), 'end');
+      s += chHover(0, y - rh / 2, w, rh, `${x.name}, ${x.n} sale${x.n === 1 ? '' : 's'}: median ${chPct(x.med, 1)}${x.lo != null ? `, 90% interval ${chPct(x.lo, 1)} to ${chPct(x.hi, 1)}` : ', too few sales for an interval'}`);
+    });
+    return chSvg(w, H, 'Median ratio of each group with its 90 percent interval, against the IAAO level range of 90 to 110 percent. Values are in the accompanying table.', s);
+  }
+  const levelKey = () => chKey([[KEY.dot(CH.green), 'Inside 90 to 110%'], [chDot(7, 6, 4, '#fff', `stroke="${CH.cedar}" stroke-width="2"`), 'Outside, but the interval reaches back in (not conclusive)'], [KEY.diamond(CH.red), 'Outside, whole interval too'], [KEY.ring, 'Too few sales to judge']]);
+  const levelRowsOf = (rows) => rows.filter(r => r.median != null).map(r => ({ name: r.stratum, n: r.n, med: r.median, lo: r.ciLo, hi: r.ciHi })).sort((a, b) => a.med - b.med);
+
+  // COD by group. Dots, not bars: nobody aims for a COD of zero, so length
+  // from zero says nothing. The question is where the interval sits.
+  function chartCod(rows, all, range, w) {
+    const nm = chNames(all, w), l = nm.width, r = 44, rh = 17, top = 34;
+    const vals = all.flatMap(x => [x.cod, x.codLo, x.codHi]).filter(v => v != null);
+    const lo = Math.max(0, Math.min(range.min, arrMin(vals)) - 1), hi = Math.min(Math.max(range.max * 1.1, arrMax(vals)), Math.max(60, range.max * 3)) + 0.5;
+    const X = v => l + (Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo) * (w - l - r), H = top + rows.length * rh + 26, end = H - 24;
+    let s = chBand(X(range.min), X(range.max), top - 6, end) + chText(w, 12, 'COD', 'end');
+    for (const t of niceTicks(lo, hi, Math.floor((w - l - r) / 60)).ticks) s += chLine(X(t), top - 6, X(t), end, CH.grid) + chText(X(t), top - 11, String(+t.toFixed(2))) + chText(X(t), H - 8, String(+t.toFixed(2)));
+    rows.forEach((x, i) => {
+      const y = top + i * rh + rh / 2, inside = x.cod >= range.min && x.cod <= range.max, st = inside ? 'in' : ciVerdict(x.codLo, x.codHi, range.min, range.max) === 'outside' ? 'out' : 'soft';
+      s += chText(l - 8, y + 4, nm.fit(x.name), 'end', x.n < 10 ? 'font-style="italic"' : '');
+      if (x.codLo != null) s += chLine(X(x.codLo), y, X(x.codHi), y, CH.gray, 1.5);
+      s += st === 'in' ? chDot(X(x.cod), y, 4.5, CH.green, chRing) : st === 'out' ? chDiamond(X(x.cod), y, 6, CH.red) : chDot(X(x.cod), y, 4, CH.paper, `stroke="${CH.cedar}" stroke-width="2"`);
+      s += chText(w, y + 4, x.cod.toFixed(1), 'end');
+      const reading = st === 'in' ? 'inside the IAAO range' : st === 'out' ? 'outside the range, interval too' : x.codLo != null ? 'outside the range, but the interval reaches back in (not conclusive)' : 'outside the range, too few sales for an interval (not conclusive)';
+      s += chHover(0, y - rh / 2, w, rh, `${x.name}, ${x.n} sales: COD ${x.cod.toFixed(2)}${x.codLo != null ? `, 90% interval ${x.codLo.toFixed(2)} to ${x.codHi.toFixed(2)}` : ''}, ${reading}`);
+    });
+    return chSvg(w, H, `COD of each group with its bootstrap 90 percent interval, against the IAAO range of ${range.min} to ${range.max}. Values are in the accompanying table.`, s);
+  }
+  const codKey = (range) => chKey([[KEY.dot(CH.green), `Inside ${range.min} to ${range.max}`], [chDot(7, 6, 4, '#fff', `stroke="${CH.cedar}" stroke-width="2"`), 'Outside, not conclusive'], [KEY.diamond(CH.red), 'Outside, whole interval too']]);
+
+  // Each neighborhood's median today and after its modifier.
+  function modifierRowsOf(recs) {
+    return recs.filter(r => r.median != null).map(r => {
+      const moved = r.simulated != null && Math.abs(r.simulated / r.median - 1) > 5e-5;
+      const split = r.landPct != null && r.impsPct != null;
+      const sign = v => (v >= 0 ? '+' : '\u2212') + Math.abs(v).toFixed(1) + '%';
+      return { name: r.stratum, n: r.n, med: r.median, after: moved ? r.simulated : null, review: /Capped|Floored|Low-n/.test(r.decision), decision: r.decision,
+               label: moved ? (split ? sign(100 * (r.simulated / r.median - 1)) : sign(r.suggestedPct)) : '', held: r.heldWouldBePct,
+               detail: split ? `land ${sign(r.landPct)}, improvements ${sign(r.impsPct)}` : '' };
+    }).sort((a, b) => a.med - b.med);
+  }
+  function chartModifiers(rows, all, w) {
+    const nm = chNames(all, w), l = nm.width, r = 58, rh = 17, top = 34;
+    const vals = all.flatMap(x => [x.med, x.after]).filter(v => v != null);
+    const lo = Math.max(0.4, Math.min(PUBLIC_BAND_LO - 0.02, arrMin(vals)) - 0.01), hi = Math.min(1.7, Math.max(PUBLIC_BAND_HI + 0.02, arrMax(vals)) + 0.01);
+    const X = v => l + (Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo) * (w - l - r), H = top + rows.length * rh + 26, end = H - 24;
+    let s = chBand(X(PUBLIC_BAND_LO), X(PUBLIC_BAND_HI), top - 6, end) + chText(w, 12, 'modifier', 'end');
+    for (const t of niceTicks(lo, hi, Math.floor((w - l - r) / 60)).ticks) s += chLine(X(t), top - 6, X(t), end, CH.grid) + chText(X(t), top - 11, chPct(t)) + chText(X(t), H - 8, chPct(t));
+    rows.forEach((x, i) => {
+      const y = top + i * rh + rh / 2;
+      s += chText(l - 8, y + 4, nm.fit(x.name), 'end');
+      if (x.after != null) {
+        s += chLine(X(x.med), y, X(x.after), y, x.review ? CH.cedar : CH.green, 2) + chDot(X(x.med), y, 3.5, CH.paper, `stroke="${CH.gray}" stroke-width="2"`);
+        s += x.review ? chDiamond(X(x.after), y, 6, CH.cedar) : chDot(X(x.after), y, 4.5, CH.green, chRing);
+        s += chText(w, y + 4, x.label, 'end');
+      } else s += chDot(X(x.med), y, 4, CH.gray);
+      s += chHover(0, y - rh / 2, w, rh, `${x.name}, ${x.n} sale${x.n === 1 ? '' : 's'}: ${chPct(x.med, 1)}${x.after != null ? ` to ${chPct(x.after, 1)}, ${x.detail || 'modifier ' + x.label}` : ', no modifier'}. ${x.decision}${x.held != null ? `, would have moved ${x.held >= 0 ? '+' : ''}${x.held.toFixed(1)}%` : ''}`);
+    });
+    return chSvg(w, H, 'Median ratio of each neighborhood today and after its recommended modifier. Values are in the accompanying table.', s);
+  }
+  const modifierKey = () => chKey([[KEY.ring, 'Current median'], [KEY.dot(CH.green), 'After the modifier'], [KEY.diamond(CH.cedar), 'Capped, floored, or few sales: review'], [KEY.dot(CH.gray), 'No modifier'], [`<rect width="14" height="12" fill="${CH.band}"/>`, `Office's working target, ${chPct(PUBLIC_BAND_LO)} to ${chPct(PUBLIC_BAND_HI)}`]]);
+
   function renderHistogram(ratios, med) {
     const container = document.getElementById('histogram');
-    const axisEl = document.getElementById('histogram-axis');
     const legendEl = document.getElementById('histogram-legend');
-
-    // Bin width is toggleable: 10% (default) or 5% (finer). Snap the visible
-    // window to bin boundaries. Floor at 30%, ceiling at 180% so the chart
-    // doesn't get pulled to absurd ranges by a couple of bad sales.
-    const binW = state.histogramBinWidth || 0.10;
-    const snap = binW;  // snap window to multiples of bin width
-    const minR = arrMin(ratios);
-    const maxR = arrMax(ratios);
-    const lo = Math.max(0.30, Math.floor(minR / snap) * snap);
-    const hi = Math.min(1.80, Math.ceil(maxR / snap) * snap);
-    const nBins = Math.round((hi - lo) / binW);
-    const bins = new Array(nBins).fill(0);
-    let outlierLow = 0, outlierHigh = 0;
-    for (const r of ratios) {
-      if (r < lo) { outlierLow++; continue; }
-      if (r >= hi) { outlierHigh++; continue; }
-      const idx = Math.min(nBins - 1, Math.floor((r - lo) / binW));
-      bins[idx]++;
-    }
-    const maxBin = arrMax(bins);
-    const medBinIdx = Math.min(nBins - 1, Math.max(0, Math.floor((med - lo) / binW)));
-
-    container.innerHTML = bins.map((count, i) => {
-      const h = maxBin ? (count / maxBin) * 100 : 0;
-      const isMed = i === medBinIdx;
-      const binLo = lo + i * binW;
-      const binHi = binLo + binW;
-      const label = binW < 0.10
-        ? `${(binLo * 100).toFixed(1)}% to ${(binHi * 100).toFixed(1)}%`
-        : `${(binLo * 100).toFixed(0)}% to ${(binHi * 100).toFixed(0)}%`;
-      return `<div class="histogram-bar${isMed ? ' median-band' : ''}" style="height: ${h}%" title="${label}: ${count} sales"></div>`;
-    }).join('');
-
-    // Axis labels: target a tick every 10 percentage points regardless of bin width,
-    // so 10% bins → every bin; 5% bins → every other bin. Avoids visual crowding.
-    const labelStride = Math.max(1, Math.round(0.10 / binW));
-    const ticks = [];
-    for (let i = 0; i <= nBins; i++) {
-      const v = lo + i * binW;
-      if (i % labelStride === 0) {
-        ticks.push(`<span>${(v * 100).toFixed(0)}%</span>`);
-      } else {
-        ticks.push('<span></span>');
-      }
-    }
-    axisEl.innerHTML = ticks.join('');
-
-    const medBinLo = (lo + medBinIdx * binW) * 100;
-    const medBinHi = medBinLo + binW * 100;
-    const binPct = (binW * 100).toFixed(binW < 0.10 ? 0 : 0);  // both render as integer
-    let legend = `Bins of ${binPct} percentage points. Median ${pct(med)} (in the highlighted ${medBinLo.toFixed(0)} to ${medBinHi.toFixed(0)}% bin).`;
-    if (outlierLow || outlierHigh) {
-      legend += ` Excluded from view: ${outlierLow} sales below ${(lo * 100).toFixed(0)}%, ${outlierHigh} at or above ${(hi * 100).toFixed(0)}% (still included in statistics).`;
-    }
+    const binW = state.histogramBinWidth || 0.05;
+    container.innerHTML = chartMount('histogram', w => chartHistogram(ratios, med, binW, w).svg);
+    mountCharts(container);
+    const c = chartHistogram(ratios, med, binW, 900);
+    const inside = ratios.filter(r => r >= 0.90 && r <= 1.10).length;
+    let legend = `${(100 * inside / ratios.length).toFixed(0)}% of sales fall inside the shaded IAAO level range, 90% to 110%. That range is a standard for the median, not for single sales.`;
+    if (c.below || c.above) legend += ` Not drawn: ${c.below} sales below ${chPct(c.lo)}, ${c.above} above ${chPct(c.hi)} (still included in statistics).`;
     legendEl.textContent = legend;
 
     // Wire up the bin-width toggle buttons (idempotent: safe to call on every render)
@@ -8388,8 +8630,8 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     return 0.5 * (1 + sign * y);
   }
 
-  // PRB per Gloudemans (2011). The IAAO section number for PRB was not
-  // confirmed in the December 2026 audit, so none is cited here.
+  // PRB per Gloudemans (2011), one of the additional measures in Section
+  // 11.2.6 and Appendix F of the 2026 IAAO standard.
   // Regression: (ratio - median)/median = α + β · log2(proxy)
   // proxy = 0.5*SP + 0.5*(AV/sample_median)
   // Returns β with HC3 (MacKinnon-White) heteroscedasticity-consistent SE,
@@ -8606,14 +8848,22 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       chartHtml = `
         <div class="ve-chart-wrap">
           <h3 class="ve-chart-title">Median ratio by ${groupLabel.toLowerCase()} group, with 90% confidence intervals</h3>
-          <p class="ve-chart-intro">Sales sorted by the IAAO market value proxy (0.5·SP + 0.5·AV/median) and split into ${vei.k} equal groups. Each dot is the median ratio for that group; vertical bars are 90% confidence intervals on the median (rank method, exact binomial ranks). The dashed line marks the overall sample median; the shaded band marks the IAAO acceptable level range of 90% to 110%. The orange line is a weighted least-squares trend through the group medians: flat means no vertical-equity drift, a downward slope means high-value parcels are under-assessed (regressive), upward means over-assessed (progressive).</p>
-          <svg class="ve-chart" id="ve-group-chart" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Median assessment ratio by value group with confidence intervals. The data is also available in the table below this chart."></svg>
-          <div class="ve-legend">
-            <span><span class="ve-legend-swatch dot"></span>Group median</span>
-            <span><span class="ve-legend-swatch trend"></span>WLS trend through medians</span>
-            <span><span class="ve-legend-swatch sample"></span>Sample median (${pct(vei.sampleMedian)})</span>
-            <span><span class="ve-legend-swatch band"></span>IAAO level range 90% to 110%</span>
-          </div>
+          <p class="ve-chart-intro">Sales sorted by the IAAO market value proxy (0.5·SP + 0.5·AV/median) and split into ${vei.k} groups. A flat line means homes are assessed at the same rate at every value. A line that falls means high-value parcels are under-assessed (regressive); one that rises means they are over-assessed (progressive).</p>
+          ${groupMediansKey(vei)}
+          ${chartMount('ve-groups', w => chartGroupMedians(vei, w).svg)}
+          <p class="trend-legend">${chartGroupMedians(vei, 900).note}</p>
+        </div>
+        <div class="ve-chart-wrap">
+          <h3 class="ve-chart-title">Spread inside each value group</h3>
+          <p class="ve-chart-intro">The 2026 IAAO standard recommends graphing every value group, not only the first and last (Appendix E.4). Box: the middle half of sales. Line inside: the group median. Whiskers: the furthest sale within 1.5 box lengths. Dots: sales beyond that. Dashed line: the sample median.</p>
+          ${chartMount('ve-boxes', w => chartValueBoxes(vei, w).svg)}
+          ${chartValueBoxes(vei, 900).off ? `<p class="trend-legend">${chartValueBoxes(vei, 900).off} sales beyond the vertical scale are not drawn but are counted in every statistic.</p>` : ''}
+        </div>
+        <div class="ve-chart-wrap">
+          <h3 class="ve-chart-title">Every sale</h3>
+          <p class="ve-chart-intro">Look for sales far from the rest, and for whether one end of the market is doing the work in the statistics above. Orange marks the median of each value group.</p>
+          ${chartMount('ve-scatter', w => chartSalesScatter(eff, vei, w).svg)}
+          <p class="trend-legend">${chartSalesScatter(eff, vei, 900).note}</p>
         </div>
       `;
       tableHtml = `
@@ -8650,7 +8900,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     // Plain-language synopsis pulling the three tests into one verdict.
     const sigPrb = !!(prb && (prb.beta < -0.05 || prb.beta > 0.05) && prb.pValue < 0.05);
     const sigSp  = !!(sp && !sp.acceptable && sp.pValue < 0.05);
-    const sigVei = !!(vei && !vei.withinRange && vei.sigOverlap === false);
+    const sigVei = !!(vei && !vei.acceptable);
     const veFlagCount = [sigPrb, sigSp, sigVei].filter(Boolean).length;
     const veTestCount = [prb, sp, vei].filter(Boolean).length;
     const veBeta = prb ? prb.beta : (sp ? sp.rho : 0);
@@ -8688,112 +8938,9 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       </div>
     `;
 
-    if (vei) drawGroupMediansChart(vei);
+    mountCharts(container);
     renderSectionSynopsis('ve-synopsis', buildVerticalEquitySynopsis(prb, sp, vei), 'Interpretation');
     renderStratumVE();
-  }
-
-  function drawGroupMediansChart(vei) {
-    const svg = document.getElementById('ve-group-chart');
-    if (!svg) return;
-
-    const W = 920, H = 300;
-    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-    const pad = { top: 16, right: 24, bottom: 36, left: 70 };
-    const plotW = W - pad.left - pad.right;
-    const plotH = H - pad.top - pad.bottom;
-
-    const k = vei.groups.length;
-    const medians = vei.groups.map(g => g.median);
-    const lows = vei.groups.map(g => (g.lower != null ? g.lower : g.median));
-    const highs = vei.groups.map(g => (g.upper != null ? g.upper : g.median));
-
-    // Y range: include the level band 0.90 - 1.10, plus actual data with some padding
-    let yMin = Math.min(0.85, ...lows);
-    let yMax = Math.max(1.10, ...highs);
-    // Round outward slightly for clean ticks
-    yMin = Math.floor(yMin * 20) / 20;
-    yMax = Math.ceil(yMax * 20) / 20;
-
-    const xOf = (i) => pad.left + (plotW * (i + 0.5) / k);
-    const yOf = (v) => pad.top + plotH - (plotH * (v - yMin) / (yMax - yMin));
-
-    let html = '';
-
-    // Level band 0.90 to 1.10 (shaded)
-    const bandTop = yOf(Math.min(1.10, yMax));
-    const bandBot = yOf(Math.max(0.90, yMin));
-    if (bandBot > bandTop) {
-      html += `<rect class="ve-refline-band" x="${pad.left}" y="${bandTop}" width="${plotW}" height="${bandBot - bandTop}" />`;
-    }
-
-    // Y gridlines and labels (5 ticks)
-    const yTicks = 5;
-    for (let i = 0; i <= yTicks; i++) {
-      const v = yMin + (yMax - yMin) * i / yTicks;
-      const y = yOf(v);
-      html += `<line class="ve-grid-line" x1="${pad.left}" x2="${pad.left + plotW}" y1="${y}" y2="${y}" />`;
-      html += `<text class="ve-axis-text" x="${pad.left - 8}" y="${y + 3}" text-anchor="end">${(v * 100).toFixed(0)}%</text>`;
-    }
-
-    // Sample median dashed line
-    const sampleY = yOf(vei.sampleMedian);
-    html += `<line class="ve-refline-sample" x1="${pad.left}" x2="${pad.left + plotW}" y1="${sampleY}" y2="${sampleY}" />`;
-
-    // X axis line
-    html += `<line class="ve-axis-line" x1="${pad.left}" x2="${pad.left + plotW}" y1="${pad.top + plotH}" y2="${pad.top + plotH}" />`;
-
-    // Per-group: error bars and dots
-    const capHalf = 6;
-    const groupLabel = k === 10 ? 'D' : k === 4 ? 'Q' : 'H';
-    for (let i = 0; i < k; i++) {
-      const cx = xOf(i);
-      const med = medians[i];
-      const lo = lows[i], hi = highs[i];
-      // Error bar
-      if (vei.groups[i].lower != null) {
-        html += `<line class="ve-errbar" x1="${cx}" x2="${cx}" y1="${yOf(lo)}" y2="${yOf(hi)}" />`;
-        html += `<line class="ve-errcap" x1="${cx - capHalf}" x2="${cx + capHalf}" y1="${yOf(lo)}" y2="${yOf(lo)}" />`;
-        html += `<line class="ve-errcap" x1="${cx - capHalf}" x2="${cx + capHalf}" y1="${yOf(hi)}" y2="${yOf(hi)}" />`;
-      }
-      // Dot
-      html += `<circle class="ve-dot" cx="${cx}" cy="${yOf(med)}" r="5"><title>${groupLabel}${i+1}: ${presFmtMoney(vei.groups[i].proxyMin)} to ${presFmtMoney(vei.groups[i].proxyMax)} (proxy) · median ${pct(med)} (90% CI ${pct(lo)} to ${pct(hi)})</title></circle>`;
-      // X label
-      html += `<text class="ve-axis-text" x="${cx}" y="${pad.top + plotH + 16}" text-anchor="middle">${groupLabel}${i + 1}</text>`;
-    }
-
-    // Weighted-least-squares trend line through the group medians (all groups
-    // have ~equal n, so the weights are effectively uniform). Reads as: "what's
-    // the systematic drift in ratio as you move from low-value to high-value
-    // groups". Flat = no vertical-equity issue; downward slope = regressive
-    // (high-value parcels under-assessed); upward slope = progressive.
-    if (k >= 3) {
-      const xsR = medians.map((_, i) => i);
-      const logYs = medians.map(m => Math.log(m));
-      const meanX = xsR.reduce((a, b) => a + b, 0) / k;
-      const meanY = logYs.reduce((a, b) => a + b, 0) / k;
-      let num = 0, den = 0;
-      for (let i = 0; i < k; i++) {
-        num += (xsR[i] - meanX) * (logYs[i] - meanY);
-        den += (xsR[i] - meanX) ** 2;
-      }
-      const slope = den > 0 ? num / den : 0;
-      const intercept = meanY - slope * meanX;
-      const firstFit = Math.exp(intercept + slope * 0);
-      const lastFit  = Math.exp(intercept + slope * (k - 1));
-      const totalDeltaPp = (lastFit - firstFit) * 100;
-      // Draw the trend line
-      const tx0 = xOf(0), tx1 = xOf(k - 1);
-      const ty0 = yOf(firstFit), ty1 = yOf(lastFit);
-      html += `<line class="ve-trend-line" x1="${tx0}" y1="${ty0}" x2="${tx1}" y2="${ty1}" />`;
-      // Δ annotation in top-right with paint-order halo so it stays readable
-      const deltaTxt = `${totalDeltaPp >= 0 ? '+' : ''}${totalDeltaPp.toFixed(2)}pp`;
-      const deltaColor = Math.abs(totalDeltaPp) < 0.5 ? 'var(--ink-mute)'
-        : totalDeltaPp >= 0 ? 'var(--wsaca-green-deep)' : 'var(--alert-red)';
-      html += `<text x="${pad.left + plotW - 4}" y="${pad.top + 12}" text-anchor="end" style="font-size: 11px; font-weight: 700; fill: ${deltaColor}; paint-order: stroke; stroke: var(--paper); stroke-width: 3.5px; stroke-linejoin: round;">Trend Δ ${deltaTxt} across groups</text>`;
-    }
-
-    svg.innerHTML = html;
   }
 
   // ============================================================
@@ -9242,7 +9389,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
 
       <div class="trend-chart-wrap">
         ${timeSynopsisHtml}
-        <svg class="trend-chart" id="trend-chart" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Monthly median assessment ratios over the study period with fitted time trend. The fitted rate is described in the text below this chart."></svg>
+        <div id="trend-chart"></div>
         <p class="trend-legend" id="trend-legend"></p>
       </div>
 
@@ -9398,27 +9545,31 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     } else if (isStepwise) {
       legend.innerHTML = `Monthly median <strong>assessment ratios</strong> (AV ÷ SP) with dot size proportional to sales count. Horizontal <strong>segment lines</strong> sit at each segment's median ratio; the dashed <strong>target line</strong> shows the ratio every segment is shifted to. The reference segment (★) is the anchor: its sales aren't touched.`;
     } else {
-      legend.innerHTML = `Monthly median <strong>assessment ratios</strong> (AV ÷ SP) with dot size proportional to sales count. <strong>Trend line</strong> is weighted least squares on log(monthly median ratio); the shaded band is its 90% confidence band, and a band that can hold a flat line means the slope is not distinguishable from zero. Per IAAO methodology, the trend is fit on ratios rather than median sale prices because median prices drift with sales-mix changes (more big-house months, new construction entering the sample) that aren't true market movement.`;
+      legend.innerHTML = `Monthly median <strong>assessment ratios</strong> (AV ÷ SP) with dot size proportional to sales count. <strong>Trend line</strong> is weighted least squares on log(monthly median ratio); the shaded band is its 90% confidence band, and a band that can hold a flat line means the slope is not distinguishable from zero. The trend is fit on ratios rather than median sale prices because median prices drift with sales-mix changes (more big-house months, new construction entering the sample) that aren't true market movement.`;
     }
   }
 
   function drawTrendChart() {
-    const svg = document.getElementById('trend-chart');
-    if (!svg || !state.timeTrend) return;
+    const host = document.getElementById('trend-chart');
+    if (!host || !state.timeTrend) return;
+    host.innerHTML = chartMount('trend', trendChartSvg);
+    mountCharts(host);
+  }
+  function trendChartSvg(W) {
+    if (!state.timeTrend) return '';
     const applied = state.applyTimeAdjustment;
     const trend = state.timeTrend;
     const isPiecewise = trend.method !== 'linear' && trend.segments && trend.segments.length > 1;
 
     // Compute current monthly median ratios: pre-adjustment, or post-adjustment if applied.
     const data = computeMonthlyMedianRatios(applied);
-    if (data.length === 0) return;
+    if (data.length === 0) return '';
     // When the adjustment is applied, also keep the pre-adjustment series so
     // the chart can show before AND after together.
     const preData = applied ? computeMonthlyMedianRatios(false) : null;
 
-    const W = 920, H = 260;
-    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-    const pad = { top: 18, right: 24, bottom: 36, left: 78 };
+    const H = 270;
+    const pad = { top: preData ? 34 : 14, right: 34, bottom: 36, left: 56 };
     const plotW = W - pad.left - pad.right;
     const plotH = H - pad.top - pad.bottom;
 
@@ -9427,7 +9578,8 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     const xMin = 0, xMax = data.length - 1;
     const yMin = arrMin(ys), yMax = arrMax(ys);
     const yRange = Math.max(yMax - yMin, 0.005);
-    const yLo = yMin - yRange * 0.20, yHi = yMax + yRange * 0.20;
+    const yT = niceTicks(yMin - yRange * 0.12, yMax + yRange * 0.12, 7);
+    const yLo = Math.min(yMin - yRange * 0.12, yT.ticks[0]), yHi = Math.max(yMax + yRange * 0.12, yT.ticks[yT.ticks.length - 1]);
 
     const xOf = (t) => pad.left + (plotW * (t - xMin) / Math.max(1, xMax - xMin));
     const yOf = (v) => pad.top + plotH - (plotH * (v - yLo) / (yHi - yLo));
@@ -9446,17 +9598,15 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     let html = '';
 
     // Y gridlines + labels (ratios as percentages)
-    const yTicks = 5;
-    for (let i = 0; i <= yTicks; i++) {
-      const v = yLo + (yHi - yLo) * i / yTicks;
+    for (const v of yT.ticks) {
       const y = yOf(v);
       html += `<line class="trend-grid-line" x1="${pad.left}" x2="${pad.left + plotW}" y1="${y}" y2="${y}" />`;
-      html += `<text class="trend-axis-text" x="${pad.left - 8}" y="${y + 3}" text-anchor="end">${(v * 100).toFixed(1)}%</text>`;
+      html += `<text class="trend-axis-text" x="${pad.left - 8}" y="${y + 3}" text-anchor="end">${(v * 100).toFixed(yT.step < 0.0099 ? 1 : 0)}%</text>`;
     }
 
     // X axis line + month labels
     html += `<line class="trend-axis-line" x1="${pad.left}" x2="${pad.left + plotW}" y1="${pad.top + plotH}" y2="${pad.top + plotH}" />`;
-    const labelEvery = data.length <= 14 ? 1 : 2;
+    const labelEvery = Math.max(1, Math.ceil(56 * data.length / plotW));
     data.forEach((d, i) => {
       const x = xOf(d.t);
       if (i % labelEvery === 0) {
@@ -9486,11 +9636,11 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
         html += `<circle cx="${xOf(d.t)}" cy="${yOf(d.median)}" r="${rp}" fill="var(--ink-mute)" opacity="0.30"><title>${d.ym} before adjustment: ${(d.median * 100).toFixed(2)}%, n=${d.n}</title></circle>`;
       });
       // Inline legend, top-right of the plot
-      const lgx = pad.left + plotW - 160;
-      html += `<line x1="${lgx}" x2="${lgx + 26}" y1="${pad.top + 2}" y2="${pad.top + 2}" stroke="var(--ink-mute)" stroke-dasharray="5 4" stroke-width="1.5" opacity="0.65"/>`;
-      html += `<text x="${lgx + 32}" y="${pad.top + 6}" style="font-size: 10.5px; fill: var(--ink-soft);">before adjustment</text>`;
-      html += `<line x1="${lgx}" x2="${lgx + 26}" y1="${pad.top + 17}" y2="${pad.top + 17}" stroke="var(--wsaca-green)" stroke-width="2.5"/>`;
-      html += `<text x="${lgx + 32}" y="${pad.top + 21}" style="font-size: 10.5px; fill: var(--ink-soft);">after adjustment</text>`;
+      const lgx = pad.left + 4, lgx2 = lgx + 160, lgy = 12;
+      html += `<line x1="${lgx}" x2="${lgx + 26}" y1="${lgy}" y2="${lgy}" stroke="var(--ink-mute)" stroke-dasharray="5 4" stroke-width="1.5" opacity="0.65"/>`;
+      html += `<text x="${lgx + 32}" y="${lgy + 4}" style="font-size: 12px; fill: var(--ink-soft);">before adjustment</text>`;
+      html += `<line x1="${lgx2}" x2="${lgx2 + 26}" y1="${lgy}" y2="${lgy}" stroke="var(--wsaca-cedar)" stroke-width="2.5"/>`;
+      html += `<text x="${lgx2 + 32}" y="${lgy + 4}" style="font-size: 12px; fill: var(--ink-soft);">after adjustment</text>`;
     }
 
     // Trend line: piecewise gets one segment per fit; linear gets a single line
@@ -9596,7 +9746,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     // top of any dots that happen to land at the same height.
     if (typeof deferredStepwiseLabels !== 'undefined') html += deferredStepwiseLabels;
 
-    svg.innerHTML = html;
+    return `<svg class="wchart" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" style="display:block;max-width:100%;height:auto" role="img" aria-label="Monthly median assessment ratios over the study period with the fitted time trend. The fitted rate is described in the accompanying text.">${html}</svg>`;
   }
 
   // ============================================================
@@ -10057,75 +10207,53 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
   // crossing back in (soft). Strata are shown highest COD first; very large
   // stratifiers are capped so the chart stays readable, and the caption says
   // so.
-  const COD_CHART_MAX_BARS = 40;
-  function drawStratCodChart(strataRows, codRange, sKey, sortIdxMap) {
-    // Continuous stratifiers keep their natural bin order so the chart reads
-    // as a profile across the dimension; categorical ones sort highest first.
-    const continuous = isContinuousStratifier(sKey) && sortIdxMap;
-    const rows = strataRows.filter(r => r.cod != null && isFinite(r.cod)).slice().sort((a, b) => continuous
-      ? ((sortIdxMap.get(a.stratum) ?? Infinity) - (sortIdxMap.get(b.stratum) ?? Infinity))
-      : (b.cod - a.cod));
-    if (rows.length < 2) return '';
-    const shown = rows.slice(0, COD_CHART_MAX_BARS);
-    const barH = 16, gap = 5;
-    const W = 920;
-    const pad = { top: 26, right: 30, bottom: 30, left: 170 };
-    const plotW = W - pad.left - pad.right;
-    const plotH = shown.length * (barH + gap) - gap;
-    const H = pad.top + plotH + pad.bottom;
-    const xs = [];
-    for (const r of shown) { xs.push(r.cod); if (r.codHi != null) xs.push(r.codHi); }
-    xs.push(codRange.max * 1.15);
-    const xMax = Math.ceil(arrMax(xs) / 5) * 5;
-    const xOf = (v) => pad.left + plotW * Math.max(0, Math.min(v, xMax)) / xMax;
-    const yTop = (i) => pad.top + i * (barH + gap);
-    const shortLabel = (t) => { const str = String(t); return str.length > 24 ? str.slice(0, 22) + '…' : str; };
+  // Level and uniformity by group. Categorical groups sort by their value;
+  // measured ones (size, age) keep their natural order so the chart reads as
+  // a profile. Every group is drawn; long lists scroll.
+  function stratChartRows(rows, sKey, sortIdxMap) {
+    const natural = isContinuousStratifier(sKey) && sortIdxMap;
+    const pos = (r) => sortIdxMap.get(r.name) ?? Infinity;
+    const level = levelRowsOf(rows);
+    const cod = rows.filter(r => r.cod != null && isFinite(r.cod)).map(r => ({ name: r.stratum, n: r.n, cod: r.cod, codLo: r.codLo, codHi: r.codHi })).sort((a, b) => b.cod - a.cod);
+    if (natural) { level.sort((a, b) => pos(a) - pos(b)); cod.sort((a, b) => pos(a) - pos(b)); }
+    return { level, cod, natural };
+  }
+  function drawStratCharts(strataRows, codRange, sKey, sortIdxMap) {
+    const { level, cod, natural } = stratChartRows(strataRows, sKey, sortIdxMap);
+    const label = STRATIFIER_LABELS[sKey] || sKey;
     let html = '';
-    // IAAO range band
-    html += `<rect x="${xOf(codRange.min)}" y="${pad.top - 4}" width="${xOf(codRange.max) - xOf(codRange.min)}" height="${plotH + 8}" fill="var(--success-bg)" opacity="0.9"><title>IAAO acceptable COD range ${codRange.min.toFixed(1)} to ${codRange.max.toFixed(1)}</title></rect>`;
-    // X gridlines and labels
-    const tick = xMax <= 30 ? 5 : 10;
-    for (let v = 0; v <= xMax; v += tick) {
-      const x = xOf(v);
-      html += `<line class="trend-grid-line" x1="${x}" x2="${x}" y1="${pad.top - 4}" y2="${pad.top + plotH + 4}" />`;
-      html += `<text class="trend-axis-text" x="${x}" y="${pad.top + plotH + 18}" text-anchor="middle">${v}</text>`;
-    }
-    html += `<text class="trend-axis-text" x="${pad.left + plotW}" y="${pad.top - 10}" text-anchor="end" style="font-size: 10.5px;">COD · shaded band is the IAAO range · whiskers are bootstrap 90% intervals</text>`;
-    shown.forEach((r, i) => {
-      const y = yTop(i);
-      const inRange = r.cod >= codRange.min && r.cod <= codRange.max;
-      const verdict = ciVerdict(r.codLo, r.codHi, codRange.min, codRange.max);
-      // Only a whole interval outside the range earns red. A straddling
-      // interval, or no interval at all (too few sales), is not conclusive.
-      const fill = inRange ? 'var(--wsaca-green-mid)' : (verdict === 'outside' ? 'var(--alert-red)' : '#c9a227');
-      const reading = inRange ? 'inside the IAAO range' : (verdict === 'straddles' ? 'outside the range, but the interval crosses back in (not conclusive)' : (verdict === 'outside' ? 'outside the range, interval also outside (conclusive)' : 'outside the range, too few sales for an interval (not conclusive)'));
-      html += `<text class="trend-axis-text" x="${pad.left - 8}" y="${y + barH - 4}" text-anchor="end" style="font-size: 11px;${r.n < 10 ? ' font-style: italic; opacity: 0.7;' : ''}">${escapeHtml(shortLabel(r.stratum))}</text>`;
-      html += `<rect x="${pad.left}" y="${y}" width="${Math.max(1, xOf(r.cod) - pad.left)}" height="${barH}" fill="${fill}" opacity="0.85"><title>${escapeHtml(r.stratum)}: COD ${r.cod.toFixed(2)} (n=${r.n}), ${reading}${r.codLo != null ? `. 90% CI ${r.codLo.toFixed(2)} to ${r.codHi.toFixed(2)}` : ''}</title></rect>`;
-      if (r.codLo != null && r.codHi != null) {
-        const cy = y + barH / 2;
-        html += `<line x1="${xOf(r.codLo)}" x2="${xOf(r.codHi)}" y1="${cy}" y2="${cy}" stroke="var(--ink)" stroke-width="1.3" opacity="0.7" />`;
-        html += `<line x1="${xOf(r.codLo)}" x2="${xOf(r.codLo)}" y1="${cy - 4}" y2="${cy + 4}" stroke="var(--ink)" stroke-width="1.3" opacity="0.7" />`;
-        html += `<line x1="${xOf(r.codHi)}" x2="${xOf(r.codHi)}" y1="${cy - 4}" y2="${cy + 4}" stroke="var(--ink)" stroke-width="1.3" opacity="0.7" />`;
-      }
-      html += `<text x="${xOf(r.cod) + 4}" y="${y + barH - 4}" style="font-size: 10px; fill: var(--ink-soft); paint-order: stroke; stroke: var(--paper); stroke-width: 3px;">${r.cod.toFixed(1)}</text>`;
-    });
-    const capNote = rows.length > shown.length
-      ? ` Showing ${continuous ? 'the first' : 'the'} ${shown.length} ${continuous ? 'bins' : 'highest-COD strata'} of ${rows.length}; the table above has the rest.`
-      : '';
-    return `
+    // Measured groups already get a level chart with a trend line below.
+    if (level.length >= 2 && !natural) html += `
       <div class="strat-cod-chart-wrap">
-        <h4 class="trend-segments-title">Uniformity by ${escapeHtml(STRATIFIER_LABELS[sKey] || sKey)}</h4>
-        <svg class="trend-chart strat-cod-chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Bar chart of COD by stratum with the IAAO acceptable range shaded and bootstrap 90% confidence intervals drawn as whiskers. Values are listed in the table above."><g>${html}</g></svg>
-        <p class="trend-legend">Green bars sit inside the IAAO range. Red bars are outside it with the whole interval outside too. Amber bars are outside it but either their interval reaches back into the range or the stratum is too small for an interval, so the failure is not conclusive at 90%. Italic labels have fewer than 10 sales.${capNote}</p>
+        <h4 class="trend-segments-title">Level by ${escapeHtml(label)}</h4>
+        ${levelKey()}
+        ${chScroll(level.length, `Level by ${label}`, chartMount('level-' + sKey, w => chartLevel(level, level, w)))}
       </div>`;
+    if (cod.length >= 2) html += `
+      <div class="strat-cod-chart-wrap">
+        <h4 class="trend-segments-title">Uniformity by ${escapeHtml(label)}</h4>
+        ${codKey(codRange)}
+        ${chScroll(cod.length, `Uniformity by ${label}`, chartMount('cod-' + sKey, w => chartCod(cod, cod, codRange, w)))}
+        <p class="trend-legend">Lines are bootstrap 90% intervals. Names in italics have fewer than 10 sales; under ${BOOTSTRAP_MIN_N} sales there is no interval.</p>
+      </div>`;
+    return html;
   }
 
-  function drawStratTrendChart(strataRows, sortIdxMap, sKey) {
+  function stratTrendBlock(rows, sortIdxMap, sKey) {
+    const first = drawStratTrendChart(rows, sortIdxMap, sKey, 900);
+    if (!first) return '';
+    return `
+      <div class="strat-trend-wrap">
+        ${chartMount('strend-' + sKey, w => drawStratTrendChart(rows, sortIdxMap, sKey, w).svg)}
+        <p class="strat-trend-legend"><strong>Trend across strata.</strong> ${first.direction}.</p>
+      </div>`;
+  }
+  function drawStratTrendChart(strataRows, sortIdxMap, sKey, W) {
     const points = strataRows
       .map(r => ({ sortIdx: sortIdxMap.get(r.stratum), median: r.median, n: r.n, stratum: r.stratum, ciLo: r.ciLo, ciHi: r.ciHi }))
       .filter(p => p.sortIdx != null && isFinite(p.sortIdx) && isFinite(p.median) && p.median > 0)
       .sort((a, b) => a.sortIdx - b.sortIdx);
-    if (points.length < 2) return '';
+    if (points.length < 2) return null;
 
     // Assign each point a rank (0..N-1) for evenly-spaced x positions. Using
     // raw sortIdx values would distort the chart whenever sortIdx represents an
@@ -10134,8 +10262,8 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     // sits at an equal horizontal step.
     points.forEach((p, i) => { p.rank = i; });
 
-    const W = 920, H = 200;
-    const pad = { top: 26, right: 28, bottom: 54, left: 70 };
+    const H = 230;
+    const pad = { top: 26, right: 28, bottom: 64, left: 60 };
     const plotW = W - pad.left - pad.right;
     const plotH = H - pad.top - pad.bottom;
 
@@ -10144,7 +10272,8 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     for (const p of points) { if (p.ciLo != null) ys.push(p.ciLo); if (p.ciHi != null) ys.push(p.ciHi); }
     const yMin = arrMin(ys), yMax = arrMax(ys);
     const yRange = Math.max(yMax - yMin, 0.005);
-    const yLo = yMin - yRange * 0.25, yHi = yMax + yRange * 0.25;
+    const yT = niceTicks(yMin - yRange * 0.15, yMax + yRange * 0.15, 4);
+    const yLo = Math.min(yMin - yRange * 0.15, yT.ticks[0]), yHi = Math.max(yMax + yRange * 0.15, yT.ticks[yT.ticks.length - 1]);
     const xMin = 0, xMax = points.length - 1;
     const xRange = Math.max(xMax - xMin, 1);
 
@@ -10176,11 +10305,10 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
 
     let html = '';
     // Y gridlines
-    for (let i = 0; i <= 4; i++) {
-      const v = yLo + (yHi - yLo) * i / 4;
+    for (const v of yT.ticks) {
       const y = yOf(v);
       html += `<line class="trend-grid-line" x1="${pad.left}" x2="${pad.left + plotW}" y1="${y}" y2="${y}" />`;
-      html += `<text class="trend-axis-text" x="${pad.left - 8}" y="${y + 3}" text-anchor="end">${(v * 100).toFixed(1)}%</text>`;
+      html += `<text class="trend-axis-text" x="${pad.left - 8}" y="${y + 3}" text-anchor="end">${(v * 100).toFixed(yT.step < 0.0099 ? 1 : 0)}%</text>`;
     }
     // X axis line
     html += `<line class="trend-axis-line" x1="${pad.left}" x2="${pad.left + plotW}" y1="${pad.top + plotH}" y2="${pad.top + plotH}" />`;
@@ -10188,14 +10316,14 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     // labels like "440 to 1,064 sq ft", strip the unit suffix to save space; the
     // table directly above the chart has the full label so context isn't lost.
     const shortLabel = (s) => String(s).replace(/\s*sq\s*ft\b/gi, '').replace(/\s*years?\b/gi, ' yrs').replace(/,/g, '');
-    const labelRotate = points.length > 6 || points.some(p => shortLabel(p.stratum).length > 7);
+    const labelRotate = points.some(p => shortLabel(p.stratum).length * 6.8 > plotW / points.length - 8);
     points.forEach(p => {
       const x = xOf(p.rank);
       const label = escapeHtml(shortLabel(p.stratum));
       if (labelRotate) {
-        html += `<text class="trend-axis-text" x="${x}" y="${pad.top + plotH + 12}" text-anchor="end" transform="rotate(-40 ${x} ${pad.top + plotH + 12})" style="font-size: 10px;">${label}</text>`;
+        html += `<text class="trend-axis-text" x="${x}" y="${pad.top + plotH + 12}" text-anchor="end" transform="rotate(-40 ${x} ${pad.top + plotH + 12})" style="font-size: 11.5px;">${label}</text>`;
       } else {
-        html += `<text class="trend-axis-text" x="${x}" y="${pad.top + plotH + 14}" text-anchor="middle" style="font-size: 11px;">${label}</text>`;
+        html += `<text class="trend-axis-text" x="${x}" y="${pad.top + plotH + 14}" text-anchor="middle" style="font-size: 12px;">${label}</text>`;
       }
     });
 
@@ -10227,7 +10355,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     const deltaTxt = `${totalDeltaPp >= 0 ? '+' : ''}${totalDeltaPp.toFixed(2)}pp`;
     const deltaColor = Math.abs(totalDeltaPp) < 0.5 ? 'var(--ink-mute)'
       : totalDeltaPp >= 0 ? 'var(--wsaca-green-deep)' : 'var(--alert-red)';
-    html += `<text x="${pad.left + plotW}" y="${pad.top - 8}" text-anchor="end" style="font-size: 11px; font-weight: 700; fill: ${deltaColor};">Δ ${deltaTxt} across range</text>`;
+    html += `<text x="${pad.left + plotW}" y="${pad.top - 8}" text-anchor="end" style="font-size: 12px; font-weight: 700; fill: ${deltaColor};">Δ ${deltaTxt} across range</text>`;
 
     // Direction interpretation line. Phrased to call out vertical-equity
     // implications: "ratios fall" along a structural dimension means parcels
@@ -10249,12 +10377,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       direction = `ratios rise from ${dn.lo} to ${dn.hi}: ${dn.hi} are over-assessed relative to ${dn.lo}`;
     }
 
-    return `
-      <div class="strat-trend-wrap">
-        <svg class="strat-trend-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Median ratio trend across ${escapeAttr((STRATIFIER_LABELS[sKey] || sKey || 'strata'))} bins. Values are listed in the accompanying table.">${html}</svg>
-        <p class="strat-trend-legend"><strong>Trend across strata.</strong> ${direction}.</p>
-      </div>
-    `;
+    return { direction, svg: `<svg class="wchart" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" style="display:block;max-width:100%;height:auto" role="img" aria-label="Median ratio trend across ${escapeAttr((STRATIFIER_LABELS[sKey] || sKey || 'strata'))} bins. Values are listed in the accompanying table.">${html}</svg>` };
   }
 
   // Generic row filter for the analysis tables. Rows carry data attributes
@@ -10285,6 +10408,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     const wrap = document.getElementById('strat-tables');
     if (!wrap) return;
     const eff = effectiveRows();
+    const overallLevel = medianCI90(eff.map(r => r.effective_ratio));
 
     const blocks = state.stratifiers.filter(Boolean).map((sKey, slotIdx) => {
       const binner = buildStratBinner(sKey, eff, { glaBin: state.glaBinChoice, acreageBin: state.acreageBinChoice });
@@ -10340,6 +10464,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
               ${headerCell('stratum', STRATIFIER_LABELS[sKey] || sKey)}
               ${headerCell('n', 'n')}
               ${headerCell('median', 'Median Ratio')}
+              <th title="Percent difference from the overall median. The 2026 IAAO standard asks for within 5 percent (Section 11.2.1).">vs. Overall</th>
               ${headerCell('cod', 'COD')}
               ${headerCell('codLo', 'COD 90% CI')}
               ${headerCell('prd', 'PRD')}
@@ -10351,7 +10476,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
             </tr>
           </thead>
           <tbody>
-            ${rows.map(r => stratRowHtml(r, codRange)).join('')}
+            ${rows.map(r => stratRowHtml(r, codRange, overallLevel)).join('')}
           </tbody>
           ${unassignedRow ? `<tfoot>${stratRowHtml(unassignedRow, codRange).replace('<tr class="', '<tr class="unassigned-row ')}</tfoot>` : ''}
         </table>
@@ -10369,9 +10494,9 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       // dropping as GLA rises means larger homes are systematically
       // under-assessed relative to smaller ones.
       const trendChart = isContinuousStratifier(sKey)
-        ? drawStratTrendChart(rows, sortIdxMap, sKey)
+        ? stratTrendBlock(rows, sortIdxMap, sKey)
         : '';
-      const codChart = drawStratCodChart(rows, codRange, sKey, sortIdxMap);
+      const codChart = drawStratCharts(rows, codRange, sKey, sortIdxMap);
 
       // Attach sortIdx onto rows so the synopsis can read trend direction.
       // Cheap copy: rows is just the strata-summary array.
@@ -10398,16 +10523,18 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
             <span class="filter-count strat-filter-count"></span>
           </div>
           <div class="strat-table-wrap">${tableHtml}</div>
+          <p class="strat-footnote">${escapeHtml(levelVsSummary(rows, overallLevel, sKey === 'neighborhood' ? 'neighborhood' : 'group'))} ${CSV_NOTE}</p>
           ${codChart}
           ${trendChart}
           ${synopsisHtml}
-          ${lowN ? `<p class="strat-footnote">Italicized rows have fewer than 10 sales. IAAO sets no minimum stratum size: the 10-sale figure is its rule for vertical equity percentile groups, not a threshold that invalidates a stratum. Read the confidence interval columns before acting on these rows: a wide interval means the point estimate is imprecise, not that the row is wrong. If a stratum is too thin to act on, combining it with a similar stratum is IAAO's first remedy.</p>` : ''}
-          <p class="strat-footnote">COD and PRD intervals are bootstrap 90% intervals (${BOOTSTRAP_REPS.toLocaleString()} seeded resamples, 2025 exposure draft of the IAAO standard, §7.5). A value marked ? sits outside the IAAO range but its interval crosses back inside, so that failure is not conclusive. Intervals are withheld below ${BOOTSTRAP_MIN_N} sales.</p>
+          ${lowN ? `<p class="strat-footnote">Italicized rows have fewer than 10 sales. The IAAO standard sets no fixed minimum stratum size (Section 9.2). Its 10-sale figure is for the value groups in the VEI (Appendix E.3), not a threshold that invalidates a stratum. Read the confidence interval columns before acting on these rows: a wide interval means the point estimate is imprecise, not that the row is wrong. If a stratum is too thin to act on, combining it with a similar stratum is the first remedy the standard lists (Section 9.3).</p>` : ''}
+          <p class="strat-footnote">COD and PRD intervals are bootstrap 90% intervals (${BOOTSTRAP_REPS.toLocaleString()} seeded resamples, 2026 IAAO standard, Section 7.5.1). A value marked ? sits outside the IAAO range but its interval crosses back inside, so that failure is not conclusive. Intervals are withheld below ${BOOTSTRAP_MIN_N} sales.</p>
         </div>
       `;
     }).join('');
 
     wrap.innerHTML = blocks || '<p style="color: var(--ink-mute); font-style: italic;">Pick a stratifier above to generate a breakdown table.</p>';
+    mountCharts(wrap);
 
     // Wire sortable headers
     wrap.querySelectorAll('th.sortable').forEach(th => {
@@ -10450,9 +10577,9 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
   // in any row of a by-group table. These sales are reported as their own
   // flagged row and are never left out without a word.
   const NO_NBR_LABEL = '(no neighborhood)';
-  // Below this many sales the rank method gives no interval for a median,
+  // Below this many sales the standard gives no interval for a median (Table D.4.1),
   // so a group cannot be judged inside or outside a range.
-  const MIN_N_FOR_INTERVAL = 6;
+  const MIN_N_FOR_INTERVAL = 5;
   function unassignedLabel(sKey) {
     return sKey === 'neighborhood' ? NO_NBR_LABEL : '(no usable value)';
   }
@@ -10506,13 +10633,49 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
              codLo: boot.cod.lo, codHi: boot.cod.hi, prdLo: boot.prd.lo, prdHi: boot.prd.hi };
   }
 
+  // Uniformity among strata, Section 11.2.1 of the 2026 IAAO standard. Each
+  // stratum's level should be within 5 percent (not 5 points) of the overall
+  // level. A stratum outside that is shown to miss only when the nearest
+  // limits of the two 90% intervals are still more than 5 percent apart, the
+  // comparison the standard makes in its own example (0.94 against 0.98).
+  function levelVsOverall(row, overall) {
+    if (!row || row.median == null || !overall || !(overall.median > 0)) return null;
+    const diff = 100 * (row.median / overall.median - 1);
+    if (Math.abs(diff) <= 5) return { diff, state: 'within' };
+    if (row.ciLo == null || row.ciHi == null || overall.lower == null) return { diff, state: 'thin' };
+    const nearest = diff < 0 ? 100 * (row.ciHi / overall.lower - 1) : 100 * (row.ciLo / overall.upper - 1);
+    return { diff, state: (diff < 0 ? nearest < -5 : nearest > 5) ? 'outside' : 'soft' };
+  }
+  const LEVEL_VS_TEXT = {
+    within: 'within 5 percent of the overall level',
+    soft: 'more than 5 percent off, but the intervals reach within 5 percent (not conclusive)',
+    outside: 'more than 5 percent off even at the nearest interval limits',
+    thin: 'more than 5 percent off, too few sales for an interval',
+  };
+  function levelVsSummary(rows, overall, noun) {
+    const c = { within: 0, soft: 0, outside: 0, thin: 0 };
+    const names = [];
+    for (const r of rows) {
+      const v = levelVsOverall(r, overall);
+      if (!v) continue;
+      c[v.state]++;
+      if (v.state === 'outside') names.push(r.stratum);
+    }
+    const total = c.within + c.soft + c.outside + c.thin;
+    if (!total) return '';
+    const list = names.length ? ` (${names.slice(0, 12).join(', ')}${names.length > 12 ? `, and ${names.length - 12} more` : ''})` : '';
+    return `The standard asks each ${noun} to sit within 5 percent of the overall level (Section 11.2.1). ${c.within} of ${total} do. ${c.outside} ${c.outside === 1 ? 'is' : 'are'} shown to miss it${list}, ${c.soft} ${c.soft === 1 ? 'is' : 'are'} off on the median but not conclusive${c.thin ? `, and ${c.thin} ${c.thin === 1 ? 'has' : 'have'} too few sales to judge` : ''}.`;
+  }
+
   // Interval text for a stratum row: "12.1 to 18.4" or an em dash.
   function ciText(lo, hi, decimals) {
     if (lo == null || hi == null) return 'n/a';
     return `${lo.toFixed(decimals)} to ${hi.toFixed(decimals)}`;
   }
 
-  function stratRowHtml(r, codRange) {
+  function stratRowHtml(r, codRange, overall) {
+    const vs = r.unassigned ? null : levelVsOverall(r, overall);
+    const vsCls = !vs ? '' : vs.state === 'within' ? 'flag-pass' : vs.state === 'outside' ? 'flag-fail' : 'flag-soft';
     const lowN = r.n < 10;
     const medFail = r.median != null && (r.median < 0.90 || r.median > 1.10);
     const codFail = r.cod != null && (r.cod < codRange.min || r.cod > codRange.max);
@@ -10537,6 +10700,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
         <td>${escapeHtml(r.stratum)}</td>
         <td class="num">${r.n}</td>
         <td class="num ${medClass}">${pct(r.median)}</td>
+        <td class="num ${vsCls}"${vs ? ` title="${LEVEL_VS_TEXT[vs.state]}"` : ''}>${vs ? (vs.diff >= 0 ? '+' : '') + vs.diff.toFixed(1).replace('-0.0', '0.0') + '%' : 'n/a'}</td>
         <td class="num ${codClass}">${dec(r.cod, 2)}</td>
         <td class="num ci-cell">${ciText(r.codLo, r.codHi, 2)}</td>
         <td class="num ${prdClass}">${dec(r.prd)}</td>
@@ -10740,7 +10904,19 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
   }
 
   // Apply rules to a single per-neighborhood stratum row to produce a recommendation.
+  // Smallest move the rules will make, or 0 when notices are not being limited.
+  function covMinimum(rules) {
+    return rules.limitCovNotices && rules.minChangePct > 0 ? rules.minChangePct : 0;
+  }
+  // Presets and configurations saved before v1.5 have no limitCovNotices
+  // setting. The minimum change was always in force then, so a saved value
+  // above zero turns the switch on and the old study still reproduces.
+  function withCovSwitch(saved) {
+    return ('limitCovNotices' in saved) ? saved
+      : { ...saved, limitCovNotices: ('minChangePct' in saved) ? saved.minChangePct > 0 : false };
+  }
   function recommendFor(stratum, rules, codRange, userOverride, railsReleased) {
+    const minMove = covMinimum(rules);
     const cur = stratum.median;
     const cod = stratum.cod;
     const target = targetRatioFor(stratum, rules);
@@ -10795,7 +10971,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     }
 
     if (lowN) {
-      notes.push('Low n. Lean on judgment: compare a similar neighborhood, add years of sales, or use local knowledge');
+      notes.push(`Fewer than ${rules.lowNThreshold} sales: review before applying. Compare a similar neighborhood, add years of sales, or use local knowledge`);
       decisionClass = 'low-n';
       decision = 'Low-n conservative';
     }
@@ -10928,18 +11104,18 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     // optimizing. Held rows are surfaced like Capped/Floored, with the would-be
     // move recorded, so the analyst can see what was suppressed and override.
     if (!skipMinChange && !isNoChange && !bypassNoChangeZone
-        && rules.minChangePct != null && rules.minChangePct > 0
-        && suggestedPct !== 0 && Math.abs(suggestedPct) < rules.minChangePct
+        && minMove > 0
+        && suggestedPct !== 0 && Math.abs(suggestedPct) < minMove
         // A reduction the floor cut short still goes out when the move the
         // rules wanted was itself large enough for a notice: the floor, not
         // the size of the problem, is what made it small. A floored move
         // whose wanted size was already under the minimum is held like any
         // other small move.
-        && !(flooredByRule && preFloorPct != null && Math.abs(preFloorPct) >= rules.minChangePct)) {
+        && !(flooredByRule && preFloorPct != null && Math.abs(preFloorPct) >= minMove)) {
       const wouldBe = suggestedPct;
       suggestedPct = 0;
       railClipped = true;
-      notes.push(`Held: ${wouldBe >= 0 ? '+' : ''}${wouldBe.toFixed(1)}% is below the ${rules.minChangePct}% COV threshold`);
+      notes.push(`Held: ${wouldBe >= 0 ? '+' : ''}${wouldBe.toFixed(1)}% is below the ${minMove}% COV threshold`);
       if (decision !== 'Low-n conservative') {
         decision = 'Below COV threshold';
         decisionClass = 'below-cov';
@@ -12649,6 +12825,10 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     container.innerHTML = `
       <div id="rules-panel-wrap"></div>
       <div id="mod-summary-wrap"></div>
+      <div class="mod-chart-block">
+        <h3 class="ve-chart-title">Where each neighborhood moves</h3>
+        <div id="mod-chart"></div>
+      </div>
       <div class="mod-table-block">
         <div class="mod-table-header">
           <h3>Recommendations by neighborhood</h3>
@@ -12669,6 +12849,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
           <span class="filter-count" id="mod-filter-count"></span>
         </div>
         <div class="mod-table-wrap"><table class="mod-table" id="mod-table"></table></div>
+        <p class="strat-footnote">${CSV_NOTE}</p>
       </div>
       <div class="sec-enable-row">
         <label class="sec-enable-toggle" title="Land table and plat adjustments for splitting within-neighborhood tilt. Advanced: off by default. Only useful if your county adjusts values at the land table or plat level.">
@@ -12883,6 +13064,19 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
           <button type="button" class="btn-restore" id="btn-restore-defaults">Restore defaults</button>
         </div>
         ${splitToggleHtml}
+        <div class="split-toggle-bar${r.limitCovNotices ? ' active' : ''}">
+          <label class="split-toggle-label">
+            <input type="checkbox" id="cov-limit-toggle" ${r.limitCovNotices ? 'checked' : ''} aria-controls="cov-limit-settings" aria-expanded="${r.limitCovNotices ? 'true' : 'false'}" />
+            <span class="split-toggle-text">
+              <strong>Limit change of value notices</strong>
+              <span class="split-toggle-sub">Off by default. Turn it on to hold neighborhoods whose suggested move is too small to be worth a mailing and the appeals it can bring.</span>
+            </span>
+          </label>
+          ${r.limitCovNotices ? `<div class="rule-row cov-limit-settings" id="cov-limit-settings">
+              <label for="cov-min-input">Minimum change %${softPill('minChangeSoft')}<span class="rule-sub">hold a neighborhood when its suggested move is smaller than this; default 3</span></label>
+              ${input('minChangePct', 0.5).replace('<input ', '<input id="cov-min-input" ')}
+            </div>` : ''}
+        </div>
         <div class="rules-grid">
           <div class="rules-group">
             <div class="rules-group-title">Targets</div>
@@ -12914,10 +13108,6 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
               ${input('downwardFloor')}
             </div>
             ${capRowsHtml}
-            <div class="rule-row">
-              <label>Min change for COV %${softPill('minChangeSoft')}<span class="rule-sub">hold if the suggested move is smaller than this; too small to justify a value notice</span></label>
-              ${input('minChangePct', 0.5)}
-            </div>
             <div class="rule-row">
               <label for="ci-gate-toggle">Require interval to exclude target<span class="rule-sub">stricter test, off by default: hold a neighborhood while the 90% interval on its median still contains its target. Off, such rows move and carry a note.</span></label>
               <input type="checkbox" id="ci-gate-toggle" ${r.requireCiExcludesTarget ? 'checked' : ''} style="width: 18px; height: 18px; justify-self: start;" />
@@ -12998,6 +13188,19 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
         state.modifierRules.splitLandImps = e.target.checked;
         renderRulesPanel();
         refreshModifierResults();
+      });
+    }
+
+    const covToggle = document.getElementById('cov-limit-toggle');
+    if (covToggle) {
+      covToggle.addEventListener('change', e => {
+        state.modifierRules.limitCovNotices = e.target.checked;
+        // Turning it on always shows a working value.
+        if (e.target.checked && !(state.modifierRules.minChangePct > 0)) state.modifierRules.minChangePct = DEFAULT_MODIFIER_RULES.minChangePct;
+        renderRulesPanel();
+        refreshModifierResults();
+        const again = document.getElementById('cov-limit-toggle');
+        if (again) again.focus();
       });
     }
 
@@ -13380,7 +13583,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
         return;
       }
       // Merge with defaults so any missing keys (from old saves) get sane values
-      state.modifierRules = { ...DEFAULT_MODIFIER_RULES, ...saved[name] };
+      state.modifierRules = { ...DEFAULT_MODIFIER_RULES, ...withCovSwitch(saved[name]) };
       state.currentPreset = name;
     }
     // Presets persist trendMethod and trendAnchoring, so recompute the trend
@@ -13659,7 +13862,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
         <span class="rails-label">Reval workflow:</span>
         ${releasableCount > 0 ? `<button type="button" class="rails-btn" id="btn-release-all">Release all flagged (${releasableCount})</button>` : ''}
         ${releasedCount > 0 ? `<button type="button" class="rails-btn rails-btn-restore" id="btn-restore-rails">Restore all rails (${releasedCount})</button>` : ''}
-        <span class="rails-hint">Lifts the no-change band, floor, cap, and COV-minimum so neighborhoods land on their full target. Use when the whole study is a reinspection or reval area.</span>
+        <span class="rails-hint">Lifts the no-change band, floor, cap, and any minimum change so neighborhoods land on their full target. Use when the whole study is a reinspection or reval area.</span>
       </div>` : '';
 
     wrap.innerHTML = `
@@ -13718,7 +13921,19 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     renderSectionSynopsis('mod-synopsis', buildModifierSynopsis(result), 'Interpretation');
   }
 
+  function renderModifierChart(result) {
+    const host = document.getElementById('mod-chart');
+    if (!host) return;
+    const rows = modifierRowsOf(result.recs);
+    if (!rows.length) { host.innerHTML = ''; return; }
+    const inBand = v => v >= PUBLIC_BAND_LO - 1e-9 && v <= PUBLIC_BAND_HI + 1e-9;
+    host.innerHTML = `<p class="ve-chart-intro">${rows.filter(r => inBand(r.med)).length} of ${rows.length} neighborhoods are inside the office's working target now. After these modifiers, ${rows.filter(r => inBand(r.after ?? r.med)).length} would be.</p>
+      ${modifierKey()}
+      ${chScroll(rows.length, 'Modifiers by neighborhood', chartMount('modifiers', w => chartModifiers(rows, rows, w)))}`;
+    mountCharts(host);
+  }
   function renderModifierTable(result) {
+    renderModifierChart(result);
     const tbl = document.getElementById('mod-table');
     if (!tbl) return;
     const rows = result.recs.slice();
@@ -13818,7 +14033,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
           <td class="num">${pct(r.median)}</td>
           <td class="num col-secondary col-cod">${dec(r.cod, 2)}</td>
           <td class="num">${pct(r.target)}</td>
-          <td>${pillCell}</td>
+          <td>${pillCell}${r.n < state.modifierRules.lowNThreshold ? `<span class="low-n-flag">Fewer than ${state.modifierRules.lowNThreshold} sales: review before applying</span>` : ''}</td>
           ${adjustmentCells(r)}
           <td class="num">${pct(r.simulated)}</td>
           <td class="col-secondary col-conf"><span class="conf-badge ${r.conf.grade}" title="${escapeAttr(confTitle)}">${r.conf.grade}</span></td>
@@ -14193,7 +14408,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       computation: {
         standard: STANDARD_EDITION,
         standardNote: STANDARD_NOTE,
-        medianInterval: 'Rank method, 90%, exact binomial ranks (method named in the 2025 exposure draft, §7.5.3); withheld below 6 sales',
+        medianInterval: 'Rank method, 90%, Appendix D of the 2026 IAAO standard (Table D.4.1 for 5 to 30 sales, Section D.2 above 30); withheld below 5 sales',
         bootstrap: { statistic: ['COD', 'PRD'], method: 'COD: basic bootstrap on the log scale; PRD: percentile', level: 0.90, replicates: data.boot.reps, seed: data.boot.seed, generator: 'mulberry32', minimumN: BOOTSTRAP_MIN_N },
         timeTrend: data.trend ? {
           method: data.trend.method,
@@ -14206,7 +14421,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
         } : null,
         prb: 'Gloudemans (2011) regression with HC3 standard errors',
         spearman: 'Rank correlation of ratio against the value proxy (0.5*SP + 0.5*AV/median), normal-approximation p-value; the version against sale price alone is recorded for comparison and is not used for any flag',
-        vei: 'IAAO 2025 exposure draft §8.2.1, including its significance step; the approved 2026 standard replaced that step',
+        vei: 'Appendix E of the 2026 IAAO standard: R7 quantile groups, 90% interval on the VEI',
       },
       results: {
         n: data.n,
@@ -14215,6 +14430,8 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
         cod: round(data.cod, 4), codCI90: [round(data.boot.cod.lo, 4), round(data.boot.cod.hi, 4)],
         prd: round(data.prd), prdCI90: [round(data.boot.prd.lo), round(data.boot.prd.hi)],
         vei: data.vei ? round(data.vei.vei, 4) : null,
+        veiCI90: data.vei ? [round(data.vei.ciLo, 4), round(data.vei.ciHi, 4)] : null,
+        veiAcceptable: data.vei ? data.vei.acceptable : null,
         prb: data.prb ? { beta: round(data.prb.beta), se: round(data.prb.se), p: round(data.prb.pValue) } : null,
         spearman: data.spearman ? { basis: 'value proxy', rho: round(data.spearman.rho), p: round(data.spearman.pValue), salePriceRho: data.spearman.price ? round(data.spearman.price.rho) : null, salePriceP: data.spearman.price ? round(data.spearman.price.pValue) : null } : null,
         modifier: data.modifier ? {
@@ -14343,6 +14560,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
 
     // Rules: replace wholesale, but only with known keys so a config from a
     // newer tool version can't inject unexpected fields.
+    if (cfg.modifierRules) cfg = { ...cfg, modifierRules: withCovSwitch(cfg.modifierRules) };
     if (cfg.modifierRules && state.modifierRules) {
       for (const k of Object.keys(state.modifierRules)) {
         if (k in cfg.modifierRules) state.modifierRules[k] = cfg.modifierRules[k];
@@ -15201,7 +15419,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     let svg = '';
     // Target zone band.
     svg += `<rect x="${X(d.bandLo).toFixed(1)}" y="${topPad - 14}" width="${(X(d.bandHi) - X(d.bandLo)).toFixed(1)}" height="${L.length * rowH + 18}" fill="#e6efe8"/>`;
-    svg += `<text x="${((X(d.bandLo) + X(d.bandHi)) / 2).toFixed(1)}" y="${topPad - 4}" text-anchor="middle" font-size="10.5" fill="#2d6b43" font-weight="700">TARGET ZONE</text>`;
+    svg += `<text x="${((X(d.bandLo) + X(d.bandHi)) / 2).toFixed(1)}" y="${topPad - 4}" text-anchor="middle" font-size="10.5" fill="#2d6b43" font-weight="700">Office's working target</text>`;
     // Axis ticks every 5 cents within range.
     const tickLo = Math.ceil(xMin * 20) / 20, tickHi = Math.floor(xMax * 20) / 20;
     for (let t = tickLo; t <= tickHi + 1e-9; t += 0.05) {
@@ -15238,35 +15456,25 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
         svg += `<circle cx="${X(l.median).toFixed(1)}" cy="${cy}" r="${r}" fill="${todayFill}"><title>${escapeHtml(l.name)}: ${(l.median * 100).toFixed(1)}% (${l.n} sales)</title></circle>`;
       }
     });
-    return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Each neighborhood's typical assessment level plotted against the target zone." xmlns="http://www.w3.org/2000/svg">${svg}</svg>`;
+    return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Each neighborhood's typical assessment level plotted against the office's working target." xmlns="http://www.w3.org/2000/svg">${svg}</svg>`;
   }
 
+  // The two halves on a fixed scale with an axis, so the drawn gap is the real
+  // gap. Before v1.5 the scale stretched to fit, and any gap of 2 cents or
+  // more came out the same length.
   function buildPresentationSvgDumbbell(lowMed, highMed) {
-    const W = 660, H = 86;
-    const lo = Math.min(lowMed, highMed), hi = Math.max(lowMed, highMed);
-    const span = Math.max(hi - lo, 0.02);
-    const xMin = lo - span * 1.2, xMax = hi + span * 1.2;
-    const X = (v) => 80 + ((v - xMin) / (xMax - xMin)) * (W - 160);
-    const cy = 46;
-    const xLow = X(lowMed), xHigh = X(highMed);
-    let svg = `<line x1="${xLow.toFixed(1)}" y1="${cy}" x2="${xHigh.toFixed(1)}" y2="${cy}" stroke="#d4d2c8" stroke-width="4" stroke-linecap="round"/>`;
-    svg += `<circle cx="${xLow.toFixed(1)}" cy="${cy}" r="9" fill="#2d5e40"/>`;
-    svg += `<circle cx="${xHigh.toFixed(1)}" cy="${cy}" r="9" fill="#a86838"/>`;
-    // Cents labels. When the dots sit close together, centered-above labels
-    // collide, so push each label horizontally outward from its dot instead.
-    const close = Math.abs(xHigh - xLow) < 90;
-    const leftIsLow = xLow <= xHigh;
-    const leftX = Math.min(xLow, xHigh), rightX = Math.max(xLow, xHigh);
-    const leftLbl = { v: leftIsLow ? lowMed : highMed, c: leftIsLow ? '#2d5e40' : '#7a4a25' };
-    const rightLbl = { v: leftIsLow ? highMed : lowMed, c: leftIsLow ? '#7a4a25' : '#2d5e40' };
-    if (close) {
-      svg += `<text x="${(leftX - 16).toFixed(1)}" y="${cy + 4.5}" text-anchor="end" font-size="13" font-weight="700" fill="${leftLbl.c}">${presCents(leftLbl.v)}</text>`;
-      svg += `<text x="${(rightX + 16).toFixed(1)}" y="${cy + 4.5}" text-anchor="start" font-size="13" font-weight="700" fill="${rightLbl.c}">${presCents(rightLbl.v)}</text>`;
-    } else {
-      svg += `<text x="${leftX.toFixed(1)}" y="${cy - 18}" text-anchor="middle" font-size="13" font-weight="700" fill="${leftLbl.c}">${presCents(leftLbl.v)}</text>`;
-      svg += `<text x="${rightX.toFixed(1)}" y="${cy - 18}" text-anchor="middle" font-size="13" font-weight="700" fill="${rightLbl.c}">${presCents(rightLbl.v)}</text>`;
-    }
-    return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width: 660px;" role="img" aria-label="Typical assessment level for the lower-valued half of homes compared to the higher-valued half." xmlns="http://www.w3.org/2000/svg">${svg}</svg>`;
+    const W = 660, H = 104, cy = 46;
+    const lo = Math.min(0.70, Math.floor((Math.min(lowMed, highMed) - 0.03) * 10) / 10);
+    const hi = Math.max(1.10, Math.ceil((Math.max(lowMed, highMed) + 0.03) * 10) / 10);
+    const X = (v) => 24 + (v - lo) / (hi - lo) * (W - 48);
+    let svg = chBand(X(PUBLIC_BAND_LO), X(PUBLIC_BAND_HI), 18, 74) + chText((X(PUBLIC_BAND_LO) + X(PUBLIC_BAND_HI)) / 2, 12, "office's working target");
+    for (let i = Math.round(lo * 10); i <= Math.round(hi * 10); i++) svg += chLine(X(i / 10), 18, X(i / 10), 74, CH.grid) + chText(X(i / 10), 92, presBandLabel(i / 10));
+    svg += chLine(X(lowMed), cy, X(highMed), cy, CH.gray, 4);
+    svg += chDot(X(lowMed), cy, 9, CH.low, chRing) + chDot(X(highMed), cy, 9, CH.high, chRing);
+    const lowLeft = lowMed <= highMed;
+    svg += chText(X(Math.min(lowMed, highMed)) - 15, cy + 4.5, presCents(lowLeft ? lowMed : highMed), 'end', chBold);
+    svg += chText(X(Math.max(lowMed, highMed)) + 15, cy + 4.5, presCents(lowLeft ? highMed : lowMed), 'start', chBold);
+    return chSvg(W, H, `Typical assessment level, lower-valued half ${presCents(lowMed)} on the dollar, higher-valued half ${presCents(highMed)} on the dollar.`, svg);
   }
 
   function buildPresentationHtml(d) {
@@ -15322,7 +15530,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
         `<span class="wf ${inZone(l.median) ? 'wf-in' : 'wf-out'}" title="${escapeAttr(l.name)}: ${(l.median * 100).toFixed(1)}%"></span>`).join('');
       zoneBoard = `<div class="zone-board">
         <div class="zone-row">
-          <span class="zone-row-label">Today, <strong>${todayIn} of ${total}</strong> neighborhoods are in the target zone.</span>
+          <span class="zone-row-label">Today, <strong>${todayIn} of ${total}</strong> neighborhoods are within the office's working target.</span>
           <div class="waffle">${waffleToday}</div>
         </div>`;
       if (d.anyAfter) {
@@ -15355,17 +15563,17 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     const ladderSection = d.ladder ? `
       <div class="sect sect-ladder">
         <h2>Where each neighborhood stands</h2>
-        <p class="caption">Each dot is a neighborhood's typical assessment level, based on its own sales. Dots inside the shaded band, between ${presBandLabel(d.bandLo)} and ${presBandLabel(d.bandHi)} on the dollar of market value, are where they should be: green dots are in the zone, orange dots are outside it. The gray whisker around a dot is that estimate's margin of error, the same idea as a poll's plus-or-minus: the fewer sales a neighborhood had, the longer its whisker.<span class="pv-after-text"> Open circles show today's level; solid dots show where each neighborhood would land if the proposed adjustments are applied, green if that lands in the zone, orange if not. A lone solid dot means no change is proposed there.</span></p>
+        <p class="caption">Each dot is a neighborhood's typical assessment level, based on its own sales. Dots inside the shaded band, between ${presBandLabel(d.bandLo)} and ${presBandLabel(d.bandHi)} on the dollar of market value, are within the office's working target: green dots are inside it, orange dots are outside. State law calls for assessment at 100 percent of true and fair value (RCW 84.40.030), and the IAAO standard accepts a level from 90 to 110 percent. The gray whisker around a dot is that estimate's margin of error, the same idea as a poll's plus-or-minus: the fewer sales a neighborhood had, the longer its whisker.<span class="pv-after-text"> Open circles show today's level; solid dots show where each neighborhood would land if the proposed adjustments are applied, green if that is within the working target, orange if not. A lone solid dot means no change is proposed there.</span></p>
         ${zoneBoard}
         ${pvLeftOutNote}
         <div class="pv-legend">
-          <span class="pv-leg-item pv-when-off"><svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="4.5" fill="#2d5e40"/></svg> In the target zone</span>
-          <span class="pv-leg-item pv-when-off"><svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="4.5" fill="#a86838"/></svg> Outside the zone</span>
+          <span class="pv-leg-item pv-when-off"><svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="4.5" fill="#2d5e40"/></svg> Within the working target</span>
+          <span class="pv-leg-item pv-when-off"><svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="4.5" fill="#a86838"/></svg> Outside it</span>
           <span class="pv-leg-item pv-when-on"><svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="4.5" fill="#fff" stroke="#6b6f67" stroke-width="1.4"/></svg> Today</span>
-          <span class="pv-leg-item pv-when-on"><svg width="26" height="14" viewBox="0 0 26 14"><line x1="2" y1="7" x2="16" y2="7" stroke="#8a8e85" stroke-width="1.2"/><circle cx="20" cy="7" r="4.5" fill="#2d5e40"/></svg> Proposed, in the zone</span>
+          <span class="pv-leg-item pv-when-on"><svg width="26" height="14" viewBox="0 0 26 14"><line x1="2" y1="7" x2="16" y2="7" stroke="#8a8e85" stroke-width="1.2"/><circle cx="20" cy="7" r="4.5" fill="#2d5e40"/></svg> Proposed, within the working target</span>
           <span class="pv-leg-item pv-when-on"><svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="4.5" fill="#a86838"/></svg> Proposed, still outside</span>
           <span class="pv-leg-item"><svg width="22" height="14" viewBox="0 0 22 14"><line x1="2" y1="7" x2="20" y2="7" stroke="#d4d2c8" stroke-width="2.5" stroke-linecap="round"/></svg> Margin of error</span>
-          <span class="pv-leg-item"><svg width="18" height="14" viewBox="0 0 18 14"><rect x="1" y="1" width="16" height="12" fill="#e6efe8"/></svg> Target zone (${presBandLabel(d.bandLo)} to ${presBandLabel(d.bandHi)})</span>
+          <span class="pv-leg-item"><svg width="18" height="14" viewBox="0 0 18 14"><rect x="1" y="1" width="16" height="12" fill="#e6efe8"/></svg> Office's working target (${presBandLabel(d.bandLo)} to ${presBandLabel(d.bandHi)})</span>
         </div>
         <div class="ladder-svg-wrap">${buildPresentationSvgLadder(d)}</div>
       </div>` : (pvLeftOutNote ? `
@@ -15548,12 +15756,12 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     <div class="pv-on-b">${buildPresentationSvgDumbbell(A.lowMed, A.highMed)}</div>` : buildPresentationSvgDumbbell(d.lowMed, d.highMed)}
     <div class="half-blocks">
       <div class="half-block">
-        <div class="half-head"><span class="swatch" style="background:#2d5e40;"></span>Lower-valued half</div>
+        <div class="half-head"><span class="swatch" style="background:${CH.low};"></span>Lower-valued half</div>
         <div class="half-rate">Assessed at ${dual(presCents(d.lowMed), A ? presCents(A.lowMed) : '')} on the dollar</div>
         <div class="half-dollars">A typical home in this group sold for about ${presFmtMoney(d.lowTypPrice)} and ${dual(`carries an assessed value of about ${presFmtMoney(d.lowTypAssessed)}`, A ? `would carry an assessed value of about ${presFmtMoney(A.lowTypAssessed)}` : '')}.</div>
       </div>
       <div class="half-block">
-        <div class="half-head"><span class="swatch" style="background:#a86838;"></span>Higher-valued half</div>
+        <div class="half-head"><span class="swatch" style="background:${CH.high};"></span>Higher-valued half</div>
         <div class="half-rate">Assessed at ${dual(presCents(d.highMed), A ? presCents(A.highMed) : '')} on the dollar</div>
         <div class="half-dollars">A typical home in this group sold for about ${presFmtMoney(d.highTypPrice)} and ${dual(`carries an assessed value of about ${presFmtMoney(d.highTypAssessed)}`, A ? `would carry an assessed value of about ${presFmtMoney(A.highTypAssessed)}` : '')}.</div>
       </div>
@@ -15567,7 +15775,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
   ${ladderSection}
 
   <div class="foot">
-    ${d.trendNotApplied ? `Prices in this market moved about ${Math.abs(d.trendRate * 100).toFixed(0)}% a year over the period studied, and the sales on this page have not been adjusted for that movement. ` : ''}${d.countyName ? `Prepared by the ${escapeHtml(d.countyName)} Assessor's Office. ` : ''}Produced with the WSACA Sales Ratio Analysis Tool ${TOOL_VERSION}, a free, open-source tool built for Washington's county assessor offices. The figures on this page are computed directly from the sales described above using methods from the September 2025 exposure draft of the IAAO Standard on Ratio Studies. The full technical study, with all statistics and per-neighborhood detail, is available from the assessor's office.
+    ${d.trendNotApplied ? `Prices in this market moved about ${Math.abs(d.trendRate * 100).toFixed(0)}% a year over the period studied, and the sales on this page have not been adjusted for that movement. ` : ''}${d.countyName ? `Prepared by the ${escapeHtml(d.countyName)} Assessor's Office. ` : ''}Produced with the WSACA Sales Ratio Analysis Tool ${TOOL_VERSION}, a free, open-source tool built for Washington's county assessor offices. The figures on this page are computed directly from the sales described above using methods from the IAAO Standard on Ratio Studies approved in September 2026. The full technical study, with all statistics and per-neighborhood detail, is available from the assessor's office.
     <div class="foot-disclosure-line">${escapeHtml(DISCLOSURE_TEXT)}</div>
   </div>
 </div>
@@ -15694,7 +15902,7 @@ ${hasProposal ? `<scr` + `ipt>
     const veiPassBoe = d.vei ? veiVerdictPass(d.vei) : null;
     const veiFinding = d.vei == null ? 'n/a'
       : d.vei.withinRange ? boePassFail(true)
-      : veiPassBoe ? '<span class="boe-soft">Outside range, not statistically significant</span>'
+      : veiPassBoe ? '<span class="boe-soft">Outside range, not conclusive</span>'
       : boePassFail(false);
     // The standard lists Spearman's test without an acceptance range, so it is
     // reported as context and never as a pass or fail.
@@ -15723,7 +15931,7 @@ ${hasProposal ? `<scr` + `ipt>
         // 90% interval on the median reaches back into the range, so the
         // sales have not shown the neighborhood is out. A uniform modifier
         // scales the interval by the same factor as the median.
-        // State 3 (v1.4.1) = fewer than 6 sales, so there is no interval
+        // State 3 = fewer than 5 sales, so there is no interval
         // and the neighborhood cannot be judged inside or outside the range.
         const stateOf = (m, lo, hi) => {
           if (lo == null || hi == null) return 3;
@@ -15746,8 +15954,9 @@ ${hasProposal ? `<scr` + `ipt>
             : rev === 3
               ? '<span class="boe-soft-sm">too few sales to judge</span>'
               : '<span class="boe-pass-sm">in range</span>';
+        const lowNBoe = r.n < d.rules.lowNThreshold ? `<br><span class="boe-soft-sm">Fewer than ${d.rules.lowNThreshold} sales: review before applying</span>` : '';
         return `<tr class="boe-eq-row" data-cur-median="${curText}" data-proj-median="${projText}" data-cur-review="${curReview}" data-proj-review="${projReview}">
-          <td>${escapeHtml(r.stratum)}${r.n < MIN_N_FOR_INTERVAL ? ' <span class="boe-soft-sm" title="Fewer than 6 sales">*</span>' : ''}</td>
+          <td>${escapeHtml(r.stratum)}${r.n < MIN_N_FOR_INTERVAL ? ' <span class="boe-soft-sm" title="Fewer than 5 sales">*</span>' : ''}${lowNBoe}</td>
           <td class="num">${r.n}</td>
           <td class="num boe-eq-median">${curText}</td>
           <td class="num">${dec(r.cod, 1)}</td>
@@ -15778,7 +15987,7 @@ ${hasProposal ? `<scr` + `ipt>
         <thead><tr><th>Measure</th><th class="num">Result</th><th class="num">90% interval</th><th>IAAO range</th><th>Finding</th></tr></thead>
         <tbody>
           <tr><td>Sales in the study</td><td class="num">${f.n.toLocaleString()}</td><td class="num">n/a</td><td>n/a</td><td>n/a</td></tr>
-          <tr><td>Appraisal level (median ratio)</td><td class="num">${pct(f.median)}</td><td class="num">${cInt(f.medCI.lower, f.medCI.upper, v => pct(v))}</td><td>90% to 110%</td><td>${f.medCI.lower == null ? '<span class="boe-soft">Too few sales to judge (fewer than 6)</span>' : boeFinding(lvlPass, f.medCI.lower, f.medCI.upper, 0.90, 1.10)}</td></tr>
+          <tr><td>Appraisal level (median ratio)</td><td class="num">${pct(f.median)}</td><td class="num">${cInt(f.medCI.lower, f.medCI.upper, v => pct(v))}</td><td>90% to 110%</td><td>${f.medCI.lower == null ? '<span class="boe-soft">Too few sales to judge (fewer than 5)</span>' : boeFinding(lvlPass, f.medCI.lower, f.medCI.upper, 0.90, 1.10)}</td></tr>
           <tr><td>Uniformity (COD)</td><td class="num">${f.cod == null ? 'n/a' : f.cod.toFixed(1)}</td><td class="num">${cInt(f.codLo, f.codHi, v => v.toFixed(1))}</td><td>${cr ? cr.min.toFixed(1) + ' to ' + cr.max.toFixed(1) : 'n/a'}</td><td>${(f.cod == null || !cr) ? 'n/a' : boeFinding(f.cod >= cr.min && f.cod <= cr.max, f.codLo, f.codHi, cr.min, cr.max)}</td></tr>
         </tbody>
       </table>
@@ -15820,6 +16029,9 @@ ${hasProposal ? `<scr` + `ipt>
   th { background: #2d6a4f; color: #fff; font-weight: 600; }
   td.num, th.num { text-align: right; }
   tr:nth-child(even) td { background: #f7faf8; }
+  .no-break { page-break-inside: avoid; break-inside: avoid; }
+  .chart-key, .chart-wrap svg text { font-family: 'Inter', Arial, sans-serif; }
+  .chart-wrap svg { width: 100%; max-height: 8.9in; }
   .boe-pass, .boe-fail { font-weight: 700; font-size: 11px; }
   .boe-pass { color: #1b6e3c; }
   .boe-fail { color: #a3341f; }
@@ -15878,7 +16090,7 @@ ${hasProposal ? `<scr` + `ipt>
           <tr><td>Uniformity</td><td>COD</td><td class="num">${dec(d.cod, 1)}</td><td class="num">${ivl(codLo, codHi, v => v.toFixed(1))}</td><td>${cr ? cr.min.toFixed(1) + ' to ' + cr.max.toFixed(1) : 'n/a'}</td><td>${codPass == null ? 'n/a' : boeFinding(codPass, codLo, codHi, cr.min, cr.max)}</td></tr>
           <tr><td>Vertical equity</td><td>PRD</td><td class="num">${dec(d.prd, 3)}</td><td class="num">${ivl(prdLo, prdHi, v => v.toFixed(3))}</td><td>0.980 to 1.030</td><td>${boeFinding(prdPass, prdLo, prdHi, 0.98, 1.03)}</td></tr>
           <tr><td>Vertical equity</td><td>PRB</td><td class="num">${prbVal == null ? 'n/a' : dec(prbVal, 3)}</td><td class="num">${d.prb ? ivl(d.prb.ciLo, d.prb.ciHi, v => v.toFixed(3)) : 'n/a'}</td><td>-0.050 to 0.050</td><td>${prbPass == null ? 'n/a' : boeFinding(prbPass, d.prb.ciLo, d.prb.ciHi, -0.05, 0.05)}</td></tr>
-          <tr><td>Vertical equity</td><td>VEI</td><td class="num">${d.vei ? (d.vei.vei >= 0 ? '+' : '') + d.vei.vei.toFixed(1) + '%' : 'n/a'}</td><td class="num">n/a</td><td>-10% to +10%</td><td>${veiFinding}</td></tr>
+          <tr><td>Vertical equity</td><td>VEI</td><td class="num">${d.vei ? (d.vei.vei >= 0 ? '+' : '') + d.vei.vei.toFixed(1) + '%' : 'n/a'}</td><td class="num">${d.vei ? ivl(d.vei.ciLo, d.vei.ciHi, v => v.toFixed(1) + '%') : 'n/a'}</td><td>-10% to +10%</td><td>${veiFinding}</td></tr>
           <tr><td>Vertical equity</td><td>Spearman rho (value proxy)</td><td class="num">${d.spearman ? dec(d.spearman.rho, 3) : 'n/a'}</td><td class="num">n/a</td><td>None set by IAAO</td><td>${rhoNote}</td></tr>
         </tbody>
       </table>
@@ -15887,7 +16099,7 @@ ${hasProposal ? `<scr` + `ipt>
 
     <div class="sect method">
       <h2>2. Methodology</h2>
-      <p>This study follows the September 2025 exposure draft of the IAAO Standard on Ratio Studies. ${escapeHtml(STANDARD_NOTE)} The level, PRD, PRB, and VEI ranges in section 1 and the residential improved COD range are the same in both. The sales ratio for each property is its assessed value divided by its sale price. Appraisal level is measured by the median ratio, which resists distortion from a few extreme sales. Uniformity is measured by the coefficient of dispersion. Vertical equity is measured by the price related differential, the price related bias, and a Spearman rank correlation, reported together because each captures a different facet of the same question.</p>
+      <p>This study follows the IAAO Standard on Ratio Studies approved in September 2026. ${escapeHtml(STANDARD_NOTE)} The sales ratio for each property is its assessed value divided by its sale price. Appraisal level is measured by the median ratio, which resists distortion from a few extreme sales. Uniformity is measured by the coefficient of dispersion. Vertical equity is measured by the price related differential, the price related bias, the Vertical Equity Indicator, and a Spearman rank correlation, reported together because each captures a different facet of the same question.</p>
       <p>${trendLine}</p>
       <p>${(() => {
         const rule = d.outlierTrimRule;
@@ -15908,6 +16120,11 @@ ${hasProposal ? `<scr` + `ipt>
         <label class="boe-eq-reviewonly"><input type="checkbox" id="boe-review-only" /> Show only neighborhoods needing review</label>
       </div>
       <div class="plain boe-eq-summary" id="boe-eq-summary">Current values: ${boeEqCurOut} of ${boeEqTotal} neighborhoods outside the IAAO level range (90% to 110%)${boeEqCurSoft ? `, plus ${boeEqCurSoft} not conclusive at 90% confidence` : ''}${boeEqCurThin ? `, plus ${boeEqCurThin} with too few sales to judge` : ''}.</div>
+      ${(() => {
+        const cur = levelRowsOf(data.neighborhoods);
+        const proj = data.neighborhoods.filter(r => r.median > 0).map(r => { const k = (r.simulated ?? r.median) / r.median; return { name: r.stratum, n: r.n, med: r.median * k, lo: r.ciLo != null ? r.ciLo * k : null, hi: r.ciHi != null ? r.ciHi * k : null }; }).sort((a, b) => a.med - b.med);
+        return levelKey() + `<div id="boe-chart-current">${printBlocks(cur, (r, all) => chartLevel(r, all, 700))}</div><div id="boe-chart-applied" hidden>${printBlocks(proj, (r, all) => chartLevel(r, all, 700))}</div>`;
+      })()}
       <table>
         <thead><tr><th>Neighborhood</th><th class="num">Sales</th><th class="num">Median ratio</th><th class="num">COD</th><th>Level</th></tr></thead>
         <tbody>${nbrRows}${boeBlankRow}</tbody>
@@ -15923,7 +16140,7 @@ ${hasProposal ? `<scr` + `ipt>
 ${focusSection}
 
     <div class="foot">
-      Generated by the WSACA Sales Ratio Analysis Tool ${escapeHtml(TOOL_VERSION)}, a free, open-source tool for Washington's county assessor offices. Methods follow the September 2025 exposure draft of the IAAO Standard on Ratio Studies. Statistics on this page are computed directly from the sales described above and match the full technical study available from the assessor's office.
+      Generated by the WSACA Sales Ratio Analysis Tool ${escapeHtml(TOOL_VERSION)}, a free, open-source tool for Washington's county assessor offices. Methods follow the IAAO Standard on Ratio Studies approved in September 2026. Statistics on this page are computed directly from the sales described above and match the full technical study available from the assessor's office.
       <div style="margin-top: 6px; font-weight: 600;">${escapeHtml(DISCLOSURE_TEXT)}</div>
     </div>
   </div>
@@ -15941,6 +16158,8 @@ ${focusSection}
     function render(){
       var applied = currentMode() === 'applied';
       var only = reviewOnly && reviewOnly.checked;
+      var chartCur = document.getElementById('boe-chart-current'), chartApp = document.getElementById('boe-chart-applied');
+      if (chartCur && chartApp) { chartCur.hidden = applied; chartApp.hidden = !applied; }
       var out = 0, soft = 0, thin = 0, total = rows.length;
       rows.forEach(function(tr){
         var medText = applied ? tr.getAttribute('data-proj-median') : tr.getAttribute('data-cur-median');
@@ -16106,7 +16325,7 @@ ${focusSection}
   // Inline SVG ratio-vs-value scatter for one neighborhood, drawn on a shared
   // value/ratio scale so the columns are visually comparable.
   function deepDiveScatter(col, valLo, valHi, ratLo, ratHi) {
-    const W = 220, H = 150, pad = 28;
+    const W = 250, H = 170, pad = 36;
     const xOf = (v) => pad + (W - pad - 6) * (valHi > valLo ? (v - valLo) / (valHi - valLo) : 0.5);
     const yOf = (r) => (H - pad) - (H - pad - 6) * (ratHi > ratLo ? (r - ratLo) / (ratHi - ratLo) : 0.5);
     // Acceptable band 0.90 to 1.10 shaded.
@@ -16120,13 +16339,15 @@ ${focusSection}
     const medLine = medY != null
       ? `<line x1="${pad}" y1="${medY.toFixed(1)}" x2="${W - 6}" y2="${medY.toFixed(1)}" stroke="#1b4332" stroke-width="1.5" stroke-dasharray="4 3"/>`
       : '';
-    return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:240px;">
+    return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:300px;" role="img" aria-label="Ratio against sale price for ${escapeAttr(col.name)}">
       <rect x="${pad}" y="${bandTop.toFixed(1)}" width="${(W - pad - 6).toFixed(1)}" height="${Math.max(0, bandBot - bandTop).toFixed(1)}" fill="#d8e8e0" fill-opacity="0.5"/>
       <line x1="${pad}" y1="${H - pad}" x2="${W - 6}" y2="${H - pad}" stroke="#bcbfb8" stroke-width="1"/>
       <line x1="${pad}" y1="6" x2="${pad}" y2="${H - pad}" stroke="#bcbfb8" stroke-width="1"/>
+      ${niceTicks(ratLo, ratHi, 4).ticks.map(t => `<text x="${pad - 5}" y="${(yOf(t) + 3).toFixed(1)}" font-size="9.5" fill="#4a4e48" text-anchor="end">${chPct(t)}</text><line x1="${pad - 3}" x2="${pad}" y1="${yOf(t).toFixed(1)}" y2="${yOf(t).toFixed(1)}" stroke="#bcbfb8"/>`).join('')}
       ${dots}${medLine}
-      <text x="${pad}" y="${H - 8}" font-size="8" fill="#5c6058" font-family="Arial">low value</text>
-      <text x="${W - 6}" y="${H - 8}" font-size="8" fill="#5c6058" font-family="Arial" text-anchor="end">high value</text>
+      <text x="${pad}" y="${H - 12}" font-size="9.5" fill="#4a4e48">${chMoney(valLo)}</text>
+      <text x="${(W + pad) / 2}" y="${H - 12}" font-size="9.5" fill="#4a4e48" text-anchor="middle">sale price</text>
+      <text x="${W - 6}" y="${H - 12}" font-size="9.5" fill="#4a4e48" text-anchor="end">${chMoney(valHi)}</text>
     </svg>`;
   }
 
@@ -16576,12 +16797,6 @@ ${stratumSection}
   }
 
   function buildPrintHtml(d) {
-    // Pull the live SVG so the report chart matches what's on screen
-    const chartSvgEl = document.getElementById('ve-group-chart');
-    const chartSvg = chartSvgEl ? chartSvgEl.outerHTML : '';
-    const trendSvgEl = document.getElementById('trend-chart');
-    const trendSvg = (d.timeAdjusted && trendSvgEl) ? trendSvgEl.outerHTML : '';
-
     return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -16594,7 +16809,7 @@ ${stratumSection}
 <body>
   ${printCover(d)}
   ${state.printSections.diagnostics ? printDiagnostics(d) : ''}
-  ${state.printSections.verticalEquity ? printVerticalEquity(d, chartSvg) : ''}
+  ${state.printSections.verticalEquity ? printVerticalEquity(d) : ''}
   ${state.printSections.stratification ? printStratification(d) : ''}
   ${state.printSections.modifier ? printModifier(d) : ''}
   ${state.printSections.modifier ? printSecondary(d) : ''}
@@ -16693,7 +16908,8 @@ ${stratumSection}
       .stat-card-sub { font-size: 9.5pt; color: var(--ink-mute); }
       .stat-card-details { font-size: 9.5pt; color: var(--ink-soft); border-top: 1px solid var(--rule-soft); padding-top: 6px; margin-top: 6px; }
       .chart-wrap { border: 1px solid var(--rule); padding: 10px; margin: 10px 0; background: white; }
-      .chart-wrap svg { width: 100%; height: auto; max-height: 3.2in; }
+      .chart-wrap svg { width: 100%; height: auto; max-height: 8.9in; }
+      .chart-wrap svg text { font-family: 'Source Sans 3', 'Source Sans Pro', Arial, sans-serif; }
       .chart-legend { font-size: 9pt; color: var(--ink-mute); margin-top: 4px; line-height: 1.5; }
       .ve-dot { fill: var(--wsaca-green-mid); stroke: var(--wsaca-green-deep); stroke-width: 1.2; }
       .ve-errbar { stroke: var(--wsaca-green-deep); stroke-width: 1.5; fill: none; }
@@ -16853,19 +17069,20 @@ ${stratumSection}
           <td><strong>VEI (Vertical Equity Indicator)</strong></td>
           <td class="num">${sign}${v.vei.toFixed(2)}%</td>
           <td>−10% to +10%</td>
-          <td class="${inRange ? 'iaao-pass' : 'iaao-fail'}">${inRange ? 'Within IAAO ±10%: acceptable' : 'Outside ±10%'}</td>
-        </tr>`;
+          <td class="${v.acceptable ? 'iaao-pass' : 'iaao-fail'}">${inRange ? 'Within IAAO ±10%: acceptable' : v.acceptable ? 'Outside ±10%, interval reaches back inside: acceptable' : `Whole interval beyond ${v.vei < 0 ? '−10%: regressive' : '+10%: progressive'}`}</td>
+        </tr>
+        <tr><td>&nbsp;&nbsp;↳ VEI 90% CI</td><td class="num">${veiCiText(v)}</td><td>Appendix E.3</td><td class="iaao-na">${inRange ? 'Shown for reference' : 'Decides the result above'}</td></tr>`;
     }
     const tf = d.n < MIN_N_FOR_INTERVAL;
     const tfCell = `<td class="iaao-na">Too few sales to judge (fewer than ${MIN_N_FOR_INTERVAL})</td>`;
     return `
       <h2>Overall Ratio Diagnostics</h2>
       <table>
-        <thead><tr><th>Metric</th><th>Value</th><th>IAAO range or method (2025 exposure draft)</th><th>Result</th></tr></thead>
+        <thead><tr><th>Metric</th><th>Value</th><th>IAAO range or method (2026 standard)</th><th>Result</th></tr></thead>
         <tbody>
           <tr><td>Sample size (n)</td><td class="num">${d.n.toLocaleString()}</td><td>No fixed minimum: judge by CI</td><td class="${d.n >= 5 ? 'iaao-info' : 'iaao-fail'}">${d.n >= 5 ? 'See median CI' : 'Under 5: poor reliability'}</td></tr>
           <tr><td>Median ratio</td><td class="num">${pct(d.med)}</td><td>90.00% to 110.00% (level)</td>${tf ? tfCell : `<td class="${d.med >= 0.90 && d.med <= 1.10 ? 'iaao-pass' : 'iaao-fail'}">${d.med >= 0.90 && d.med <= 1.10 ? 'Within IAAO range' : (d.med < 0.90 ? 'Under-assessed' : 'Over-assessed')}</td>`}</tr>
-          ${printIntervalRow('Median 90% CI', d.medCI.lower != null ? `${pct(d.medCI.lower)} to ${pct(d.medCI.upper)}` : 'n/a', 'Rank method, exact binomial ranks', ciVerdict(d.medCI.lower, d.medCI.upper, 0.90, 1.10), 'level')}
+          ${printIntervalRow('Median 90% CI', d.medCI.lower != null ? `${pct(d.medCI.lower)} to ${pct(d.medCI.upper)}` : 'n/a', 'Rank method (Appendix D)', ciVerdict(d.medCI.lower, d.medCI.upper, 0.90, 1.10), 'level')}
           <tr><td>Mean ratio</td><td class="num">${pct(d.avg)}</td><td>n/a</td><td class="iaao-na">Used in PRD</td></tr>
           <tr><td>Weighted mean (Σ AV ÷ Σ SP)</td><td class="num">${pct(d.wmean)}</td><td>n/a</td><td class="iaao-na">Used in PRD</td></tr>
           <tr><td>COD (uniformity)</td><td class="num">${dec(d.cod, 2)}</td><td>${d.codRange.min.toFixed(1)} to ${d.codRange.max.toFixed(1)}</td>${tf ? tfCell : `<td class="${d.cod >= d.codRange.min && d.cod <= d.codRange.max ? 'iaao-pass' : 'iaao-fail'}">${d.cod >= d.codRange.min && d.cod <= d.codRange.max ? 'Within range' : (d.cod < d.codRange.min ? 'Below range' : 'Above range')}</td>`}</tr>
@@ -16877,6 +17094,15 @@ ${stratumSection}
         </tbody>
       </table>
       ${printSynopsis(d)}
+      ${(() => {
+        const h = chartHistogram(effectiveRows().map(r => r.effective_ratio), d.med, state.histogramBinWidth || 0.05, PRINT_W);
+        const t = d.trend ? trendChartSvg(PRINT_W) : '';
+        const st = d.trend && d.trend.slopeTest;
+        return `<div class="no-break"><h4>Ratio Distribution</h4><div class="chart-wrap">${h.svg}</div>
+          <p class="chart-legend">Number of sales at each ratio. Green bars are inside the IAAO level range, 90% to 110%.${h.below || h.above ? ` Not drawn: ${h.below} sales below ${chPct(h.lo)}, ${h.above} above ${chPct(h.hi)} (still included in statistics).` : ''}</p></div>
+          ${t ? `<div class="no-break"><h4>Time Trend</h4><div class="chart-wrap">${t}</div>
+          <p class="chart-legend">Median ratio each month; larger dots have more sales. ${d.timeAdjusted ? 'Time adjustment applied.' : 'Time adjustment not applied.'} Market rate ${(d.trend.annualRate * 100).toFixed(1)}% a year${st && st.ok ? `, slope p ${st.p < 0.001 ? '&lt; 0.001' : '= ' + st.p.toFixed(3)}` : ''}.</p></div>` : ''}`;
+      })()}
     `;
   }
 
@@ -16894,7 +17120,8 @@ ${stratumSection}
     `;
   }
 
-  function printVerticalEquity(d, chartSvg) {
+  const PRINT_W = 690;
+  function printVerticalEquity(d) {
     if (!d.vei && !d.prb && !d.spearman) return '';
     let cards = '<div class="stat-grid">';
     if (d.prb) {
@@ -16946,11 +17173,14 @@ ${stratumSection}
       `;
     }
 
-    const chartBlock = chartSvg && d.vei ? `
-      <h4>Median Ratio by ${d.vei.k === 10 ? 'Decile' : d.vei.k === 4 ? 'Quartile' : 'Half'} Group</h4>
-      <div class="chart-wrap no-break">${chartSvg}</div>
-      <p class="chart-legend">Each dot is the median ratio for that group; vertical bars are 90% confidence intervals. The dashed line marks the sample median (${d.vei ? pct(d.vei.sampleMedian) : ''}); the shaded band marks the IAAO acceptable level range (90% to 110%).</p>
-    ` : '';
+    const chartBlock = d.vei ? (() => {
+      const g = chartGroupMedians(d.vei, PRINT_W), b = chartValueBoxes(d.vei, PRINT_W), sc = chartSalesScatter(effectiveRows(), d.vei, PRINT_W);
+      return `
+      <div class="no-break"><h4>Median Ratio by Value Group</h4>${groupMediansKey(d.vei)}<div class="chart-wrap">${g.svg}</div><p class="chart-legend">${g.note}</p></div>
+      <div class="no-break"><h4>Spread Inside Each Value Group</h4><div class="chart-wrap">${b.svg}</div>
+      <p class="chart-legend">Box: the middle half of sales. Line inside: the group median. Whiskers: the furthest sale within 1.5 box lengths. Dots: sales beyond that. Dashed line: the sample median (${pct(d.vei.sampleMedian)}). Shaded: the IAAO level range, 90% to 110%.</p></div>
+      <div class="no-break"><h4>Every Sale</h4><div class="chart-wrap">${sc.svg}</div><p class="chart-legend">Orange marks the median of each value group. ${sc.note}</p></div>`;
+    })() : '';
 
     return `
       <div class="section-start"></div>
@@ -16997,11 +17227,17 @@ ${stratumSection}
       return `
         <div class="page-break"></div>
         <h2>Stratified Analysis: By ${escapeHtml(strat.labelWithDesc || strat.label)}</h2>
-        <p style="font-size: 10pt; color: var(--ink-mute);">${totalCount} strata${lowN ? ` · ${lowN} flagged low-n (n &lt; 10)` : ''}.${limitNote} ${sortLabel}. Italicized rows have fewer than 10 sales; IAAO sets no minimum stratum size, so read their confidence intervals rather than discounting them. Rows shaded red fail one or more IAAO ranges (median, COD, or PRD).</p>
+        <p style="font-size: 10pt; color: var(--ink-mute);">${totalCount} strata${lowN ? ` · ${lowN} flagged low-n (n &lt; 10)` : ''}.${limitNote} ${sortLabel}. Italicized rows have fewer than 10 sales; the IAAO standard sets no fixed minimum stratum size (Section 9.2), so read their confidence intervals rather than discounting them. Rows shaded red fail one or more IAAO ranges (median, COD, or PRD).</p>
+        ${(() => {
+          const c = stratChartRows(strat.rows, strat.key, new Map(strat.rows.map((r, i) => [r.stratum, i])));
+          return c.level.length < 2 ? '' : printBlocks(c.level, (r, all) => chartLevel(r, all, PRINT_W), `<h4>Level</h4>${levelKey()}`)
+            + printBlocks(c.cod, (r, all) => chartCod(r, all, codRange, PRINT_W), `<h4>Uniformity</h4>${codKey(codRange)}`);
+        })()}
         <table class="strat-print">
           <thead><tr><th>${escapeHtml(strat.label)}</th><th>n</th><th>Median</th><th>COD</th><th>COD 90% CI</th><th>PRD</th><th>PRD 90% CI</th><th>Mean</th><th>Wtd Mean</th><th>Median 90% CI</th></tr></thead>
           <tbody>${tableRows}${strat.unassigned ? (() => { const u = strat.unassigned; return `<tr style="border-top: 2px solid #888;"><td><strong>${escapeHtml(u.stratum)}</strong> (flagged)</td><td class="num">${u.n}</td><td class="num">${pct(u.median)}</td><td class="num">${u.cod != null ? u.cod.toFixed(2) : 'n/a'}</td><td class="num ci">${ciText(u.codLo, u.codHi, 2)}</td><td class="num">${u.prd != null ? u.prd.toFixed(4) : 'n/a'}</td><td class="num ci">${ciText(u.prdLo, u.prdHi, 4)}</td><td class="num">${pct(u.meanR)}</td><td class="num">${pct(u.wmean)}</td><td class="num ci">${(u.ciLo != null && u.ciHi != null) ? pct(u.ciLo) + ' to ' + pct(u.ciHi) : 'n/a'}</td></tr>`; })() : ''}</tbody>
         </table>
+        <p style="font-size: 10pt;">${escapeHtml(levelVsSummary(strat.rows, d.medCI, strat.key === 'neighborhood' ? 'neighborhood' : 'group'))}</p>
         ${strat.unassigned ? `<p style="font-size: 10pt;"><strong>Flagged:</strong> ${escapeHtml(strat.unassignedNote)}</p>` : ''}
       `;
     }).join('');
@@ -17070,7 +17306,7 @@ ${stratumSection}
           <tr><td>Target ratio at low COD (≤ ${r.lowCodThreshold})</td><td class="num">${pct(r.lowCodTarget)}</td><td>Target at high COD (≥ ${r.highCodThreshold})</td><td class="num">${pct(r.highCodTarget)}</td></tr>
           <tr><td>Low-n target (n &lt; ${r.lowNThreshold})</td><td class="num">${pct(r.lowNTarget)}</td><td>No-change zone</td><td class="num">${pct(r.noChangeMin)} to ${pct(r.noChangeMax)} (COD ≤ ${r.noChangeMaxCod})</td></tr>
           ${capRow}
-          <tr><td>Min change for COV</td><td class="num">${r.minChangePct == null || r.minChangePct === 0 ? 'off' : '±' + r.minChangePct.toFixed(1) + '%'}</td><td>Overall median ceiling</td><td class="num">${r.overallMedianCeiling == null ? 'no ceiling' : pct(r.overallMedianCeiling)}</td></tr>
+          <tr><td>Min change for COV</td><td class="num">${covMinimum(r) ? '±' + covMinimum(r).toFixed(1) + '%' : 'off'}</td><td>Overall median ceiling</td><td class="num">${r.overallMedianCeiling == null ? 'no ceiling' : pct(r.overallMedianCeiling)}</td></tr>
         </tbody>
       </table>
       <h4>Pre vs Simulated Overall</h4>
@@ -17081,6 +17317,7 @@ ${stratumSection}
         ${m.overallCeilingExceeded ? `<div style="color: var(--alert-red); margin-top: 6px;"><strong>Warning:</strong> Simulated overall median exceeds set ceiling of ${pct(r.overallMedianCeiling)}.</div>` : ''}
         ${m.unassigned ? `<div style="margin-top: 6px;"><strong>Sales with no neighborhood:</strong> ${escapeHtml(unassignedNbrSentence(m.unassigned, m.nAssigned))} Their median ratio is ${pct(m.unassigned.median)} and their COD is ${m.unassigned.cod.toFixed(2)}.</div>` : ''}
       </div>
+      ${printBlocks(modifierRowsOf(m.recs), (r, all) => chartModifiers(r, all, PRINT_W), `<h4>Where Each Neighborhood Moves</h4>${modifierKey()}`)}
       <h4>Per-Neighborhood Recommendations</h4>
       <table>
         <thead><tr><th>Neighborhood</th><th>n</th><th>Current Median</th><th>COD</th><th>Target</th><th>Decision</th>${adjHeaderCells}<th>Simulated</th><th>Conf</th></tr></thead>
@@ -17168,7 +17405,7 @@ ${stratumSection}
       <div class="footer-note">
         <strong>About this report.</strong> Produced by the WSACA Sales Ratio Analysis Tool ${escapeHtml(TOOL_VERSION)}, a free open-source tool distributed by the Washington State Association of County Assessors. <strong>${escapeHtml(DISCLOSURE_TEXT)}</strong> All calculations performed in-browser; no data was transmitted off the analyst's device.<br>
         Standard followed: ${escapeHtml(STANDARD_EDITION)}. ${escapeHtml(STANDARD_NOTE)}<br>
-        Statistics methodology: median 90% confidence intervals via the rank method with exact binomial ranks (method named in §7.5.3 of the 2025 exposure draft); COD and PRD 90% confidence intervals via the bootstrap with ${d.boot.reps.toLocaleString()} seeded resamples (2025 exposure draft §7.5; percentile interval for PRD, log-scale basic interval for COD); time-trend slope tested against zero with a Student t statistic on the weighted regression; Vertical Equity Indicator per §8.2.1 of the 2025 exposure draft; Coefficient of Price-Related Bias per Gloudemans (2011) with HC3 heteroscedasticity-consistent standard errors (MacKinnon &amp; White); Spearman's rank-order correlation with normal-approximation p-values.
+        Statistics methodology: median 90% confidence intervals via the rank method (Appendix D); COD and PRD 90% confidence intervals via the bootstrap with ${d.boot.reps.toLocaleString()} seeded resamples (Section 7.5.1; percentile interval for PRD, log-scale basic interval for COD); time-trend slope tested against zero with a Student t statistic on the weighted regression; Vertical Equity Indicator with its 90% interval per Appendix E; Coefficient of Price-Related Bias per Gloudemans (2011) with HC3 heteroscedasticity-consistent standard errors (MacKinnon &amp; White); Spearman's rank-order correlation with normal-approximation p-values.
       </div>
     `;
   }
@@ -17347,9 +17584,9 @@ ${stratumSection}
     }
     summary.push([]);
     summary.push([sect('OVERALL DIAGNOSTICS')]);
-    summary.push([hdr('Metric'), hdr('Value', true), hdr('IAAO range or method (2025 exposure draft)')]);
+    summary.push([hdr('Metric'), hdr('Value', true), hdr('IAAO range or method (2026 standard)')]);
     summary.push([lbl('Median ratio'),       ratioPF(d.med, 0.90, 1.10),                                    txt('90.00% to 110.00%')]);
-    summary.push([lbl('Median 90% CI low'),  pctC(d.medCI.lower),                                            txt('Rank method, exact binomial ranks')]);
+    summary.push([lbl('Median 90% CI low'),  pctC(d.medCI.lower),                                            txt('Rank method (Appendix D)')]);
     summary.push([lbl('Median 90% CI high'), pctC(d.medCI.upper),                                            txt(ciCheckText(ciVerdict(d.medCI.lower, d.medCI.upper, 0.90, 1.10), 'level').txt)]);
     summary.push([lbl('Mean ratio'),         pctC(d.avg),                                                    txt('n/a')]);
     summary.push([lbl('Weighted mean'),      pctC(d.wmean),                                                  txt('n/a')]);
@@ -17360,6 +17597,8 @@ ${stratumSection}
     summary.push([lbl('PRD 90% CI low'),     decC(d.boot.prd.lo, 4),                                         txt(`Bootstrap, ${d.boot.reps} resamples, seed ${d.boot.seed}`)]);
     summary.push([lbl('PRD 90% CI high'),    decC(d.boot.prd.hi, 4),                                         txt(ciCheckText(ciVerdict(d.boot.prd.lo, d.boot.prd.hi, 0.98, 1.03), 'PRD').txt)]);
     if (d.vei) summary.push([lbl('VEI'),     ratioPF(d.vei.vei / 100, -0.10, 0.10),                          txt('−10% to +10%')]);
+    if (d.vei) summary.push([lbl('VEI 90% CI low'),  pctC(d.vei.ciLo / 100),                             txt('Appendix E.3, step 6')]);
+    if (d.vei) summary.push([lbl('VEI 90% CI high'), pctC(d.vei.ciHi / 100),                             txt(d.vei.acceptable ? 'Acceptable under the standard' : 'Does not meet the standard')]);
     if (d.prb) {
       summary.push([lbl('PRB coefficient'),  decPF(d.prb.beta, -0.05, 0.05),                                 txt('−0.05 to +0.05')]);
       summary.push([lbl('PRB HC3 SE'),       decC(d.prb.se)]);
@@ -17411,7 +17650,7 @@ ${stratumSection}
       } else {
         mod.push([lbl('Max change ± %'),          capCell(r.maxChangePct)]);
       }
-      mod.push([lbl('Min change for COV ± %'),    (r.minChangePct == null || r.minChangePct === 0) ? txt('off') : pctC(r.minChangePct / 100)]);
+      mod.push([lbl('Min change for COV ± %'),    covMinimum(r) ? pctC(covMinimum(r) / 100) : txt('off')]);
       mod.push([lbl('Overall median ceiling'),    r.overallMedianCeiling == null ? txt('no ceiling') : pctC(r.overallMedianCeiling)]);
       mod.push([]);
       mod.push([sect('OVERALL: PRE vs SIMULATED')]);
@@ -17573,15 +17812,15 @@ ${stratumSection}
         ve.push([]);
       }
       if (d.vei) {
-        ve.push([sect('Vertical Equity Indicator (IAAO 2025 exposure draft §8.2.1)')]);
+        ve.push([sect('Vertical Equity Indicator (2026 IAAO standard, Appendix E)')]);
         ve.push([lbl('Sample median'),          pctC(d.vei.sampleMedian)]);
         ve.push([lbl('First-group median'),     pctC(d.vei.firstMedian)]);
         ve.push([lbl('Last-group median'),      pctC(d.vei.lastMedian)]);
         ve.push([lbl('VEI point estimate'),     ratioPF(d.vei.vei / 100, -0.10, 0.10)]);
         ve.push([lbl('Within IAAO ±10%?'),      txt(d.vei.withinRange ? 'Yes' : 'No')]);
-        if (!d.vei.withinRange && d.vei.veiSig != null) {
-          ve.push([lbl('VEI Significance'),     pctC(d.vei.veiSig / 100)]);
-        }
+        ve.push([lbl('VEI 90% CI low'),         pctC(d.vei.ciLo / 100)]);
+        ve.push([lbl('VEI 90% CI high'),        pctC(d.vei.ciHi / 100)]);
+        ve.push([lbl('Meets the standard?'),    txt(d.vei.acceptable ? 'Yes' : 'No')]);
         ve.push([]);
         const groupLabel = d.vei.k === 10 ? 'Decile' : d.vei.k === 4 ? 'Quartile' : 'Half';
         ve.push([sect('PER-GROUP DETAIL')]);
@@ -17603,7 +17842,7 @@ ${stratumSection}
       const aoa = [];
       aoa.push([ttl(`Stratified Analysis: By ${strat.labelWithDesc || strat.label}`)]);
       aoa.push([]);
-      aoa.push([hdr(strat.label), hdr('n', true), hdr('Median Ratio', true), hdr('COD', true), hdr('COD CI Low', true), hdr('COD CI High', true), hdr('PRD', true), hdr('PRD CI Low', true), hdr('PRD CI High', true), hdr('Mean Ratio', true), hdr('Weighted Mean', true), hdr('90% CI Low', true), hdr('90% CI High', true)]);
+      aoa.push([hdr(strat.label), hdr('n', true), hdr('Median Ratio', true), hdr('COD', true), hdr('COD CI Low', true), hdr('COD CI High', true), hdr('PRD', true), hdr('PRD CI Low', true), hdr('PRD CI High', true), hdr('Mean Ratio', true), hdr('Weighted Mean', true), hdr('90% CI Low', true), hdr('90% CI High', true), hdr('vs. Overall', true), hdr('Within 5 percent of overall (Section 11.2.1)')]);
       const headerRowIdx = aoa.length - 1;
       const sortedRows = sortStrataForExport(strat.rows, state.printSortStrat || 'n');
       sortedRows.forEach(r => {
@@ -17621,6 +17860,7 @@ ${stratumSection}
           pctC(r.wmean),
           pctC(r.ciLo),
           pctC(r.ciHi),
+          ...(() => { const v = levelVsOverall(r, d.medCI); return v ? [pctC(v.diff / 100), txt(LEVEL_VS_TEXT[v.state])] : [txt('n/a'), txt('n/a')]; })(),
         ]);
       });
       if (strat.unassigned) {
@@ -17629,9 +17869,9 @@ ${stratumSection}
         aoa.push([txt('Flagged: ' + strat.unassignedNote)]);
       }
       const ws = XLSX.utils.aoa_to_sheet(aoa);
-      ws['!cols'] = [{ wch: 26 }, { wch: 6 }, { wch: 14 }, { wch: 10 }, { wch: 11 }, { wch: 11 }, { wch: 10 }, { wch: 11 }, { wch: 11 }, { wch: 14 }, { wch: 14 }, { wch: 14 }, { wch: 14 }];
+      ws['!cols'] = [{ wch: 26 }, { wch: 6 }, { wch: 14 }, { wch: 10 }, { wch: 11 }, { wch: 11 }, { wch: 10 }, { wch: 11 }, { wch: 11 }, { wch: 14 }, { wch: 14 }, { wch: 14 }, { wch: 14 }, { wch: 12 }, { wch: 60 }];
       ws['!merges'] = [
-        { s: { r: 0, c: 0 }, e: { r: 0, c: 12 } },
+        { s: { r: 0, c: 0 }, e: { r: 0, c: 14 } },
       ];
       ws['!views'] = [{ state: 'frozen', xSplit: 1, ySplit: headerRowIdx + 1 }];
       // Excel forbids : \ / ? * [ ] in sheet names, caps them at 31
@@ -17807,13 +18047,13 @@ ${stratumSection}
     'step-time': {
       body: `
         <p>Sales happen over months. Assessed values are frozen at one date. If prices have moved since then, older sales sit at one ratio level and newer sales at another, and any analysis that mixes them is comparing apples to oranges. Time adjustment puts every sale on the same footing by moving its price to a common reference date.</p>
-        <p>The chart shows monthly median ratio across your study period. A clear slope means the market drifted; flat means it didn't. <strong>Linear</strong> works when drift is steady. <strong>Stepwise piecewise</strong> (6- or 12-month) is the IAAO-standard approach for markets with seasonality or non-monotonic drift: each segment gets one multiplier sized to put its median onto the target. Toggle "Apply" on once you've picked a method; the rest of the tool will use the adjusted prices.</p>
+        <p>The chart shows monthly median ratio across your study period. A clear slope means the market drifted; flat means it didn't. <strong>Linear</strong> works when drift is steady. <strong>Stepwise piecewise</strong> (6- or 12-month) suits markets with seasonality or non-monotonic drift: each segment gets one multiplier sized to put its median onto the target. Toggle "Apply" on once you've picked a method; the rest of the tool will use the adjusted prices.</p>
         <p>Reference date matters because the target ratio defaults to the segment containing it. For DOR-aligned counties, set the anchoring to "DOR sales year (May to Apr)" so segments line up with your sales window.</p>
       `,
     },
     'step-diagnostics': {
       body: `
-        <p>The IAAO standard ratio-study statistics for your full sample. <strong>Median</strong> is your level: where most assessments sit relative to market. <strong>COD</strong> is uniformity: how spread out the ratios are. <strong>PRD</strong> and the <strong>VEI</strong> (from the 2025 exposure draft of the IAAO standard) are vertical-equity measures: whether high-value and low-value parcels get the same treatment.</p>
+        <p>The IAAO standard ratio-study statistics for your full sample. <strong>Median</strong> is your level: where most assessments sit relative to market. <strong>COD</strong> is uniformity: how spread out the ratios are. <strong>PRD</strong> and the <strong>VEI</strong> (the measure the 2026 IAAO standard prefers) are vertical-equity measures: whether high-value and low-value parcels get the same treatment.</p>
         <p>Green ✓ means inside the IAAO acceptable range; red ✗ means outside. The synopsis paragraph below the table reads the pattern and tells you which step to look at next, typically Vertical Equity if PRB/VEI flagged, Stratification if COD flagged, or Modifier Recommendations if level flagged.</p>
       `,
     },
@@ -17828,7 +18068,7 @@ ${stratumSection}
       body: `
         <p>Same diagnostics, run within sub-groups instead of across the whole sample. Overall numbers can pass while a specific neighborhood, decade of construction, or quality grade fails badly: stratification surfaces that.</p>
         <p>Add up to three stratifiers. <strong>Neighborhood</strong> is the most actionable (drives Step 8 recommendations). <strong>Quality / condition / DOR primary use</strong> catch cost-table miscalibration. <strong>GLA / Year Built / Effective Age / Acreage</strong> get a trend chart underneath: a clear slope there is a vertical-equity signal along that structural dimension, often a sign the underlying valuation model needs work.</p>
-        <p>Italicized rows have fewer than 10 sales. IAAO sets no minimum stratum size; read the confidence intervals rather than discounting these rows.</p>
+        <p>Italicized rows have fewer than 10 sales. The IAAO standard sets no fixed minimum stratum size (Section 9.2); read the confidence intervals rather than discounting these rows.</p>
       `,
     },
     'step-modifier': {
@@ -18219,7 +18459,7 @@ ${stratumSection}
     lowCodThreshold: 'Low COD threshold', highCodThreshold: 'High COD threshold',
     lowNTarget: 'Low n target ratio', lowNThreshold: 'Low n threshold',
     noChangeMin: 'No change zone minimum', noChangeMax: 'No change zone maximum', noChangeMaxCod: 'No change zone maximum COD',
-    downwardFloor: 'Downward floor', maxChangePct: 'Maximum change percent', minChangePct: 'Minimum change percent for a value notice',
+    downwardFloor: 'Downward floor', limitCovNotices: 'Limit change of value notices', maxChangePct: 'Maximum change percent', minChangePct: 'Minimum change percent for a value notice',
     overallMedianCeiling: 'Overall median ceiling', maxLandChangePct: 'Maximum land change percent',
     maxImpsChangePct: 'Maximum improvement change percent', maxLandImpsSpreadPct: 'Maximum land and improvement spread percent',
   };

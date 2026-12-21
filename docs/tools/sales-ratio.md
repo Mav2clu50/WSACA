@@ -1,7 +1,7 @@
 # Sales Ratio Analysis
 
 **Live:** [/sales-ratio/](https://mav2clu50.github.io/WSACA/sales-ratio/)
-**Full documentation:** [User and Methodology Guide](https://mav2clu50.github.io/WSACA/sales-ratio/manual.html) (guide v1.4.1, matches tool v1.4.1, updated December 2026)
+**Full documentation:** [User and Methodology Guide](https://mav2clu50.github.io/WSACA/sales-ratio/manual.html) (guide v1.5, matches tool v1.5, updated December 2026)
 **Audience:** county analysts, appraisal managers, assessors
 
 The User and Methodology Guide is the authoritative documentation for this tool. It walks every step, statistic, setting, and decision rule, with "For managers" boxes for the person who has to defend the output. This page is a short catalog entry and a record of how the tool was validated.
@@ -10,7 +10,7 @@ The User and Methodology Guide is the authoritative documentation for this tool.
 
 Runs a complete ratio study from one validated sales file, in the browser, during the assessment cycle and before values are certified:
 
-- **Level:** median ratio with a rank based 90 percent confidence interval. Since v1.4.1 the ranks are taken exactly from the binomial distribution. No interval is given under 6 sales.
+- **Level:** median ratio with a rank based 90 percent confidence interval. Since v1.5 it follows Appendix D of the 2026 IAAO standard, interpolated for 5 to 30 sales. No interval is given under 5 sales.
 - **Uniformity:** COD with a bootstrap 90 percent interval, against the IAAO range for residential improved property. The tool has no on-screen control for property class; another class takes effect only through a saved configuration file.
 - **Vertical equity:** PRD, PRB with HC3 heteroscedasticity consistent standard errors (Gloudemans 2011), Spearman rho, and VEI on the full sample. A 15 sale floor applies before PRB or rho is reported for a stratum.
 - **Time adjustment:** log linear trend with a significance test on the slope and a confidence band.
@@ -18,16 +18,18 @@ Runs a complete ratio study from one validated sales file, in the browser, durin
 - **Modifier engine:** bounded, editable neighborhood recommendations with a COD aware target curve, caps and floors, and calibration to a target overall ratio, landing within a tenth of a point of the target.
 - **Outputs:** printed study, Excel workbook, Board of Equalization evidence packet, a plain language presentation view, and a run manifest (input file hash, every setting, bootstrap seed, headline results) so a study can be reproduced.
 
-Pass or fail results are marked **not conclusive** when the 90 percent interval crosses the IAAO boundary. Groups are never dropped without a word: sales with no neighborhood appear as one flagged row, neighborhoods too small to draw or judge are listed and marked, and a file with fewer than 6 sales gets numbers but no pass or fail.
+Pass or fail results are marked **not conclusive** when the 90 percent interval crosses the IAAO boundary. Groups are never dropped without a word: sales with no neighborhood appear as one flagged row, neighborhoods too small to draw or judge are listed and marked, and a file with fewer than 5 sales gets numbers but no pass or fail.
 
 ## Which IAAO standard it follows
 
-The tool follows the **September 2025 exposure draft** of the IAAO Standard on Ratio Studies, and since v1.4.1 every citation in the tool, the guide, and the reports says so. IAAO approved the final standard in September 2026. The December 2026 audit found two differences that matter here, and neither has been changed yet:
+The **IAAO Standard on Ratio Studies approved in September 2026**, since v1.5. The published tables were read by eye before the code changed.
 
-1. **COD lower bounds.** The approved table keeps every upper bound and the residential improved range of 5 to 15, and changes the lower bound for the other six property classes.
-2. **VEI significance step.** The approved standard replaced the draft's test (comparing the intervals of two group medians) with a confidence interval on the VEI itself.
+- **COD ranges:** Table 11.1. Residential improved is 5 to 15, the same as before.
+- **VEI:** Appendix E. Sales are grouped by the R7 method, and a VEI outside plus or minus 10 percent fails only when its whole 90 percent interval is beyond 10 percent.
+- **Median interval:** Appendix D. **COD interval:** the bootstrap, which Appendix D allows.
+- **Level among neighborhoods:** within 5 percent of the overall level, judged with intervals (Section 11.2.1).
 
-Both are scheduled for v1.5. The audit read the approved document through a text summary, so the approved table and the new VEI procedure must be checked against the IAAO document by eye before the code changes. The level range (0.90 to 1.10), PRD range (0.98 to 1.03), PRB range (plus or minus 0.05), and VEI range (plus or minus 10 percent) are the same in both editions. Details are in the guide under "Known limits of version 1.4.1".
+Not in the tool: the ranges for blighted, distressed, and emerging markets (Table 11.2) and the sales chasing tests (Appendix B).
 
 ## What it is not
 
@@ -35,9 +37,11 @@ This tool was built with substantial help from AI. Its results are not an offici
 
 ## Defaults
 
-The shipped defaults are Skagit County's working theory, not an IAAO or DOR rule (Guide, Section 8). They aim between 90 and 100 percent of market value, the working goal among Washington assessors. Examples: low COD target 0.97 at COD 5 or below, high COD target 0.90 at COD 20 or above, target final overall ratio 0.93. A built-in preset, "Full market value (100% target)", aims every neighborhood at 100 percent in one click. Each county should review the rules and save its own configuration.
+The shipped defaults are Skagit County's working theory, not an IAAO or DOR rule (Guide, Section 8). They aim between 90 and 100 percent of market value, the working goal among Washington assessors. Examples: low COD target 0.97 at COD 5 or below, high COD target 0.90 at COD 20 or above, target final overall ratio 0.93. Holding small moves to limit change of value notices is off by default and is one switch away. A built-in preset, "Full market value (100% target)", aims every neighborhood at 100 percent in one click. Each county should review the rules and save its own configuration.
 
 ## Validation history
+
+**v1.5 (December 21, 2026):** reproduces the standard's worked example, matches an independent Python calculation on nine fictional files from 3 to 9,001 sales, and was compared with v1.4.1 on the same file. The record, including what was not tested, is in [sales-ratio-v1.5-validation.md](sales-ratio-v1.5-validation.md).
 
 **v1.4.1 (December 18, 2026):** an outside audit recomputed every headline statistic independently and found the arithmetic right; it also found that the median interval was a normal approximation described as exact, that some reports dropped or misjudged small and blank groups, that dates on some outputs were a day ahead in the evening, and that the IAAO edition was not labeled. v1.4.1 fixes those. The release was run side by side with v1.4 on fictional files and the Excel workbooks were compared cell by cell: the only numbers that moved were median intervals at the listed sample sizes. The record, including what was not tested, is in [sales-ratio-v1.4.1-validation.md](sales-ratio-v1.4.1-validation.md).
 
@@ -52,6 +56,8 @@ The shipped defaults are Skagit County's working theory, not an IAAO or DOR rule
 - Shown at the IAAO Annual Conference in Calgary, October 2026.
 
 ## Release notes
+
+**v1.5 (December 2026).** Moves to the IAAO standard approved in September 2026. Some results change: VEI values on files that do not divide evenly into groups, some VEI verdicts, median intervals at 30 or fewer sales, and COD ranges for classes other than residential improved. Holding moves under 3 percent to limit change of value notices is now off by default, so default modifiers include more small moves; older configurations keep it on. Corrects the presentation view's gap chart, the missing line in the printed value group chart, unreadable chart text on phones, and a reversed sentence in the Step 5 synopsis. Adds charts of modifiers, every sale, value group spread, and neighborhood level, and carries charts into the printed study and the BOE packet.
 
 **v1.4.1 (December 2026).** A correction release. One number can change: the 90 percent interval on the median is now exact (ranks from the binomial distribution). It is one rank wider on each side at 257 sample sizes between 95 and 3,000, the first being 95, and unchanged at every other size. Everything else the tool computes is identical to v1.4 on the same file. Sales with no neighborhood are shown as a flagged row in every neighborhood table and export. The presentation view lists the neighborhoods it does not draw, and the BOE packet marks a neighborhood with fewer than 6 sales "too few sales to judge" where v1.4 counted it as outside the range. The Prepared date and download file names use the local date. Citations name the 2025 exposure draft, and a note explains what the approved 2026 standard changed. The AI and not official statement is always on the page and in every report. Screen reader announcements, focus after a run, a visible focus ring, and no sideways scroll at 360 pixels. The guide embeds its fonts and makes no outside request. Dashes removed from the page and reports.
 

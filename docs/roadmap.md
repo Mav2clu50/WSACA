@@ -4,7 +4,6 @@ Working list of planned and possible work. Dates are targets, not commitments.
 
 ## Near term
 
-- **Sales ratio tool v1.5: move to the approved IAAO standard.** IAAO approved its updated Standard on Ratio Studies in September 2026. Tool v1.4.1 still follows the September 2025 exposure draft and labels its citations that way. v1.5 will move the COD lower bounds and the VEI significance step to the approved standard, and update the section numbers the tool cites, after the maintainer checks the approved text by eye. Until then the tool does not claim to meet the approved standard. No date set.
 - **Sales ratio tool: fixes from the December 2026 pre-release check.** These were first planned under the name v1.4.1. That number went to the December 2026 audit fixes, so these wait for a later release. Size neighborhood modifiers after land table factors in the "both" projection; test neighborhood trends after land tables are settled and name a change in sales mix as a possible cause; report one countywide annual rate or label both; require more than a single row before the day first date notice; add `initial_imp_av` to the column aliases; add a study stage setting (initial or final values) to the printed study. Each is described in the guide under "Known limits".
 - **Sales ratio tool: carried over from the v1.4 review.** Sold versus unsold comparison to detect sales chasing; filter on a sale validity column; before and after mode for prior and proposed values; downloadable template file; tagged releases; time adjustment by market area where neighborhoods move at different rates.
 - **Sales ratio tool: four hour hands on CE training.** Late 2026 or early 2027. Built around IAAO 330 and 333 statistical material. Needs DOR approval for continuing education credit.
@@ -24,7 +23,7 @@ The target date for these has passed. New dates are for the maintainer to set.
 Finished items are recorded in [CHANGELOG.md](../CHANGELOG.md). Recent ones that used to sit on this list:
 
 - LICENSE added (MIT).
-- Sales ratio tool citations labeled as the September 2025 exposure draft (v1.4.1).
+- Sales ratio tool moved to the IAAO standard approved in September 2026, with new and corrected charts (v1.5).
 - Exemption screener v1 and v2 replaced by out of date notices that link to v3.
 - Fonts and libraries embedded in every page, with a list of their licenses in [THIRD-PARTY-NOTICES.md](../THIRD-PARTY-NOTICES.md).
 

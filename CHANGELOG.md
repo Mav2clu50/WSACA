@@ -2,6 +2,31 @@
 
 Changes to the tools in this repository, newest first. Each entry says what changed, whether results change, and where the evidence is.
 
+## Sales Ratio Analysis v1.5 (December 21, 2026)
+
+Moves the tool to the IAAO Standard on Ratio Studies approved in September 2026, corrects and adds charts, and makes limiting change of value notices optional. **Some results change.** The median, mean, weighted mean, COD, PRD, PRB, bootstrap intervals, and time trend do not.
+
+**What changes a result.**
+- **Default modifiers.** The rule that held any move under 3 percent, to limit change of value notices, is now behind a switch that is off by default. Requested by Danny Hagen: many counties do not manage to the number of notices. The no-change zone stays on. Configurations, presets, and manifests from earlier versions load with the switch on.
+- **VEI value.** Sales that do not divide evenly are grouped by the R7 method (Appendix E.5). Before, the extra sales went to the lowest groups, which is neither method the standard describes.
+- **VEI verdict.** Judged by a 90 percent interval on the VEI (Appendix E.3 and Table E.7.1), in place of the 2025 draft's comparison of group intervals.
+- **COD ranges.** Table 11.1: new lower bounds for six classes and five added profiles. Residential improved stays 5 to 15.
+- **Median intervals.** Appendix D: interpolated for 5 to 30 sales, the published rank formula above 30. The smallest sample with an interval is now 5 sales, not 6.
+- **Outlier fences.** Quartiles located as in Appendix C.4. No statistic moves unless a trimming rule is chosen.
+
+**Corrected.**
+- Presentation view: the chart of lower and higher valued homes rescaled itself, so every gap of 2 cents or more was drawn the same length, with no axis. It now has a fixed scale.
+- Printed study: the fitted line on the value group chart was invisible while its label printed.
+- Phones: axis text was about 3 pixels tall. Charts are drawn at the real width.
+- Step 5 synopsis: when PRD and VEI both failed in the same direction it said they disagreed, and the reverse. The sign of the VEI was read backwards in that sentence only.
+- Histogram labels sat up to a fifth of a bar from the edges they named.
+
+**Added.** Charts of where each neighborhood moves (Step 8), every sale and the spread in each value group (Step 6), and level by neighborhood (Step 7); all groups are drawn, not the first 40. Sale counts on the histogram. Charts in the printed study and the BOE packet. The 5 percent test of level among neighborhoods (Section 11.2.1) in Step 7, the printed study, and Excel.
+
+**Wording decisions approved December 20, 2026.** The presentation view band is the office's working target, with RCW 84.40.030 and the IAAO range beside it. Neighborhoods under 5 sales keep their modifier and are flagged "review before applying". A note by the CSV buttons points to the disclosure. The four IAAO statements that could not be confirmed then were checked against the approved text and now cite it (Appendix C, Sections 9.2 and 9.3). Two others, on how the time trend is fit, are not in this standard and no longer name IAAO.
+
+**Evidence.** [docs/tools/sales-ratio-v1.5-validation.md](docs/tools/sales-ratio-v1.5-validation.md).
+
 ## Levy Rate Sheet Builder: empty panel on step 1 (December 21, 2026)
 
 Found on the live site right after pull request 23 merged: before any report was loaded, an empty green bar showed under the upload boxes. It was the step 1 path panel. The page marked it hidden, but the panel's own display style overrode that. **No number changes.** The test that passed had read the hidden setting, not what was drawn, so the check now measures the panel's drawn height: 0 before any report, and shown after the practice reports load.
