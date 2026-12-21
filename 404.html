@@ -5,16 +5,71 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page not found | WSACA Tools</title>
 <script>
-(function () {
-  var m = location.pathname.match(/^(\/WSACA\/)(.*)$/i);
-  if (!m) return;
-  var rest = m[2].toLowerCase();
-  if (rest !== m[2]) location.replace('/WSACA/' + rest + location.search + location.hash);
-})();
+/* Rescue for mistyped addresses.
+   Web addresses on this site are case sensitive, and two folders use capital letters
+   (skagit/AllStaffAgendaBuilder/ and skagit/LevyRateSheetBuilder/), so a blanket lowercase does not work.
+   Instead the address is compared with the list of real pages below, ignoring capitals,
+   hyphens, underscores, spaces, a missing end slash, a missing .html, and a trailing index.html.
+   When a page is added to the library, add it to this list. Never rename a published folder. */
+var WSACA_PAGES = [
+  'v1/', 'v2/', 'v3/',
+  'sales-ratio/', 'sales-ratio/manual.html',
+  'skagit/', 'skagit/levytrends/', 'skagit/remodel/',
+  'skagit/AllStaffAgendaBuilder/', 'skagit/LevyRateSheetBuilder/', 'skagit/build-your-own/',
+  'legislative-modeling/vibrant-cities-act/'
+];
+function wsacaKey(part) {
+  try { part = decodeURIComponent(part); } catch (e) {}
+  return part.toLowerCase().replace(/[^a-z0-9.]/g, '');
+}
+function wsacaResolve(pathname, hostname) {
+  /* Returns { base: site root or null, target: corrected page or null } */
+  var segs = pathname.split('/').filter(function (x) { return x !== ''; });
+  if (segs.length && /^index\.html?$/i.test(segs[segs.length - 1])) segs.pop();
+  var tops = {};
+  WSACA_PAGES.forEach(function (p) { tops[wsacaKey(p.split('/')[0])] = true; });
+  var start = -1;
+  for (var i = 0; i < segs.length; i++) { if (tops[wsacaKey(segs[i])]) { start = i; break; } }
+  var base = null;
+  if (start >= 0) base = '/' + segs.slice(0, start).map(function (x) { return x + '/'; }).join('');
+  else if (/\.github\.io$/i.test(hostname || '') && segs.length) base = '/' + segs[0] + '/';
+  if (start < 0) return { base: base, target: null };
+  function noExt(x) { return x.replace(/\.html?$/, ''); }
+  var want = noExt(segs.slice(start).map(wsacaKey).join('/'));
+  for (var j = 0; j < WSACA_PAGES.length; j++) {
+    var have = WSACA_PAGES[j].split('/').filter(function (x) { return x !== ''; }).map(wsacaKey).join('/');
+    have = noExt(have);
+    if (have === want) return { base: base, target: base + WSACA_PAGES[j] };
+  }
+  return { base: base, target: null };
+}
+var wsacaFound = wsacaResolve(location.pathname, location.hostname);
+if (wsacaFound.target && wsacaFound.target !== location.pathname) {
+  location.replace(wsacaFound.target + location.search + location.hash);
+}
 </script>
+<style>
+body{font-family:sans-serif;max-width:40em;margin:4em auto;padding:0 16px;background:#fdfbf5;color:#2a2a28;line-height:1.5}
+a{color:#2d5a3d;font-weight:600}
+a:focus-visible{outline:3px solid #2a2a28;outline-offset:3px;border-radius:2px}
+li{margin:0 0 10px}
+</style>
 </head>
-<body style="font-family:sans-serif;max-width:40em;margin:4em auto;padding:0 16px;background:#fdfbf5;color:#2a2a28">
+<body>
+<main>
 <h1>Page not found</h1>
-<p><a href="/WSACA/">Go to WSACA Tools</a></p>
+<p>That address does not match a page in the WSACA tool library. Addresses here are case sensitive, so check capital letters if you typed it by hand.</p>
+<ul>
+<li><a id="home" href="/WSACA/">Go to WSACA Tools</a></li>
+<li><a id="skagit" href="/WSACA/skagit/">Go to the Skagit County Assessor tools</a></li>
+</ul>
+</main>
+<script>
+/* Point the two links at this copy of the library, so a renamed fork still works. */
+if (wsacaFound.base) {
+  document.getElementById('home').href = wsacaFound.base;
+  document.getElementById('skagit').href = wsacaFound.base + 'skagit/';
+}
+</script>
 </body>
 </html>

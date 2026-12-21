@@ -2,6 +2,131 @@
 
 Changes to the tools in this repository, newest first. Each entry says what changed, whether results change, and where the evidence is.
 
+## Levy Rate Sheet Builder: clear paths by report (December 21, 2026)
+
+Asked for by Danny Hagen after trying the branch with only the Certification of Levies: the tool read as if a lot of data was missing, when the January recording copy is a complete job of its own. **No printed number changes.**
+
+**What changed.**
+- Step 1 says what this round makes. Certification of Levies alone: the recording copy, with a plain note that the rate sheet is a later round and nothing more is needed today. All three reports: a choice of both documents (default), the rate sheet only (certificate already recorded in January), or the recording copy only.
+- Steps 2 to 4 follow the path. On the rate sheet only path the three taxes, the signers, and the certificate date are not asked for, and the tax, order of levy, and signer checks are left out. On the recording copy path the levy code checks, the Levy code rates and Special assessments editor sections, and the rate sheet download and next steps are left out. The step 3 preview shows the document being made.
+- The "Recording copy only for now" check line is gone; step 1 says it once.
+- Step 2 shows the PACS totals under the six boxes (county taxable value; taxes as all levy lines less timber tax) and, as figures are typed, whether they add up to the same or the difference. The boxes are still typed from the tax roll recap: the split by property type is not in the PACS reports, and prefilling them would turn the match against PACS into PACS checked against itself. With the practice reports the guide shows the documented $0.02 tax difference, the same figure step 3 reports.
+- The 11 x 17 rate sheet is no longer built while any of the three values is blank (it printed "Total Taxable Value $0"). Approved by Danny Hagen December 20, 2026. Taxes are not needed for the rate sheet.
+
+**Evidence.** With the built in practice reports, the rate sheet and recording copy document definitions (every text, number, and layout instruction pdfmake receives) were compared as JSON between the version before this change and after it: identical for both documents. Each path was driven in headless Chrome: what step 2 asks, the step 3 lead, preview, checks, and editor sections, and the step 4 cards, messages, download buttons, and next steps. Rate sheet only with taxes blank builds the sheet; with a value blank it is refused and names the blank. No script errors and no outside requests.
+
+**Not tested.** Real PACS reports. The Certification of Levies only path was exercised by removing the other two practice reports in the page, not by loading a single real file, so the step 1 panel text for that path was checked in code, not on screen. Browsers other than Chrome.
+
+## Follow up fixes after the pre merge review (December 20, 2026)
+
+Small fixes approved by Danny Hagen while reviewing pull request 23. **No published number changes.**
+
+**What changed.**
+- `LICENSE`: a note after the MIT text, saying the seal, logo, and photographs are not covered, was added and then removed in this round. Any added text stops GitHub from recognizing the file as the MIT License (it reported NOASSERTION). The exclusion stays in README.md (License) and THIRD-PARTY-NOTICES.md; LICENSE is the plain MIT text again.
+- Levy Rate Sheet Builder: the "next steps" list now ends with the January 15 delivery date for the tax rolls (to the Treasurer) and the abstract (to the Auditor), citing RCW 84.52.080(4).
+- `README.md` and `docs/tools/levy-rate-sheet.md`: the letter size output is described as the copy recorded with the Auditor that carries the RCW 84.52.080 certificate. The statute requires the certificate and the January 15 delivery; it does not require recording, which is Skagit practice.
+- Exemption screener v3.1: phone numbers added for Chelan (509-667-6364), Garfield (509-843-3631), and King (206-296-3920). Each was read on that county's own assessor page on December 20, 2026. On screens 520 px wide or less, the middle threshold label under the income bar drops to a second row so the three labels no longer run together.
+- Vibrant Cities Act page: the multi year levy sentence now names Amendment 64 (approved November 2, 1976) and Amendment 95 (approved November 5, 2002), as listed in the notes to Article VII, section 2 on the Legislature's site.
+
+**Evidence.** Axis labels: the income bar was drawn for all 39 counties at a 360 px viewport. Before, the threshold labels touched or overlapped in all 39 (worst overlap 4 px, King). After, the smallest gap between labels on the same row is 35 px, the page does not scroll sideways, and the page made no outside requests. Wider screens are unchanged (the rule sits inside the existing 520 px media query).
+
+**Not tested.** Real phones, Safari, and Firefox. The new phone numbers appear only in the printed result; the print window was not opened for these three counties.
+
+## December 2026 library audit (December 19, 2026)
+
+Every tool, page, and document in the library was audited against CLAUDE.md and docs/principles.md. Independent calculations on fictional data matched every tool's numbers. The entries below record the fixes that followed, tool by tool. Each says what changed, whether results change, and where the evidence is. Items left for the maintainer to decide are listed in the pull request for this change.
+
+## Shared pages and documents: December 2026 audit fixes (December 19, 2026)
+
+Note on this log: earlier changes to the exemption screener (v1, v2, v3), Levy Trends, the Remodel and Addition Worksheet, and the All Staff Agenda Builder were not recorded here. They are recorded from this release on. No past entry was rewritten.
+
+**What changed.**
+- Main page (`index.html`): fonts are now built into the file, so the page makes no outside requests. Added a skip link, a main landmark, a correct heading order, and a clear keyboard focus ring. Added a separate "Legislative modeling" section that lists the Vibrant Cities Act Impact Calculator as independent analysis by Danny Hagen, Skagit County Assessor, not a WSACA position. The sales ratio card now says which IAAO text the tool follows. The screener card says v1 and v2 are out of date. Dashes removed.
+- `404.html`: a mistyped address is now matched against the list of real pages without regard to capitals, hyphens, or a missing end slash. The two folders with capital letters (`skagit/AllStaffAgendaBuilder/`, `skagit/LevyRateSheetBuilder/`) are rescued; before, they could not be.
+- Skagit page: versions and status labels now match the catalog in `docs/README.md` word for word. Each "Open the tool" and "How it works" link names its tool for screen readers. The page and the guide now print with their titles.
+- Make Your Own Version guide: recommends a free GitHub organization with two owners in place of a shared login (GitHub's terms allow one person per login); completes the Sync fork step (Update branch) and warns the reader to read any conflict message before discarding anything; adds linking and embedding, where a fork ends up, replacing Skagit data and branding, keeping the MIT notice and credit, and plain advice on using AI in a government office. `docs/adopting.md` now says the same things, and its contact line is the Skagit County Assessor's Office.
+- `README.md`: the rental income deduction is described the way version 3 applies it, citing RCW 84.36.383(2), item (n), and the Department of Revenue special notice of June 10, 2026. The earlier text cited a subsection that does not exist and described the calculation backwards. The sales ratio section says IAAO approved its Standard on Ratio Studies in September 2026, that tool v1.4.1 follows the September 2025 exposure draft, and that v1.5 will move to the approved text. "No external dependencies" is now true with no exception. The screener is no longer described as showing what a homeowner would save.
+- `docs/roadmap.md`: the next exemption threshold refresh is for tax year 2030 (thresholds are posted for 2027 to 2029), not 2028. Finished and past dated items were moved; no new dates were set.
+- `docs/building-tools.md`: a short pre release checklist drawn from the audit.
+- New `THIRD-PARTY-NOTICES.md` lists every embedded library and font with its license. New `.gitignore`.
+- Correction to the December 18 entry for the Skagit page and guide: header text contrast of "6.9 to 1 or better at every width" holds for the Skagit page (lowest 7.85). On the guide the lowest is 5.32 to 1, at 800 px wide. Both pass WCAG AA.
+
+**Do results change?** No. These pages compute nothing. The documents now describe what the tools already do.
+
+**Evidence.** Headless Chrome on a local copy served the way GitHub Pages serves it: zero outside requests on the four pages; 160 of 160 internal links and anchors resolve with exact case; 29 test addresses through the new 404 page behave as intended; lowest text contrast 5.12 (main page), 7.68 (404), 6.44 (Skagit page), 7.06 (guide); no sideways scroll at 320 or 360 px; 3 px focus ring on every tab stop. Statute, Department of Revenue, and GitHub statements were re-read on the official sites on December 18 and 19, 2026.
+
+**Lesson.** The same fact typed by hand in several places drifts within hours. Versions and statuses now use one set of words in the catalog, the README, and the Skagit page, and the pre release checklist asks for that comparison every time.
+
+## Sales Ratio Analysis v1.4.1 (December 19, 2026)
+
+A correction release after an outside audit of v1.4. The audit recomputed every headline statistic independently and found the arithmetic right. The problems were around it.
+
+**Do results change?** One number can. The 90 percent interval on the median is now exact (ranks taken from the binomial distribution). It is one rank wider on each side at 257 sample sizes between 95 and 3,000 (95, 134, 196, 232, 251, 270, and so on; the full list is in the validation record) and unchanged at every other size. Anything that reads that interval can move with it at those sizes: a "not conclusive" reading, a confidence grade letter, the VEI significance step, the optional "Require interval to exclude target" rule. The median, COD, PRD, PRB, VEI, bootstrap intervals, time trend, default modifier recommendations, and secondary levers are identical to v1.4 on the same file.
+
+**What changed.**
+- Median interval ranks computed exactly. The guide called the old interval exact; it was a normal approximation.
+- Sales with no neighborhood are shown as a flagged row in every neighborhood table, export, and report. They get no modifier, as before, and the tool now says so.
+- The presentation view lists the neighborhoods under 5 sales it does not draw. The BOE packet marks a neighborhood under 6 sales "too few sales to judge" where v1.4 counted it as outside the range. A file under 6 sales gets numbers and no pass or fail.
+- The Prepared date on the BOE packet and the dates in download file names use the local date. v1.4 used the Greenwich date, a day ahead in the evening.
+- IAAO citations say plainly that the tool follows the September 2025 exposure draft. IAAO approved the final standard in September 2026. A note in the tool, the guide, and every report names the two differences (COD lower bounds for six of seven property classes, and the VEI significance step). Neither was changed; both are planned for v1.5.
+- The statement that the tool was built with substantial help from AI and that its results are not an official determination is always on the page and in every report.
+- Screen reader announcements for file loaded, upload error, and analysis complete; focus moves to the results after a run; a visible focus ring on every control; no sideways scroll at 360 pixels.
+- The guide embeds its fonts and makes no outside request. The unused network fallback for the spreadsheet library is removed.
+- Dashes removed from the page and reports. Reports say "sales", not "verified sales".
+
+**Evidence.** docs/tools/sales-ratio-v1.4.1-validation.md. Ranks checked against SciPy for every sample size from 6 to 400,000. Twelve side by side runs of v1.4 and v1.4.1 on fictional files, workbooks compared cell by cell (164,275 cells). Tested in headless Chrome only.
+
+**Lessons.** The v1.4 record said the median interval matched the exact one "at every sample size tested from 6 to 101". It did not at 95. A claim about every size needs a test that loops over every size and prints the count. A draft standard has to be labeled a draft everywhere it is cited. A group that cannot be judged needs its own state, not a pass or a fail.
+
+## Property Tax Exemption Screening Tool v3.1, and v1 and v2 retired (December 19, 2026)
+
+**What changed**
+- v1 and v2 now show a short "this version is out of date" notice with a link to the current tool. The addresses still work. They do not redirect on their own, because a county may show them inside a frame; the link opens the current tool in the full window.
+- v3 is now v3.1 at the same address. Fonts are embedded, so the page and the printed result make no outside requests. The footer and the printed result carry the standard AI and "not an official determination" sentence and the version number.
+- Keyboard and screen reader fixes: the county list keeps focus, arrowing through answers no longer scrolls the page away, "Start over" returns focus to the county list, hints are tied to their fields, contrast raised where it measured under 4.5 to 1.
+- A typed minus sign is accepted, counted as $0, and explained under the field. Zero income now shows a message instead of nothing. A "may not qualify" result stays up when the county changes.
+- Citations corrected: threshold percentages are RCW 84.36.383(8) to (10); the rental income deduction is RCW 84.36.383(2)(n), one of the itemized deductions, available only when itemizing (DOR special notice, June 10, 2026). README and the docs page had described this backwards and cited a subsection that does not exist.
+- County links: Columbia, Jefferson, and Ferry now go to the assessor's own pages; two past "applications open November 2026" lines removed. The forms note reflects DOR's December 2026 revisions of Forms 64 0002 and 63 0036.
+- The docs page has a full yearly runbook with 14 tests and expected results.
+
+**Do results change?** No. 429 boundary households (all 39 counties at, one dollar under, and one dollar over each threshold and the 5 percent buffer) and 31 hand built households were run through v3 and v3.1 in a browser and compared field by field: identical. Both match an independent calculator written from RCW 84.36.383, except one known rounding display case that is the same in both. All 312 embedded threshold values match the Department of Revenue tables. The one intended difference: a loss typed with a minus sign used to be counted as positive income and now counts as $0.
+
+**Why v1 and v2 were retired:** they did not cap the rental deduction at $6,000 and did not fall back to the standard deduction when it was larger, so they could give a different level than v3 for the same household.
+
+**Lesson learned:** the code was right and the documents were wrong. A document that describes a rule the opposite way from the code is as dangerous as a bug, because the next maintainer will "fix" the code to match it. Check the docs against the tool, and both against the statute, in the same pass. And an old version left running is still a published answer.
+
+## Levy Rate Sheet Builder 1.3.0: guard rails from the December audit (December 19, 2026)
+
+**What changed.** The recording copy can no longer be built or downloaded while any value or tax on step 2 is blank; the page says which are missing. The check list and the certificate now take the order of levy from the same figure. The tool reads the year from each PACS report, shows it, and warns when it does not fit the year box, when reports are from different years, or when no year can be found. The year box starts from the calendar and accepts only a four digit year. New checks compare rate times value divided by 1,000 with the taxes on every line (within 2 cents), compare the lines read with the report's own Sub-total, Total for Tax District, and Grand Totals lines, and list any line, tax area, or assessment the tool could not read. A special assessment with no current year amount is now reported instead of taking the next assessment's amount. Typed figures must be numbers, and every typed figure that differs from PACS is listed. Keyboard focus now shows on the upload boxes, every correction field has a name for screen readers, and contrast in dark mode is fixed. Both PDFs now carry one sentence saying the tool was built with substantial help from AI and what makes the figures official. The certificate heading uses a colon in place of a dash.
+
+**Do results change? No.** The same fictional reports and the built in 2026 practice data were run through 1.2.0 and 1.3.0, and every number in both PDFs is the same (155 and 172 numbers for the fictional reports, 372 and 672 for the practice data). A negative amount now prints as -$250 where it printed $-250.
+
+**Evidence.** docs/tools/levy-rate-sheet.md, "Version 1.3.0".
+
+**Not tested.** No real PACS report was available. The year, totals, and unread line readers were written against fictional layouts and say "not found" when a pattern is missing. Run the real 2026 reports through before relying on them, then set `REPORT_YEAR_MEANS`.
+
+**Lesson learned.** A green check that shows a different number from the signed page is worse than no check. One figure, one function. And a tool that reads a report should say what it could not read.
+
+## Levy Trends v1.1: La Conner SD 2010 corrected, AI disclosure added (December 18, 2026)
+
+**What changed.** The 2010 levied amount for La Conner SD 311 was the 2010 sheet's printed total, $2,310,433.04. The two lines above that total add to $2,641,766.04, and the certified rate times the district's value agrees with the sum. The tool now carries the sum, records the correction beside the data, and shows a note on the district's page. The page now says it was built with substantial help from AI and is not an official determination; the certified levy sheets are the official record. It shows a version and a last updated date for the first time. Upper Skagit Library's 2017 jump now carries the explanation the tool already had (the Town of Concrete joined the district). The glossary says the major and junior groups are the tool's own and cites RCW 84.52.043 for the legal ones. The assessed value boxes refuse entries that are not a plain dollar amount of at least $1,000, with a reason. A missing value reads "no data". The update runbook now lists everything a new tax year touches, including the 2027 change to a single state levy rate (RCW 84.52.065, 2026 c 163), and the docs carry a check script.
+
+**Do results change? Yes, for 2010 only.** La Conner SD 311 since 2010 goes from up 16.7 percent to up 2.1 percent. The 2010 county total goes from $161.5 million to $161.8 million, so the 2026 headline reads "Doubled from $161.8 million" and "up 4.4% per resident" (was 4.6). The school districts' 2010 share goes from 31.8 to 32.0 percent. The countywide average rate since 2010 reads down 8.2 percent (was 8.0). No other figure moved.
+
+**Evidence.** 631 views compared before and after, and the changed figures recomputed by a separate script. docs/tools/levy-trends.md, "Validation" and "Source data corrections".
+
+**Earlier changes not recorded here before.** October 14, 2026: Fidalgo Parks 2010 assessed value corrected after public feedback. November 10, 2026: special assessment totals for 2024 and 2025 corrected. The My property view was added after first publication in September 2026.
+
+**Lesson learned.** Rate times value against the levy catches a bad total as well as a dropped digit. A 14 percent gap sat on a known list instead of being traced. Trace every gap that is not a joint district.
+
+## Remodel Worksheet v1.4.1, All Staff Agenda Builder v1.1, and Vibrant Cities Act calculator: audit fixes (December 19, 2026)
+
+**Remodel and Addition Worksheet v1.4.1 (internal, in calibration).** Results do not change. Fonts are embedded, so the page makes no outside requests. The page and the printed worksheet now say the tool was built with substantial help from AI and that its results are not an official determination; the appraiser of record decides. A plain warning appears when the suggested effective year built is earlier than the year built. All 46 inputs have labels, dates use local time, and the input limits the fields state are enforced (whole years, at least 100 square feet, other baths 0 to 9). The methodology note now says which parts have a source (the Department of Revenue guidance "Effective Age on Improved Property with an Addition") and which are Skagit working values with no published source. Evidence: 27 fictional cases gave identical results in v1.4.0, v1.4.1 and an independent calculator. Lesson: say plainly when a setting is office judgment, and never cite a book without a page.
+
+**All Staff Agenda Builder v1.1.** JSZip 3.10.1, jsPDF 2.5.1 and the font are embedded, so the page makes no outside requests and both downloads work with no internet connection. The date standardizer no longer turns fractions and ratios into dates (54 test strings pass; 20 were wrong before). The page now reports roster lines it cannot read, lists characters the PDF cannot print before saving, refuses to save a PDF that would overprint its footer, checks backup files before loading them, and no longer scrolls sideways on a phone. One visible change: the date line in the PDF header may print slightly smaller so it never runs under the name. Lesson: a tool that hides a button when something fails to load teaches nobody what went wrong; say it on the page.
+
+**Vibrant Cities Act Impact Calculator (independent analysis, not a WSACA position).** Calculator results do not change except "median", which is now the true median for groups with an even count (24 of 7,195 workbook cells moved on the test roll, all medians; all 51 match numpy.median). The school levy share in scenario W2 is corrected from 36 percent of a $24.5 million estimate to about 46 percent of the $19,132,721 certified for 2026, with the year of each figure stated. The page now says in several places that it is a first year, static model with no behavior change, gives the supporters' case beside the administrability concerns without endorsing either, and rewords lines that read as argument. New warnings: repeated account numbers, blank values read as zero, a stale levy amount, and results that no longer match the inputs. A refused file now clears earlier results. Evidence: 6,805 values matched an independent model before and after. Lesson: a model that measures only the cost side must say what it does not measure.
+
 ## Make Your Own Version guide and Skagit page sharing (December 18, 2026)
 
 **New page:** [/skagit/build-your-own/](https://mav2clu50.github.io/WSACA/skagit/build-your-own/), a plain guide from the Skagit County Assessor's Office for other offices, with three paths: copy one tool (no GitHub account), make your own copy of the library (fork and publish with GitHub Pages, click by click), and build a new tool with AI, using the All Staff Agenda Builder as the example. It closes with the rules to keep before sharing (AI disclosure, citations, no real records, checked numbers, MIT notice and credit). Questions go to Danny Hagen, Skagit County Assessor (dhagen@skagitcountywa.gov), rather than to a WSACA office, so the contact stays right when the WSACA presidency changes hands. That is also why the guide lives under the Skagit page and is linked from it, not from the WSACA main page. Same look as the Skagit page; one self contained file with no network requests.

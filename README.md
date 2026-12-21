@@ -26,45 +26,43 @@ These tools were built with substantial help from AI. That is stated plainly her
 
 In 2026 the Washington State Legislature passed Engrossed Substitute Senate Bill 6162, which substantially expanded the property tax exemption program beginning in tax year 2027: new income thresholds, new deductions, a consolidated state school levy, and larger benefits at every qualification level. In 2025, Engrossed House Bill 1106 lowered the disabled veteran service-connected evaluation requirement from 80% to 40%, effective for the same 2027 tax year.
 
-The tool walks a homeowner through five questions (county, age or disability status, ownership and occupancy, household composition, and income) and returns a clear, county-specific answer about whether they may qualify, at what level, and what they would save. It is not an official determination; only the county assessor can make that. But it gets the homeowner to the assessor's office with the right expectations and the right documents.
+The tool walks a homeowner through five questions (county, age or disability status, ownership and occupancy, household composition, and income) and returns a clear, county-specific answer about whether they may qualify and at what level, with the taxes that level exempts and the documents to bring. It does not estimate a dollar amount. It is not an official determination; only the county assessor can make that. But it gets the homeowner to the assessor's office with the right expectations and the right documents.
 
 No login, no data collection, no installation. It runs in any browser and points the applicant toward their local county assessor for the official determination.
 
-**Current version:** [/v3/](https://mav2clu50.github.io/WSACA/v3/)
+**Current version:** v3.1, at [/v3/](https://mav2clu50.github.io/WSACA/v3/)
 
 #### Versions
 
-Three versions are available. The current version reflects multiple rounds of feedback from member counties. Older versions are preserved for reference and for counties that integrated against earlier releases.
+**Version 3.1, current.** Live at [/v3/](https://mav2clu50.github.io/WSACA/v3/). It reflects several rounds of feedback from member counties. Key points:
 
-**Version 3, current.** Incorporates feedback from San Juan County on top of all earlier feedback. Key improvements:
-
-- Rental income deduction handled separately from gross income, parallel to the standard/itemized choice (per RCW 84.36.383(2)(b)(v)). The v2 release incorrectly grouped this with itemized medical deductions; v3 corrects the calculation.
+- Rental income deduction. Rental income (up to $6,000 a year from renting living space in the principal residence) is one of the itemized deductions listed in RCW 84.36.383(2), item (n). It is available only when the applicant itemizes, and it cannot be added to the standard deduction (Department of Revenue special notice "Changes to property tax relief programs and state school levy," June 10, 2026). The tool applies the larger of the standard deduction or the itemized total, which includes rental income, and says which one it used.
 - Documents-to-bring list grouped by category in the printable result (Identity and residence, Eligibility basis, Household considerations, Income documentation, Deduction documentation), with empty categories filtered out based on the user's actual inputs.
-- Refined statutory citations: the veteran 40% threshold change is correctly attributed to EHB 1106 (2025); ESSB 6162 (2026) is retained for the income thresholds, standard deduction, rental income deduction, and school levy consolidation provisions.
-- Improved accessibility: semantic heading hierarchy, focus management on county selection, debounced screen reader announcements, and color contrast brought to WCAG AA on dark backgrounds.
-- Refined disability requirement language matching DOR's actual policy.
-- Capital gains losses add-back explicitly called out in the income line and reminder note.
+- Statutory citations: the veteran 40% threshold change is attributed to EHB 1106 (2025); ESSB 6162 (2026) is cited for the income thresholds, standard deduction, rental income deduction, and school levy consolidation provisions.
+- Accessibility: semantic heading hierarchy, debounced screen reader announcements, and color contrast brought to WCAG AA on dark backgrounds.
+- Disability requirement language matching DOR's policy.
+- Capital gains losses add-back called out in the income line and reminder note.
 - New-construction caveat on the taxable value freeze, on screen and in the printed result.
 - Trust document handling broken out as its own line in the documents list.
 
-**Version 2, previous.** The first full guided release: a 2026-vs-2027 threshold comparison panel, A/B/C level labels paired with DOR's Threshold 1/2/3 terminology, an income spectrum visualization, a 5% buffer "please call" branch for users just over the Level C threshold, a tailored documents list, click-to-reveal RCW citations, a printable result, and a direct link to the user's county assessor. Functional but superseded by v3. Live at [/v2/](https://mav2clu50.github.io/WSACA/v2/).
-
-**Version 1, original.** The first published version: the same eligibility logic and 2027 threshold data, with a simpler presentation and fewer guided features. Preserved for reference. Live at [/v1/](https://mav2clu50.github.io/WSACA/v1/).
+**Versions 1 and 2, out of date.** The addresses [/v2/](https://mav2clu50.github.io/WSACA/v2/) and [/v1/](https://mav2clu50.github.io/WSACA/v1/) still work, so counties that linked to them are not broken, but each now shows a short out of date notice that links to version 3. They were retired in December 2026 because they could give a different eligibility level than version 3: in the guided itemized path they accepted a rental deduction above the $6,000 limit, and they did not apply the standard deduction when it was larger than the itemized total. Counties that link to /v1/ or /v2/ should change the link to /v3/.
 
 ### Sales Ratio Analysis
 
 *For assessor offices.* A self-contained sales ratio analysis tool for assessor staff to use during the assessment cycle, before certified values are finalized.
 
-Upload a validated sales file and the tool produces ratio statistics, vertical equity diagnostics, and modifier recommendations. Methods follow the IAAO Standard on Ratio Studies (2013, the approved edition) and the IAAO's draft revision (exposure drafts of 2025 and May 2026, not yet adopted), which is the source of the Vertical Equity Indicator and of the section numbers the tool cites. It is built to support in-cycle analysis and is **not a substitute for the official vertical equity report**.
+Upload a validated sales file and the tool produces ratio statistics, vertical equity diagnostics, and modifier recommendations. It is built to support in-cycle analysis. It is **not a substitute for the official vertical equity report**, and it does not replace the Department of Revenue's ratio study, which remains the official county ratio.
+
+**Which IAAO standard it follows.** IAAO approved its updated Standard on Ratio Studies in September 2026. Version 1.4.1 of this tool still follows the September 2025 exposure draft of that standard, which is the source of the Vertical Equity Indicator and of the section numbers the tool cites, and it labels its citations that way. Version 1.5 will move the COD lower bounds and the VEI significance step to the approved standard after the maintainer checks the approved text. Until then the tool does not claim to meet the approved standard.
 
 - Accepts CSV or Excel (.xlsx) sales files with automatic column mapping
-- Level, uniformity, and vertical equity: median, COD, PRD, and PRB with HC3 standard errors, with 90 percent intervals so borderline results are marked not conclusive
+- Level, uniformity, and vertical equity: median, COD, PRD, and PRB with HC3 standard errors, with 90 percent intervals so borderline results are marked not conclusive. Small and blank groups are flagged, not dropped
 - Time adjustment with a slope significance test, and stratified analysis by neighborhood, characteristic, or custom column
 - Modifier recommendations with editable, bounded decision rules
 - Printed study, Excel workbook, Board of Equalization packet, presentation view, and a reproducible run manifest
 - Runs entirely in the browser; no data leaves the analyst's machine
 
-**Tool:** [/sales-ratio/](https://mav2clu50.github.io/WSACA/sales-ratio/) · **User and Methodology Guide:** [/sales-ratio/manual.html](https://mav2clu50.github.io/WSACA/sales-ratio/manual.html)
+**Current version:** v1.4.1 · **Tool:** [/sales-ratio/](https://mav2clu50.github.io/WSACA/sales-ratio/) · **User and Methodology Guide:** [/sales-ratio/manual.html](https://mav2clu50.github.io/WSACA/sales-ratio/manual.html)
 
 ### County built tools (Skagit)
 
@@ -74,16 +72,24 @@ Tools built for the Skagit County Assessor's Office and published so other count
 
 **Make your own version:** the Skagit page links a plain guide, [/skagit/build-your-own/](https://mav2clu50.github.io/WSACA/skagit/build-your-own/), for offices that want to copy a tool, make their own copy of the library, or build a new tool with AI. Questions go to Danny Hagen, Skagit County Assessor, at dhagen@skagitcountywa.gov.
 
-- **[Tax District Levy Trends](https://mav2clu50.github.io/WSACA/skagit/levytrends/).** Every Skagit taxing district, every year since 2010, from the certified levy sheets, with the reason behind each notable change. Includes an annual update runbook another county can follow. [Docs](docs/tools/levy-trends.md)
-- **[Remodel and Addition Worksheet](https://mav2clu50.github.io/WSACA/skagit/remodel/).** Suggested effective age, condition, and quality after a remodel or addition, using IAAO weighted effective age. Internal, in calibration. [Docs](docs/tools/remodel-worksheet.md)
-- **[All Staff Agenda Builder](https://mav2clu50.github.io/WSACA/skagit/AllStaffAgendaBuilder/).** A one page printable monthly staff meeting agenda, shared as an example of what a small office tool can do. [Docs](docs/tools/all-staff-agenda-builder.md)
-- **[Levy Rate Sheet Builder](https://mav2clu50.github.io/WSACA/skagit/LevyRateSheetBuilder/).** Reads three PACS reports and builds the 11x17 levy rate sheet and the letter size RCW 84.52.080 recording copy from the same data, with an editable draft and checks. [Docs](docs/tools/levy-rate-sheet.md)
+- **[Tax District Levy Trends](https://mav2clu50.github.io/WSACA/skagit/levytrends/).** Every Skagit taxing district, every year since 2010, from the certified levy sheets, with the reason behind each notable change. Includes an annual update runbook another county can follow. Live, v1.1. [Docs](docs/tools/levy-trends.md)
+- **[Remodel and Addition Worksheet](https://mav2clu50.github.io/WSACA/skagit/remodel/).** Suggested effective age, condition, and quality after a remodel or addition, using IAAO weighted effective age. Internal, v1.4.1, in calibration. [Docs](docs/tools/remodel-worksheet.md)
+- **[All Staff Agenda Builder](https://mav2clu50.github.io/WSACA/skagit/AllStaffAgendaBuilder/).** A one page printable monthly staff meeting agenda, shared as an example of what a small office tool can do. Internal, v1.1. [Docs](docs/tools/all-staff-agenda-builder.md)
+- **[Levy Rate Sheet Builder](https://mav2clu50.github.io/WSACA/skagit/LevyRateSheetBuilder/).** Reads three PACS reports and builds the 11x17 levy rate sheet and the letter size copy recorded with the Auditor, which carries the RCW 84.52.080 certificate, from the same data, with an editable draft and checks. Internal, v1.3.0. [Docs](docs/tools/levy-rate-sheet.md)
+
+### Legislative modeling
+
+**Independent analysis by Danny Hagen, Skagit County Assessor. Not a WSACA position.**
+
+Pages under `/legislative-modeling/` model what a proposed law would do. They are kept in their own section because they are one author's analysis. WSACA has not reviewed, endorsed, or supported them.
+
+- **[Vibrant Cities Act Impact Calculator](https://mav2clu50.github.io/WSACA/legislative-modeling/vibrant-cities-act/).** Shows what the Vibrant Cities Act (draft of September 15, 2026) would do in Mount Vernon using Skagit County's 2026 assessment roll, and gives any county a calculator to run its own city from one file. It takes no position on the bill. Results are estimates for discussion, not an official determination of any tax. [Docs](docs/tools/vibrant-cities-act.md)
 
 ## How these tools are built
 
-Each tool is plain HTML, CSS, and JavaScript: no build step, no framework, no external dependencies beyond a Google Font. Each is a single self-contained file that runs entirely in the browser, with no backend and no data transmission. The repository is structured to hold multiple tools side by side as the collection grows.
+Each tool is plain HTML, CSS, and JavaScript: no build step, no framework, and no external dependencies at all. Fonts and libraries are built into each file, so a page makes no outside requests when it loads or runs. Each is a single self-contained file that runs entirely in the browser, with no backend and no data transmission. The embedded fonts and libraries and their licenses are listed in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). The repository is structured to hold multiple tools side by side as the collection grows.
 
-The tools were built with substantial help from AI and refined through feedback from WSACA member counties.
+The tools were built with substantial help from AI and refined through feedback from WSACA member counties. No tool here makes an official determination.
 
 ## Using and adapting the tools
 
@@ -92,6 +98,7 @@ Every tool here is open source and free to use. Any assessor's office, in Washin
 - Link to a live tool from a county website
 - Embed it via iframe
 - Fork the repository and host a county-branded version
+- Download one tool and post it on a county website
 - Suggest improvements via issue or pull request
 
 Nothing about the approach is specific to Washington. If the model is useful, use it.
@@ -115,3 +122,5 @@ The Washington State Association of County Assessors is a standing professional 
 ## License
 
 This repository is open source. It is published with the intent that any county assessor's office, in Washington or elsewhere, may freely use, adapt, embed, or extend these tools for the benefit of the homeowners they serve. It is released under the MIT License. See [LICENSE](LICENSE) for the full terms.
+
+The MIT License covers the code and the text in this repository. It does not cover the Skagit County seal, the WSACA logo, or the photographs, which stay with their owners; replace them with your own in any copy you publish. Fonts and libraries built into the tools keep their own licenses, listed in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).

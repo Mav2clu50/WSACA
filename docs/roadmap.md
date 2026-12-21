@@ -4,14 +4,29 @@ Working list of planned and possible work. Dates are targets, not commitments.
 
 ## Near term
 
-- **Sales ratio tool v1.4.1: fixes from the December 2026 pre-release check.** Size neighborhood modifiers after land table factors in the "both" projection; test neighborhood trends after land tables are settled and name a change in sales mix as a possible cause; report one countywide annual rate or label both; require more than a single row before the day first date notice; add `initial_imp_av` to the column aliases; add a study stage setting (initial or final values) to the printed study. Each is described in the guide under "Known limits of version 1.4".
-- **Sales ratio tool: standard citations.** The tool cites "IAAO 2025" section numbers and its footer says "Built to IAAO 2025 Standard on Ratio Studies." The 2025 text is an exposure draft, and the May 2026 draft may renumber sections. Label these as draft citations now, and update them to the adopted standard when IAAO approves it.
+- **Sales ratio tool v1.5: move to the approved IAAO standard.** IAAO approved its updated Standard on Ratio Studies in September 2026. Tool v1.4.1 still follows the September 2025 exposure draft and labels its citations that way. v1.5 will move the COD lower bounds and the VEI significance step to the approved standard, and update the section numbers the tool cites, after the maintainer checks the approved text by eye. Until then the tool does not claim to meet the approved standard. No date set.
+- **Sales ratio tool: fixes from the December 2026 pre-release check.** These were first planned under the name v1.4.1. That number went to the December 2026 audit fixes, so these wait for a later release. Size neighborhood modifiers after land table factors in the "both" projection; test neighborhood trends after land tables are settled and name a change in sales mix as a possible cause; report one countywide annual rate or label both; require more than a single row before the day first date notice; add `initial_imp_av` to the column aliases; add a study stage setting (initial or final values) to the printed study. Each is described in the guide under "Known limits".
 - **Sales ratio tool: carried over from the v1.4 review.** Sold versus unsold comparison to detect sales chasing; filter on a sale validity column; before and after mode for prior and proposed values; downloadable template file; tagged releases; time adjustment by market area where neighborhoods move at different rates.
-- **Sales ratio tool: "wildcard" data analysis.** Next feature update, late 2026.
 - **Sales ratio tool: four hour hands on CE training.** Late 2026 or early 2027. Built around IAAO 330 and 333 statistical material. Needs DOR approval for continuing education credit.
-- **Exemption screener: 2028 threshold update.** Refresh county thresholds when DOR publishes them (see the maintenance steps in [exemption-screener.md](tools/exemption-screener.md)).
+- **Exemption screener: next threshold refresh.** The Department of Revenue publishes county thresholds every third year (RCW 84.36.385(8)). The thresholds in the tool are the ones DOR has posted for tax years 2027 to 2029, and DOR's special notice of June 10, 2026 says the next adjustment is for tax year 2030. Recheck dor.wa.gov each summer in case the Legislature changes the program sooner (see the maintenance steps in [exemption-screener.md](tools/exemption-screener.md)).
 - **Levy Trends: tax year 2027.** Add after certification, following the runbook.
-- **Repository housekeeping.** LICENSE added (MIT).
+- **Remodel and Addition Worksheet: finish calibration.** The December 2026 audit left calibration questions open for the maintainer (how a very small job is scored, how kitchen and bath weights combine with the area term, and the source of the weights). No date set.
+- **Vibrant Cities Act calculator: Mount Vernon class figures.** The December 2026 audit found that the Mount Vernon figures by property class do not net to zero. Reconcile them against the roll. No date set.
+
+## Carried over
+
+The target date for these has passed. New dates are for the maintainer to set.
+
+- **Sales ratio tool: "wildcard" data analysis.** Was planned as the next feature update for late 2026.
+
+## Done
+
+Finished items are recorded in [CHANGELOG.md](../CHANGELOG.md). Recent ones that used to sit on this list:
+
+- LICENSE added (MIT).
+- Sales ratio tool citations labeled as the September 2025 exposure draft (v1.4.1).
+- Exemption screener v1 and v2 replaced by out of date notices that link to v3.
+- Fonts and libraries embedded in every page, with a list of their licenses in [THIRD-PARTY-NOTICES.md](../THIRD-PARTY-NOTICES.md).
 
 ## Teaching and outreach
 
