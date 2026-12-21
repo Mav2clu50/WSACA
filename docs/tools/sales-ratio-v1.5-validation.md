@@ -48,8 +48,8 @@ Added after the checks above and compared with the v1.5 build that passed them.
 
 - Ten fictional files, 3 to 9,001 sales, plus one run with time adjustment on: every result, interval, and exclusion count in the run manifest is identical before and after.
 - Choosing working or final values changed no result.
-- On all ten files the summary stayed on one page, no report held a missing value, and the page did not scroll sideways at 360 pixels.
-- On the 1,900 sale file, 14 of 45 neighborhoods need review: 13 with a whole interval below 90 percent, as the BOE packet also counts, and one 11 percent above the overall level.
+- On every file the summary stayed on one page, no report held a missing value, and the page did not scroll sideways at 360 pixels.
+- A fictional small county file, 405 sales in 70 neighborhoods with 1 to 20 sales each, was added. It lists 47 neighborhoods to look at: 1 confirmed, 16 without enough sales to confirm, and 30 with fewer than 5 sales. Its statistics also match the earlier build.
 - A saved configuration restores the working or final choice. A v1.4.1 manifest still loads and keeps its own sort order.
 
 ## Not tested
@@ -63,5 +63,6 @@ Added after the checks above and compared with the v1.5 build that passed them.
 
 - Run the published example first. Two reviews and an outside audit confirmed the VEI arithmetic against code written from the same reading of the method. The standard's own example showed the grouping was off in one run.
 - A chart that rescales to its data can be correct and still mislead. If size carries the message, the scale has to be fixed and shown.
+- Test with the sample sizes people have. The first version of the list showed only confirmed misses. It looked right on 42 sales per neighborhood and would have shown 1 of those 47 on the small county file.
 - Two paragraphs that explain the same result will drift apart. Step 6 had two, and one had PRB backwards. Each step now has one.
 - A chart styled by the page loses its styling in a report window. The charts now carry their own colors.

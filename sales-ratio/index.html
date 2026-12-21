@@ -14891,29 +14891,46 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     '': 'Not stated',
   };
 
-  // Why a group needs a look. A reason is given only when the 90% interval
-  // supports it; a miss the interval cannot confirm is counted as "not
-  // conclusive" and never listed as a finding. Order = how much it matters.
+  // Which groups to look at, and how well the sales back that up. Many
+  // Washington neighborhoods have 2 to 5 sales, so the median decides who is
+  // listed and the interval only labels the support. Nothing is held back for
+  // having few sales. COD and PRD swing too widely in small groups to list on
+  // the number alone, so those two are given only when their interval confirms.
   function groupReview(row, overall, codRange) {
+    if (!row || row.median == null) return { reasons: [], need: false, support: '', diff: null };
     const reasons = [];
-    let soft = false;
-    if (!row || row.n < MIN_N_FOR_INTERVAL || row.ciLo == null) return { reasons, thin: true, soft, score: 0 };
-    const outside = (v, lo, hi, a, b) => {
-      if (v == null || (v >= a && v <= b)) return false;
-      if (ciVerdict(lo, hi, a, b) === 'outside') return true;
-      soft = true;
-      return false;
-    };
-    if (outside(row.median, row.ciLo, row.ciHi, 0.90, 1.10)) reasons.push({ w: 8, t: row.median < 0.90 ? 'Level below 90%' : 'Level above 110%' });
     const v = levelVsOverall(row, overall);
-    if (v && v.state === 'outside') reasons.push({ w: 4, t: `Level ${Math.abs(v.diff).toFixed(1)}% ${v.diff < 0 ? 'below' : 'above'} the overall level` });
-    else if (v && v.state === 'soft') soft = true;
-    if (outside(row.cod, row.codLo, row.codHi, codRange.min, codRange.max)) reasons.push({ w: 2, t: row.cod > codRange.max ? 'COD above range' : 'COD below range' });
-    if (outside(row.prd, row.prdLo, row.prdHi, 0.98, 1.03)) reasons.push({ w: 1, t: row.prd > 1.03 ? 'PRD above range' : 'PRD below range' });
-    return { reasons, thin: false, soft: soft && !reasons.length, score: reasons.reduce((s, r) => s + r.w, 0) };
+    const outside = (x, lo, hi, a, b) => x != null && (x < a || x > b) && ciVerdict(lo, hi, a, b) === 'outside';
+    if (row.median < 0.90 || row.median > 1.10) reasons.push({ t: row.median < 0.90 ? 'Median below 90%' : 'Median above 110%', sure: outside(row.median, row.ciLo, row.ciHi, 0.90, 1.10) });
+    if (v && Math.abs(v.diff) > 5) reasons.push({ t: 'More than 5% off the overall level', sure: v.state === 'outside' });
+    if (outside(row.cod, row.codLo, row.codHi, codRange.min, codRange.max)) reasons.push({ t: row.cod > codRange.max ? 'COD above range' : 'COD below range', sure: true });
+    if (outside(row.prd, row.prdLo, row.prdHi, 0.98, 1.03)) reasons.push({ t: row.prd > 1.03 ? 'PRD above range' : 'PRD below range', sure: true });
+    const need = reasons.length > 0;
+    return { reasons, need, diff: v ? v.diff : null,
+      support: !need ? '' : reasons.some(r => r.sure) ? 'confirmed' : row.n < MIN_N_FOR_INTERVAL ? 'few' : 'unconfirmed' };
   }
+  const SUPPORT_TEXT = {
+    confirmed: 'Confirmed by the sales',
+    unconfirmed: 'Not enough sales to confirm',
+    few: `Fewer than ${MIN_N_FOR_INTERVAL} sales`,
+    '': '',
+  };
+  const SUPPORT_NOTE = `The IAAO standard sets no minimum number of sales (Section 9.2). Its interval table starts at ${MIN_N_FOR_INTERVAL} sales, so below that the median is shown with no interval.`;
+  const diffText = (d) => d == null ? 'n/a' : `${d >= 0 ? '+' : ''}${d.toFixed(1)}%`;
   function reviewText(rv) {
-    return rv.thin ? 'Too few sales to judge' : rv.reasons.length ? rv.reasons.map(r => r.t).join('; ') : rv.soft ? 'Outside a range, not conclusive' : '';
+    return rv.need ? `${rv.reasons.map(r => r.t).join('; ')} (${SUPPORT_TEXT[rv.support].toLowerCase()})` : '';
+  }
+  function supportCounts(rvs) {
+    const c = (s) => rvs.filter(r => r.support === s).length;
+    return { need: rvs.filter(r => r.need).length, confirmed: c('confirmed'), unconfirmed: c('unconfirmed'), few: c('few') };
+  }
+  function supportSentence(c) {
+    const parts = [];
+    if (c.confirmed) parts.push(`the sales confirm ${c.confirmed}`);
+    if (c.unconfirmed) parts.push(`${c.unconfirmed} ${c.unconfirmed === 1 ? 'does' : 'do'} not have enough sales to confirm`);
+    if (c.few) parts.push(`${c.few} ${c.few === 1 ? 'has' : 'have'} fewer than ${MIN_N_FOR_INTERVAL} sales`);
+    const s = parts.join(', ');
+    return s ? s[0].toUpperCase() + s.slice(1) + '.' : '';
   }
 
   // Neighborhood rows with intervals. The bootstrap is the slow part, so the
@@ -14984,9 +15001,9 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     const rows = x.nbrRows || [];
     if (rows.length > 1) {
       const rv = rows.map(r => groupReview(r, x.medCI, cr));
-      const bad = rv.filter(r => r.reasons.length).length, soft = rv.filter(r => r.soft).length, thin = rv.filter(r => r.thin).length;
-      out.push({ key: 'nbr', name: 'Neighborhoods', value: `${bad} of ${rows.length}`, state: bad ? 'fail' : (soft || thin) ? 'soft' : 'pass', step: 'step-strat', stepNo: 7, range: '', ci: '', bad, soft, thin, total: rows.length,
-        text: `${bad ? 'Confirmed outside a range.' : 'None is confirmed outside a range.'}${soft ? ` ${soft} more ${soft === 1 ? 'is' : 'are'} outside a range but not conclusive.` : ''}${thin ? ` ${thin} ${thin === 1 ? 'has' : 'have'} too few sales to judge.` : ''}` });
+      const c = supportCounts(rv);
+      out.push({ key: 'nbr', name: 'Neighborhoods', value: `${c.need} of ${rows.length}`, state: c.confirmed ? 'fail' : c.need ? 'soft' : 'pass', step: 'step-strat', stepNo: 7, range: '', ci: '', bad: c.need, total: rows.length,
+        text: c.need ? `Median outside 90% to 110%, more than 5% off the overall level, or a confirmed COD or PRD miss. ${supportSentence(c)}` : 'Every neighborhood is close to the overall level.' });
     }
     return out;
   }
@@ -16872,8 +16889,10 @@ ${stratumSection}
         const cr = getCodRange();
         const o = overall || {};
         const s = new Map(strata.map(r => [r, groupReview(r, o, cr)]));
-        const rank = (r) => { const v = s.get(r); return v.reasons.length ? 10 + v.score : v.soft ? 2 : v.thin ? 1 : 0; };
-        const off = (r) => Math.abs((r.median ?? 1) - (o.median ?? 1));
+        // Furthest from the overall level first. A single sale is listed
+        // after the rest: one ratio is not yet a median.
+        const rank = (r) => !s.get(r).need ? 0 : r.n > 1 ? 2 : 1;
+        const off = (r) => Math.abs(s.get(r).diff ?? 0);
         sorted.sort((a, b) => rank(b) - rank(a) || off(b) - off(a) || byName(a, b));
         break;
       }
@@ -17197,16 +17216,16 @@ ${stratumSection}
         <tr><td>Neighborhoods with a median from 90% to 110%</td><td class="num">${m.recs.filter(r => inRange(r.median)).length} of ${m.recs.length}</td><td class="num">${m.recs.filter(r => inRange(r.simulated ?? r.median)).length} of ${m.recs.length}</td></tr>
       </tbody></table>
       <p class="sum-line">${moved} of ${m.recs.length} neighborhoods would move. These are recommendations, not adopted values.</p>` : '';
-    const need = sortStrataForExport(nbrRows, 'review', d.medCI).map(r => ({ r, v: groupReview(r, d.medCI, d.codRange) })).filter(x => x.v.reasons.length);
+    const need = sortStrataForExport(nbrRows, 'review', d.medCI).map(r => ({ r, v: groupReview(r, d.medCI, d.codRange) })).filter(x => x.v.need);
     // Room for one page: each caution costs a neighborhood row.
     const cautions = (trendUnappliedNote(d) ? 1 : 0) + (state.studyStage === 'initial' ? 1 : 0);
     const show = need.slice(0, 7 - cautions);
     const nbr = need.length ? `
       <h2>Neighborhoods to Look at First</h2>
-      <table><thead><tr><th>Neighborhood</th><th>Sales</th><th>Median</th><th>COD</th><th>Why</th></tr></thead><tbody>
-        ${show.map(({ r, v }) => `<tr><td>${escapeHtml(r.stratum)}</td><td class="num">${r.n}</td><td class="num">${pct(r.median)}</td><td class="num">${dec(r.cod, 2)}</td><td>${escapeHtml(reviewText(v))}</td></tr>`).join('')}
+      <table><thead><tr><th>Neighborhood</th><th>Sales</th><th>Median</th><th>Vs. overall</th><th>How sure</th></tr></thead><tbody>
+        ${show.map(({ r, v }) => `<tr><td>${escapeHtml(r.stratum)}</td><td class="num">${r.n}</td><td class="num">${pct(r.median)}</td><td class="num">${diffText(v.diff)}</td><td>${SUPPORT_TEXT[v.support]}</td></tr>`).join('')}
       </tbody></table>
-      ${need.length > show.length ? `<p class="sum-line">${need.length - show.length} more need review.</p>` : ''}` : '';
+      <p class="sum-line">Furthest from the overall level first.${need.length > show.length ? ` ${need.length - show.length} more are listed inside.` : ''} ${supportSentence(supportCounts(need.map(x => x.v)))}</p>` : '';
     const act = buildRecommendedActions();
     const next = act ? [...act.analyst, ...act.manager].slice(0, 3) : [];
     return `
@@ -17481,18 +17500,16 @@ ${stratumSection}
     }).join('');
   }
 
-  // Groups whose miss the sales confirm, worst first, with the reason.
+  // Groups to look at, furthest off first, with the reason and the support.
   function printReviewTable(strat, d, noun) {
     const rv = strat.rows.map(r => ({ r, v: groupReview(r, d.medCI, d.codRange) }));
-    const need = new Map(rv.filter(x => x.v.reasons.length).map(x => [x.r, x.v]));
-    const soft = rv.filter(x => x.v.soft).length, thin = rv.filter(x => x.v.thin).length;
+    const need = new Map(rv.filter(x => x.v.need).map(x => [x.r, x.v]));
     const rows = sortStrataForExport([...need.keys()], 'review', d.medCI);
-    const rest = `${soft ? ` ${soft} more ${soft === 1 ? 'is' : 'are'} outside a range, but the sales do not confirm it.` : ''}${thin ? ` ${thin} ${thin === 1 ? 'has' : 'have'} fewer than ${MIN_N_FOR_INTERVAL} sales, too few to judge.` : ''} The appendix lists every ${noun}.`;
-    if (!rows.length) return `<h4>What Needs Review</h4><p>No ${noun} is confirmed outside an IAAO range.${rest}</p>`;
-    return `<h4>What Needs Review</h4>
-      <p style="font-size: 10pt;">${rows.length} of ${strat.rows.length} ${noun}s miss a range even after allowing for their 90% intervals.${rest}</p>
-      <table class="strat-print"><thead><tr><th>${escapeHtml(strat.label)}</th><th>Sales</th><th>Median</th><th>Median 90% CI</th><th>COD</th><th>Why</th></tr></thead>
-      <tbody>${rows.map(r => `<tr><td>${escapeHtml(r.stratum)}</td><td class="num">${r.n}</td><td class="num">${pct(r.median)}</td><td class="num ci">${pct(r.ciLo)} to ${pct(r.ciHi)}</td><td class="num">${dec(r.cod, 2)}</td><td>${escapeHtml(reviewText(need.get(r)))}</td></tr>`).join('')}</tbody></table>`;
+    if (!rows.length) return `<h4>What to Look At</h4><p>Every ${noun} is inside 90% to 110% and within 5% of the overall level. The appendix lists them all.</p>`;
+    return `<h4>What to Look At</h4>
+      <p style="font-size: 10pt;">${rows.length} of ${strat.rows.length} ${noun}s, furthest from the overall level first. ${supportSentence(supportCounts([...need.values()]))} ${SUPPORT_NOTE} The appendix lists every ${noun}.</p>
+      <table class="strat-print"><thead><tr><th>${escapeHtml(strat.label)}</th><th>Sales</th><th>Median</th><th>Vs. overall</th><th>Median 90% CI</th><th>COD</th><th>Why</th><th>How sure</th></tr></thead>
+      <tbody>${rows.map(r => { const v = need.get(r); return `<tr><td>${escapeHtml(r.stratum)}</td><td class="num">${r.n}</td><td class="num">${pct(r.median)}</td><td class="num">${diffText(v.diff)}</td><td class="num ci">${r.ciLo == null ? 'none' : `${pct(r.ciLo)} to ${pct(r.ciHi)}`}</td><td class="num">${r.n < 2 ? 'n/a' : dec(r.cod, 2)}</td><td>${v.reasons.map(x => x.t).join('; ')}</td><td>${SUPPORT_TEXT[v.support]}</td></tr>`; }).join('')}</tbody></table>`;
   }
 
   function printAppendix(d) {
