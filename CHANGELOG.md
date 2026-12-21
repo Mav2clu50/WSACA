@@ -2,6 +2,10 @@
 
 Changes to the tools in this repository, newest first. Each entry says what changed, whether results change, and where the evidence is.
 
+## Sales Ratio Analysis: banner text (December 21, 2026)
+
+The banner at the top of the page named v1.5 but still described v1.4.1. It now describes v1.5. **No number changes.** Found by reading the live page right after pull request 25 merged.
+
 ## Sales Ratio Analysis v1.5 (December 21, 2026)
 
 Moves the tool to the IAAO Standard on Ratio Studies approved in September 2026, corrects and adds charts, and makes limiting change of value notices optional. **Some results change.** The median, mean, weighted mean, COD, PRD, PRB, bootstrap intervals, and time trend do not.
