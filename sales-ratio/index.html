@@ -3622,7 +3622,8 @@
       <div class="agency-line">Assessor Tool · Sales Ratio Analysis</div>
       <h1 class="hero-title">Sales Ratio Analysis</h1>
       <p class="hero-lede">A complete ratio study from one sales file, run entirely in your browser. Measures assessment level, uniformity, and vertical equity against the IAAO Standard on Ratio Studies, with confidence intervals on every pass or fail. Breaks results out by neighborhood, characteristic, or any column you choose, recommends neighborhood modifiers and land table or plat adjustments, and produces a printed study, an Excel workbook, a Board of Equalization packet, and a plain language view for commissioners and the public. <strong>Methods follow the IAAO Standard on Ratio Studies approved in September 2026; the note in Step 5 says what changed from earlier versions. Results support the assessor's own analysis and modifier decisions during the cycle; they do not replace the Department of Revenue's ratio study, which remains the official county ratio for equalization.</strong></p>
-      <p class="hero-disclosure" id="ai-disclosure">This tool was built with substantial help from AI. Its results are not an official determination; the Department of Revenue's ratio study remains the official county ratio.</p>
+      <p class="hero-disclosure" id="ai-disclosure">The ratio study math comes from the IAAO Standard on Ratio Studies, approved in September 2026. The tool that runs it was coded with substantial help from AI.</p>
+      <p class="hero-disclosure" id="official-disclosure">These results are not an official determination. The Department of Revenue's ratio study remains the official county ratio.</p>
       <p class="hero-manual">New here, or need the methodology behind a number? The <a href="manual.html">user and methodology guide</a> walks through every step, every statistic, and every setting, and each step below links to its section.</p>
     </div>
     <div class="hero-actions">
@@ -3642,7 +3643,7 @@
     <div id="scoreboard" class="scoreboard hidden" role="group" aria-label="Headline results"></div>
 
     <p class="phase-note" id="phase-note">
-      <strong>Free, open-source, and private by design.</strong> Distributed by the Washington State Association of County Assessors for all 39 counties. One self-contained HTML file: no installation, no backend, and your sales data never leaves your browser. Methods follow the IAAO Standard on Ratio Studies approved in September 2026; every decision rule is editable, every number is exportable, and a run manifest lets a second analyst reproduce the study to the digit. Built with substantial help from AI. <strong>Version <span class="phase-note-version"></span></strong> opens with the results and what to do next, adds a one page summary to the printed study, follows the approved 2026 standard, and lists neighborhoods by how far they sit from the overall level, however few sales they have. <a href="manual.html" class="phase-note-link">Read the user and methodology guide</a> for a walkthrough of every step and the reasoning behind each statistic; every step also links to its own section.
+      <strong>Free, open-source, and private by design.</strong> Distributed by the Washington State Association of County Assessors for all 39 counties. One self-contained HTML file: no installation, no backend, and your sales data never leaves your browser. Methods follow the IAAO Standard on Ratio Studies approved in September 2026; every decision rule is editable, every number is exportable, and a run manifest lets a second analyst reproduce the study to the digit. The code was written with substantial help from AI. <strong>Version <span class="phase-note-version"></span></strong> opens with the results and what to do next, adds a one page summary to the printed study, follows the approved 2026 standard, and lists neighborhoods by how far they sit from the overall level, however few sales they have. <a href="manual.html" class="phase-note-link">Read the user and methodology guide</a> for a walkthrough of every step and the reasoning behind each statistic; every step also links to its own section.
       <button type="button" id="help-restore-btn" class="help-restore-link" onclick="window.restoreAllHelp && window.restoreAllHelp()" style="display: none; margin-left: 8px;">Restore help tips</button>
       <button type="button" id="phase-note-dismiss" class="phase-note-dismiss" title="Hide this banner: you can restore it from the footer">×</button>
     </p>
@@ -3914,7 +3915,8 @@
         <a href="manual.html">User manual</a> &nbsp;·&nbsp; <a href="../">All WSACA Tools</a>
       </div>
     </div>
-    <p class="foot-disclosure">This tool was built with substantial help from AI. Its results are not an official determination; the Department of Revenue's ratio study remains the official county ratio. Methods follow the IAAO Standard on Ratio Studies approved in September 2026.</p>
+    <p class="foot-disclosure">The ratio study math comes from the IAAO Standard on Ratio Studies, approved in September 2026. The tool that runs it was coded with substantial help from AI.</p>
+    <p class="foot-disclosure" style="border-top: 0; padding-top: 0; margin-top: 6px;">These results are not an official determination. The Department of Revenue's ratio study remains the official county ratio.</p>
   </div>
 </footer>
 
@@ -4295,7 +4297,11 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
   // that produced it. Bump on every meaningful release.
   const TOOL_VERSION = 'v1.5';
   // Standard disclosure. Shown on the page at all times and written into every report.
-  const DISCLOSURE_TEXT = "This tool was built with substantial help from AI. Its results are not an official determination; the Department of Revenue's ratio study remains the official county ratio.";
+  // Two separate statements: where the math and the code came from, and what the
+  // results are not. Joined, they read as if AI had invented the ratio study.
+  const METHOD_TEXT = "The ratio study math comes from the IAAO Standard on Ratio Studies, approved in September 2026. The tool that runs it was coded with substantial help from AI.";
+  const OFFICIAL_TEXT = "These results are not an official determination. The Department of Revenue's ratio study remains the official county ratio.";
+  const DISCLOSURE_TEXT = METHOD_TEXT + ' ' + OFFICIAL_TEXT;
   // Which edition of the IAAO standard this version follows, said plainly.
   const CSV_NOTE = 'CSV files hold data only; the AI and not official statement is in the Excel and printed reports.';
   const STANDARD_EDITION = 'IAAO Standard on Ratio Studies, approved September 2026';
@@ -15534,7 +15540,8 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
 
   <div class="foot">
     ${d.trendNotApplied ? `Prices in this market moved about ${Math.abs(d.trendRate * 100).toFixed(0)}% a year over the period studied, and the sales on this page have not been adjusted for that movement. ` : ''}${d.countyName ? `Prepared by the ${escapeHtml(d.countyName)} Assessor's Office. ` : ''}Produced with the WSACA Sales Ratio Analysis Tool ${TOOL_VERSION}, a free, open-source tool built for Washington's county assessor offices. The figures on this page are computed directly from the sales described above using methods from the IAAO Standard on Ratio Studies approved in September 2026. The full technical study, with all statistics and per-neighborhood detail, is available from the assessor's office.
-    <div class="foot-disclosure-line">${escapeHtml(DISCLOSURE_TEXT)}</div>
+    <div class="foot-disclosure-line">${escapeHtml(METHOD_TEXT)}</div>
+    <div class="foot-disclosure-line">${escapeHtml(OFFICIAL_TEXT)}</div>
   </div>
 </div>
 ${hasProposal ? `<scr` + `ipt>
@@ -15908,7 +15915,8 @@ ${focusSection}
 
     <div class="foot">
       Generated by the WSACA Sales Ratio Analysis Tool ${escapeHtml(TOOL_VERSION)}, a free, open-source tool for Washington's county assessor offices. Methods follow the IAAO Standard on Ratio Studies approved in September 2026. Statistics on this page are computed directly from the sales described above and match the full technical study available from the assessor's office.
-      <div style="margin-top: 6px; font-weight: 600;">${escapeHtml(DISCLOSURE_TEXT)}</div>
+      <div style="margin-top: 6px; font-weight: 600;">${escapeHtml(METHOD_TEXT)}</div>
+      <div style="margin-top: 6px; font-weight: 600;">${escapeHtml(OFFICIAL_TEXT)}</div>
     </div>
   </div>
   <script>
@@ -16373,7 +16381,8 @@ ${stratumSection}
 
     <div class="foot">
       Generated by the WSACA Sales Ratio Analysis Tool ${escapeHtml(TOOL_VERSION)}. Statistics match the modifier table in the tool. Vertical equity is measured on the full sample, not by neighborhood.
-      <div style="margin-top: 6px; font-weight: 600;">${escapeHtml(DISCLOSURE_TEXT)}</div>
+      <div style="margin-top: 6px; font-weight: 600;">${escapeHtml(METHOD_TEXT)}</div>
+      <div style="margin-top: 6px; font-weight: 600;">${escapeHtml(OFFICIAL_TEXT)}</div>
     </div>
   </div>
 </body></html>`;
@@ -16871,7 +16880,8 @@ ${stratumSection}
         ${before}
         ${nbr}
         ${next.length ? `<h2>What to Do Next</h2><ol>${next.map(a => `<li>${a.title}</li>`).join('')}</ol>` : ''}
-        <p class="sum-line" style="margin-top: 10px;">${escapeHtml(DISCLOSURE_TEXT)}</p>
+        <p class="sum-line" style="margin-top: 10px;">${escapeHtml(METHOD_TEXT)}</p>
+        <p class="sum-line">${escapeHtml(OFFICIAL_TEXT)}</p>
       </div>
       <div class="page-break"></div>
     `;
@@ -17332,7 +17342,9 @@ ${stratumSection}
         <table class="manifest-table"><tbody>${manifestRows}</tbody></table>
       </div>
       <div class="footer-note">
-        <strong>About this report.</strong> Produced by the WSACA Sales Ratio Analysis Tool ${escapeHtml(TOOL_VERSION)}, a free open-source tool distributed by the Washington State Association of County Assessors. <strong>${escapeHtml(DISCLOSURE_TEXT)}</strong> All calculations performed in-browser; no data was transmitted off the analyst's device.<br>
+        <strong>${escapeHtml(METHOD_TEXT)}</strong><br>
+        <strong>${escapeHtml(OFFICIAL_TEXT)}</strong><br>
+        <strong>About this report.</strong> Produced by the WSACA Sales Ratio Analysis Tool ${escapeHtml(TOOL_VERSION)}, a free open-source tool distributed by the Washington State Association of County Assessors. All calculations performed in-browser; no data was transmitted off the analyst's device.<br>
         Standard followed: ${escapeHtml(STANDARD_EDITION)}. ${escapeHtml(STANDARD_NOTE)}<br>
         Statistics methodology: median 90% confidence intervals via the rank method (Appendix D); COD and PRD 90% confidence intervals via the bootstrap with ${d.boot.reps.toLocaleString()} seeded resamples (Section 7.5.1; percentile interval for PRD, log-scale basic interval for COD); time-trend slope tested against zero with a Student t statistic on the weighted regression; Vertical Equity Indicator with its 90% interval per Appendix E; Coefficient of Price-Related Bias per Gloudemans (2011) with HC3 heteroscedasticity-consistent standard errors (MacKinnon &amp; White); Spearman's rank-order correlation with normal-approximation p-values.
       </div>
@@ -17459,7 +17471,8 @@ ${stratumSection}
     summary.push([]);
     summary.push([lbl('Generated'), txt(d.generatedAt.toLocaleString())]);
     summary.push([lbl('Tool version'), txt(TOOL_VERSION)]);
-    summary.push([lbl('About these results'), txt(DISCLOSURE_TEXT)]);
+    summary.push([lbl('About the math'), txt(METHOD_TEXT)]);
+    summary.push([lbl('Not an official result'), txt(OFFICIAL_TEXT)]);
     summary.push([lbl('Standard followed'), txt(STANDARD_EDITION), txt(STANDARD_NOTE)]);
     summary.push([lbl('Dataset'), txt(d.datasetName || 'n/a')]);
     summary.push([lbl('Sample size (n)'), num(d.n)]);
