@@ -73,6 +73,12 @@ section.step h2{font-size:26px;margin-bottom:6px}
 .drop.got .st{color:var(--ok)}
 .drop .st.bad{color:var(--warn)}
 .drop .opt{font-weight:400;color:var(--mute);font-size:14px}
+.path{margin-top:18px;padding:14px 18px;border:1px solid var(--rule);border-left:5px solid var(--ok);background:var(--zebra);display:grid;gap:8px}
+.path h3{margin:0;font-size:18px}.path p{margin:0;font-size:15px}
+.path fieldset{border:0;padding:0;margin:0;display:grid;gap:6px}.path legend{font-size:16px;padding:0}
+.path label{display:flex;gap:10px;align-items:flex-start;font-size:16px;min-height:32px}.path label small{display:block;color:var(--mute);font-size:14px}
+.path input[type=radio]{width:20px;height:20px;margin-top:2px;flex:none}
+[data-for][hidden]{display:none!important}
 </style>
 <section class="step" id="s1" aria-labelledby="h1">
 <h2 id="h1" tabindex="-1">Add the PACS reports</h2>
@@ -83,6 +89,7 @@ section.step h2{font-size:26px;margin-bottom:6px}
  <label class="drop" id="d-sa"><span class="ic" aria-hidden="true">3</span><b>Special Assessment Comparison Report</b><small>Dike, drainage, and other assessment totals. Usually ready after the Treasurer's Office creates tax statements. Only the rate sheet needs it, so the recording copy can be made without it.</small><span class="st" role="status">Not added yet</span><input type="file" accept="application/pdf" data-kind="sa"></label>
 </div>
 <p class="hint" style="margin-top:14px">The files are read right here on this computer. Nothing is sent anywhere. <button class="link" id="sample">Practice with last year's reports</button> <span id="upmsg" role="status"></span></p>
+<div id="path" class="path" hidden></div>
 <div class="nav"><span></span><button class="btn pri big" data-next="2" id="n1" disabled>Next: answer a few questions</button></div>
 </section>
 
@@ -107,18 +114,18 @@ details.more summary{cursor:pointer;font-weight:600;color:var(--blueink);min-hei
  <div class="yearrow"><label class="f">Taxes payable in<input id="q-year" type="number" inputmode="numeric" min="2000" max="2099" step="1" aria-describedby="q-yearhint q-yearfound"></label><p class="hint" id="q-yearhint" style="padding-bottom:10px"></p></div>
  <p class="hint" id="q-yearfound" role="status"></p>
 </fieldset>
-<fieldset><legend>Values and taxes by type of property</legend>
+<fieldset><legend id="vt-legend">Values and taxes by type of property</legend>
  <p class="hint">From the tax roll recap. Enter whole dollars for values and dollars and cents for taxes.</p>
  <div class="grid3">
   <label class="f">Real property value<input id="q-v-real" class="money" inputmode="decimal"></label>
   <label class="f">Personal property value<input id="q-v-pers" class="money" inputmode="decimal"></label>
   <label class="f">Utilities value (from DOR)<input id="q-v-util" class="money" inputmode="decimal"></label>
-  <label class="f">Real property taxes<input id="q-t-real" class="money" inputmode="decimal"></label>
-  <label class="f">Personal property taxes<input id="q-t-pers" class="money" inputmode="decimal"></label>
-  <label class="f">Utilities taxes<input id="q-t-util" class="money" inputmode="decimal"></label>
+  <label class="f" data-for="rec">Real property taxes<input id="q-t-real" class="money" inputmode="decimal"></label>
+  <label class="f" data-for="rec">Personal property taxes<input id="q-t-pers" class="money" inputmode="decimal"></label>
+  <label class="f" data-for="rec">Utilities taxes<input id="q-t-util" class="money" inputmode="decimal"></label>
  </div>
 </fieldset>
-<fieldset><legend>Who signs</legend>
+<fieldset data-for="rec"><legend>Who signs</legend>
  <div class="grid3">
   <label class="f">Assessor<input id="q-assessor"></label>
   <label class="f">Treasurer<input id="q-treasurer"></label>
@@ -190,7 +197,7 @@ body:not(.tech) .src{display:none}
 </style>
 <section class="step" id="s3" aria-labelledby="h3" hidden>
 <h2 id="h3" tabindex="-1">Check the draft</h2>
-<p class="lead">Look over the items below and the preview of the rate sheet. If something is wrong, open its section under "Make a correction" and type over it.</p>
+<p class="lead" id="s3lead">Look over the items below and the preview of the rate sheet. If something is wrong, open its section under "Make a correction" and type over it.</p>
 <p id="attnHead"></p>
 <ul id="attn"></ul>
 <div class="pvbar"><h3 style="margin:0;font-size:19px" id="pvtitle">Rate sheet preview</h3><button class="link" id="pvgo">Refresh preview</button><span class="hint" id="pvmsg" role="status"></span></div>
@@ -221,16 +228,16 @@ body:not(.tech) .src{display:none}
 <h2 id="h4" tabindex="-1">Download</h2>
 <p class="lead" id="cmsg" role="status">Building the documents…</p>
 <div class="outs">
- <div class="out"><h3>Levy rate sheet (11 x 17)</h3><p class="hint">Three pages. Print on 11 x 17 paper.</p><div class="thumbs" id="th-sheet"></div><p class="hint" id="sheetwait" hidden></p><button class="btn pri" id="dl-sheet" disabled>Download rate sheet</button></div>
- <div class="out"><h3>Copy for recording (letter)</h3><p class="hint">Page 1 is the certificate for the Assessor, Treasurer, and Auditor to sign.</p><div class="thumbs" id="th-rec"></div><p class="hint bad" id="recwait" hidden></p><button class="btn pri" id="dl-rec" disabled>Download recording copy</button></div>
+ <div class="out" data-for="sheet"><h3>Levy rate sheet (11 x 17)</h3><p class="hint">Three pages. Print on 11 x 17 paper.</p><div class="thumbs" id="th-sheet"></div><p class="hint" id="sheetwait" hidden></p><button class="btn pri" id="dl-sheet" disabled>Download rate sheet</button></div>
+ <div class="out" data-for="rec"><h3>Copy for recording (letter)</h3><p class="hint">Page 1 is the certificate for the Assessor, Treasurer, and Auditor to sign.</p><div class="thumbs" id="th-rec"></div><p class="hint bad" id="recwait" hidden></p><button class="btn pri" id="dl-rec" disabled>Download recording copy</button></div>
 </div>
 <h3 style="margin-top:24px;font-size:19px">What to do next</h3>
 <ol class="next">
- <li>Print the rate sheet on 11 x 17 paper. Page 1 is the one that gets framed.</li>
- <li>Print the recording copy on letter paper and sign the certificate on page 1.</li>
- <li>Have the Treasurer and the Auditor sign and date it.</li>
- <li>Record it with the Auditor, using their blank cover sheet if one is needed.</li>
- <li>Deliver the tax rolls to the Treasurer, and the abstract of the tax rolls to the Auditor, on or before January 15 (<a href="https://app.leg.wa.gov/RCW/default.aspx?cite=84.52.080">RCW 84.52.080(4)</a>).</li>
+ <li data-for="sheet">Print the rate sheet on 11 x 17 paper. Page 1 is the one that gets framed.</li>
+ <li data-for="rec">Print the recording copy on letter paper and sign the certificate on page 1.</li>
+ <li data-for="rec">Have the Treasurer and the Auditor sign and date it.</li>
+ <li data-for="rec">Record it with the Auditor, using their blank cover sheet if one is needed.</li>
+ <li data-for="rec">Deliver the tax rolls to the Treasurer, and the abstract of the tax rolls to the Auditor, on or before January 15 (<a href="https://app.leg.wa.gov/RCW/default.aspx?cite=84.52.080">RCW 84.52.080(4)</a>).</li>
 </ol>
 <div class="nav"><button class="btn" data-next="3">Back to the draft</button><span></span></div>
 </section>
@@ -712,6 +719,7 @@ $("sample").addEventListener("click", () => {
 });
 
 function rebuild() {
+  renderPath(); applyMode();
   if (!got.cert) return;
   M = buildModel(got.cert, got.tca || {}, got.sa || []);
   renderEditor(); renderChecks(); yearHint(); stale = true;
@@ -745,6 +753,7 @@ function renderEditor() {
   }
   // codes
   const nNew = M.codes.filter(c => c.isNew && !c.show).length;
+  if (makesSheet()) {
   h += `<details class="sec" data-sec="codes" ${OPEN.has("codes") ? "open" : ""}><summary>Levy code rates<small>${M.codes.filter(c => c.show).length} codes on the sheet${nNew ? `, ${nNew} new to decide` : ""}</small></summary><div class="body"><p class="hint" style="margin:0 0 8px">Highlighted codes are new in PACS. Tick one to put it on the sheet.</p><div class="codes">`;
   for (const c of M.codes) h += `<div class="code ${c.isNew ? "new" : ""}"><input type="checkbox" class="cb" data-c="${c.code}" ${c.show ? "checked" : ""} aria-label="Print ${c.code}"><b>${c.code}</b>${/^09/.test(c.code) ? `<input type="text" class="city" value="${esc(S.cities[c.code] || "")}" data-city="${c.code}" placeholder="City" aria-label="City for ${c.code}">` : ""}<input type="text" class="rate" value="${fR(c.rate)}" data-crate="${c.code}" inputmode="decimal" aria-label="Tax rate for ${c.code}"></div>`;
   h += `</div></div></details>`;
@@ -752,6 +761,7 @@ function renderEditor() {
   h += `<details class="sec" data-sec="special" ${OPEN.has("special") ? "open" : ""}><summary>Special assessments<small>${got.sa ? "rate sheet only" : "report not added yet"}</small></summary><div class="body scroll"><table class="ed" style="min-width:420px"><thead><tr><th>Show</th><th>Name on the sheet</th><th>Taxes</th><th class="src">PACS code</th></tr></thead><tbody>`;
   M.special.forEach((r, i) => { const who = esc(r.label || r.src); h += `<tr class="${r.show ? "" : "off"}"><td><input type="checkbox" class="cb" ${r.show ? "checked" : ""} data-s="${i}" data-f="show" aria-label="Show ${who} on the sheet"></td><td><input type="text" value="${esc(r.label)}" data-s="${i}" data-f="label" aria-label="Name on the sheet for assessment ${esc(r.src)}"></td><td><input type="text" class="num" value="${r.tax == null ? "" : (+r.tax).toLocaleString("en-US", { minimumFractionDigits: 2 })}" data-s="${i}" data-f="tax" inputmode="decimal" aria-label="Taxes, ${who}"></td><td class="src">${esc(r.src)}</td></tr>`; });
   h += `</tbody></table></div></details>`;
+  }
   $("editor").innerHTML = h;
 }
 const sec = id => M.sections.find(s => s.id === id);
@@ -870,15 +880,18 @@ function renderChecks() {
     else add(true, "Report years", `The year box says taxes payable in ${a.year}. ${said}`);
   }
 
-  if (a.vals.real == null || a.vals.pers == null || a.vals.util == null) add(false, "Values are missing", "Enter the real property, personal property, and utilities values. The recording copy cannot be downloaded until they are in.", 2);
+  const blocked = makesRec() && makesSheet() ? "Neither document can be downloaded" : makesRec() ? "The recording copy cannot be downloaded" : "The rate sheet cannot be built";
+  if (a.vals.real == null || a.vals.pers == null || a.vals.util == null) add(false, "Values are missing", `Enter the real property, personal property, and utilities values. ${blocked} until they are in.`, 2);
   else if (Math.abs(vSum - M.pacs.countyAv) < 0.5) add(true, "Values match PACS", `The values you entered add up to ${fD(vSum)}, the same as the county's taxable value in PACS.`);
   else add(false, "Values don't match PACS", `The values you entered add up to ${fD(vSum)}, but PACS shows ${fD(M.pacs.countyAv)} for the county. Check the numbers on step 2.`, 2);
-  if (!taxesIn) add(false, "Taxes are missing", "Enter the real property, personal property, and utilities taxes. They go on the certificate, and the recording copy cannot be downloaded until they are in.", 2);
+  if (!makesRec()) { /* rate sheet only: taxes, the order of levy, and signers belong to the certificate, already recorded */ }
+  else if (!taxesIn) add(false, "Taxes are missing", "Enter the real property, personal property, and utilities taxes. They go on the certificate, and the recording copy cannot be downloaded until they are in.", 2);
   else if (Math.abs(tSum - adval) < 0.005) add(true, "Taxes match PACS", `The taxes you entered add up to ${fC(tSum)}, the same as PACS.`);
   else add(false, "Taxes don't match PACS", `The taxes you entered add up to ${fC(tSum)}, but PACS shows ${fC(adval)}, a difference of ${fC(tSum - adval)}. Find the difference before the certificate is signed.`, 2);
 
   // order of levy: the same figure the certificate prints (orderOfLevy), never a different one
-  if (!taxesIn) add(false, "Order of levy not figured yet", `The order of levy is the taxes you enter on step 2 plus the timber tax (TAV) from PACS, which is ${fC(M.pacs.tav)}. Enter the three taxes first.`, 2);
+  if (!makesRec()) { /* see above */ }
+  else if (!taxesIn) add(false, "Order of levy not figured yet", `The order of levy is the taxes you enter on step 2 plus the timber tax (TAV) from PACS, which is ${fC(M.pacs.tav)}. Enter the three taxes first.`, 2);
   else if (Math.abs(orderOfLevy(a) - M.pacs.tax) < 0.005) add(true, "Order of levy", `Timber tax (TAV) from PACS is ${fC(M.pacs.tav)}, so the order of levy on the certificate is ${fC(orderOfLevy(a))}.`);
   else add(false, "Order of levy differs from PACS", `Timber tax (TAV) from PACS is ${fC(M.pacs.tav)}. With the taxes you entered, the order of levy on the certificate will print as ${fC(orderOfLevy(a))}. All the levy lines in PACS add up to ${fC(M.pacs.tax)}.`, 2);
 
@@ -918,11 +931,11 @@ function renderChecks() {
   if (typed.length) add(false, `${typed.length} figure${typed.length === 1 ? "" : "s"} typed over`, `${typed.length === 1 ? "This figure differs" : "These figures differ"} from the PACS reports and will print as typed: ${listSome(typed, 10)}. The checks against PACS above still use the PACS figures.`);
 
   const nw = M.codes.filter(c => c.isNew && !c.show);
-  if (nw.length) add(false, `${nw.length} new levy code${nw.length === 1 ? "" : "s"} to decide on`, `PACS has ${nw.map(c => c.code).join(" and ")}, which ${nw.length === 1 ? "wasn't" : "weren't"} on last year's sheet. Open Levy code rates below and tick any that belong on the sheet.`, "codes");
-  if (M.missing.length) add(false, "Levy codes no longer in PACS", `${M.missing.join(", ")} were on last year's sheet but aren't in this report, so they won't print.`);
-  if (!canSheet()) add(true, "Recording copy only for now", `The ${[!got.tca && "Levy Rates Report", !got.sa && "Special Assessment report"].filter(Boolean).join(" and ")} ${!got.tca && !got.sa ? "aren't" : "isn't"} added yet, so this round makes the recording copy only. Come back with all three reports to make the rate sheet; the special assessment report is usually ready after the Treasurer's Office creates tax statements.`, 1);
+  if (makesSheet() && nw.length) add(false, `${nw.length} new levy code${nw.length === 1 ? "" : "s"} to decide on`, `PACS has ${nw.map(c => c.code).join(" and ")}, which ${nw.length === 1 ? "wasn't" : "weren't"} on last year's sheet. Open Levy code rates below and tick any that belong on the sheet.`, "codes");
+  if (makesSheet() && M.missing.length) add(false, "Levy codes no longer in PACS", `${M.missing.join(", ")} were on last year's sheet but aren't in this report, so they won't print.`);
+  // which documents this round makes is stated once, on step 1 (renderPath), not repeated as a check
   if (M.pacs.unmapped) add(false, "Lines that need a home", `${M.pacs.unmapped} line(s) in the report didn't match a district this tool knows. They are under Other Levies below. Check them before printing.`, "other");
-  for (const k of ["assessor", "treasurer", "auditor"]) if (!a[k]) add(false, `${k[0].toUpperCase() + k.slice(1)} name missing`, "Enter it on step 2.", 2);
+  if (makesRec()) for (const k of ["assessor", "treasurer", "auditor"]) if (!a[k]) add(false, `${k[0].toUpperCase() + k.slice(1)} name missing`, "Enter it on step 2.", 2);
   const bad = out.filter(o => !o.ok);
   $("attnHead").textContent = bad.length ? `${bad.length} thing${bad.length === 1 ? "" : "s"} to look at` : "Everything checks out";
   $("attn").innerHTML = [...bad, ...out.filter(o => o.ok)].map((o, i) => `<li class="${o.ok ? "okk" : ""}"><b>${o.ok ? "OK: " : ""}${esc(o.title)}</b><span>${esc(o.text)}</span>${o.go ? ` <button class="link" data-fix="${o.go}">${typeof o.go === "number" ? "Go to step " + o.go : "Show me"}</button>` : ""}</li>`).join("");
@@ -1103,14 +1116,49 @@ async function thumbs(blob, el, scale = 1.1, canEnlarge = false) {
 }
 let stale = true;
 function canSheet() { return !!(got.cert && got.tca && got.sa); }   // the recording copy needs only the Certification of Levies
+// What this round makes. With only the Certification of Levies (January), the recording copy and nothing else.
+// With all three reports, the person chooses: both documents, the rate sheet only, or the recording copy only.
+// The path decides which questions, checks, previews, and downloads appear. It never changes a printed number.
+let want = "both";
+const mode = () => canSheet() ? want : "rec";
+const makesRec = () => mode() !== "sheet", makesSheet = () => mode() !== "rec";
+const VALUE_FIGURES = FIGURES.filter(f => f[0] === "vals");
+const missingValues = a => VALUE_FIGURES.filter(([g, k]) => a[g][k] == null).map(f => f[2]);
+const LEAD3 = {
+  rec: "Look over the items below and the preview of the recording copy. If something is wrong, open its section under \"Make a correction\" and type over it.",
+  sheet: "Look over the items below and the preview of the rate sheet. If something is wrong, open its section under \"Make a correction\" and type over it.",
+  both: "Look over the items below and the preview of the rate sheet. The recording copy uses the same levy lines. If something is wrong, open its section under \"Make a correction\" and type over it."
+};
+function applyMode() {
+  document.querySelectorAll("[data-for]").forEach(el => { el.hidden = el.dataset.for === "rec" ? !makesRec() : !makesSheet(); });
+  $("vt-legend").textContent = makesRec() ? "Values and taxes by type of property" : "Values by type of property";
+  $("s3lead").textContent = LEAD3[mode()];
+}
+function renderPath() {
+  const el = $("path");
+  if (!got.cert && !got.tca && !got.sa) { el.hidden = true; el.innerHTML = ""; return; }
+  el.hidden = false;
+  if (!got.cert) { el.innerHTML = `<h3>Add the Certification of Levies Report</h3><p>Both documents start from it. The reports already added are kept.</p>`; return; }
+  if (!canSheet()) {
+    const miss = [!got.tca && "Levy Rates Report", !got.sa && "Special Assessment Comparison Report"].filter(Boolean);
+    el.innerHTML = `<h3>This round makes the recording copy</h3><p>The recording copy is the RCW 84.52.080 certificate and the abstract of the tax rolls, signed and recorded in January. The Certification of Levies is all it needs.</p><p>The 11 x 17 rate sheet is made in a later round, once the ${miss.join(" and ")} ${miss.length === 1 ? "is" : "are"} ready. Nothing more is needed today.</p>`;
+    return;
+  }
+  const opt = (v, t, d) => `<label><input type="radio" name="want" value="${v}" ${want === v ? "checked" : ""}><span>${t}${d ? `<small>${d}</small>` : ""}</span></label>`;
+  el.innerHTML = `<fieldset><legend><b>All three reports are in. What do you want to make?</b></legend>`
+    + opt("both", "Both documents", "The 11 x 17 rate sheet and the recording copy.")
+    + opt("sheet", "Rate sheet only", "The certificate was already recorded in January, so taxes and signers are not asked for.")
+    + opt("rec", "Recording copy only", "") + `</fieldset>`;
+}
+$("path").addEventListener("change", e => { if (e.target.name !== "want") return; want = e.target.value; stale = true; applyMode(); if (M) { renderEditor(); renderChecks(); } });
 async function preview() {
   if (!M) return;
   const a = A();
-  $("pvtitle").textContent = canSheet() ? "Rate sheet preview" : "Recording copy preview";
+  $("pvtitle").textContent = makesSheet() ? "Rate sheet preview" : "Recording copy preview";
   if (a.yearBad) { $("pv").innerHTML = ""; $("pvmsg").textContent = "No preview: the year on step 2 is not a four digit year."; return; }
   $("pvmsg").textContent = "Drawing the preview…";
   try {
-    if (canSheet()) { blobs.sheet = await getBlob(sheetDoc(a)); const n = await thumbs(blobs.sheet, $("pv"), 1.6, true); $("pvmsg").textContent = n === 3 ? "" : `The rate sheet ran to ${n} pages instead of 3. Leave off a line or shorten a name.`; }
+    if (makesSheet()) { blobs.sheet = await getBlob(sheetDoc(a)); const n = await thumbs(blobs.sheet, $("pv"), 1.6, true); $("pvmsg").textContent = n === 3 ? "" : `The rate sheet ran to ${n} pages instead of 3. Leave off a line or shorten a name.`; }
     else { const miss = missingFigures(a); await thumbs(await getBlob(recordDoc(a)), $("pv"), 1.6, true); $("pvmsg").textContent = miss.length ? "Draft preview only. The recording copy cannot be downloaded until the values and taxes on step 2 are filled in." : ""; }
     stale = false; }
   catch (e) { $("pvmsg").textContent = "The preview could not be drawn: " + e.message; }
@@ -1129,25 +1177,37 @@ async function buildAll() {
     return;
   }
   try {
-    // The certificate is the page that gets signed and recorded, so it is never built with a blank value or tax.
-    const miss = missingFigures(a);
-    let n2 = 0;
-    recwait.hidden = !miss.length; $("dl-rec").hidden = !!miss.length;
-    if (miss.length) recwait.innerHTML = `Not built. The certificate cannot be made with blanks. Still missing on step 2: ${esc(miss.join(", "))}. <button class="link" data-next="2">Go to step 2</button>`;
-    else { blobs.rec = await getBlob(recordDoc(a)); n2 = await thumbs(blobs.rec, $("th-rec")); $("dl-rec").disabled = false; }
-    const recSays = miss.length ? `The recording copy was not built because ${miss.length === 1 ? "this is" : "these are"} blank on step 2: ${miss.join(", ")}.` : "";
-    const ok = canSheet();
-    wait.hidden = ok; $("dl-sheet").hidden = !ok;
-    if (!ok) {
-      wait.textContent = "Needs all three PACS reports. Come back after the Treasurer's Office creates tax statements and the Special Assessment report is ready.";
-      msg.textContent = miss.length ? `Nothing was built. ${recSays} The rate sheet will be made once all three reports are added.` : `The recording copy is ready (${n2} pages). The rate sheet will be made once all three reports are added.`;
-      return;
+    const doRec = makesRec(), doSheet = makesSheet(), said = [];
+    recwait.hidden = wait.hidden = true; $("dl-rec").hidden = $("dl-sheet").hidden = false;
+    if (doSheet) {
+      // the rate sheet prints the total taxable value, so it is never built with a blank value
+      const missV = missingValues(a);
+      if (missV.length) {
+        wait.hidden = false; $("dl-sheet").hidden = true;
+        wait.innerHTML = `Not built. The rate sheet cannot print a blank taxable value. Still missing on step 2: ${esc(missV.join(", "))}. <button class="link" data-next="2">Go to step 2</button>`;
+        said.push(`The rate sheet was not built because ${missV.length === 1 ? "this is" : "these are"} blank on step 2: ${missV.join(", ")}.`);
+      } else {
+        blobs.sheet = await getBlob(sheetDoc(a));
+        const n1 = await thumbs(blobs.sheet, $("th-sheet"));
+        said.push(n1 === 3 ? "The rate sheet is ready (3 pages)." : `The rate sheet ran to ${n1} pages instead of 3. Go back to the draft and leave off a line or shorten a name.`);
+        $("dl-sheet").disabled = false;
+      }
     }
-    blobs.sheet = await getBlob(sheetDoc(a));
-    const n1 = await thumbs(blobs.sheet, $("th-sheet"));
-    if (n1 !== 3) msg.textContent = `The rate sheet ran to ${n1} pages instead of 3. Go back to the draft and leave off a line or shorten a name.` + (recSays ? " " + recSays : "");
-    else msg.textContent = miss.length ? `The rate sheet is ready (3 pages). ${recSays}` : `Both documents are ready: the rate sheet is 3 pages and the recording copy is ${n2}.`;
-    $("dl-sheet").disabled = false;
+    if (doRec) {
+      // The certificate is the page that gets signed and recorded, so it is never built with a blank value or tax.
+      const miss = missingFigures(a);
+      if (miss.length) {
+        recwait.hidden = false; $("dl-rec").hidden = true;
+        recwait.innerHTML = `Not built. The certificate cannot be made with blanks. Still missing on step 2: ${esc(miss.join(", "))}. <button class="link" data-next="2">Go to step 2</button>`;
+        said.push(`The recording copy was not built because ${miss.length === 1 ? "this is" : "these are"} blank on step 2: ${miss.join(", ")}.`);
+      } else {
+        blobs.rec = await getBlob(recordDoc(a));
+        const n2 = await thumbs(blobs.rec, $("th-rec"));
+        said.push(`The recording copy is ready (${n2} pages).`);
+        $("dl-rec").disabled = false;
+      }
+    }
+    msg.textContent = (Object.keys(blobs).length ? "" : "Nothing was built. ") + said.join(" ");
   } catch (e) { msg.textContent = "The documents could not be built: " + e.message; }
   finally { if (yearCheck(a).bad.length && Object.keys(blobs).length) msg.textContent += " Before you use them: the years in the reports do not fit the year on step 2. See the first item in the check list on step 3."; }
 }
@@ -1156,6 +1216,7 @@ let cur = 1;
 function go(n) {
   if (n > 1 && !M) return;
   cur = n;
+  applyMode();
   for (let i = 1; i <= 4; i++) $("s" + i).hidden = i !== n;
   document.querySelectorAll("[data-go]").forEach(b => { const i = +b.dataset.go; b.toggleAttribute("aria-current", i === n); if (i === n) b.setAttribute("aria-current", "step"); b.classList.toggle("done", i < n); });
   window.scrollTo(0, 0); $("h" + n).focus();
@@ -1186,6 +1247,7 @@ function yearHint() {
   found.textContent = "Years found in the reports. " + yc.notes.join(". ") + "." + (yc.bad.length ? " These do not fit the year above: " + yc.bad.join("; ") + "." : "");
 }
 yearHint();
+renderPath(); applyMode();
 window.__app = { get M() { return M; }, A, sheetDoc, recordDoc, getBlob, buildModel, got };
 }
 </script>

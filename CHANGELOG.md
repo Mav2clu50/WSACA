@@ -2,6 +2,20 @@
 
 Changes to the tools in this repository, newest first. Each entry says what changed, whether results change, and where the evidence is.
 
+## Levy Rate Sheet Builder: clear paths by report (December 21, 2026)
+
+Asked for by Danny Hagen after trying the branch with only the Certification of Levies: the tool read as if a lot of data was missing, when the January recording copy is a complete job of its own. **No printed number changes.**
+
+**What changed.**
+- Step 1 says what this round makes. Certification of Levies alone: the recording copy, with a plain note that the rate sheet is a later round and nothing more is needed today. All three reports: a choice of both documents (default), the rate sheet only (certificate already recorded in January), or the recording copy only.
+- Steps 2 to 4 follow the path. On the rate sheet only path the three taxes, the signers, and the certificate date are not asked for, and the tax, order of levy, and signer checks are left out. On the recording copy path the levy code checks, the Levy code rates and Special assessments editor sections, and the rate sheet download and next steps are left out. The step 3 preview shows the document being made.
+- The "Recording copy only for now" check line is gone; step 1 says it once.
+- The 11 x 17 rate sheet is no longer built while any of the three values is blank (it printed "Total Taxable Value $0"). Approved by Danny Hagen December 20, 2026. Taxes are not needed for the rate sheet.
+
+**Evidence.** With the built in practice reports, the rate sheet and recording copy document definitions (every text, number, and layout instruction pdfmake receives) were compared as JSON between the version before this change and after it: identical for both documents. Each path was driven in headless Chrome: what step 2 asks, the step 3 lead, preview, checks, and editor sections, and the step 4 cards, messages, download buttons, and next steps. Rate sheet only with taxes blank builds the sheet; with a value blank it is refused and names the blank. No script errors and no outside requests.
+
+**Not tested.** Real PACS reports. The Certification of Levies only path was exercised by removing the other two practice reports in the page, not by loading a single real file, so the step 1 panel text for that path was checked in code, not on screen. Browsers other than Chrome.
+
 ## Follow up fixes after the pre merge review (December 20, 2026)
 
 Small fixes approved by Danny Hagen while reviewing pull request 23. **No published number changes.**
