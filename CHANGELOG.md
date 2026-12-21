@@ -2,6 +2,10 @@
 
 Changes to the tools in this repository, newest first. Each entry says what changed, whether results change, and where the evidence is.
 
+## Levy Rate Sheet Builder: empty panel on step 1 (December 21, 2026)
+
+Found on the live site right after pull request 23 merged: before any report was loaded, an empty green bar showed under the upload boxes. It was the step 1 path panel. The page marked it hidden, but the panel's own display style overrode that. **No number changes.** The test that passed had read the hidden setting, not what was drawn, so the check now measures the panel's drawn height: 0 before any report, and shown after the practice reports load.
+
 ## Levy Rate Sheet Builder: clear paths by report (December 21, 2026)
 
 Asked for by Danny Hagen after trying the branch with only the Certification of Levies: the tool read as if a lot of data was missing, when the January recording copy is a complete job of its own. **No printed number changes.**
