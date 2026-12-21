@@ -20,6 +20,15 @@ Moves the tool to the IAAO Standard on Ratio Studies approved in September 2026,
 - Phones: axis text was about 3 pixels tall. Charts are drawn at the real width.
 - Step 5 synopsis: when PRD and VEI both failed in the same direction it said they disagreed, and the reverse. The sign of the VEI was read backwards in that sentence only.
 - Histogram labels sat up to a fifth of a bar from the edges they named.
+- Step 6 note: a positive PRB outside its range was described as low value homes over-assessed. It is the reverse. The PRB card and the main reading above it were right.
+
+**Reordered so the answer comes first.** Requested by Danny Hagen. No statistic changes, and Step 8 is untouched.
+- A results panel opens after each run: what passed, what did not, what to do next. The recommended actions moved there from Step 9.
+- One question, working or final values, sets the wording in every report. Saved with the configuration and manifest.
+- The printed study opens with a one page summary, shows only what needs review in the body, with reasons, and moves the full tables to an appendix. Reports and Excel sort "needs review first" by default; saved configurations keep their own sort. The Excel group sheets gain a "Needs review" column.
+- A neighborhood counts as needing review only when its 90 percent interval confirms the miss.
+- BOE packet: a chosen neighborhood comes first, and long sections may cross pages, which removes most of the blank space.
+- Steps 4 to 7 have one short reading each, with detail under "More on this". Strata are called groups. Step 9 is organized by audience.
 
 **Added.** Charts of where each neighborhood moves (Step 8), every sale and the spread in each value group (Step 6), and level by neighborhood (Step 7); all groups are drawn, not the first 40. Sale counts on the histogram. Charts in the printed study and the BOE packet. The 5 percent test of level among neighborhoods (Section 11.2.1) in Step 7, the printed study, and Excel.
 

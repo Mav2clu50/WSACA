@@ -2889,6 +2889,54 @@
     color: var(--wsaca-cedar-deep);
     margin-top: 2px;
   }
+  .step-nav-results { display: inline-block; margin-top: 4px; font-size: 12.5px; font-weight: 600; color: var(--wsaca-green-deep); }
+  /* Results panel: the answer first, then the detail in Steps 3 to 9. */
+  .results-panel { background: var(--paper); border: 1.5px solid var(--wsaca-green); border-radius: 4px; padding: 22px 24px 18px; margin: 0 0 24px; scroll-margin-top: 96px; }
+  .results-panel.hidden { display: none; }
+  .rp-title { font-family: var(--serif); font-size: 24px; font-weight: 600; color: var(--wsaca-green-deep); margin: 0 0 4px; }
+  .rp-headline { font-size: 16px; line-height: 1.5; color: var(--ink); margin: 0 0 14px; max-width: 75ch; }
+  .rp-row { display: grid; grid-template-columns: 9em 8.5em 1fr; gap: 4px 16px; align-items: baseline; padding: 10px 0; border-top: 1px solid var(--rule-soft); }
+  .rp-name { font-weight: 600; color: var(--ink); }
+  .rp-value { font-family: var(--mono); font-size: 14px; color: var(--ink); }
+  .rp-text { font-size: 14px; line-height: 1.5; color: var(--ink-soft); max-width: 62ch; }
+  .rp-state { font-weight: 700; }
+  .rp-pass .rp-state { color: var(--success); }
+  .rp-soft .rp-state { color: var(--wsaca-cedar-deep); }
+  .rp-fail .rp-state { color: var(--alert-red); }
+  .rp-na .rp-state { color: var(--ink-mute); }
+  .rp-link { background: none; border: 0; padding: 0; font: inherit; font-size: 13.5px; font-weight: 600; color: var(--wsaca-green-deep); text-decoration: underline; cursor: pointer; white-space: nowrap; }
+  .rp-link:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+  .rp-stage { border: 0; margin: 6px 0 16px; padding: 12px 14px; background: var(--paper-warm); border-radius: 3px; font-size: 14px; }
+  .rp-stage legend { float: left; width: 100%; font-weight: 600; padding: 0; margin-bottom: 4px; }
+  .rp-stage label { display: inline-flex; gap: 6px; align-items: center; margin-right: 20px; cursor: pointer; clear: left; }
+  .rp-stage p { margin: 4px 0 0; font-size: 13px; color: var(--ink-mute); }
+  .rp-next { font-family: var(--serif); font-size: 18px; color: var(--wsaca-green-deep); margin: 18px 0 2px; }
+  .rp-sub { font-size: 13px; color: var(--ink-mute); margin: 0 0 6px; }
+  .rp-action { border-top: 1px solid var(--rule-soft); }
+  .rp-action summary { cursor: pointer; padding: 9px 0; font-size: 14.5px; font-weight: 600; color: var(--ink); line-height: 1.45; }
+  .rp-action summary:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+  .rp-action p { margin: 0 0 10px; padding-left: 18px; font-size: 14px; line-height: 1.55; color: var(--ink-soft); max-width: 80ch; }
+  .rp-action .rp-cite { font-size: 12.5px; color: var(--ink-mute); }
+  .rp-who { font-weight: 400; color: var(--ink-mute); font-size: 13px; }
+  .syn-more summary { cursor: pointer; font-size: 13.5px; font-weight: 600; color: var(--wsaca-green-deep); }
+  .syn-more[open] summary { margin-bottom: 8px; }
+  .diag-synopsis p { margin: 0 0 10px; }
+  .aud-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 6px 0 14px; }
+  .aud-card { border: 1px solid var(--rule); border-radius: 4px; padding: 16px; background: var(--paper); display: flex; flex-direction: column; gap: 10px; }
+  .aud-card h3 { font-family: var(--serif); font-size: 18px; color: var(--wsaca-green-deep); margin: 0; }
+  .aud-card p { margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--ink-soft); }
+  .aud-card .btn-export { width: 100%; justify-content: center; }
+  .aud-card select { width: 100%; }
+  .aud-card label { font-size: 13.5px; font-weight: 600; color: var(--ink); }
+  .aud-card .aud-act { margin-top: auto; display: grid; gap: 8px; }
+  .aud-opts { margin: 0 0 14px; border: 1px solid var(--rule-soft); border-radius: 3px; padding: 0 14px; }
+  .aud-opts > summary { cursor: pointer; padding: 10px 0; font-weight: 600; font-size: 14px; color: var(--wsaca-green-deep); }
+  @media (max-width: 860px) {
+    .aud-grid { grid-template-columns: 1fr; }
+    .rp-row { grid-template-columns: 1fr auto; }
+    .rp-text { grid-column: 1 / -1; }
+    .results-panel { padding: 16px; }
+  }
   .step-nav-list {
     list-style: none;
     margin: 0;
@@ -3414,89 +3462,6 @@
     display: none;
   }
 
-  /* ===== RECOMMENDED ACTIONS (guidance synthesis) ===== */
-  .ra-panel {
-    background: var(--paper);
-    border: 1.5px solid var(--wsaca-green);
-    border-radius: 4px;
-    padding: 22px 24px 20px;
-    margin-bottom: 16px;
-  }
-  .ra-title {
-    font-family: var(--serif);
-    font-size: 20px;
-    font-weight: 600;
-    color: var(--wsaca-green-deep);
-    margin: 0 0 6px;
-  }
-  .ra-intro {
-    font-size: 13px;
-    color: var(--ink-soft);
-    line-height: 1.5;
-    margin: 0 0 16px;
-    max-width: 90ch;
-  }
-  .ra-block {
-    margin-bottom: 18px;
-  }
-  .ra-block:last-child { margin-bottom: 0; }
-  .ra-block-title {
-    font-family: var(--sans);
-    font-size: 11.5px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--wsaca-cedar-deep);
-    border-bottom: 1px solid var(--rule);
-    padding-bottom: 5px;
-    margin-bottom: 12px;
-  }
-  .ra-block-manager .ra-block-title { color: var(--wsaca-green-deep); }
-  .ra-block-sub {
-    font-size: 12.5px;
-    color: var(--ink-soft);
-    line-height: 1.5;
-    margin: -4px 0 12px;
-    max-width: 90ch;
-  }
-  .ra-item {
-    display: flex;
-    gap: 12px;
-    padding: 10px 0;
-    border-bottom: 1px solid var(--rule-soft);
-  }
-  .ra-item:last-child { border-bottom: none; padding-bottom: 0; }
-  .ra-item-num {
-    font-family: var(--serif);
-    font-size: 17px;
-    font-weight: 600;
-    color: var(--wsaca-cedar-text);
-    line-height: 1.25;
-    min-width: 20px;
-  }
-  .ra-item-title {
-    font-family: var(--sans);
-    font-size: 13.5px;
-    font-weight: 700;
-    color: var(--ink);
-    line-height: 1.35;
-    margin-bottom: 3px;
-  }
-  .ra-item-body p {
-    font-size: 13px;
-    line-height: 1.55;
-    color: var(--ink-soft);
-    margin: 0;
-    max-width: 95ch;
-  }
-  .ra-cite {
-    font-size: 11.5px;
-    font-style: italic;
-    color: var(--ink-mute);
-    margin-top: 5px;
-  }
-
-  /* ===== REPORT EXPORT (PHASE 5) ===== */
   .export-panel {
     background: var(--paper);
     border: 1px solid var(--rule);
@@ -3733,7 +3698,7 @@
     <div class="hero-content">
       <div class="agency-line">Assessor Tool · Sales Ratio Analysis</div>
       <h1 class="hero-title">Sales Ratio Analysis</h1>
-      <p class="hero-lede">A complete ratio study from one sales file, run entirely in your browser. Measures assessment level, uniformity, and vertical equity against the IAAO Standard on Ratio Studies, with confidence intervals on every pass or fail. Stratifies by neighborhood, characteristic, or any column you choose, recommends neighborhood modifiers and land table or plat adjustments, and produces a printed study, an Excel workbook, a Board of Equalization packet, and a plain language view for commissioners and the public. <strong>Methods follow the IAAO Standard on Ratio Studies approved in September 2026; the note in Step 5 says what changed from earlier versions. Results support the assessor's own analysis and modifier decisions during the cycle; they do not replace the Department of Revenue's ratio study, which remains the official county ratio for equalization.</strong></p>
+      <p class="hero-lede">A complete ratio study from one sales file, run entirely in your browser. Measures assessment level, uniformity, and vertical equity against the IAAO Standard on Ratio Studies, with confidence intervals on every pass or fail. Breaks results out by neighborhood, characteristic, or any column you choose, recommends neighborhood modifiers and land table or plat adjustments, and produces a printed study, an Excel workbook, a Board of Equalization packet, and a plain language view for commissioners and the public. <strong>Methods follow the IAAO Standard on Ratio Studies approved in September 2026; the note in Step 5 says what changed from earlier versions. Results support the assessor's own analysis and modifier decisions during the cycle; they do not replace the Department of Revenue's ratio study, which remains the official county ratio for equalization.</strong></p>
       <p class="hero-disclosure" id="ai-disclosure">This tool was built with substantial help from AI. Its results are not an official determination; the Department of Revenue's ratio study remains the official county ratio.</p>
       <p class="hero-manual">New here, or need the methodology behind a number? The <a href="manual.html">user and methodology guide</a> walks through every step, every statistic, and every setting, and each step below links to its section.</p>
     </div>
@@ -3788,10 +3753,10 @@
             <ul class="udr-list">
               <li><strong>Neighborhood</strong><span class="udr-effect">: stratification &amp; per-neighborhood modifier recommendations</span></li>
               <li><strong>Land AV + Improvement AV</strong><span class="udr-effect">: split land/improvement modifier mode</span></li>
-              <li><strong>DOR Primary Use, Land Table</strong><span class="udr-effect">: additional stratification dimensions</span></li>
-              <li><strong>Year Built, GLA, Acreage</strong><span class="udr-effect">: stratification by decade, size bins, or acreage bands</span></li>
-              <li><strong>Quality, Condition, Effective Age</strong><span class="udr-effect">: stratification by construction grade, CDU rating, or age bands</span></li>
-              <li><strong>Any other column</strong><span class="udr-effect">: up to three custom stratifiers for dimensions this list does not cover, such as a zone, view, front footage, or traffic influence code</span></li>
+              <li><strong>DOR Primary Use, Land Table</strong><span class="udr-effect">: additional grouping dimensions</span></li>
+              <li><strong>Year Built, GLA, Acreage</strong><span class="udr-effect">: grouping by decade, size bins, or acreage bands</span></li>
+              <li><strong>Quality, Condition, Effective Age</strong><span class="udr-effect">: grouping by construction grade, CDU rating, or age bands</span></li>
+              <li><strong>Any other column</strong><span class="udr-effect">: up to three custom groupings for dimensions this list does not cover, such as a zone, view, front footage, or traffic influence code</span></li>
             </ul>
           </div>
         </div>
@@ -3808,7 +3773,7 @@
           <span class="btn-demo-icon">▶</span>
           Try with sample data
         </button>
-        <span class="btn-demo-hint">Loads a synthetic 954-sale dataset that exercises every feature, including secondary levers and the custom stratifiers. Not real assessor data.</span>
+        <span class="btn-demo-hint">Loads a synthetic 954-sale dataset that exercises every feature, including secondary levers and the custom groupings. Not real assessor data.</span>
       </div>
       <div id="upload-status"></div>
     </section>
@@ -3841,6 +3806,9 @@
     </section>
 
     <!-- STEP 3: DATA SUMMARY -->
+    <!-- RESULTS PANEL: what the study found and what to do next, shown first. -->
+    <section class="results-panel hidden" id="results-panel" aria-labelledby="results-heading"></section>
+
     <section class="step hidden" id="step-summary" aria-labelledby="step-summary-heading">
       <div class="step-number">Step 3</div>
       <h2 class="step-title" id="step-summary-heading">Data summary</h2>
@@ -3940,9 +3908,9 @@
     <!-- STEP 7: STRATIFIED ANALYSIS (renumbered from Phase 2) -->
     <section class="step hidden" id="step-strat" aria-labelledby="step-strat-heading">
       <div class="step-number">Step 7</div>
-      <h2 class="step-title" id="step-strat-heading">Stratified analysis</h2>
+      <h2 class="step-title" id="step-strat-heading">Results by group</h2>
       <p class="step-intro">
-        Same IAAO diagnostics run separately for each level of up to three stratifying variables. Available stratifiers depend on which optional columns you mapped: neighborhood, DOR primary use, land table, year built (decade bins), gross living area (data-driven quartile/decile or fixed 400-sq-ft bins), acreage (standard fixed bands or data-driven quartile/decile), quality, condition, and effective age. Stratification surfaces uniformity problems that the overall diagnostics smooth over: for example, drift across quality grades or condition codes often indicates a cost-table miscalibration. Strata with fewer than 10 sales are flagged as low-n so you check their confidence intervals before acting on them. IAAO sets no minimum stratum size; it directs that conclusions not be drawn from strata whose margins of error are too wide, and its first remedy for a thin stratum is to combine it with a similar one rather than to drop it or pad it with older sales.
+        The same IAAO measures, run separately for each group: each neighborhood, each decade built, each quality grade. The IAAO standard calls these groups strata. Choose up to three groupings. Available groupings depend on which optional columns you mapped: neighborhood, DOR primary use, land table, year built (decade bins), gross living area (data-driven quartile/decile or fixed 400-sq-ft bins), acreage (standard fixed bands or data-driven quartile/decile), quality, condition, and effective age. Grouping surfaces uniformity problems that the overall diagnostics smooth over: for example, drift across quality grades or condition codes often indicates a cost-table miscalibration. Groups with fewer than 10 sales are flagged as low-n so you check their confidence intervals before acting on them. IAAO sets no minimum group size; it directs that conclusions not be drawn from groups whose margins of error are too wide, and its first remedy for a thin group is to combine it with a similar one rather than to drop it or pad it with older sales.
       </p>
 
       <div class="strat-picker-row" id="strat-picker-row"></div>
@@ -3965,7 +3933,7 @@
       <div class="step-number">Step 9</div>
       <h2 class="step-title" id="step-export-heading">Report &amp; export</h2>
       <p class="step-intro">
-        Package the full analysis for archiving or sharing. The printable report opens in a new tab styled for letter-size paper: use your browser's "Print → Save as PDF" to save it. The Excel workbook contains separate sheets for the summary, modifier recommendations, vertical equity analysis, and each active stratification table.
+        Package the full analysis for archiving or sharing. The printable report opens in a new tab styled for letter-size paper: use your browser's "Print → Save as PDF" to save it. The Excel workbook contains separate sheets for the summary, modifier recommendations, vertical equity analysis, and each active grouping table.
       </p>
 
       <div id="export-content"></div>
@@ -3992,6 +3960,7 @@
   <div class="step-nav-header">
     <div class="step-nav-title">Steps</div>
     <div class="step-nav-progress" id="step-nav-progress">Step 1 of 9</div>
+    <a href="#results-panel" class="step-nav-results" id="step-nav-results">Back to results</a>
   </div>
   <ol class="step-nav-list">
     <li><a href="#step-upload"      data-target="step-upload"      class="step-nav-item">Upload</a></li>
@@ -4000,7 +3969,7 @@
     <li><a href="#step-time"        data-target="step-time"        class="step-nav-item">Time</a></li>
     <li><a href="#step-diagnostics" data-target="step-diagnostics" class="step-nav-item">Diagnostics</a></li>
     <li><a href="#step-vequity"     data-target="step-vequity"     class="step-nav-item">Vertical Equity</a></li>
-    <li><a href="#step-strat"       data-target="step-strat"       class="step-nav-item">Stratification</a></li>
+    <li><a href="#step-strat"       data-target="step-strat"       class="step-nav-item">Groups</a></li>
     <li><a href="#step-modifier"    data-target="step-modifier"    class="step-nav-item">Modifier</a></li>
     <li><a href="#step-export"      data-target="step-export"      class="step-nav-item">Export</a></li>
   </ol>
@@ -4153,8 +4122,8 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     // Optional: stratification
     {
       key: 'neighborhood', label: 'Neighborhood',
-      desc: 'Neighborhood code (primary stratifier)',
-      required: false, group: 'Optional: stratification',
+      desc: 'Neighborhood code (primary grouping)',
+      required: false, group: 'Optional: grouping',
       aliases: [
         'neighborhood', 'nbrhd', 'nbhd', 'nbr', 'nhood', 'neigh',
         'neighborhood_code', 'nb_code', 'nbhd_code', 'nbr_code', 'neigh_code',
@@ -4168,7 +4137,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     {
       key: 'dor_use', label: 'DOR Primary Use',
       desc: 'DOR primary use code',
-      required: false, group: 'Optional: stratification',
+      required: false, group: 'Optional: grouping',
       aliases: [
         'dor_use', 'doruse', 'use_cd', 'use_code', 'usecode', 'usetype', 'use_type',
         'property_use', 'prop_use', 'puc', 'property_use_code',
@@ -4182,7 +4151,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     {
       key: 'land_table', label: 'Land Table',
       desc: 'Land table / subset grouping (secondary lever)',
-      required: false, group: 'Optional: stratification',
+      required: false, group: 'Optional: grouping',
       // Subset-style names come FIRST: a subset is one value per parcel, which
       // is what the secondary-lever grouping needs. Raw land-table names follow
       // as fallbacks. When both a subset field and a raw land-table field
@@ -4201,7 +4170,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     {
       key: 'plat', label: 'Plat',
       desc: 'Plat / abstract subdivision code (secondary lever)',
-      required: false, group: 'Optional: stratification',
+      required: false, group: 'Optional: grouping',
       // PACS abstract-subdivision code is the canonical plat grouping. Skagit
       // pulls it as plat_or_park_cd / abs_subdv_cd; other offices render the
       // same concept under the names below.
@@ -4216,7 +4185,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     // Optional: descriptive (future)
     {
       key: 'year_built', label: 'Year Built',
-      desc: 'Effective or actual year built (enables decade-based stratification)',
+      desc: 'Effective or actual year built (enables decade-based grouping)',
       required: false, group: 'Optional: descriptive',
       aliases: [
         'year_built', 'yearbuilt', 'yr_built', 'yrbuilt', 'yr_blt',
@@ -4228,7 +4197,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     },
     {
       key: 'gla', label: 'Gross Living Area',
-      desc: 'Above-grade square footage (enables size-bin stratification)',
+      desc: 'Above-grade square footage (enables size-bin grouping)',
       required: false, group: 'Optional: descriptive',
       aliases: [
         'gla', 'sqft', 'square_feet', 'squarefeet',
@@ -4243,7 +4212,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     },
     {
       key: 'acreage', label: 'Acreage',
-      desc: 'Land area in acres (enables acreage-band stratification)',
+      desc: 'Land area in acres (enables acreage-band grouping)',
       required: false, group: 'Optional: descriptive',
       aliases: [
         'acreage', 'acres', 'acre',
@@ -4281,7 +4250,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     },
     {
       key: 'effective_age', label: 'Effective Age',
-      desc: 'Effective age in years (enables age-band stratification)',
+      desc: 'Effective age in years (enables age-band grouping)',
       required: false, group: 'Optional: descriptive',
       aliases: [
         'effective_age', 'eff_age', 'effage',
@@ -4295,19 +4264,19 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     // silently claim a column the analyst did not choose. The analyst picks the
     // column, names it, and decides whether it is also a secondary lever.
     {
-      key: 'custom_1', label: 'Custom stratifier 1', custom: true,
+      key: 'custom_1', label: 'Custom grouping 1', custom: true,
       desc: 'Any column in your file: analyze along a dimension this tool does not preset',
-      required: false, group: 'Optional: custom stratifiers', aliases: [],
+      required: false, group: 'Optional: custom groupings', aliases: [],
     },
     {
-      key: 'custom_2', label: 'Custom stratifier 2', custom: true,
+      key: 'custom_2', label: 'Custom grouping 2', custom: true,
       desc: 'Any column in your file: analyze along a dimension this tool does not preset',
-      required: false, group: 'Optional: custom stratifiers', aliases: [],
+      required: false, group: 'Optional: custom groupings', aliases: [],
     },
     {
-      key: 'custom_3', label: 'Custom stratifier 3', custom: true,
+      key: 'custom_3', label: 'Custom grouping 3', custom: true,
       desc: 'Any column in your file: analyze along a dimension this tool does not preset',
-      required: false, group: 'Optional: custom stratifiers', aliases: [],
+      required: false, group: 'Optional: custom groupings', aliases: [],
     },
   ];
 
@@ -4487,8 +4456,12 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       stratification: true,
       modifier: true,
     },
-    printSortStrat:    'n',            // 'n' | 'neighborhood' | 'cod' | 'median-low'
-    printSortModifier: 'neighborhood', // 'neighborhood' | 'n' | 'move' | 'decision' | 'confidence' | 'median-low'
+    // 'initial' = values still being worked, 'final' = finished values,
+    // '' = not stated. Wording only: no statistic reads it.
+    studyStage: '',
+    exportOptsOpen: false,
+    printSortStrat:    'review',       // 'review' | 'n' | 'neighborhood' | 'cod' | 'median-low'
+    printSortModifier: 'review',       // 'review' | 'neighborhood' | 'n' | 'move' | 'decision' | 'confidence' | 'median-low'
     glaBinChoice: 'quartile',          // 'quartile' (default) | 'decile' | 'fixed400': binning for GLA stratifier
     acreageBinChoice: 'standard',      // 'standard' (default fixed bands) | 'quartile' | 'decile': binning for acreage stratifier
     // Per-slot settings for the custom stratifiers. `label` is an optional
@@ -5451,9 +5424,10 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     state.outlierTrimRule = 'keep';
     state.currentPreset = '__default__';
     state.histogramBinWidth = 0.05;
-    state.printSections = { diagnostics: true, verticalEquity: true, stratification: true, modifier: true };
-    state.printSortStrat = 'n';
-    state.printSortModifier = 'neighborhood';
+    state.printSections = { summary: true, diagnostics: true, verticalEquity: true, stratification: true, modifier: true };
+    state.printSortStrat = 'review';
+    state.printSortModifier = 'review';
+    state.studyStage = '';
     state.reportTitle = '';
     state.datasetName = '';
     state.inputFingerprint = null;
@@ -5463,6 +5437,8 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     uploadStatus.innerHTML = '';
     document.getElementById('upload-zone').style.display = '';
     document.getElementById('step-mapping').classList.add('hidden');
+    document.getElementById('results-panel').classList.add('hidden');
+    document.getElementById('results-panel').innerHTML = '';
     document.getElementById('step-summary').classList.add('hidden');
     document.getElementById('step-time').classList.add('hidden');
     document.getElementById('step-diagnostics').classList.add('hidden');
@@ -5658,7 +5634,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     renderDiagnostics();
     await phase('testing vertical equity');
     renderVerticalEquity();
-    await phase('stratifying');
+    await phase('grouping');
     renderStratificationControls();
     renderStratificationTables();
     await phase('calculating modifiers');
@@ -5667,6 +5643,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     renderExportStep();
     await phase('finishing up');
 
+    document.getElementById('results-panel').classList.remove('hidden');
     document.getElementById('step-summary').classList.remove('hidden');
     document.getElementById('step-time').classList.remove('hidden');
     document.getElementById('step-diagnostics').classList.remove('hidden');
@@ -5706,7 +5683,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     if (firstResult && typeof firstResult.focus === 'function') {
       try { firstResult.focus({ preventScroll: true }); } catch (e) { firstResult.focus(); }
     }
-    document.getElementById('step-summary').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    document.getElementById('results-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   // Step navigation: shown after analysis runs. Uses IntersectionObserver
@@ -6779,7 +6756,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     // Warnings if anomalies look meaningful
     let warnHtml = '';
     if (totalOut < 30) {
-      warnHtml += `<div class="summary-warning"><strong>Small sample.</strong> The IAAO standard sets no fixed minimum sale count (Section 9.2). Adequacy is judged by the width of the confidence interval around the median, shown in the diagnostics below, not by hitting a target number. With n = ${totalOut}, expect a wider interval and treat the point estimates as indicative rather than precise. A thin market with a full study period is still a valid study, and the honest move is to state the limitation. If the interval is too wide to act on, IAAO's remedies in order are: combine similar strata into a broader group, extend the sales period and apply the time adjustment in Step 4, or revalidate sales you previously rejected. Do not add older sales without time adjustment simply to raise the count.</div>`;
+      warnHtml += `<div class="summary-warning"><strong>Small sample.</strong> The IAAO standard sets no fixed minimum sale count (Section 9.2). Adequacy is judged by the width of the confidence interval around the median, shown in the diagnostics below, not by hitting a target number. With n = ${totalOut}, expect a wider interval and treat the point estimates as indicative rather than precise. A thin market with a full study period is still a valid study, and the honest move is to state the limitation. If the interval is too wide to act on, IAAO's remedies in order are: combine similar groups into a broader group, extend the sales period and apply the time adjustment in Step 4, or revalidate sales you previously rejected. Do not add older sales without time adjustment simply to raise the count.</div>`;
     }
     if (droppedDuplicate > 0) {
       warnHtml += `<div class="summary-warning"><strong>${droppedDuplicate.toLocaleString()} duplicate row${droppedDuplicate === 1 ? '' : 's'} removed.</strong> ${droppedDuplicate === 1 ? 'This row repeats' : 'These rows repeat'} the parcel, sale date, and sale price of an earlier row${duplicateExample ? ` (for example parcel "${escapeHtml(duplicateExample)}")` : ''}, so only the first was kept. This usually comes from an export that writes one row per land or improvement segment.${duplicateConflicts > 0 ? ` <strong>${duplicateConflicts.toLocaleString()} of them carried a different assessed value than the row that was kept</strong>, which means the export may be splitting one parcel's value across rows. The ratios for those sales are probably wrong; fix the export so each sale is one row with its total value.` : ''}</div>`;
@@ -6840,7 +6817,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
         const topShare = sorted[0][1] / total;
         if (topShare < 0.90) {
           const breakdown = sorted.slice(0, 4).map(([f, c]) => `${f}x: ${(100 * c / total).toFixed(0)}%`).join(', ');
-          warnHtml += `<div class="summary-warning"><strong>Mixed property classes detected.</strong> DOR use codes span multiple families (${breakdown}). IAAO COD ranges apply per class, and this version judges every study against the residential improved range, so a study mixing residential with commercial or land produces diagnostics that fit neither. Consider splitting the file by class and running each separately, or use the DOR Primary Use stratifier to see how the classes differ before relying on the overall numbers.</div>`;
+          warnHtml += `<div class="summary-warning"><strong>Mixed property classes detected.</strong> DOR use codes span multiple families (${breakdown}). IAAO COD ranges apply per class, and this version judges every study against the residential improved range, so a study mixing residential with commercial or land produces diagnostics that fit neither. Consider splitting the file by class and running each separately, or use the DOR Primary Use grouping to see how the classes differ before relying on the overall numbers.</div>`;
         }
       }
     }
@@ -6950,7 +6927,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
             <div class="trim-compare-v">COD ${codTxt(trimmed.cod)}${dCod != null ? ` <span class="trim-delta ${dCod < 0 ? 'pct-positive' : dCod > 0 ? 'pct-negative' : ''}">(${dCod >= 0 ? '+' : ''}${dCod.toFixed(2)})</span>` : ''}</div>
           </div>
         </div>
-        <p class="trim-caution">Trimming by ratio removes the sales that contribute most to dispersion, so a lower trimmed COD partly reflects the removal itself, not just better uniformity. IAAO treats outlier removal as identifying invalid sales, not as a way to improve COD. Both columns are shown so the effect is visible. The active rule flows through the ratio study, vertical equity, stratification, the modifier engine, and the secondary levers.</p>
+        <p class="trim-caution">Trimming by ratio removes the sales that contribute most to dispersion, so a lower trimmed COD partly reflects the removal itself, not just better uniformity. IAAO treats outlier removal as identifying invalid sales, not as a way to improve COD. Both columns are shown so the effect is visible. The active rule flows through the ratio study, vertical equity, grouping, the modifier engine, and the secondary levers.</p>
       `;
 
     return `
@@ -7883,12 +7860,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     const timeNote = state.applyTimeAdjustment
       ? ` <em>(time-adjusted)</em>`
       : '';
-    container.innerHTML = `
-      <div class="diag-synopsis${narrative.hasFailures ? ' has-failures' : ''}">
-        <div class="diag-synopsis-title">Synopsis${timeNote}</div>
-        ${narrative.paragraphs.map(p => `<p style="margin: 0 0 10px;">${p}</p>`).join('')}
-      </div>
-    `;
+    container.innerHTML = synopsisHtml(narrative.paragraphs, narrative.hasFailures, `In short${timeNote}`);
   }
 
   // Build the narrative paragraphs shared by on-screen and print. Returns
@@ -7957,7 +7929,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     // Uniformity interpretation (only if it fails)
     if (!codPass) {
       if (cod > codRange.max) {
-        paragraphs.push(`High COD means appraisals aren't landing consistently across similar properties: some sit well above their sale price, others well below. This is almost always a <strong>neighborhood-level problem</strong>, not a global one. The fix is in the stratified analysis: find the strata with the highest CODs and apply modifiers selectively rather than broadly. A single across-the-board adjustment won't repair dispersion.`);
+        paragraphs.push(`High COD means appraisals aren't landing consistently across similar properties: some sit well above their sale price, others well below. This is almost always a <strong>neighborhood-level problem</strong>, not a global one. The fix is in the results by group: find the groups with the highest CODs and apply modifiers selectively rather than broadly. A single across-the-board adjustment won't repair dispersion.`);
       } else {
         paragraphs.push(`COD is unusually <em>tight</em>. That sounds like a good thing but at this level it can indicate sales chasing (assessments adjusting too closely to recent sale prices) or screening that's been too aggressive. Worth a quick review of the validation process before next cycle.`);
       }
@@ -7980,7 +7952,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
           const detail = prd > 1.03
             ? 'higher-value properties under-assessed relative to lower-value ones'
             : 'lower-value properties under-assessed relative to higher-value ones';
-          paragraphs.push(`Both PRD and the VEI flag the same pattern: <strong>${dirWord} assessment</strong>, with ${detail}. When both measures agree the bias is well established and spread through the value range. Modifier adjustments by geography won't fix this on their own; you'll likely need to stratify by value range (or re-examine the underlying valuation model) to address it. The vertical-equity chart on the next step will show which decile groups are pulling away from the sample median.`);
+          paragraphs.push(`Both PRD and the VEI flag the same pattern: <strong>${dirWord} assessment</strong>, with ${detail}. When both measures agree the bias is well established and spread through the value range. Modifier adjustments by geography won't fix this on their own; you'll likely need to look by value range (or re-examine the underlying valuation model) to address it. The vertical-equity chart on the next step will show which decile groups are pulling away from the sample median.`);
         } else {
           paragraphs.push(`PRD and VEI both flag vertical inequity but point in slightly different directions. That's unusual and worth scrutinizing: it often means a small number of high-influence sales are pulling the metrics in opposite ways. Check the outlier panel above and the decile chart on the next step before drawing conclusions.`);
         }
@@ -7991,8 +7963,8 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       } else if (prdPass && !veiPass) {
         // VEI fails but PRD passes: the most interesting case, common with our sample data
         const dir = vei.vei > 0
-          ? 'high-value strata are over-assessed relative to low-value strata'
-          : 'low-value strata are over-assessed relative to high-value strata';
+          ? 'high-value groups are over-assessed relative to low-value groups'
+          : 'low-value groups are over-assessed relative to high-value groups';
         paragraphs.push(`This is the more interesting case: PRD looks fine, but the VEI flags an issue (${dir}). PRD averages across the whole sample using means, so it can mask bias that's concentrated at one or both extremes. VEI looks at ${veiGroupWord}, so it catches extreme-end disparities that PRD smooths over. <strong>Practical read:</strong> the middle of your value range is well-calibrated, but the top or bottom decile is pulling away. Review the vertical-equity chart on the next step (that's where the disparity will be visible) and check the outlier panel for high-value sales that may need re-validation.`);
       } else if (prdPass && veiPass && !vei.withinRange) {
         paragraphs.push(`VEI is ${(vei.vei >= 0 ? '+' : '') + vei.vei.toFixed(1)}%, outside the ±10% guide, but its 90% interval (${veiCiText(vei)}) reaches back inside, so the standard counts it as acceptable. Treat it as something to watch on the vertical-equity chart, not as a finding.`);
@@ -8012,15 +7984,15 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     // ── 3. Recommended next step ────────────────────────────────────────────
     let nextStep;
     if (failures === 0) {
-      nextStep = `<strong>Next step:</strong> move to the stratified analysis to verify that the overall picture holds across individual neighborhoods. Strata-level issues can hide inside a clean overall study.`;
+      nextStep = `<strong>Next step:</strong> read the results by group in Step 7 to verify that the overall picture holds across individual neighborhoods. Group-level issues can hide inside a clean overall study.`;
     } else if (!codPass && cod > codRange.max) {
-      nextStep = `<strong>Next step:</strong> stratified analysis. High COD almost always points to neighborhood-level inconsistency, so finding which strata are dispersed is the prerequisite to any modifier work.`;
+      nextStep = `<strong>Next step:</strong> the results by group in Step 7. High COD almost always points to neighborhood-level inconsistency, so finding which groups are dispersed is the prerequisite to any modifier work.`;
     } else if (vei && !veiPass) {
       nextStep = `<strong>Next step:</strong> the vertical-equity chart on the next step. If the disparity is concentrated in a specific decile, that's actionable; if it's spread, it's a model question, not a modifier question.`;
     } else if (!medPass) {
-      nextStep = `<strong>Next step:</strong> stratified analysis. Even with a level problem, the right answer is usually selective adjustments rather than a flat across-the-board move: the strata view will show whether the gap is uniform or concentrated.`;
+      nextStep = `<strong>Next step:</strong> the results by group in Step 7. Even with a level problem, the right answer is usually selective adjustments rather than a flat across-the-board move: the groups view will show whether the gap is uniform or concentrated.`;
     } else {
-      nextStep = `<strong>Next step:</strong> review the stratified analysis to localize where the problem is concentrated, then use the modifier step to apply adjustments selectively.`;
+      nextStep = `<strong>Next step:</strong> review the results by group to localize where the problem is concentrated, then use the modifier step to apply adjustments selectively.`;
     }
     paragraphs.push(nextStep);
 
@@ -8034,63 +8006,28 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
 
   // Step 4: Time adjustment: explains whether to turn the toggle on, what an
   // applied trend means, and where seasonality is hiding for stepwise.
-  function buildTimeAdjustmentSynopsis() {
+  // Detail for the Step 4 reading: how the applied method moved the sales.
+  // The lead sentence and the slope test are written in renderTimeAdjustment.
+  function timeAdjustmentDetail() {
     const trend = state.timeTrend;
-    if (!trend) return null;
-    const span = dataSpanMonths(trend);
-    const annualPct = trend.annualRate * 100;
-    const isApplied = state.applyTimeAdjustment;
-    const isPiecewise = trend.method !== 'linear';
-    const paragraphs = [];
-    let hasFailures = false;
-
-    if (!isApplied) {
-      const driftMag = Math.abs(annualPct);
-      if (driftMag < 1.5) {
-        paragraphs.push(`Over the ${span}-month study window the market drifted by about <strong>${annualPct >= 0 ? '+' : ''}${annualPct.toFixed(2)}%/year</strong>, essentially flat. Time adjustment is optional here; applying it won't move the downstream numbers much, though it's defensible if your office's practice is to always adjust to a common reference date.`);
-      } else if (driftMag < 5) {
-        paragraphs.push(`The market moved <strong>${annualPct >= 0 ? '+' : ''}${annualPct.toFixed(2)}%/year</strong> over the ${span}-month study window. That's enough drift to bias your ratio study: sales from early in the window will read systematically different from later sales in the downstream diagnostics. Turning the toggle on will move everything to a common reference date and clean that up.`);
-        hasFailures = true;
-      } else {
-        paragraphs.push(`The market moved <strong>${annualPct >= 0 ? '+' : ''}${annualPct.toFixed(2)}%/year</strong> over the ${span}-month window, a substantial trend. Without time adjustment, your overall median and COD will be distorted by sales-date mix rather than reflecting true assessment-to-market relationships. Apply time adjustment before drawing conclusions from later steps.`);
-        hasFailures = true;
-      }
-      const test = trendTestSummary(trend);
-      if (test && !test.significant) {
-        hasFailures = false;
-        paragraphs.push(`<strong>Slope test:</strong> the fitted slope is not statistically distinguishable from zero (${test.pTxt}; 90% interval on the annual rate ${test.ciTxt}). The recommendation above is overridden: leave the adjustment off. A trend the data cannot confirm should not be pushed into every sale price.`);
-      } else if (test) {
-        paragraphs.push(`<strong>Slope test:</strong> the slope is statistically distinguishable from zero (${test.pTxt}; 90% interval on the annual rate ${test.ciTxt}), so the direction of the trend is supported by the monthly medians, not just the point estimate.`);
-      }
-      paragraphs.push(`<strong>Next step:</strong> flip the "Apply time adjustment" toggle if the trend warrants it, then continue to overall diagnostics. If your data has seasonal swings (common in residential markets), stepwise piecewise will handle them more cleanly than linear.`);
-    } else if (!isPiecewise) {
-      paragraphs.push(`Linear adjustment is applied at <strong>${annualPct >= 0 ? '+' : ''}${annualPct.toFixed(2)}%/year</strong>. Every sale's price has been moved to ${formatDate(state.referenceDate)} based on how many months out it sat. Downstream diagnostics now read as if every sale closed on the reference date.`);
-      const test = trendTestSummary(trend);
-      if (test && !test.significant) {
-        hasFailures = true;
-        paragraphs.push(`<strong>Slope test:</strong> the applied slope is not statistically distinguishable from zero (${test.pTxt}; 90% interval on the annual rate ${test.ciTxt}). The adjustment is adding sampling noise to every price rather than removing market drift. Turn it off unless office practice requires adjusting to a common date, and say so in the report if you keep it.`);
-      } else if (test) {
-        paragraphs.push(`<strong>Slope test:</strong> ${test.pTxt}, so the applied slope is supported by the monthly medians.`);
-      }
-      if (Math.abs(annualPct) < 1) {
-        paragraphs.push(`The fitted trend is small in magnitude. Comparing the downstream numbers with adjustment on vs. off would show whether it's actually doing anything: for nearly-flat markets the two look almost identical.`);
-      }
-    } else {
-      const segs = trend.segments;
-      const target = (trend.targetRatio * 100).toFixed(2);
-      const targetSrc = trend.target === 'reference' ? 'reference-date segment' : 'overall study-period median';
-      const maxShift = arrMax(segs.map(s => Math.abs(s.shiftPct)));
-      const methodTxt = trend.method === 'piecewise-6mo' ? '6-month' : '12-month';
-      const anchorTxt = trend.anchoring === 'dor' ? 'DOR sales year' : trend.anchoring === 'calendar' ? 'calendar' : 'backward from reference';
-      paragraphs.push(`${methodTxt} stepwise piecewise adjustment is applied with each segment's median shifted to <strong>${target}%</strong> (from the ${targetSrc}, anchored by ${anchorTxt}). The largest individual segment shift is <strong>±${maxShift.toFixed(2)}%</strong>. Within-segment seasonal variation is preserved (every sale in a segment got the same multiplier) so the chart still shows monthly wiggle even after adjustment; what's removed is the cross-segment level drift.`);
-      if (stepwiseEffectiveNote()) paragraphs.push(stepwiseEffectiveNote().trim());
-      // Flag if any segment shift is unusually large
-      if (maxShift > 5) {
-        paragraphs.push(`One or more segments needed an adjustment greater than ±5%. That's a strong seasonal or trend pattern. Check the segment-breakdown table to make sure the segment with the largest shift isn't a data-quality artifact (e.g., a thin month with a few unusual sales pulling the segment median).`);
-      }
+    if (!trend) return [];
+    if (!state.applyTimeAdjustment) {
+      return ['If your sales have seasonal swings, which are common in residential markets, the stepwise method handles them better than a straight line.'];
     }
-
-    return { paragraphs, hasFailures };
+    if (trend.method === 'linear') {
+      const out = [`Every sale price has been moved to ${formatDate(state.referenceDate)}, by an amount that depends on how many months away it sold.`];
+      if (Math.abs(trend.annualRate * 100) < 1) out.push('The fitted trend is small. Turn the adjustment off and on to see whether it changes anything that matters.');
+      return out;
+    }
+    const target = (trend.targetRatio * 100).toFixed(2);
+    const targetSrc = trend.target === 'reference' ? 'reference-date segment' : 'overall study-period median';
+    const maxShift = arrMax(trend.segments.map(s => Math.abs(s.shiftPct)));
+    const methodTxt = trend.method === 'piecewise-6mo' ? '6-month' : '12-month';
+    const anchorTxt = trend.anchoring === 'dor' ? 'DOR sales year' : trend.anchoring === 'calendar' ? 'calendar' : 'backward from reference';
+    const out = [`The ${methodTxt} stepwise method gives each segment one multiplier that moves its median to <strong>${target}%</strong> (from the ${targetSrc}, anchored by ${anchorTxt}). The largest shift is <strong>${maxShift.toFixed(2)}%</strong>. The chart still shows movement from month to month inside a segment; what is removed is the drift between segments.`];
+    if (stepwiseEffectiveNote()) out.push(stepwiseEffectiveNote().trim());
+    if (maxShift > 5) out.push('At least one segment needed a shift of more than 5%. Check the segment table to be sure a thin month with a few unusual sales is not behind it.');
+    return out;
   }
 
   // Step 6: Vertical equity: bottom-line PRB read, Spearman cross-check,
@@ -8101,27 +8038,18 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     let hasFailures = false;
     const prbBeta = prb ? prb.beta : null;
     const prbInRange = prb ? Math.abs(prbBeta) <= 0.05 : null;
-    const prbSignif = prb && prb.pValue != null && prb.pValue < 0.05;
 
-    // Lead: bottom-line PRB
-    if (prb) {
-      if (prbInRange) {
-        paragraphs.push(`PRB sits at <strong>${prbBeta >= 0 ? '+' : ''}${prbBeta.toFixed(4)}</strong>, comfortably inside the IAAO ±0.05 range. No statistically meaningful price-related bias to flag. The decile chart will still show some variation across value groups: that's normal noise; what matters is whether the trend line through the medians shows a systematic slope.`);
-      } else {
-        hasFailures = true;
-        const direction = prbBeta > 0 ? 'progressive' : 'regressive';
-        const detail = prbBeta > 0
-          ? 'low-value parcels are over-assessed relative to high-value parcels'
-          : 'high-value parcels are under-assessed relative to low-value parcels';
-        paragraphs.push(`PRB at <strong>${prbBeta >= 0 ? '+' : ''}${prbBeta.toFixed(4)}</strong> falls outside the IAAO ±0.05 range, flagging a <strong>${direction}</strong> pattern: ${detail}. ${prbSignif ? `The result is statistically significant (p ${prb.pValue < 0.001 ? '< 0.001' : '= ' + prb.pValue.toFixed(3)}).` : `The result isn't statistically significant; treat as a soft signal pending more data, especially if your sample is under 100 sales.`}`);
-      }
-    }
+    // The lead reading and its direction are written once, in
+    // renderVerticalEquity. (Through v1.4.1 a second note here described a
+    // positive PRB backwards: positive means higher value homes carry the
+    // higher ratios.)
+    if (prb && !prbInRange) hasFailures = true;
 
     // Spearman cross-check when it adds information
     if (prb && spearman) {
       const spInRange = Math.abs(spearman.rho) <= 0.39;
       if (prbInRange && !spInRange) {
-        paragraphs.push(`Spearman's ρ at <strong>${spearman.rho >= 0 ? '+' : ''}${spearman.rho.toFixed(3)}</strong> is outside the weak band (beyond 0.39) even though PRB is in range. That combination usually means there's a consistent monotonic pattern across the value range (ratios are reliably higher or lower at one end) but the per-dollar magnitude isn't large enough to push PRB out. Worth a closer look at the decile chart to see exactly where the drift sits.`);
+        paragraphs.push(`Spearman's ρ at <strong>${spearman.rho >= 0 ? '+' : ''}${spearman.rho.toFixed(3)}</strong> is outside the weak band (beyond 0.39) even though PRB is in range. That combination usually means there's a consistent monotonic pattern across the value range (ratios are reliably higher or lower at one end) but the per-dollar magnitude isn't large enough to push PRB out. The chart below shows where the drift sits.`);
         hasFailures = true;
       } else if (!prbInRange && spInRange) {
         paragraphs.push(`Spearman's ρ at <strong>${spearman.rho >= 0 ? '+' : ''}${spearman.rho.toFixed(3)}</strong> stays inside the weak band even though PRB is out of range. That can happen when a small number of high-value sales are doing most of the work: PRB is sensitive to magnitude, Spearman is rank-only. Check whether removing the top decile or two changes the picture; if it does, the PRB result is being driven by outliers.`);
@@ -8132,7 +8060,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
 
     // Next-step pointer
     if (hasFailures) {
-      paragraphs.push(`<strong>Next step:</strong> review the decile chart above to see which value bins are pulling away from the sample median. Vertical-equity drift concentrated in one or two deciles is typically fixable via stratification + targeted modifiers; drift spread across all deciles usually points to a model-level issue and may need cost-table re-calibration.`);
+      paragraphs.push(`<strong>Next step:</strong> find the value groups on the chart below that pull away from the overall median. A pull in one or two groups is worth tracing to the sales in them. A steady slope across all of them usually points to the cost model, which neighborhood modifiers cannot fix.`);
     }
 
     return paragraphs.length ? { paragraphs, hasFailures } : null;
@@ -8159,11 +8087,11 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     // Lead: characterize the spread
     if (spread > 5) {
       hasFailures = true;
-      paragraphs.push(`Median ratios span <strong>${(lowest.median * 100).toFixed(1)}% to ${(highest.median * 100).toFixed(1)}%</strong> across the ${populated.length} populated ${stratifierLabel} strata, a ${spread.toFixed(1)}-point spread. <strong>${escapeHtml(lowest.stratum)}</strong> is the lowest, <strong>${escapeHtml(highest.stratum)}</strong> the highest. That's wide enough to warrant per-stratum attention; a flat overall adjustment will overshoot some strata and undershoot others.`);
+      paragraphs.push(`Median ratios span <strong>${(lowest.median * 100).toFixed(1)}% to ${(highest.median * 100).toFixed(1)}%</strong> across the ${populated.length} populated ${stratifierLabel} groups, a ${spread.toFixed(1)}-point spread. <strong>${escapeHtml(lowest.stratum)}</strong> is the lowest, <strong>${escapeHtml(highest.stratum)}</strong> the highest. That's wide enough to warrant group-by-group attention; a flat overall adjustment will overshoot some groups and undershoot others.`);
     } else if (spread > 2) {
-      paragraphs.push(`Median ratios span <strong>${(lowest.median * 100).toFixed(1)}% to ${(highest.median * 100).toFixed(1)}%</strong> across the ${populated.length} populated ${stratifierLabel} strata, a ${spread.toFixed(1)}-point spread. Moderate variation; the overall level is mostly holding but the lowest and highest strata are drifting from the middle.`);
+      paragraphs.push(`Median ratios span <strong>${(lowest.median * 100).toFixed(1)}% to ${(highest.median * 100).toFixed(1)}%</strong> across the ${populated.length} populated ${stratifierLabel} groups, a ${spread.toFixed(1)}-point spread. Moderate variation; the overall level is mostly holding but the lowest and highest groups are drifting from the middle.`);
     } else {
-      paragraphs.push(`Median ratios are tight across ${stratifierLabel} strata, only a ${spread.toFixed(1)}-point spread between ${escapeHtml(lowest.stratum)} (${(lowest.median * 100).toFixed(1)}%) and ${escapeHtml(highest.stratum)} (${(highest.median * 100).toFixed(1)}%). The overall level holds evenly across this dimension; no per-stratum drift to worry about here.`);
+      paragraphs.push(`Median ratios are tight across ${stratifierLabel} groups, only a ${spread.toFixed(1)}-point spread between ${escapeHtml(lowest.stratum)} (${(lowest.median * 100).toFixed(1)}%) and ${escapeHtml(highest.stratum)} (${(highest.median * 100).toFixed(1)}%). The overall level holds evenly across this dimension; no group-by-group drift to worry about here.`);
     }
 
     // Continuous-stratifier trend interpretation
@@ -8186,14 +8114,14 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
           : sKey === 'acreage' ?
             (trendDir > 0 ? 'larger parcels are over-assessed relative to smaller ones' : 'smaller parcels are over-assessed relative to larger ones')
           : 'one end of the range is over-assessed relative to the other';
-        paragraphs.push(`The trend chart above confirms direction: ratio ${direction} across the range, meaning ${implication}. If your cost table or land schedule produced this, it's a model-level signal: fix the calibration rather than papering over with per-stratum modifiers.`);
+        paragraphs.push(`The trend chart above confirms direction: ratio ${direction} across the range, meaning ${implication}. If your cost table or land schedule produced this, it's a model-level signal: fix the calibration rather than papering over with group-by-group modifiers.`);
       }
     }
 
     // Worst-COD callout
     if (worstCod.cod != null && worstCod.cod > codRange.max) {
       hasFailures = true;
-      paragraphs.push(`Highest dispersion is in <strong>${escapeHtml(worstCod.stratum)}</strong> at COD <strong>${worstCod.cod.toFixed(1)}</strong> (IAAO max for this property class is ${codRange.max.toFixed(0)}). Within-stratum uniformity is the issue here, not level: a flat multiplier on that stratum won't fix it. Investigate the underlying valuation parameters or split the stratum further to localize the dispersion.`);
+      paragraphs.push(`Highest dispersion is in <strong>${escapeHtml(worstCod.stratum)}</strong> at COD <strong>${worstCod.cod.toFixed(1)}</strong> (IAAO max for this property class is ${codRange.max.toFixed(0)}). Within-group uniformity is the issue here, not level: a flat multiplier on that group won't fix it. Investigate the underlying valuation parameters or split the group further to localize the dispersion.`);
     }
 
     return { paragraphs, hasFailures };
@@ -8264,6 +8192,22 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
   // Shared synopsis renderer: writes a synopsis structure into a container
   // ID. Uses the same .diag-synopsis class as the diagnostics synopsis so all
   // four section synopses are visually consistent.
+  // One short reading per step: the first paragraph shows, the rest opens
+  // under "More". A closing next step always shows.
+  function synopsisHtml(paragraphs, hasFailures, title) {
+    const list = paragraphs.filter(Boolean);
+    if (!list.length) return '';
+    const lead = [list[0]];
+    let rest = list.slice(1);
+    if (rest.length && rest[rest.length - 1].startsWith('<strong>Next step:')) lead.push(rest.pop());
+    return `
+      <div class="diag-synopsis${hasFailures ? ' has-failures' : ''}">
+        <div class="diag-synopsis-title">${title || 'In short'}</div>
+        ${lead.map(p => `<p>${p}</p>`).join('')}
+        ${rest.length ? `<details class="syn-more"><summary>More on this</summary>${rest.map(p => `<p>${p}</p>`).join('')}</details>` : ''}
+      </div>`;
+  }
+
   function renderSectionSynopsis(containerId, synopsis, titleText) {
     const container = document.getElementById(containerId);
     if (!container) return;
@@ -8913,15 +8857,14 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     } else if (veFlagCount === veTestCount) {
       veVerdict = veTestCount === 1
         ? `The one test that could be run on this sample finds statistically significant vertical inequity, with ${veDirPlain}. One test on a small sample is a lead to check, not a firm finding.`
-        : `${veTestCount === 2 ? 'Both' : 'All ' + veTestCount} tests agree: there is statistically significant vertical inequity, with ${veDirPlain}. ${veTestCount === 2 ? 'Two' : 'Three'} different measures pointing the same way make this a firmer finding, though ${veTestCount === 2 ? 'both' : 'all three'} are computed from the same sales. The by-stratum table below shows where it concentrates, and the Recommended Actions in the final step say what to do about it.`;
+        : `${veTestCount === 2 ? 'Both' : 'All ' + veTestCount} tests agree: there is statistically significant vertical inequity, with ${veDirPlain}. ${veTestCount === 2 ? 'Two' : 'Three'} different measures pointing the same way make this a firmer finding, though ${veTestCount === 2 ? 'both' : 'all three'} are computed from the same sales. The table by group below shows where it concentrates, and the results panel at the top says what to do about it.`;
     } else {
-      veVerdict = `The tests split: ${veFlagCount} of ${veTestCount} flag statistically significant vertical inequity (direction: ${veDirPlain}), while the rest stay in range. Mixed verdicts usually mean a real but mild pattern, or one concentrated in part of the data; the by-stratum table below is the place to look next.`;
+      veVerdict = `The tests split: ${veFlagCount} of ${veTestCount} flag statistically significant vertical inequity (direction: ${veDirPlain}), while the rest stay in range. Mixed verdicts usually mean a real but mild pattern, or one concentrated in part of the data; the by-group table below is the place to look next.`;
     }
-    const veSynopsisHtml = `
-      <div class="diag-synopsis">
-        <div class="diag-synopsis-title">Synopsis</div>
-        <p>${veTestCount === 3 ? 'These tests ask one question three ways' : veTestCount === 2 ? 'These tests ask one question two ways' : 'This test asks one question'}: are homes assessed at the same rate regardless of what they are worth? ${veVerdict}</p>
-      </div>`;
+    const veMore = buildVerticalEquitySynopsis(prb, sp, vei);
+    const veSynopsisHtml = synopsisHtml(
+      [`${veTestCount === 3 ? 'These tests ask one question three ways' : veTestCount === 2 ? 'These tests ask one question two ways' : 'This test asks one question'}: are homes assessed at the same rate regardless of what they are worth? ${veVerdict}`, ...(veMore ? veMore.paragraphs : [])],
+      veFlagCount > 0);
 
     container.innerHTML = `
       ${veSynopsisHtml}
@@ -8930,7 +8873,6 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
         ${spCardHtml}
       </div>
       ${chartHtml}
-      <div id="ve-synopsis"></div>
       ${tableHtml}
       <div id="ve-stratum-wrap"></div>
       <div class="ve-method-note">
@@ -8939,7 +8881,6 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     `;
 
     mountCharts(container);
-    renderSectionSynopsis('ve-synopsis', buildVerticalEquitySynopsis(prb, sp, vei), 'Interpretation');
     renderStratumVE();
   }
 
@@ -9002,8 +8943,8 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       // tilt. Explain rather than render an empty table.
       wrap.innerHTML = `
         <div class="ve-stratum-block">
-          <h3 class="ve-chart-title" style="margin: 0 0 6px;">Vertical equity by stratum</h3>
-          <p class="ve-chart-intro">Vertical equity is reported overall and across the value deciles above. A by-stratum breakdown is offered along property characteristics such as age, quality, condition, or size, where a tilt points at a model component you can adjust (depreciation, grade multipliers, the cost model). None of those characteristic columns is mapped in this dataset, so there is nothing to break down here. Vertical equity is not shown by neighborhood: a neighborhood level modifier shifts every ratio by the same factor and leaves the within-neighborhood tilt unchanged, so a per-neighborhood figure would imply a correction the modifier engine cannot make.</p>
+          <h3 class="ve-chart-title" style="margin: 0 0 6px;">Vertical equity by group</h3>
+          <p class="ve-chart-intro">Vertical equity is reported overall and across the value deciles above. A by-group breakdown is offered along property characteristics such as age, quality, condition, or size, where a tilt points at a model component you can adjust (depreciation, grade multipliers, the cost model). None of those characteristic columns is mapped in this dataset, so there is nothing to break down here. Vertical equity is not shown by neighborhood: a neighborhood level modifier shifts every ratio by the same factor and leaves the within-neighborhood tilt unchanged, so a per-neighborhood figure would imply a correction the modifier engine cannot make.</p>
         </div>`;
       return;
     }
@@ -9032,11 +8973,11 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     // Synopsis: where does inequity concentrate?
     let synopsis;
     if (!flagged.length) {
-      synopsis = `No ${escapeHtml(label.toLowerCase())} shows statistically significant vertical inequity (${computable.length} of ${rows.length} strata had enough sales to test). The overall vertical-equity picture above is not being driven by a hidden pocket within this stratifier.`;
+      synopsis = `No ${escapeHtml(label.toLowerCase())} shows statistically significant vertical inequity (${computable.length} of ${rows.length} groups had enough sales to test). The overall vertical-equity picture above is not being driven by a hidden pocket within this grouping.`;
     } else {
       const names = flagged.slice(0, 4).map(r => `<strong>${escapeHtml(r.stratum)}</strong> (${r.flags.map(f => escapeHtml(f.label)).join(', ')})`).join('; ');
       const more = flagged.length > 4 ? ` and ${flagged.length - 4} more` : '';
-      synopsis = `Statistically significant vertical inequity concentrates in ${flagged.length} of ${computable.length} testable strata: ${names}${more}. These are the places to look first: review land curves, depreciation schedules, or quality grading within them before applying a blanket adjustment.`;
+      synopsis = `Statistically significant vertical inequity concentrates in ${flagged.length} of ${computable.length} testable groups: ${names}${more}. These are the places to look first: review land curves, depreciation schedules, or quality grading within them before applying a blanket adjustment.`;
     }
 
     // Same grouping as the stratification picker: analyst-supplied columns read
@@ -9081,14 +9022,14 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     wrap.innerHTML = `
       <div class="ve-stratum-block">
         <div class="ve-stratum-header">
-          <h3 class="ve-chart-title" style="margin: 0;">Vertical equity by stratum</h3>
+          <h3 class="ve-chart-title" style="margin: 0;">Vertical equity by group</h3>
           <div class="ve-stratum-controls">
-            <label for="ve-stratum-select" style="font-size: 12.5px; color: var(--ink-soft);">Stratifier:</label>
+            <label for="ve-stratum-select" style="font-size: 12.5px; color: var(--ink-soft);">Grouping:</label>
             <select id="ve-stratum-select" class="preset-select">${optionsHtml}</select>
             <button class="btn-csv" id="btn-export-stratum-ve">Download CSV</button>
           </div>
         </div>
-        <p class="ve-chart-intro">The overall statistics above answer "is there vertical inequity?" This table answers "where, and is it fixable?" PRB and Spearman run within each ${escapeHtml(label.toLowerCase())}. The stratifier choices here are property characteristics on purpose: a tilt by age points at the depreciation schedule, by quality or condition at grade multipliers, by size at the cost model. Each is a model component you can adjust. Vertical equity is deliberately not offered by neighborhood, because a neighborhood level modifier shifts every ratio by the same factor and leaves the tilt unchanged. These two tests stay meaningful at stratum sample sizes; VEI needs the large groups of the overall analysis and is left out here. A stratum flags only when a metric is both outside its IAAO range and statistically significant. <strong>Caution:</strong> testing ${computable.length} strata at α = 0.05 will produce roughly ${Math.max(1, Math.round(computable.length * 0.05))} false flag${Math.round(computable.length * 0.05) === 1 ? '' : 's'} by chance alone. Treat flags as triage for review, not proof of a problem.</p>
+        <p class="ve-chart-intro">The overall statistics above answer "is there vertical inequity?" This table answers "where, and is it fixable?" PRB and Spearman run within each ${escapeHtml(label.toLowerCase())}. The grouping choices here are property characteristics on purpose: a tilt by age points at the depreciation schedule, by quality or condition at grade multipliers, by size at the cost model. Each is a model component you can adjust. Vertical equity is deliberately not offered by neighborhood, because a neighborhood level modifier shifts every ratio by the same factor and leaves the tilt unchanged. These two tests stay meaningful at group sample sizes; VEI needs the large groups of the overall analysis and is left out here. A group flags only when a metric is both outside its IAAO range and statistically significant. <strong>Caution:</strong> testing ${computable.length} groups at α = 0.05 will produce roughly ${Math.max(1, Math.round(computable.length * 0.05))} false flag${Math.round(computable.length * 0.05) === 1 ? '' : 's'} by chance alone. Treat flags as triage for review, not proof of a problem.</p>
         <div class="ve-stratum-synopsis">${synopsis}</div>
         <div class="mod-table-wrap">
           <table class="ve-group-table ve-stratum-table">
@@ -9219,13 +9160,15 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     const tsRate = trend.annualRate;
     const tsRatePct = Math.abs(tsRate * 100).toFixed(1);
     const tsMaterial = Math.abs(tsRate) >= 0.03;
-    let tsDir;
+    let tsDir, tsWhy = '';
     if (tsRate > 0.005) {
-      tsDir = `Monthly median ratios <strong>drift downward</strong> across the window. That is evidence of an <strong>appreciating market</strong>, about ${tsRatePct}% per year: assessed values are pinned to a valuation date while sale prices keep climbing, so the fixed values become a smaller share of each sale and ratios fall. The inversion runs the other way too: a ratio line trending upward would signal a softening market, not improving assessments.`;
+      tsDir = `Ratios <strong>drift downward</strong> across the window, so the market was <strong>rising</strong> about ${tsRatePct}% a year.`;
+      tsWhy = 'Why falling ratios mean rising prices: assessed values are fixed at one valuation date while sale prices keep climbing, so the fixed values become a smaller share of each sale. It runs the other way too. A ratio line that climbs signals a softening market, not better assessments.';
     } else if (tsRate < -0.005) {
-      tsDir = `Monthly median ratios <strong>drift upward</strong> across the window. Counterintuitive but important: rising ratios are evidence of a <strong>declining market</strong>, about ${tsRatePct}% per year. Assessed values are pinned to a valuation date while sale prices fall underneath them, so the fixed values become a larger share of each sale and ratios climb. An upward ratio line means the market is softening, not that assessments are improving.`;
+      tsDir = `Ratios <strong>drift upward</strong> across the window, so the market was <strong>declining</strong> about ${tsRatePct}% a year.`;
+      tsWhy = 'Why rising ratios mean falling prices: assessed values are fixed at one valuation date while sale prices fall underneath them, so the fixed values become a larger share of each sale. The line is climbing because the market is softening, not because assessments are improving.';
     } else {
-      tsDir = `Monthly median ratios hold <strong>roughly level</strong> across the window (about ${tsRatePct}% per year), indicating a flat market over the study period. When the market is flat, ratios do not drift and unadjusted sale prices are already comparable across the window.`;
+      tsDir = `Ratios hold <strong>roughly level</strong> across the window (about ${tsRatePct}% a year), so the market was flat and sale prices are already comparable.`;
     }
     const tsTest = trendTestSummary(trend);
     const tsNoise = tsTest && !tsTest.significant;
@@ -9244,11 +9187,9 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     const tsMethod = (rules.trendMethod && rules.trendMethod !== 'linear')
       ? ` The stepwise method is active: each segment gets one multiplier sized to shift its median onto the target, so the chart shows flat per-segment median lines rather than a continuous slope. That is the method working as designed.`
       : '';
-    const timeSynopsisHtml = `
-      <div class="diag-synopsis">
-        <div class="diag-synopsis-title">Synopsis</div>
-        <p>${tsDir} ${tsAction}${tsMethod}</p>
-      </div>`;
+    const timeSynopsisHtml = synopsisHtml(
+      [`${tsDir} ${tsAction}${tsMethod}`, tsWhy, ...timeAdjustmentDetail()],
+      tsNoise ? tsApplied : (tsMaterial && !tsApplied));
     const recommended = recommendedTrendMethod(span);
     // If user's saved method isn't eligible for this dataset, silently fall
     // back to linear (or what's eligible). Don't overwrite the saved preference.
@@ -9395,7 +9336,6 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
 
       ${segmentTable}
 
-      <div id="time-synopsis"></div>
 
       <div class="controls-bar">
         <div class="control-group">
@@ -9445,7 +9385,6 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
 
     drawTrendChart();
     updateTrendLegend();
-    renderSectionSynopsis('time-synopsis', buildTimeAdjustmentSynopsis(), 'Interpretation');
 
     // Wire method/anchoring/target changes: all trigger a full recompute since
     // the segment structure or multipliers change.
@@ -9496,8 +9435,6 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       renderTimeAdjustment();
       drawTrendChart();
       updateTrendLegend();
-      // Synopsis content depends on applied state; refresh it inline.
-      renderSectionSynopsis('time-synopsis', buildTimeAdjustmentSynopsis(), 'Interpretation');
       renderOutlierPanel();
       renderDiagnostics();
       renderVerticalEquity();
@@ -10154,7 +10091,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
         </label>` : '';
       return `
         <div class="strat-picker-slot">
-          <label>Stratifier ${idx + 1}</label>
+          <label>Grouping ${idx + 1}</label>
           <select data-slot="${idx}">${optionsHtml}</select>
           ${glaSubControl}
           ${acreageSubControl}
@@ -10191,7 +10128,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     });
 
     if (!opts.length) {
-      row.innerHTML = `<div class="summary-warning" style="grid-column: 1/-1;"><strong>No stratifier columns available.</strong> Map at least one stratification column on Step 2: any of Neighborhood, DOR Primary Use, Land Table, Year Built, GLA, Acreage, Quality, Condition, or Effective Age.</div>`;
+      row.innerHTML = `<div class="summary-warning" style="grid-column: 1/-1;"><strong>No grouping columns available.</strong> Map at least one grouping column on Step 2: any of Neighborhood, DOR Primary Use, Land Table, Year Built, GLA, Acreage, Quality, Condition, or Effective Age.</div>`;
     }
   }
 
@@ -10245,7 +10182,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     return `
       <div class="strat-trend-wrap">
         ${chartMount('strend-' + sKey, w => drawStratTrendChart(rows, sortIdxMap, sKey, w).svg)}
-        <p class="strat-trend-legend"><strong>Trend across strata.</strong> ${first.direction}.</p>
+        <p class="strat-trend-legend"><strong>Trend across groups.</strong> ${first.direction}.</p>
       </div>`;
   }
   function drawStratTrendChart(strataRows, sortIdxMap, sKey, W) {
@@ -10377,7 +10314,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       direction = `ratios rise from ${dn.lo} to ${dn.hi}: ${dn.hi} are over-assessed relative to ${dn.lo}`;
     }
 
-    return { direction, svg: `<svg class="wchart" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" style="display:block;max-width:100%;height:auto" role="img" aria-label="Median ratio trend across ${escapeAttr((STRATIFIER_LABELS[sKey] || sKey || 'strata'))} bins. Values are listed in the accompanying table.">${html}</svg>` };
+    return { direction, svg: `<svg class="wchart" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" style="display:block;max-width:100%;height:auto" role="img" aria-label="Median ratio trend across ${escapeAttr((STRATIFIER_LABELS[sKey] || sKey || 'groups'))} bins. Values are listed in the accompanying table.">${html}</svg>` };
   }
 
   // Generic row filter for the analysis tables. Rows carry data attributes
@@ -10502,38 +10439,34 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       // Cheap copy: rows is just the strata-summary array.
       const rowsForSynopsis = rows.map(r => ({ ...r, sortIdx: sortIdxMap.get(r.stratum) }));
       const stratSynopsis = buildStratifierSynopsis(rowsForSynopsis, sKey, codRange);
-      const synopsisHtml = stratSynopsis && stratSynopsis.paragraphs.length ? `
-          <div class="diag-synopsis${stratSynopsis.hasFailures ? ' has-failures' : ''}" style="margin-top: 14px;">
-            <div class="diag-synopsis-title">Interpretation</div>
-            ${stratSynopsis.paragraphs.map(p => `<p style="margin: 0 0 10px;">${p}</p>`).join('')}
-          </div>` : '';
+      const groupSynopsis = stratSynopsis ? synopsisHtml(stratSynopsis.paragraphs, stratSynopsis.hasFailures) : '';
 
       return `
         <div class="strat-block">
           <div class="strat-block-header">
             <h3 class="strat-block-title">By ${escapeHtml(STRATIFIER_LABELS[sKey] || sKey)}${binDesc}</h3>
             <div class="strat-block-actions">
-              <span>${totalRows} strata${lowN ? ` · ${lowN} flagged low-n` : ''}</span>
+              <span>${totalRows} groups${lowN ? ` · ${lowN} flagged low-n` : ''}</span>
               <button class="btn-csv" data-export="${sKey}">Download CSV</button>
             </div>
           </div>
           <div class="table-filter-bar" data-skey="${escapeAttr(sKey)}">
-            <input type="search" class="strat-filter-q" placeholder="Filter ${escapeAttr((STRATIFIER_LABELS[sKey] || sKey).toLowerCase())}" value="${escapeAttr(f.q || '')}" aria-label="Filter strata by name" />
-            <label><input type="checkbox" class="strat-filter-fail" ${f.failingOnly ? 'checked' : ''} /> Only strata failing an IAAO metric</label>
+            <input type="search" class="strat-filter-q" placeholder="Filter ${escapeAttr((STRATIFIER_LABELS[sKey] || sKey).toLowerCase())}" value="${escapeAttr(f.q || '')}" aria-label="Filter groups by name" />
+            <label><input type="checkbox" class="strat-filter-fail" ${f.failingOnly ? 'checked' : ''} /> Only groups failing an IAAO metric</label>
             <span class="filter-count strat-filter-count"></span>
           </div>
           <div class="strat-table-wrap">${tableHtml}</div>
           <p class="strat-footnote">${escapeHtml(levelVsSummary(rows, overallLevel, sKey === 'neighborhood' ? 'neighborhood' : 'group'))} ${CSV_NOTE}</p>
           ${codChart}
           ${trendChart}
-          ${synopsisHtml}
-          ${lowN ? `<p class="strat-footnote">Italicized rows have fewer than 10 sales. The IAAO standard sets no fixed minimum stratum size (Section 9.2). Its 10-sale figure is for the value groups in the VEI (Appendix E.3), not a threshold that invalidates a stratum. Read the confidence interval columns before acting on these rows: a wide interval means the point estimate is imprecise, not that the row is wrong. If a stratum is too thin to act on, combining it with a similar stratum is the first remedy the standard lists (Section 9.3).</p>` : ''}
+          ${groupSynopsis}
+          ${lowN ? `<p class="strat-footnote">Italicized rows have fewer than 10 sales. The IAAO standard sets no fixed minimum group size (Section 9.2). Its 10-sale figure is for the value groups in the VEI (Appendix E.3), not a threshold that invalidates a group. Read the confidence interval columns before acting on these rows: a wide interval means the point estimate is imprecise, not that the row is wrong. If a group is too thin to act on, combining it with a similar group is the first remedy the standard lists (Section 9.3).</p>` : ''}
           <p class="strat-footnote">COD and PRD intervals are bootstrap 90% intervals (${BOOTSTRAP_REPS.toLocaleString()} seeded resamples, 2026 IAAO standard, Section 7.5.1). A value marked ? sits outside the IAAO range but its interval crosses back inside, so that failure is not conclusive. Intervals are withheld below ${BOOTSTRAP_MIN_N} sales.</p>
         </div>
       `;
     }).join('');
 
-    wrap.innerHTML = blocks || '<p style="color: var(--ink-mute); font-style: italic;">Pick a stratifier above to generate a breakdown table.</p>';
+    wrap.innerHTML = blocks || '<p style="color: var(--ink-mute); font-style: italic;">Pick a grouping above to generate a breakdown table.</p>';
     mountCharts(wrap);
 
     // Wire sortable headers
@@ -10562,7 +10495,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       const count = bar.querySelector('.strat-filter-count');
       const run = () => {
         const res = applyTableFilter(table, f);
-        count.textContent = filterCountText(res, 'strata');
+        count.textContent = filterCountText(res, 'groups');
         count.classList.toggle('filter-active', res.shown !== res.total);
       };
       bar.querySelector('.strat-filter-q').addEventListener('input', e => { f.q = e.target.value; run(); });
@@ -13670,7 +13603,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     // Cache for the recommended-actions guidance so it doesn't have to re-run
     // the cascade (which can include the COD optimizer) on every render.
     state.lastModifierResult = result;
-    renderRecommendedActions();
+    renderResultsPanel();
     // Step header summaries depend on modifier + time-adjust state; refresh.
     if (typeof window.refreshStepSummaries === 'function') window.refreshStepSummaries();
   }
@@ -14304,6 +14237,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       countyName: state.countyName || '',
       preparedBy: state.preparedBy || '',
       printSections: { ...state.printSections },
+      studyStage: state.studyStage || '',
       printSortStrat: state.printSortStrat,
       printSortModifier: state.printSortModifier,
       glaBinChoice: state.glaBinChoice,
@@ -14509,10 +14443,11 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       ['Input size', inp.sizeBytes != null ? `${inp.sizeBytes.toLocaleString()} bytes` : 'n/a'],
       ['Rows in file / analyzed', `${inp.rowsIn.toLocaleString()} / ${inp.rowsAnalyzed.toLocaleString()}`],
       ['Excluded', `${inp.excluded.missingRequired} missing required · ${inp.excluded.invalidValues} invalid · ${inp.excluded.duplicateRows || 0} duplicate · ${inp.excluded.multiParcelDropped} multi-parcel dropped · ${inp.excluded.outlierTrimmed} outlier-trimmed`],
+      ['Values studied', STAGE_LABEL[m.config.studyStage || '']],
       ['Property class', m.config.propertyClass],
       ['Outlier rule', m.config.outlierTrimRule + (m.config.outlierTrimRule !== 'keep' && m.config.outlierTrimScope === 'neighborhood' ? ' · fences set within each neighborhood' : '')],
       ['Time adjustment', m.computation.timeTrend ? `${m.computation.timeTrend.method} · ${m.computation.timeTrend.applied ? 'applied' : 'not applied'} · reference ${m.computation.timeTrend.referenceDate || 'n/a'}${st && st.p != null ? ` · slope p ${Number(st.p) < 0.001 ? '< 0.001' : Number(st.p).toFixed(3)}` : ''}` : 'not computed'],
-      ['Stratifiers', (m.config.stratifiers || []).filter(Boolean).join(', ') || 'none'],
+      ['Groupings', (m.config.stratifiers || []).filter(Boolean).join(', ') || 'none'],
       ['Bootstrap', `${m.computation.bootstrap.replicates} resamples · seed ${m.computation.bootstrap.seed} · ${m.computation.bootstrap.generator}`],
       ['Secondary levers', m.results.secondary ? `enabled · ${m.results.secondary.levers.filter(l => l.included).length} of ${m.results.secondary.levers.length} flagged in use · gap ${(m.results.secondary.flagGap * 100).toFixed(0)}%` : 'off'],
       ['Modifier preset', m.config.currentPreset || '__default__'],
@@ -14600,6 +14535,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     if (typeof cfg.reportTitle === 'string') state.reportTitle = cfg.reportTitle;
     if (typeof cfg.countyName === 'string') state.countyName = cfg.countyName;
     if (cfg.printSections) state.printSections = { ...state.printSections, ...cfg.printSections };
+    if (['', 'initial', 'final'].includes(cfg.studyStage)) state.studyStage = cfg.studyStage;
     if (cfg.printSortStrat) state.printSortStrat = cfg.printSortStrat;
     if (cfg.printSortModifier) state.printSortModifier = cfg.printSortModifier;
     if (cfg.glaBinChoice) state.glaBinChoice = cfg.glaBinChoice;
@@ -14760,7 +14696,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     if (trend && trend.annualRate != null && Math.abs(trend.annualRate) >= T.materialAnnualTrend && !state.applyTimeAdjustment) {
       analyst.push({
         title: `Consider applying the time adjustment (market moved ${(trend.annualRate * 100).toFixed(1)}% annualized) before reading neighborhood medians`,
-        body: `An unadjusted trend of this size leaks into per-neighborhood medians unevenly: neighborhoods whose sales cluster early in the study window will look different from ones that sold late, for reasons that have nothing to do with assessment quality. Apply the adjustment in Step 4, then re-read the stratification and modifier tables.`,
+        body: `An unadjusted trend of this size leaks into per-neighborhood medians unevenly: neighborhoods whose sales cluster early in the study window will look different from ones that sold late, for reasons that have nothing to do with assessment quality. Apply the adjustment in Step 4, then re-read the grouping and modifier tables.`,
         cites: ['VA'],
       });
     }
@@ -14805,7 +14741,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
           cites: ['DQ', 'MA'],
         });
       } else if (badCod.length > 0) {
-        const names = badCod.slice(0, 4).map(b => `${b.k} (COD ${b.c.toFixed(1)})`).join(', ');
+        const names = badCod.slice(0, 4).map(b => `${escapeHtml(b.k)} (COD ${b.c.toFixed(1)})`).join(', ');
         analyst.push({
           title: `Dispersion concentrates in ${badCod.length} neighborhood${badCod.length === 1 ? '' : 's'}: work these first`,
           body: `${names}${badCod.length > 4 ? ` and ${badCod.length - 4} more` : ''}. High within-neighborhood COD with acceptable neighbors usually means mixed property types lumped together, a delineation that no longer matches the market, or unverified sales. Check whether these neighborhoods need splitting before reaching for a modifier.`,
@@ -14850,16 +14786,16 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     if (customFindings.length) {
       const f = customFindings[0];
       analyst.push({
-        title: `${f.direction === 'regressive' ? 'Regressive' : 'Progressive'} bias repeats across ${f.label} (${f.flaggedCount} of ${f.testableCount} testable strata, same direction)`,
-        body: `This is a custom stratifier, so the tool reports the pattern but does not infer a cause: it has no way to know what this column represents in your system. A bias running the same direction across most levels of a characteristic usually means something upstream of neighborhood values is driving it, but whether that is a schedule, a coding practice, or an artifact of how the column is populated is a judgment only your office can make. Confirm the column means what you think it means before acting, and check whether the pattern also shows up in the preset stratifiers.`,
+        title: `${f.direction === 'regressive' ? 'Regressive' : 'Progressive'} bias repeats across ${f.label} (${f.flaggedCount} of ${f.testableCount} testable groups, same direction)`,
+        body: `This is a custom grouping, so the tool reports the pattern but does not infer a cause: it has no way to know what this column represents in your system. A bias running the same direction across most levels of a characteristic usually means something upstream of neighborhood values is driving it, but whether that is a schedule, a coding practice, or an artifact of how the column is populated is a judgment only your office can make. Confirm the column means what you think it means before acting, and check whether the pattern also shows up in the preset groupings.`,
         cites: ['RS'],
       });
     }
     if (ageFindings.length) {
       const f = ageFindings[0];
       manager.push({
-        title: `${f.direction === 'regressive' ? 'Regressive' : 'Progressive'} bias is systematic across ${f.label.toLowerCase()} (${f.flaggedCount} of ${f.testableCount} testable strata, same direction)`,
-        body: `When the same directional bias shows up across age strata regardless of neighborhood, the usual suspects are the depreciation schedule or cost tables rather than neighborhood values: ${f.direction === 'regressive' ? 'older stock being carried too low relative to what the market pays for it' : 'older stock being carried high relative to market'}. An analyst can't fix this from the neighborhood seat; modifiers would paper over it unevenly. Worth a review of the depreciation tables against recent paired sales of old vs new stock.`,
+        title: `${f.direction === 'regressive' ? 'Regressive' : 'Progressive'} bias is systematic across ${f.label.toLowerCase()} (${f.flaggedCount} of ${f.testableCount} testable groups, same direction)`,
+        body: `When the same directional bias shows up across age groups regardless of neighborhood, the usual suspects are the depreciation schedule or cost tables rather than neighborhood values: ${f.direction === 'regressive' ? 'older stock being carried too low relative to what the market pays for it' : 'older stock being carried high relative to market'}. An analyst can't fix this from the neighborhood seat; modifiers would paper over it unevenly. Worth a review of the depreciation tables against recent paired sales of old vs new stock.`,
         cites: ['MA', 'FMA'],
       });
     }
@@ -14897,13 +14833,13 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
           if (systemicFindings.length) {
             analyst.push({
               title: `Do not chase the ${flagged.length} VE-flagged neighborhoods with modifiers: the tilt is inside them, where a level modifier cannot reach`,
-              body: `A neighborhood modifier shifts every ratio in the neighborhood by the same factor, so it moves the median but leaves the within-neighborhood tilt unchanged. These flags echo the structural pattern flagged above. Fix that at its source (the characteristic strata and the cost model), then re-run; vertical equity is corrected at the value-stratum and model level, not by neighborhood.`,
+              body: `A neighborhood modifier shifts every ratio in the neighborhood by the same factor, so it moves the median but leaves the within-neighborhood tilt unchanged. These flags echo the structural pattern flagged above. Fix that at its source (the characteristic groups and the cost model), then re-run; vertical equity is corrected at the value-group and model level, not by neighborhood.`,
               cites: ['RS'],
             });
           } else {
             manager.push({
               title: `Vertical-equity flags appear in ${flagged.length} of ${testable.length} neighborhoods, but neighborhood is the wrong lever`,
-              body: `Two things to keep in mind. A neighborhood level modifier cannot flatten a within-neighborhood tilt; it only moves the level. And a large share of county regressivity usually sits between neighborhoods (low-value areas assessed higher than high-value ones), which per-neighborhood work does not touch. Treat these flags as a signal to examine the value-decile breakdown and the characteristic strata (age, quality, size), and to weigh a model-level review, rather than as a list of neighborhoods to adjust.`,
+              body: `Two things to keep in mind. A neighborhood level modifier cannot flatten a within-neighborhood tilt; it only moves the level. And a large share of county regressivity usually sits between neighborhoods (low-value areas assessed higher than high-value ones), which per-neighborhood work does not touch. Treat these flags as a signal to examine the value-decile breakdown and the characteristic groups (age, quality, size), and to weigh a model-level review, rather than as a list of neighborhoods to adjust.`,
               cites: ['MA', 'FMA', 'RS'],
             });
           }
@@ -14919,7 +14855,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       const lowN = c['Low-n conservative'] || 0;
       if (moving > 0) {
         analyst.push({
-          title: `${moving} neighborhood${moving === 1 ? '' : 's'} carry an adjustment recommendation: review flagged and low-confidence rows before applying`,
+          title: `${moving} neighborhood${moving === 1 ? ' carries' : 's carry'} an adjustment recommendation: review flagged and low-confidence rows before applying`,
           body: `Capped, floored, and L/X-confidence rows deserve a manual look. A capped recommendation means the data wanted a bigger move than the cap allows. The cap is a sample-confidence limit, not a comfort limit: a single year of sales may not represent the whole neighborhood, since the sold homes can skew small, old, or otherwise unlike the unsold ones, so a large move on one year risks mis-valuing the buckets the sample under-represents. If a wider sales window, two or more years with time adjustment, shows the same direction, you have both a more representative sample and the volume to defend the appeals a big increase will draw. That is the time to raise the cap and let the move through. The target-calibration workflow keeps the overall median on target while the per-row skip boxes let you hold out anything you are not ready to move.`,
           cites: ['RS'],
         });
@@ -14945,39 +14881,186 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     return { analyst, manager };
   }
 
-  function renderRecommendedActions() {
-    const wrap = document.getElementById('recommended-actions-wrap');
+  // ============================================================
+  // FINDINGS: one reading of the study, shared by the results panel, the
+  // printed one page summary, and the group tables, so they always agree.
+  // ============================================================
+  const STAGE_LABEL = {
+    initial: 'Working values, still in cycle',
+    final: 'Final values',
+    '': 'Not stated',
+  };
+
+  // Why a group needs a look. A reason is given only when the 90% interval
+  // supports it; a miss the interval cannot confirm is counted as "not
+  // conclusive" and never listed as a finding. Order = how much it matters.
+  function groupReview(row, overall, codRange) {
+    const reasons = [];
+    let soft = false;
+    if (!row || row.n < MIN_N_FOR_INTERVAL || row.ciLo == null) return { reasons, thin: true, soft, score: 0 };
+    const outside = (v, lo, hi, a, b) => {
+      if (v == null || (v >= a && v <= b)) return false;
+      if (ciVerdict(lo, hi, a, b) === 'outside') return true;
+      soft = true;
+      return false;
+    };
+    if (outside(row.median, row.ciLo, row.ciHi, 0.90, 1.10)) reasons.push({ w: 8, t: row.median < 0.90 ? 'Level below 90%' : 'Level above 110%' });
+    const v = levelVsOverall(row, overall);
+    if (v && v.state === 'outside') reasons.push({ w: 4, t: `Level ${Math.abs(v.diff).toFixed(1)}% ${v.diff < 0 ? 'below' : 'above'} the overall level` });
+    else if (v && v.state === 'soft') soft = true;
+    if (outside(row.cod, row.codLo, row.codHi, codRange.min, codRange.max)) reasons.push({ w: 2, t: row.cod > codRange.max ? 'COD above range' : 'COD below range' });
+    if (outside(row.prd, row.prdLo, row.prdHi, 0.98, 1.03)) reasons.push({ w: 1, t: row.prd > 1.03 ? 'PRD above range' : 'PRD below range' });
+    return { reasons, thin: false, soft: soft && !reasons.length, score: reasons.reduce((s, r) => s + r.w, 0) };
+  }
+  function reviewText(rv) {
+    return rv.thin ? 'Too few sales to judge' : rv.reasons.length ? rv.reasons.map(r => r.t).join('; ') : rv.soft ? 'Outside a range, not conclusive' : '';
+  }
+
+  // Neighborhood rows with intervals. The bootstrap is the slow part, so the
+  // rows are kept until a price, ratio, or neighborhood changes.
+  let nbrRowCache = { key: null, rows: [] };
+  function neighborhoodRows() {
+    if (!mapping.neighborhood) return [];
+    const eff = effectiveRows();
+    let a = 0, b = 0, h = 0;
+    const groups = new Map();
+    eff.forEach((r, i) => {
+      a += r.effective_ratio * (i + 1); b += r.effective_price * (i + 1);
+      const k = String(r.neighborhood ?? '').trim();
+      for (let j = 0; j < k.length; j++) h = (h * 31 + k.charCodeAt(j)) | 0;
+      h = (h * 31 + 7) | 0;
+      if (!k) return;
+      if (!groups.has(k)) groups.set(k, []);
+      groups.get(k).push(r);
+    });
+    const key = [eff.length, a, b, h].join('|');
+    if (nbrRowCache.key !== key) nbrRowCache = { key, rows: [...groups.entries()].map(([k, items]) => stratRow(k, items)).filter(Boolean) };
+    return nbrRowCache.rows;
+  }
+
+  // state: pass | soft (a miss the sample cannot confirm, or mixed) | fail | na
+  function studyFindings(x) {
+    const out = [];
+    const tooFew = x.n < MIN_N_FOR_INTERVAL;
+    const na = 'Too few sales to judge.';
+    const read = (v, lo, hi, a, b) => (v >= a && v <= b) ? 'pass' : ciVerdict(lo, hi, a, b) === 'outside' ? 'fail' : 'soft';
+    // A result inside its range can still have an interval that crosses the
+    // edge. It stays a pass, but the reading says the sales allow for less.
+    const edge = (lo, hi, a, b) => ciVerdict(lo, hi, a, b) === 'inside' ? '' : ' The 90% interval crosses the edge of the range, so this is not conclusive.';
+    const softTxt = 'Outside the range, but the 90% interval reaches back inside, so the sales do not confirm it.';
+    const cr = x.codRange;
+    const working = state.studyStage === 'initial';
+
+    const lv = tooFew ? 'na' : read(x.med, x.medCI.lower, x.medCI.upper, 0.90, 1.10);
+    out.push({ key: 'level', name: 'Level', value: pct(x.med), state: lv, step: 'step-diagnostics', stepNo: 5, range: '90% to 110%',
+      ci: x.medCI.lower == null ? 'n/a' : `${pct(x.medCI.lower)} to ${pct(x.medCI.upper)}`,
+      text: tooFew ? na : (lv === 'pass' ? 'Assessments sit inside the IAAO range.' + edge(x.medCI.lower, x.medCI.upper, 0.90, 1.10) : lv === 'soft' ? softTxt : `Assessments run ${x.med < 0.90 ? 'below' : 'above'} the IAAO range.`)
+        + (working && lv !== 'pass' ? ' These are working values, so this is where the cycle stands today, not the level of the final roll.' : '') });
+
+    const cd = tooFew ? 'na' : read(x.cod, x.codLo, x.codHi, cr.min, cr.max);
+    out.push({ key: 'cod', name: 'Uniformity', value: `COD ${x.cod.toFixed(2)}`, state: cd, step: 'step-diagnostics', stepNo: 5, range: `${cr.min.toFixed(1)} to ${cr.max.toFixed(1)}`,
+      ci: ciText(x.codLo, x.codHi, 2),
+      text: tooFew ? na : cd === 'pass' ? 'Similar homes are assessed at similar rates.' + edge(x.codLo, x.codHi, cr.min, cr.max) : cd === 'soft' ? softTxt
+        : x.cod > cr.max ? 'Similar homes are assessed at uneven rates.' : 'Unusually tight. Rule out sales chasing before relying on it.' });
+
+    // Vertical equity: the VEI decides, as the standard prefers. When it
+    // passes but PRB is conclusively out, say so instead of showing a clean pass.
+    const v = x.vei, p = x.prb;
+    const prbOut = !!(p && ciVerdict(p.ciLo, p.ciHi, -0.05, 0.05) === 'outside');
+    const lean = (neg) => neg ? 'Lower value homes carry the higher rates (regressive).' : 'Higher value homes carry the higher rates (progressive).';
+    let vs, vt;
+    if (tooFew) { vs = 'na'; vt = na; }
+    else if (v) {
+      vs = !v.acceptable ? 'fail' : (!v.withinRange || prbOut) ? 'soft' : 'pass';
+      vt = vs === 'fail' ? lean(v.vei < 0) : vs === 'pass' ? 'Lower and higher value homes are assessed at similar rates.'
+        : prbOut ? `The VEI is acceptable, but PRB (${p.beta >= 0 ? '+' : ''}${p.beta.toFixed(3)}) is outside its range. ${lean(p.beta < 0)}` : softTxt;
+    } else {
+      vs = read(x.prd, x.prdLo, x.prdHi, 0.98, 1.03);
+      vt = vs === 'pass' ? 'PRD is inside its range. There are too few sales for the VEI.' + edge(x.prdLo, x.prdHi, 0.98, 1.03) : vs === 'soft' ? softTxt : lean(x.prd > 1.03);
+    }
+    out.push({ key: 've', name: 'Vertical equity', value: v ? `VEI ${v.vei >= 0 ? '+' : ''}${v.vei.toFixed(2)}%` : `PRD ${x.prd.toFixed(3)}`, state: vs, step: 'step-vequity', stepNo: 6,
+      range: v ? '−10% to +10%' : '0.98 to 1.03', ci: v ? veiCiText(v) : ciText(x.prdLo, x.prdHi, 4), text: vt });
+
+    const rows = x.nbrRows || [];
+    if (rows.length > 1) {
+      const rv = rows.map(r => groupReview(r, x.medCI, cr));
+      const bad = rv.filter(r => r.reasons.length).length, soft = rv.filter(r => r.soft).length, thin = rv.filter(r => r.thin).length;
+      out.push({ key: 'nbr', name: 'Neighborhoods', value: `${bad} of ${rows.length}`, state: bad ? 'fail' : (soft || thin) ? 'soft' : 'pass', step: 'step-strat', stepNo: 7, range: '', ci: '', bad, soft, thin, total: rows.length,
+        text: `${bad ? 'Confirmed outside a range.' : 'None is confirmed outside a range.'}${soft ? ` ${soft} more ${soft === 1 ? 'is' : 'are'} outside a range but not conclusive.` : ''}${thin ? ` ${thin} ${thin === 1 ? 'has' : 'have'} too few sales to judge.` : ''}` });
+    }
+    return out;
+  }
+  const FINDING_WORD = { pass: '✓ Good', soft: '⚠ Watch', fail: '✗ Review', na: 'Not judged' };
+
+  function findingsHeadline(fs, n) {
+    if (fs[0].state === 'na') return `This file has ${n} usable sale${n === 1 ? '' : 's'}, which is too few to judge level, uniformity, or vertical equity.`;
+    const by = (s) => fs.slice(0, 3).filter(f => f.state === s).map(f => f.name.toLowerCase());
+    const join = (a) => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+    const fail = by('fail'), soft = by('soft'), nb = fs.find(f => f.key === 'nbr');
+    const cap = (s) => s[0].toUpperCase() + s.slice(1);
+    let t = !fail.length && !soft.length ? 'Level, uniformity and vertical equity all meet the IAAO ranges.'
+      : (fail.length ? `${cap(join(fail))} ${fail.length === 1 ? 'needs' : 'need'} attention.` : 'Nothing is confirmed outside the IAAO ranges.')
+        + (soft.length ? ` ${cap(join(soft))} ${soft.length === 1 ? 'is' : 'are'} worth watching.` : '');
+    if (n < 30) t += ` With only ${n} sales, read every result as approximate.`;
+    if (nb && nb.bad) t += ` ${nb.bad} of ${nb.total} neighborhoods ${nb.bad === 1 ? 'needs' : 'need'} a closer look.`;
+    return t;
+  }
+
+  function openStep(id) {
+    const s = document.getElementById(id);
+    if (!s) return;
+    if (s.classList.contains('is-collapsed')) s.querySelector('.step-header')?.click();
+    s.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    s.querySelector('.step-header')?.focus({ preventScroll: true });
+  }
+
+  function renderResultsPanel() {
+    const wrap = document.getElementById('results-panel');
     if (!wrap) return;
+    const eff = effectiveRows();
+    if (!eff.length) { wrap.innerHTML = ''; return; }
+    const ratios = eff.map(r => r.effective_ratio), avs = eff.map(r => r.total_av), sps = eff.map(r => r.effective_price);
+    const med = median(ratios);
+    const iv = state.lastOverallIntervals || {};
+    const boot = iv.boot || bootstrapCodPrdCI(ratios, sps, avs);
+    const fs = studyFindings({
+      n: eff.length, med, medCI: iv.medCI || medianCI90(ratios),
+      cod: 100 * mean(ratios.map(r => Math.abs(r - med))) / med, codLo: boot.cod.lo, codHi: boot.cod.hi,
+      prd: mean(ratios) / (avs.reduce((s, v) => s + v, 0) / sps.reduce((s, v) => s + v, 0)), prdLo: boot.prd.lo, prdHi: boot.prd.hi,
+      codRange: getCodRange(),
+      vei: computeVEI(eff.map(r => ({ ratio: r.effective_ratio, sale_price: r.effective_price, total_av: r.total_av }))),
+      prb: computePRB(eff), nbrRows: neighborhoodRows(),
+    });
     const actions = buildRecommendedActions();
-    if (!actions) { wrap.innerHTML = ''; return; }
-
-    const renderItems = (items) => items.map((it, i) => `
-      <div class="ra-item">
-        <div class="ra-item-num">${i + 1}</div>
-        <div class="ra-item-body">
-          <div class="ra-item-title">${it.title}</div>
-          <p>${it.body}</p>
-          ${it.cites && it.cites.length ? `<div class="ra-cite">See: ${it.cites.map(c => GUIDANCE_CITES[c]).join(' · ')}</div>` : ''}
-        </div>
-      </div>
-    `).join('');
-
+    const item = (it, who) => `<details class="rp-action"><summary>${it.title}${who ? ` <span class="rp-who">(for the appraisal manager)</span>` : ''}</summary>
+        <p>${it.body}</p>${it.cites && it.cites.length ? `<p class="rp-cite">See: ${it.cites.map(c => GUIDANCE_CITES[c]).join(' · ')}</p>` : ''}</details>`;
+    const stage = (v, label) => `<label><input type="radio" name="study-stage" value="${v}" ${state.studyStage === v ? 'checked' : ''} /> ${label}</label>`;
+    const open = new Set([...wrap.querySelectorAll('.rp-action[open] summary')].map(s => s.textContent));
     wrap.innerHTML = `
-      <div class="ra-panel">
-        <h3 class="ra-title">Recommended actions</h3>
-        <p class="ra-intro">Synthesized from the full study: level, uniformity, vertical equity (overall and by stratum), time trend, and data hygiene. These are suggestions about where to look, not prescriptions; every county's tables, cycle, and CAMA differ. Citations point to the IAAO publication that covers each topic.</p>
-        <div class="ra-block">
-          <div class="ra-block-title">For the analyst</div>
-          ${renderItems(actions.analyst)}
-        </div>
-        ${actions.manager.length ? `
-        <div class="ra-block ra-block-manager">
-          <div class="ra-block-title">For the appraisal manager</div>
-          <p class="ra-block-sub">These patterns point at office-wide machinery (cost tables, depreciation schedules, grading consistency, data quality) rather than neighborhood values. They're flagged separately because they're hard to see, and impossible to fix, from a neighborhood-level analysis.</p>
-          ${renderItems(actions.manager)}
-        </div>` : ''}
-      </div>
+      <h2 class="rp-title" id="results-heading">Results</h2>
+      <p class="rp-headline">${findingsHeadline(fs, eff.length)}</p>
+      <fieldset class="rp-stage">
+        <legend>Which values are these?</legend>
+        ${stage('initial', 'Working values, still in cycle')}
+        ${stage('final', 'Final values')}
+        <p>This changes only how your reports describe the results. It changes no numbers.</p>
+      </fieldset>
+      ${fs.map(f => `<div class="rp-row rp-${f.state}">
+        <div class="rp-name">${f.name}</div>
+        <div class="rp-value">${f.value}</div>
+        <div class="rp-text"><span class="rp-state">${FINDING_WORD[f.state]}</span>. ${f.text} <button type="button" class="rp-link" data-open="${f.step}" aria-label="See Step ${f.stepNo}, ${f.name}">See Step ${f.stepNo}</button></div>
+      </div>`).join('')}
+      ${actions ? `<h3 class="rp-next">What to do next</h3>
+      <p class="rp-sub">Suggestions about where to look, not instructions. Open one for the reasoning and the IAAO source.</p>
+      ${actions.analyst.map(it => item(it)).join('')}${actions.manager.map(it => item(it, true)).join('')}` : ''}
     `;
+    wrap.querySelectorAll('.rp-action').forEach(d => { if (open.has(d.querySelector('summary').textContent)) d.open = true; });
+    wrap.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => openStep(b.dataset.open)));
+    wrap.querySelectorAll('input[name="study-stage"]').forEach(r => r.addEventListener('change', () => {
+      state.studyStage = r.value;
+      renderExportStep();
+      wrap.querySelector(`input[name="study-stage"][value="${r.value}"]`)?.focus();
+    }));
   }
 
   function renderExportStep() {
@@ -14990,6 +15073,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     const settings = [];
     settings.push(`<span class="es-label">Dataset</span> <strong>${escapeHtml(state.datasetName || 'n/a')}</strong>`);
     settings.push(`<span class="es-label">Sample</span> ${n.toLocaleString()} rows after multi-parcel and missing-value filters`);
+    settings.push(`<span class="es-label">Values studied</span> ${STAGE_LABEL[state.studyStage || '']}${state.studyStage ? '' : ' (choose in the results panel at the top)'}`);
     settings.push(`<span class="es-label">Property class</span> ${escapeHtml(codRange.label)} (COD ${codRange.min.toFixed(1)} to ${codRange.max.toFixed(1)})`);
     if (state.applyTimeAdjustment && state.timeTrend) {
       const trend = state.timeTrend;
@@ -15008,11 +15092,10 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     const activeStrats = state.stratifiers.filter(Boolean);
     if (activeStrats.length) {
       const labels = { neighborhood: 'Neighborhood', dor_use: 'DOR Use', land_table: 'Land Table' };
-      settings.push(`<span class="es-label">Stratifiers</span> ${activeStrats.map(s => labels[s] || s).join(', ')}`);
+      settings.push(`<span class="es-label">Groupings</span> ${activeStrats.map(s => labels[s] || s).join(', ')}`);
     }
 
     container.innerHTML = `
-      <div id="recommended-actions-wrap"></div>
       <div class="export-panel">
         <div class="export-title-row">
           <label class="export-title-label" for="report-title">Report title
@@ -15033,11 +15116,63 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
           <input type="text" class="export-title-input" id="prepared-by" placeholder="Optional" value="${escapeAttr(state.preparedBy || '')}" />
         </div>
 
+        <div class="export-summary">
+          ${settings.map(s => `<div>${s}</div>`).join('')}
+        </div>
+        <div class="aud-grid">
+          <div class="aud-card">
+            <h3>For my office</h3>
+            <p>The full study: a one page summary, every measure, and the complete tables. The Excel workbook adds the sales behind them.</p>
+            <div class="aud-act">
+              <button class="btn-export btn-export-primary" id="btn-print-report">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            Open the full study
+          </button>
+              <button class="btn-export btn-export-secondary" id="btn-excel-report">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="19"/><line x1="15" y1="13" x2="9" y2="19"/></svg>
+            Download Excel workbook
+          </button>
+            </div>
+          </div>
+          <div class="aud-card">
+            <h3>For the Board of Equalization</h3>
+            <p>A formal evidence packet. For an appeal, choose the neighborhood and it comes first, with its own sales.</p>
+            <div class="aud-act">
+              ${mapping.neighborhood ? `<label for="boe-focus">Neighborhood</label>
+              <select id="boe-focus" class="export-title-input">
+            <option value="">Countywide, no one neighborhood</option>
+            ${[...new Set(effectiveRows().map(r => String(r.neighborhood ?? '').trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b, undefined, { numeric: true })).map(nm => `<option value="${escapeAttr(nm)}"${state.boeFocus === nm ? ' selected' : ''}>${escapeHtml(nm)}</option>`).join('')}
+          </select>` : ''}
+              <button class="btn-export btn-export-secondary" id="btn-boe-view" title="A formal evidence packet for the Board of Equalization: IAAO compliance, methodology, provenance, and equalization summary. Opens in its own window and prints cleanly.">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 21h18"/><path d="M5 21V8l7-4 7 4v13"/><path d="M9 21v-6h6v6"/></svg>
+            Open the evidence packet
+          </button>
+            </div>
+          </div>
+          <div class="aud-card">
+            <h3>For the public</h3>
+            <p>Plain language and pictures for commissioners, the press, and taxpayers. No statistics background needed.</p>
+            <div class="aud-act">
+              <button class="btn-export btn-export-secondary" id="btn-presentation-view" title="A one-page, plain-language summary with visuals built for commissioners, boards, and the public: no jargon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            Open the public summary
+          </button>
+            </div>
+          </div>
+        </div>
+        <details class="aud-opts" id="aud-opts" ${state.exportOptsOpen ? 'open' : ''}>
+          <summary>Choose sections and sort order for the full study</summary>
         <div class="print-sections-row">
-          <div class="print-sections-label">Sections to include in the printable report
-            <span class="rule-sub">Cover and footer are always included. Sort and limit choices apply to both the printable report and the Excel workbook.</span>
+          <div class="print-sections-label">Sections to include in the full study
+            <span class="rule-sub">The study details and footer are always included. Sort order applies to the full tables and to the Excel workbook. The limit applies to the full study only.</span>
           </div>
           <ul class="print-sections-list">
+            <li class="print-section-item">
+              <label class="print-section-toggle">
+                <input type="checkbox" id="print-include-summary" ${state.printSections.summary !== false ? 'checked' : ''} />
+                <span>One page summary</span>
+              </label>
+            </li>
             <li class="print-section-item">
               <label class="print-section-toggle">
                 <input type="checkbox" id="print-include-diagnostics" ${state.printSections.diagnostics ? 'checked' : ''} />
@@ -15053,12 +15188,13 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
             <li class="print-section-item">
               <label class="print-section-toggle">
                 <input type="checkbox" id="print-include-strat" ${state.printSections.stratification ? 'checked' : ''} />
-                <span>Stratified analysis</span>
+                <span>Results by group</span>
               </label>
               <div class="print-section-controls" id="strat-controls" ${state.printSections.stratification ? '' : 'data-disabled="true"'}>
                 <label class="print-section-control">
                   <span class="psc-label">Sort:</span>
                   <select id="strat-sort" ${state.printSections.stratification ? '' : 'disabled'}>
+                    <option value="review"       ${state.printSortStrat === 'review'       ? 'selected' : ''}>Needs review first</option>
                     <option value="n"            ${state.printSortStrat === 'n'            ? 'selected' : ''}>Sample size (largest first)</option>
                     <option value="neighborhood" ${state.printSortStrat === 'neighborhood' ? 'selected' : ''}>Neighborhood (A → Z)</option>
                     <option value="cod"          ${state.printSortStrat === 'cod'          ? 'selected' : ''}>COD (highest first)</option>
@@ -15084,6 +15220,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
                 <label class="print-section-control">
                   <span class="psc-label">Sort:</span>
                   <select id="modifier-sort" ${state.printSections.modifier ? '' : 'disabled'}>
+                    <option value="review"       ${state.printSortModifier === 'review'       ? 'selected' : ''}>Needs review first</option>
                     <option value="neighborhood" ${state.printSortModifier === 'neighborhood' ? 'selected' : ''}>Neighborhood (A → Z)</option>
                     <option value="n"            ${state.printSortModifier === 'n'            ? 'selected' : ''}>Sample size (largest first)</option>
                     <option value="move"         ${state.printSortModifier === 'move'         ? 'selected' : ''}>Adjustment magnitude (largest first)</option>
@@ -15097,36 +15234,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
           </ul>
         </div>
 
-        <div class="export-summary">
-          ${settings.map(s => `<div>${s}</div>`).join('')}
-        </div>
-        <div class="export-actions">
-          <button class="btn-export btn-export-primary" id="btn-print-report">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-            Open printable report
-          </button>
-          <button class="btn-export btn-export-secondary" id="btn-excel-report">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="19"/><line x1="15" y1="13" x2="9" y2="19"/></svg>
-            Download Excel workbook
-          </button>
-          <button class="btn-export btn-export-secondary" id="btn-presentation-view" title="A one-page, plain-language summary with visuals built for commissioners, boards, and the public: no jargon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-            Open presentation view
-          </button>
-          <button class="btn-export btn-export-secondary" id="btn-boe-view" title="A formal evidence packet for the Board of Equalization: IAAO compliance, methodology, provenance, and equalization summary. Opens in its own window and prints cleanly.">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 21h18"/><path d="M5 21V8l7-4 7 4v13"/><path d="M9 21v-6h6v6"/></svg>
-            Open BOE evidence packet
-          </button>
-        </div>
-        ${mapping.neighborhood ? `<div class="export-title-row" style="margin-top: 12px;">
-          <label class="export-title-label" for="boe-focus">BOE packet neighborhood detail
-            <span class="rule-sub">optional: adds that neighborhood's own statistics and its sales to the packet, for an appeal or a hearing about one area</span>
-          </label>
-          <select id="boe-focus" class="export-title-input">
-            <option value="">None (countywide packet)</option>
-            ${[...new Set(effectiveRows().map(r => String(r.neighborhood ?? '').trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b, undefined, { numeric: true })).map(nm => `<option value="${escapeAttr(nm)}"${state.boeFocus === nm ? ' selected' : ''}>${escapeHtml(nm)}</option>`).join('')}
-          </select>
-        </div>` : ''}
+        </details>
         <div class="export-config-row" style="margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--rule-soft); display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
           <span style="font-size: 12.5px; color: var(--ink-soft);"><strong>Study configuration</strong>: save your mapping, rules, and report settings to a small JSON file; load it next session (or in another county) to pick up where you left off. Sales data is never included.</span>
           <button class="btn-secondary" id="btn-save-config" type="button">Save configuration</button>
@@ -15159,6 +15267,8 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       state.printSortModifier = e.target.value;
     });
 
+    document.getElementById('aud-opts').addEventListener('toggle', e => { state.exportOptsOpen = e.target.open; });
+
     // Wire up section-toggle checkboxes. Toggling a section that has inline
     // controls (sort/limit) re-renders the panel so those controls grey out
     // when the section is unchecked.
@@ -15169,6 +15279,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
         if (key === 'stratification' || key === 'modifier') renderExportStep();
       });
     };
+    wireSection('print-include-summary', 'summary');
     wireSection('print-include-diagnostics', 'diagnostics');
     wireSection('print-include-vequity', 'verticalEquity');
     wireSection('print-include-strat', 'stratification');
@@ -15193,7 +15304,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     document.getElementById('btn-save-manifest').addEventListener('click', downloadRunManifest);
     wireConfigLoad('btn-load-config-export', 'config-feedback-export');
 
-    renderRecommendedActions();
+    renderResultsPanel();
   }
 
   // Collect all the analysis results into a single object for the report generators to consume.
@@ -15696,6 +15807,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     <div class="opener">${d.countyName ? `Every year the ${escapeHtml(d.countyName)} Assessor's Office compares the values it sets against what homes actually sold for. This page shows the results.` : 'Every year we compare our assessed values against what homes actually sold for. This page shows the results.'}</div>
     <div class="sub">${d.n.toLocaleString()} sales${studyWindow ? ', ' + studyWindow : ''} \u00B7 Prepared ${localLongDate(d.generatedAt)}</div>
   </div>
+  ${state.studyStage === 'initial' ? `<div class="pv-banner"><strong>Work in progress.</strong> These are working values from partway through this year's review. They are not the final assessed values and will change before the work is done.</div>` : ''}
 
   ${hasProposal ? `<label class="no-print pv-toggle pv-toggle-top"><input type="checkbox" id="pv-show-after" /> Show proposed adjustments \u00B7 swaps every figure on this page to its projected value</label>
   <div class="pv-banner pv-on-b"><strong>Projected view.</strong> The figures on this page show what this study would look like if the proposed neighborhood adjustments were applied. The proposed adjustments are recommendations prepared by the assessor's office; they are not adopted values until the office finalizes them.</div>` : ''}
@@ -15909,7 +16021,8 @@ ${hasProposal ? `<scr` + `ipt>
     const rhoNote = d.spearman ? `<span class="boe-info">${escapeHtml(d.spearman.interp)}${d.spearman.pValue != null && d.spearman.pValue >= 0.05 ? ', not significant' : ''}</span>` : 'n/a';
     const trendUnapplied = !d.timeAdjusted && d.trend && d.trend.slopeTest && d.trend.slopeTest.significant;
     const cautions = [];
-    if (!medPass) cautions.push(`The overall level (${pct(d.med)}) is outside the IAAO range on the values analyzed. If these are working values still in cycle, rebuild this packet from final values before presenting it.`);
+    if (!medPass) cautions.push(`The overall level (${pct(d.med)}) is outside the IAAO range on the values analyzed.${state.studyStage ? '' : ' If these are working values still in cycle, rebuild this packet from final values before presenting it.'}`);
+    if (state.studyStage === 'initial') cautions.unshift('This packet was built from working values that are still in cycle, not the final roll. Rebuild it from final values before presenting it.');
     if (trendUnapplied) cautions.push(`The sales show a statistically significant market trend of about ${(d.trend.annualRate * 100).toFixed(1)}% per year that was not applied. Levels in this packet mix sales from different points in that market.`);
 
     const droppedTotal = (d.droppedMultiParcel || 0) + (d.droppedMissingRequired || 0) + (d.droppedBadValues || 0) + (d.droppedDuplicate || 0);
@@ -15969,7 +16082,10 @@ ${hasProposal ? `<scr` + `ipt>
       }
     }
 
-    // Section 5, only when a neighborhood was chosen for detail.
+    // Sections number themselves in the order they print. A chosen
+    // neighborhood comes first, because that is what an appeal is about.
+    let secNo = 0;
+    const sec = () => ++secNo;
     let focusSection = '';
     if (data.focus) {
       const f = data.focus;
@@ -15981,8 +16097,8 @@ ${hasProposal ? `<scr` + `ipt>
         ? (f.rec.suggestedPct ? `The study's recommended adjustment for this neighborhood is ${f.rec.suggestedPct > 0 ? '+' : ''}${f.rec.suggestedPct.toFixed(2)}%, which would bring its median ratio to ${pct(f.rec.simulated)}. This is a recommendation, not an adopted value.` : `The study recommends no adjustment for this neighborhood (${escapeHtml(f.rec.decision || 'no change')}).`)
         : '';
       focusSection = `
-    <div class="sect" style="page-break-inside: auto;">
-      <h2>${data.neighborhoods ? '5' : '4'}. Neighborhood detail: ${escapeHtml(f.name)}</h2>
+    <div class="sect sect-long">
+      <h2>${sec()}. Neighborhood detail: ${escapeHtml(f.name)}</h2>
       <table>
         <thead><tr><th>Measure</th><th class="num">Result</th><th class="num">90% interval</th><th>IAAO range</th><th>Finding</th></tr></thead>
         <tbody>
@@ -15991,7 +16107,7 @@ ${hasProposal ? `<scr` + `ipt>
           <tr><td>Uniformity (COD)</td><td class="num">${f.cod == null ? 'n/a' : f.cod.toFixed(1)}</td><td class="num">${cInt(f.codLo, f.codHi, v => v.toFixed(1))}</td><td>${cr ? cr.min.toFixed(1) + ' to ' + cr.max.toFixed(1) : 'n/a'}</td><td>${(f.cod == null || !cr) ? 'n/a' : boeFinding(f.cod >= cr.min && f.cod <= cr.max, f.codLo, f.codHi, cr.min, cr.max)}</td></tr>
         </tbody>
       </table>
-      <div class="plain">In plain terms: these are the same measures as in section 1, computed only from the ${f.n.toLocaleString()} sale${f.n === 1 ? '' : 's'} in this neighborhood. ${f.n < 30 ? 'With this few sales the intervals are wide, and the figures should be read as approximate. ' : ''}${recLine}</div>
+      <div class="plain">In plain terms: these are the same measures as the countywide results in the next section, computed only from the ${f.n.toLocaleString()} sale${f.n === 1 ? '' : 's'} in this neighborhood. ${f.n < 30 ? 'With this few sales the intervals are wide, and the figures should be read as approximate. ' : ''}${recLine}</div>
       <p class="note" style="margin-top: 10px;">Sales used for this neighborhood${d.timeAdjusted ? ', with prices adjusted to the valuation date' : ''}${f.salesOmitted ? ` (first ${f.sales.length.toLocaleString()} by sale date; ${f.salesOmitted.toLocaleString()} more are in the full study)` : ''}:</p>
       <table>
         <thead><tr><th>Parcel</th><th>Sale date</th><th class="num">${d.timeAdjusted ? 'Adjusted sale price' : 'Sale price'}</th><th class="num">Assessed value</th><th class="num">Ratio</th></tr></thead>
@@ -16029,6 +16145,11 @@ ${hasProposal ? `<scr` + `ipt>
   th { background: #2d6a4f; color: #fff; font-weight: 600; }
   td.num, th.num { text-align: right; }
   tr:nth-child(even) td { background: #f7faf8; }
+  /* Long sections may cross pages; rows, charts, and headings stay whole. */
+  .sect-long { page-break-inside: auto; break-inside: auto; }
+  .sect h2 { page-break-after: avoid; break-after: avoid; }
+  thead { display: table-header-group; }
+  tr { page-break-inside: avoid; break-inside: avoid; }
   .no-break { page-break-inside: avoid; break-inside: avoid; }
   .chart-key, .chart-wrap svg text { font-family: 'Inter', Arial, sans-serif; }
   .chart-wrap svg { width: 100%; max-height: 8.9in; }
@@ -16072,6 +16193,7 @@ ${hasProposal ? `<scr` + `ipt>
       <dl>
         <dt>Sales studied</dt><dd>${d.n.toLocaleString()} sales, as supplied by the assessor's office</dd>
         <dt>Sales window</dt><dd>${data.saleWindow ? dateFmt(data.saleWindow.lo) + ' to ' + dateFmt(data.saleWindow.hi) : 'as analyzed'}</dd>
+        ${state.studyStage ? `<dt>Values studied</dt><dd>${STAGE_LABEL[state.studyStage]}</dd>` : ''}
         <dt>Property class</dt><dd>${cr ? escapeHtml(cr.label) : 'n/a'}</dd>
         <dt>Time adjustment</dt><dd>${d.timeAdjusted ? 'Applied' : 'Not applied'}</dd>
         <dt>Sales excluded</dt><dd>${droppedTotal.toLocaleString()} (see data integrity)</dd>
@@ -16081,8 +16203,9 @@ ${hasProposal ? `<scr` + `ipt>
     </div>
 
     ${cautions.length ? `<div class="boe-caution"><strong>Before relying on this packet.</strong> ${cautions.join(' ')}</div>` : ''}
+${focusSection}
     <div class="sect">
-      <h2>1. IAAO compliance</h2>
+      <h2>${sec()}. ${data.focus ? 'Countywide compliance with IAAO ranges' : 'IAAO compliance'}</h2>
       <table>
         <thead><tr><th>Measure</th><th>Statistic</th><th class="num">Result</th><th class="num">90% interval</th><th>IAAO range</th><th>Finding</th></tr></thead>
         <tbody>
@@ -16098,7 +16221,7 @@ ${hasProposal ? `<scr` + `ipt>
     </div>
 
     <div class="sect method">
-      <h2>2. Methodology</h2>
+      <h2>${sec()}. Methodology</h2>
       <p>This study follows the IAAO Standard on Ratio Studies approved in September 2026. ${escapeHtml(STANDARD_NOTE)} The sales ratio for each property is its assessed value divided by its sale price. Appraisal level is measured by the median ratio, which resists distortion from a few extreme sales. Uniformity is measured by the coefficient of dispersion. Vertical equity is measured by the price related differential, the price related bias, the Vertical Equity Indicator, and a Spearman rank correlation, reported together because each captures a different facet of the same question.</p>
       <p>${trendLine}</p>
       <p>${(() => {
@@ -16110,8 +16233,8 @@ ${hasProposal ? `<scr` + `ipt>
     </div>
 
     ${data.neighborhoods ? `
-    <div class="sect">
-      <h2>3. Equalization summary by neighborhood</h2>
+    <div class="sect sect-long">
+      <h2>${sec()}. Equalization summary by neighborhood</h2>
       <div class="plain" style="margin-bottom:10px;">Equalization asks whether assessment levels are consistent across the roll. The table lists each neighborhood's level (median ratio) and uniformity (COD), sorted from lowest level to highest, so the board can see at a glance whether any area sits outside the acceptable level band.</div>
       <div class="boe-eq-controls">
         <span class="boe-eq-controls-label">Level shown</span>
@@ -16123,7 +16246,7 @@ ${hasProposal ? `<scr` + `ipt>
       ${(() => {
         const cur = levelRowsOf(data.neighborhoods);
         const proj = data.neighborhoods.filter(r => r.median > 0).map(r => { const k = (r.simulated ?? r.median) / r.median; return { name: r.stratum, n: r.n, med: r.median * k, lo: r.ciLo != null ? r.ciLo * k : null, hi: r.ciHi != null ? r.ciHi * k : null }; }).sort((a, b) => a.med - b.med);
-        return levelKey() + `<div id="boe-chart-current">${printBlocks(cur, (r, all) => chartLevel(r, all, 700))}</div><div id="boe-chart-applied" hidden>${printBlocks(proj, (r, all) => chartLevel(r, all, 700))}</div>`;
+        return `<div id="boe-chart-current">${printBlocks(cur, (r, all) => chartLevel(r, all, 700), levelKey())}</div><div id="boe-chart-applied" hidden>${printBlocks(proj, (r, all) => chartLevel(r, all, 700), levelKey())}</div>`;
       })()}
       <table>
         <thead><tr><th>Neighborhood</th><th class="num">Sales</th><th class="num">Median ratio</th><th class="num">COD</th><th>Level</th></tr></thead>
@@ -16133,11 +16256,9 @@ ${hasProposal ? `<scr` + `ipt>
     </div>` : ''}
 
     <div class="sect">
-      <h2>${data.neighborhoods ? '4' : '3'}. Data integrity</h2>
+      <h2>${sec()}. Data integrity</h2>
       <p class="note">Of the sales considered, ${droppedTotal.toLocaleString()} were excluded before analysis: ${(d.droppedMissingRequired || 0).toLocaleString()} for missing required fields, ${(d.droppedBadValues || 0).toLocaleString()} for invalid values, ${(d.droppedDuplicate || 0).toLocaleString()} as duplicate rows repeating a sale already counted, and ${(d.droppedMultiParcel || 0).toLocaleString()} multi-parcel sales that could not be cleanly attributed to a single property. Exclusions were applied by rule to every sale alike, not selectively, so the study is not built on a hand-picked subset of transactions.</p>
     </div>
-
-${focusSection}
 
     <div class="foot">
       Generated by the WSACA Sales Ratio Analysis Tool ${escapeHtml(TOOL_VERSION)}, a free, open-source tool for Washington's county assessor offices. Methods follow the IAAO Standard on Ratio Studies approved in September 2026. Statistics on this page are computed directly from the sales described above and match the full technical study available from the assessor's office.
@@ -16590,7 +16711,7 @@ ${focusSection}
 
     <div class="sect">
       <h2>Ratio versus value</h2>
-      <div style="font-size:11.5px;color:#4a4e48;margin-bottom:8px;">Each dot is a sale. The shaded band is the 90% to 110% acceptable level range; the dashed line is the neighborhood median. A downward tilt left to right means lower-priced homes carry higher ratios. All panels share the same scale. A visible tilt is a diagnostic clue, not something a neighborhood modifier fixes: the modifier moves the median, not the slope. Vertical equity is corrected at the value-stratum and model level, so read these scatters alongside the overall decile breakdown and the characteristic strata.</div>
+      <div style="font-size:11.5px;color:#4a4e48;margin-bottom:8px;">Each dot is a sale. The shaded band is the 90% to 110% acceptable level range; the dashed line is the neighborhood median. A downward tilt left to right means lower-priced homes carry higher ratios. All panels share the same scale. A visible tilt is a diagnostic clue, not something a neighborhood modifier fixes: the modifier moves the median, not the slope. Vertical equity is corrected at the value-group and model level, so read these scatters alongside the overall decile breakdown and the characteristic groups.</div>
       ${scatterStrip}
     </div>
 ${stratumSection}
@@ -16709,8 +16830,8 @@ ${stratumSection}
       vei, prb, spearman, modifier, stratResults,
       rules: state.modifierRules || DEFAULT_MODIFIER_RULES,
       stratLimit: state.stratLimit || 0,
-      sortStrat: state.printSortStrat || 'n',
-      sortModifier: state.printSortModifier || 'neighborhood',
+      sortStrat: state.printSortStrat || 'review',
+      sortModifier: state.printSortModifier || 'review',
       // Outlier trim disclosure: the active rule and how many sales it removed,
       // so the report states it (trimming changes every statistic).
       outlierTrimRule: state.outlierTrimRule || 'keep',
@@ -16743,10 +16864,19 @@ ${stratumSection}
   // Sort helpers shared between print and Excel exports.
   // Both stratification and modifier rows can be sorted by several keys;
   // alphabetical ties broken by neighborhood name where applicable.
-  function sortStrataForExport(strata, sortKey) {
+  function sortStrataForExport(strata, sortKey, overall) {
     const sorted = strata.slice();
     const byName = (a, b) => String(a.stratum ?? '').localeCompare(String(b.stratum ?? ''));
     switch (sortKey) {
+      case 'review': {
+        const cr = getCodRange();
+        const o = overall || {};
+        const s = new Map(strata.map(r => [r, groupReview(r, o, cr)]));
+        const rank = (r) => { const v = s.get(r); return v.reasons.length ? 10 + v.score : v.soft ? 2 : v.thin ? 1 : 0; };
+        const off = (r) => Math.abs((r.median ?? 1) - (o.median ?? 1));
+        sorted.sort((a, b) => rank(b) - rank(a) || off(b) - off(a) || byName(a, b));
+        break;
+      }
       case 'neighborhood': sorted.sort(byName); break;
       case 'cod':          sorted.sort((a, b) => (b.cod ?? 0) - (a.cod ?? 0)); break;
       case 'median-low':   sorted.sort((a, b) => (a.median ?? 1) - (b.median ?? 1)); break;
@@ -16754,6 +16884,17 @@ ${stratumSection}
       default:             sorted.sort((a, b) => b.n - a.n); break;
     }
     return sorted;
+  }
+
+  // Why a recommendation needs a person to look before it is applied.
+  function recReviewReasons(rec) {
+    const out = [];
+    const moves = Math.abs(rec.suggestedPct || 0) > 0 || Math.abs(rec.landPct || 0) > 0 || Math.abs(rec.impsPct || 0) > 0;
+    if (rec.decision === 'Capped') out.push('The sales wanted a larger move than your limit allows');
+    if (rec.decision === 'Floored') out.push('Held up by the downward floor');
+    if (rec.decision === 'Low-n conservative') out.push(`Only ${rec.n} sale${rec.n === 1 ? '' : 's'}`);
+    if (!moves && rec.decision === 'Low-n conservative') return [];
+    return out;
   }
 
   function sortRecsForExport(recs, sortKey, splitColumns) {
@@ -16779,6 +16920,11 @@ ${stratumSection}
     };
     const confOrder = { 'H': 0, 'M': 1, 'L': 2, 'X': 3 };
     switch (sortKey) {
+      case 'review': {
+        const s = new Map(recs.map(r => [r, recReviewReasons(r).length]));
+        sorted.sort((a, b) => (s.get(b) > 0) - (s.get(a) > 0) || moveOf(b) - moveOf(a) || byName(a, b));
+        break;
+      }
       case 'n':            sorted.sort((a, b) => b.n - a.n); break;
       case 'move':         sorted.sort((a, b) => moveOf(b) - moveOf(a)); break;
       case 'decision':     sorted.sort((a, b) => {
@@ -16807,12 +16953,13 @@ ${stratumSection}
 </style>
 </head>
 <body>
-  ${printCover(d)}
+  ${state.printSections.summary !== false ? printSummary(d) + printCover(d, true) : printCover(d)}
   ${state.printSections.diagnostics ? printDiagnostics(d) : ''}
   ${state.printSections.verticalEquity ? printVerticalEquity(d) : ''}
   ${state.printSections.stratification ? printStratification(d) : ''}
   ${state.printSections.modifier ? printModifier(d) : ''}
   ${state.printSections.modifier ? printSecondary(d) : ''}
+  ${printAppendix(d)}
   ${printFooter(d)}
   <script>
     // Auto-open the print dialog when the user hits Cmd/Ctrl+P; provide a friendly button at top of page.
@@ -16880,6 +17027,19 @@ ${stratumSection}
       .cover-meta-row:last-child { border-bottom: none; }
       .cover-meta-label { color: var(--ink-mute); font-weight: 600; text-transform: uppercase; font-size: 9pt; letter-spacing: 0.06em; padding-top: 2px; }
       .cover-meta-value { color: var(--ink); font-size: 10.5pt; }
+      .sum-head { font-size: 13pt; line-height: 1.35; margin: 8px 0; color: var(--ink); }
+      .sum-line { font-size: 10.5pt; color: var(--ink-mute); margin: 4px 0 0; }
+      .sum-page h1 { font-size: 22pt; }
+      .sum-page h2 { font-size: 13pt; margin: 12px 0 4px; padding-bottom: 2px; border-bottom-width: 1px; }
+      .sum-page table { margin: 2px 0 4px; }
+      .sum-page th, .sum-page td { font-size: 10pt; line-height: 1.35; padding: 3px 7px; }
+      .sum-page th { font-size: 8.5pt; }
+      .sum-page td.num { white-space: nowrap; font-family: inherit; }
+      .sum-find td:nth-child(1), .sum-find td:nth-child(4) { white-space: nowrap; }
+      .sum-page ol { margin: 4px 0 0; padding-left: 20px; }
+      .sum-page li { margin-bottom: 1px; font-size: 10.5pt; line-height: 1.4; }
+      .sum-state { font-weight: 700; white-space: nowrap; }
+      .sum-pass { color: var(--success); } .sum-soft { color: var(--wsaca-cedar-deep); } .sum-fail { color: var(--alert-red); } .sum-na { color: var(--ink-mute); }
       .cover-caution { margin-top: 12px; padding: 9px 12px; border: 1px solid #d9b76a; background: #fbf3dc; border-radius: 3px; font-size: 10pt; color: #4a3a10; }
       .page-break { page-break-before: always; }
       .no-break { page-break-inside: avoid; }
@@ -17003,19 +17163,82 @@ ${stratumSection}
     return `The sales show a statistically significant market trend of about ${(t.annualRate * 100).toFixed(1)}% per year that was not applied. Levels in this study mix sales from different points in that market, so they do not describe any single valuation date.`;
   }
 
-  function printCover(d) {
+  const PRINT_BAR = `
+      <div class="print-bar">
+        <button type="button" onclick="window.print()">Print / Save as PDF</button>
+        <span style="font-size: 12px; color: var(--ink-mute);">Use your browser's print dialog. Select "Save as PDF" as the destination to archive.</span>
+      </div>`;
+
+  function printCaution(d) {
+    const parts = [];
+    if (state.studyStage === 'initial') parts.push('These are working values, still in cycle. They show where the work stands, not the final roll.');
+    const t = trendUnappliedNote(d);
+    if (t) parts.push(t);
+    return parts.length ? `<div class="cover-caution"><strong>Read before relying on these figures.</strong> ${parts.join(' ')}</div>` : '';
+  }
+
+  // Page one: what the study found, what the recommendations would do, which
+  // neighborhoods need a look, and what comes next. Same findings as the
+  // results panel. The rest of the study starts on page two.
+  function printSummary(d) {
+    const nbrRows = neighborhoodRows();
+    const fs = studyFindings({
+      n: d.n, med: d.med, medCI: d.medCI, cod: d.cod, codLo: d.boot.cod.lo, codHi: d.boot.cod.hi,
+      prd: d.prd, prdLo: d.boot.prd.lo, prdHi: d.boot.prd.hi, codRange: d.codRange, vei: d.vei, prb: d.prb, nbrRows,
+    });
+    const m = d.modifier;
+    const moved = m ? m.recs.filter(r => Math.abs(r.suggestedPct || 0) > 0 || Math.abs(r.landPct || 0) > 0 || Math.abs(r.impsPct || 0) > 0).length : 0;
+    const inRange = (v) => v >= 0.90 && v <= 1.10;
+    const before = state.printSections.modifier && m && moved ? `
+      <h2>If the Recommended Modifiers Were Applied</h2>
+      <table><thead><tr><th>Measure</th><th>Now</th><th>After (simulated)</th></tr></thead><tbody>
+        <tr><td>Median ratio</td><td class="num">${pct(m.pre.median)}</td><td class="num">${pct(m.post.median)}</td></tr>
+        <tr><td>COD</td><td class="num">${m.pre.cod.toFixed(2)}</td><td class="num">${m.post.cod.toFixed(2)}</td></tr>
+        <tr><td>Neighborhoods with a median from 90% to 110%</td><td class="num">${m.recs.filter(r => inRange(r.median)).length} of ${m.recs.length}</td><td class="num">${m.recs.filter(r => inRange(r.simulated ?? r.median)).length} of ${m.recs.length}</td></tr>
+      </tbody></table>
+      <p class="sum-line">${moved} of ${m.recs.length} neighborhoods would move. These are recommendations, not adopted values.</p>` : '';
+    const need = sortStrataForExport(nbrRows, 'review', d.medCI).map(r => ({ r, v: groupReview(r, d.medCI, d.codRange) })).filter(x => x.v.reasons.length);
+    // Room for one page: each caution costs a neighborhood row.
+    const cautions = (trendUnappliedNote(d) ? 1 : 0) + (state.studyStage === 'initial' ? 1 : 0);
+    const show = need.slice(0, 7 - cautions);
+    const nbr = need.length ? `
+      <h2>Neighborhoods to Look at First</h2>
+      <table><thead><tr><th>Neighborhood</th><th>Sales</th><th>Median</th><th>COD</th><th>Why</th></tr></thead><tbody>
+        ${show.map(({ r, v }) => `<tr><td>${escapeHtml(r.stratum)}</td><td class="num">${r.n}</td><td class="num">${pct(r.median)}</td><td class="num">${dec(r.cod, 2)}</td><td>${escapeHtml(reviewText(v))}</td></tr>`).join('')}
+      </tbody></table>
+      ${need.length > show.length ? `<p class="sum-line">${need.length - show.length} more need review.</p>` : ''}` : '';
+    const act = buildRecommendedActions();
+    const next = act ? [...act.analyst, ...act.manager].slice(0, 3) : [];
+    return `
+      ${PRINT_BAR}
+      <div class="sum-page">
+        <h1>${escapeHtml(d.title || 'Sales Ratio Study')}</h1>
+        <p class="sum-line">${[d.countyName, `${d.n.toLocaleString()} sales`, d.saleWindow ? `${formatDate(d.saleWindow.lo)} through ${formatDate(d.saleWindow.hi)}` : '', d.codRange.label.replace(/ \(.*\)$/, ''), d.timeAdjusted ? 'time adjusted' : 'not time adjusted', state.studyStage ? STAGE_LABEL[state.studyStage] : ''].filter(Boolean).map(escapeHtml).join(' · ')}</p>
+        <p class="sum-head">${findingsHeadline(fs, d.n)}</p>
+        ${printCaution(d)}
+        <h2>What the Study Found</h2>
+        <table class="sum-find"><thead><tr><th>Question</th><th>Result</th><th>90% interval</th><th>IAAO range</th><th>Reading</th></tr></thead><tbody>
+          ${fs.filter(f => f.key !== 'nbr').map(f => `<tr><td><strong>${f.name}</strong></td><td class="num">${f.value}</td><td class="num">${f.ci}</td><td>${f.range}</td><td><span class="sum-state sum-${f.state}">${FINDING_WORD[f.state]}</span>. ${f.text}</td></tr>`).join('')}
+        </tbody></table>
+        ${before}
+        ${nbr}
+        ${next.length ? `<h2>What to Do Next</h2><ol>${next.map(a => `<li>${a.title}</li>`).join('')}</ol>` : ''}
+        <p class="sum-line" style="margin-top: 10px;">${escapeHtml(DISCLOSURE_TEXT)}</p>
+      </div>
+      <div class="page-break"></div>
+    `;
+  }
+
+  function printCover(d, afterSummary) {
     const ts = d.generatedAt;
     const dateStr = ts.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
     const timeStr = ts.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
     const title = d.title || 'Sales Ratio Analysis Report';
     return `
-      <div class="print-bar">
-        <button type="button" onclick="window.print()">Print / Save as PDF</button>
-        <span style="font-size: 12px; color: var(--ink-mute);">Use your browser's print dialog. Select "Save as PDF" as the destination to archive.</span>
-      </div>
+      ${afterSummary ? '' : PRINT_BAR}
       <div class="cover">
-        <h1>${escapeHtml(title)}</h1>
-        <div class="cover-subtitle">Sales Ratio Study Report · Generated by WSACA Sales Ratio Analysis Tool ${TOOL_VERSION}</div>
+        ${afterSummary ? '<h2 style="margin-top: 0;">About This Study</h2>' : `<h1>${escapeHtml(title)}</h1>
+        <div class="cover-subtitle">Sales Ratio Study Report · Generated by WSACA Sales Ratio Analysis Tool ${TOOL_VERSION}</div>`}
         <div class="cover-meta">
           ${d.countyName ? `<div class="cover-meta-row"><div class="cover-meta-label">Jurisdiction</div><div class="cover-meta-value">${escapeHtml(d.countyName)}</div></div>` : ''}
           ${d.preparedBy ? `<div class="cover-meta-row"><div class="cover-meta-label">Prepared by</div><div class="cover-meta-value">${escapeHtml(d.preparedBy)}</div></div>` : ''}
@@ -17024,6 +17247,7 @@ ${stratumSection}
           ${d.saleWindow ? `<div class="cover-meta-row"><div class="cover-meta-label">Sales window</div><div class="cover-meta-value">${formatDate(d.saleWindow.lo)} through ${formatDate(d.saleWindow.hi)}</div></div>` : ''}
           <div class="cover-meta-row"><div class="cover-meta-label">Dataset</div><div class="cover-meta-value">${escapeHtml(d.datasetName || 'n/a')}</div></div>
           <div class="cover-meta-row"><div class="cover-meta-label">Sample size</div><div class="cover-meta-value">${d.n.toLocaleString()} sales (after filters)</div></div>
+          ${state.studyStage ? `<div class="cover-meta-row"><div class="cover-meta-label">Values studied</div><div class="cover-meta-value">${STAGE_LABEL[state.studyStage]}</div></div>` : ''}
           <div class="cover-meta-row"><div class="cover-meta-label">Property class</div><div class="cover-meta-value">${escapeHtml(d.codRange.label)} · IAAO COD range ${d.codRange.min.toFixed(1)} to ${d.codRange.max.toFixed(1)}</div></div>
           <div class="cover-meta-row"><div class="cover-meta-label">Time adjustment</div><div class="cover-meta-value">${(() => {
             const tt = trendTestSummary(d.trend);
@@ -17045,10 +17269,10 @@ ${stratumSection}
             const label = rule === 'tukey15' ? 'Trim mild + extreme (Tukey 1.5 × IQR)' : 'Trim extreme outliers (Tukey 3 × IQR)';
             return `${label}${state.outlierTrimScope === 'neighborhood' ? ', fences set within each neighborhood' : ''} · ${d.outlierTrimmedCount} sale${d.outlierTrimmedCount === 1 ? '' : 's'} removed from all statistics`;
           })()}</div></div>
-          <div class="cover-meta-row"><div class="cover-meta-label">Filters dropped</div><div class="cover-meta-value">${d.droppedMultiParcel} multi-parcel (slash in stratifier) · ${d.droppedMissingRequired} missing required · ${d.droppedBadValues} invalid · ${d.droppedDuplicate || 0} duplicate</div></div>
+          <div class="cover-meta-row"><div class="cover-meta-label">Filters dropped</div><div class="cover-meta-value">${d.droppedMultiParcel} multi-parcel (slash in grouping) · ${d.droppedMissingRequired} missing required · ${d.droppedBadValues} invalid · ${d.droppedDuplicate || 0} duplicate</div></div>
           ${d.flaggedMultiParcel > 0 ? `<div class="cover-meta-row"><div class="cover-meta-label">Multi-parcel included</div><div class="cover-meta-value">${d.flaggedMultiParcel} sales with combined AV / sale price across parcels: flagged in tables, analyzed normally</div></div>` : ''}
         </div>
-        ${trendUnappliedNote(d) ? `<div class="cover-caution"><strong>Read before relying on these figures.</strong> ${trendUnappliedNote(d)}</div>` : ''}
+        ${afterSummary ? '' : printCaution(d)}
       </div>
     `;
   }
@@ -17191,14 +17415,20 @@ ${stratumSection}
     `;
   }
 
-  function printStratification(d) {
+  function printStratification(d) { return printGroupResults(d, false); }
+
+  // Two passes over the same groups: the body shows the charts and only the
+  // groups that need review; the appendix carries every row. Ten groups or
+  // fewer print in full in the body and get no appendix.
+  const PRINT_FULL_MAX = 10;
+  function printGroupResults(d, appendix) {
     if (!d.stratResults.length) return '';
     const limit = d.stratLimit || 0;
-    const sortKey = d.sortStrat || 'n';
+    const sortKey = d.sortStrat || 'review';
     // Row-limit text only makes sense for n-based sort; when the user picks a
     // different sort, "Top 20 by count" is misleading: clarify accordingly.
-    return d.stratResults.map(strat => {
-      const sortedRows = sortStrataForExport(strat.rows, sortKey);
+    return d.stratResults.filter(s => !appendix || s.rows.length > PRINT_FULL_MAX).map(strat => {
+      const sortedRows = sortStrataForExport(strat.rows, sortKey, d.medCI);
       const displayedRows = limit > 0 ? sortedRows.slice(0, limit) : sortedRows;
       const totalCount = strat.rows.length;
       const lowN = displayedRows.filter(r => r.n < 10).length;
@@ -17207,6 +17437,7 @@ ${stratumSection}
         ? ` Showing top ${displayedRows.length} of ${totalCount}.`
         : '';
       const sortLabel = {
+        'review':       'Rows that need review come first',
         'n':            'Sorted by sample size (largest first)',
         'neighborhood': 'Sorted alphabetically',
         'cod':          'Sorted by COD (highest dispersion first)',
@@ -17224,34 +17455,108 @@ ${stratumSection}
         const rowStyle = failures > 0 ? ` style="background: rgba(185, 74, 61, ${0.04 + failures * 0.04});"` : '';
         return `<tr${rowStyle}><td${lowNCls}>${escapeHtml(r.stratum)}</td><td class="num">${r.n}</td><td class="num ${medCls}">${pct(r.median)}</td><td class="num ${codCls}">${r.cod != null ? r.cod.toFixed(2) : 'n/a'}</td><td class="num ci">${ciText(r.codLo, r.codHi, 2)}</td><td class="num ${prdCls}">${r.prd != null ? r.prd.toFixed(4) : 'n/a'}</td><td class="num ci">${ciText(r.prdLo, r.prdHi, 4)}</td><td class="num">${pct(r.meanR)}</td><td class="num">${pct(r.wmean)}</td><td class="num ci">${(r.ciLo != null && r.ciHi != null) ? pct(r.ciLo) + ' to ' + pct(r.ciHi) : 'n/a'}</td></tr>`;
       }).join('');
+      const name = escapeHtml(strat.labelWithDesc || strat.label);
+      const note = `<p style="font-size: 10pt; color: var(--ink-mute);">${totalCount} groups${lowN ? ` · ${lowN} with fewer than 10 sales` : ''}.${limitNote} ${sortLabel}. Italicized rows have fewer than 10 sales; the IAAO standard sets no fixed minimum group size (Section 9.2), so read their confidence intervals rather than discounting them. Rows shaded red fail one or more IAAO ranges (median, COD, or PRD).</p>`;
+      const fullTable = `<table class="strat-print">
+          <thead><tr><th>${escapeHtml(strat.label)}</th><th>n</th><th>Median</th><th>COD</th><th>COD 90% CI</th><th>PRD</th><th>PRD 90% CI</th><th>Mean</th><th>Wtd Mean</th><th>Median 90% CI</th></tr></thead>
+          <tbody>${tableRows}${strat.unassigned ? (() => { const u = strat.unassigned; return `<tr style="border-top: 2px solid #888;"><td><strong>${escapeHtml(u.stratum)}</strong> (flagged)</td><td class="num">${u.n}</td><td class="num">${pct(u.median)}</td><td class="num">${u.cod != null ? u.cod.toFixed(2) : 'n/a'}</td><td class="num ci">${ciText(u.codLo, u.codHi, 2)}</td><td class="num">${u.prd != null ? u.prd.toFixed(4) : 'n/a'}</td><td class="num ci">${ciText(u.prdLo, u.prdHi, 4)}</td><td class="num">${pct(u.meanR)}</td><td class="num">${pct(u.wmean)}</td><td class="num ci">${(u.ciLo != null && u.ciHi != null) ? pct(u.ciLo) + ' to ' + pct(u.ciHi) : 'n/a'}</td></tr>`; })() : ''}</tbody>
+        </table>`;
+      if (appendix) return `
+        <h3>Every Group: By ${name}</h3>
+        ${note}
+        ${fullTable}`;
+      const noun = strat.key === 'neighborhood' ? 'neighborhood' : 'group';
       return `
-        <div class="page-break"></div>
-        <h2>Stratified Analysis: By ${escapeHtml(strat.labelWithDesc || strat.label)}</h2>
-        <p style="font-size: 10pt; color: var(--ink-mute);">${totalCount} strata${lowN ? ` · ${lowN} flagged low-n (n &lt; 10)` : ''}.${limitNote} ${sortLabel}. Italicized rows have fewer than 10 sales; the IAAO standard sets no fixed minimum stratum size (Section 9.2), so read their confidence intervals rather than discounting them. Rows shaded red fail one or more IAAO ranges (median, COD, or PRD).</p>
+        <div class="section-start"></div>
+        <h2>Results by Group: ${name}</h2>
         ${(() => {
           const c = stratChartRows(strat.rows, strat.key, new Map(strat.rows.map((r, i) => [r.stratum, i])));
           return c.level.length < 2 ? '' : printBlocks(c.level, (r, all) => chartLevel(r, all, PRINT_W), `<h4>Level</h4>${levelKey()}`)
             + printBlocks(c.cod, (r, all) => chartCod(r, all, codRange, PRINT_W), `<h4>Uniformity</h4>${codKey(codRange)}`);
         })()}
-        <table class="strat-print">
-          <thead><tr><th>${escapeHtml(strat.label)}</th><th>n</th><th>Median</th><th>COD</th><th>COD 90% CI</th><th>PRD</th><th>PRD 90% CI</th><th>Mean</th><th>Wtd Mean</th><th>Median 90% CI</th></tr></thead>
-          <tbody>${tableRows}${strat.unassigned ? (() => { const u = strat.unassigned; return `<tr style="border-top: 2px solid #888;"><td><strong>${escapeHtml(u.stratum)}</strong> (flagged)</td><td class="num">${u.n}</td><td class="num">${pct(u.median)}</td><td class="num">${u.cod != null ? u.cod.toFixed(2) : 'n/a'}</td><td class="num ci">${ciText(u.codLo, u.codHi, 2)}</td><td class="num">${u.prd != null ? u.prd.toFixed(4) : 'n/a'}</td><td class="num ci">${ciText(u.prdLo, u.prdHi, 4)}</td><td class="num">${pct(u.meanR)}</td><td class="num">${pct(u.wmean)}</td><td class="num ci">${(u.ciLo != null && u.ciHi != null) ? pct(u.ciLo) + ' to ' + pct(u.ciHi) : 'n/a'}</td></tr>`; })() : ''}</tbody>
-        </table>
+        ${totalCount <= PRINT_FULL_MAX ? `<h4>Every ${noun}</h4>${note}${fullTable}` : printReviewTable(strat, d, noun)}
         <p style="font-size: 10pt;">${escapeHtml(levelVsSummary(strat.rows, d.medCI, strat.key === 'neighborhood' ? 'neighborhood' : 'group'))}</p>
         ${strat.unassigned ? `<p style="font-size: 10pt;"><strong>Flagged:</strong> ${escapeHtml(strat.unassignedNote)}</p>` : ''}
       `;
     }).join('');
   }
 
+  // Groups whose miss the sales confirm, worst first, with the reason.
+  function printReviewTable(strat, d, noun) {
+    const rv = strat.rows.map(r => ({ r, v: groupReview(r, d.medCI, d.codRange) }));
+    const need = new Map(rv.filter(x => x.v.reasons.length).map(x => [x.r, x.v]));
+    const soft = rv.filter(x => x.v.soft).length, thin = rv.filter(x => x.v.thin).length;
+    const rows = sortStrataForExport([...need.keys()], 'review', d.medCI);
+    const rest = `${soft ? ` ${soft} more ${soft === 1 ? 'is' : 'are'} outside a range, but the sales do not confirm it.` : ''}${thin ? ` ${thin} ${thin === 1 ? 'has' : 'have'} fewer than ${MIN_N_FOR_INTERVAL} sales, too few to judge.` : ''} The appendix lists every ${noun}.`;
+    if (!rows.length) return `<h4>What Needs Review</h4><p>No ${noun} is confirmed outside an IAAO range.${rest}</p>`;
+    return `<h4>What Needs Review</h4>
+      <p style="font-size: 10pt;">${rows.length} of ${strat.rows.length} ${noun}s miss a range even after allowing for their 90% intervals.${rest}</p>
+      <table class="strat-print"><thead><tr><th>${escapeHtml(strat.label)}</th><th>Sales</th><th>Median</th><th>Median 90% CI</th><th>COD</th><th>Why</th></tr></thead>
+      <tbody>${rows.map(r => `<tr><td>${escapeHtml(r.stratum)}</td><td class="num">${r.n}</td><td class="num">${pct(r.median)}</td><td class="num ci">${pct(r.ciLo)} to ${pct(r.ciHi)}</td><td class="num">${dec(r.cod, 2)}</td><td>${escapeHtml(reviewText(need.get(r)))}</td></tr>`).join('')}</tbody></table>`;
+  }
+
+  function printAppendix(d) {
+    const groups = state.printSections.stratification ? printGroupResults(d, true) : '';
+    const mods = state.printSections.modifier ? printModifierTable(d, true) : '';
+    if (!groups && !mods) return '';
+    return `<div class="page-break"></div><h2>Appendix: Full Tables</h2>${groups}${mods}`;
+  }
+
   function printModifier(d) {
     if (!d.modifier) return '';
     const m = d.modifier;
     const r = d.rules;
+    const splitColumns = !!(state.modifierRules.splitLandImps && mapping.land_av && mapping.imps_av);
+    const medDelta = m.post.median - m.pre.median;
+    const codDelta = m.post.cod - m.pre.cod;
+    const medDeltaTxt = (medDelta >= 0 ? '+' : '') + (medDelta * 100).toFixed(2) + '%';
+    const codDeltaTxt = (codDelta >= 0 ? '+' : '') + codDelta.toFixed(2);
+
+    // Rules summary: show split caps and safety rails when in split mode.
+    // Null cap values render as "no cap" so reviewers see what was applied.
+    const fmtCap = (v, suffix = '%') => v == null ? 'no cap' : `±${v.toFixed(0)}${suffix}`;
+    const capRow = splitColumns
+      ? `<tr><td>Downward floor</td><td class="num">${pct(r.downwardFloor)}</td><td>Max land / imps change</td><td class="num">${fmtCap(r.maxLandChangePct)} / ${fmtCap(r.maxImpsChangePct)}</td></tr>
+         <tr><td>Max land/imps spread</td><td class="num">${fmtCap(r.maxLandImpsSpreadPct, 'pp')}</td><td>Opposite-direction guard</td><td class="num">${r.disallowOppositeSplits ? 'On' : 'Off'}</td></tr>`
+      : `<tr><td>Downward floor</td><td class="num">${pct(r.downwardFloor)}</td><td>Max adjustment</td><td class="num">${fmtCap(r.maxChangePct)}</td></tr>`;
+    const splitNote = splitColumns
+      ? `<p style="font-size: 10pt; color: var(--ink-mute); margin: 0 0 8px;"><strong>Split mode active:</strong> separate land and improvement modifiers per neighborhood via OLS regression. Neighborhoods where land/improvement composition was too uniform to separate fall back to a single combined modifier (shown italicized in both columns).</p>`
+      : '';
+
+    return `
+      <div class="section-start"></div>
+      <h2>Modifier Recommendations</h2>
+      ${splitNote}
+      <h4>Decision Rules</h4>
+      <table>
+        <tbody>
+          <tr><td>Target ratio at low COD (≤ ${r.lowCodThreshold})</td><td class="num">${pct(r.lowCodTarget)}</td><td>Target at high COD (≥ ${r.highCodThreshold})</td><td class="num">${pct(r.highCodTarget)}</td></tr>
+          <tr><td>Low-n target (n &lt; ${r.lowNThreshold})</td><td class="num">${pct(r.lowNTarget)}</td><td>No-change zone</td><td class="num">${pct(r.noChangeMin)} to ${pct(r.noChangeMax)} (COD ≤ ${r.noChangeMaxCod})</td></tr>
+          ${capRow}
+          <tr><td>Min change for COV</td><td class="num">${covMinimum(r) ? '±' + covMinimum(r).toFixed(1) + '%' : 'off'}</td><td>Overall median ceiling</td><td class="num">${r.overallMedianCeiling == null ? 'no ceiling' : pct(r.overallMedianCeiling)}</td></tr>
+        </tbody>
+      </table>
+      <h4>Pre vs Simulated Overall</h4>
+      <div class="summary-box">
+        <strong>Overall median:</strong> ${pct(m.pre.median)} → ${pct(m.post.median)} (Δ ${medDeltaTxt})<br>
+        <strong>Overall COD:</strong> ${m.pre.cod.toFixed(2)} → ${m.post.cod.toFixed(2)} (Δ ${codDeltaTxt})<br>
+        <strong>Counts:</strong> ${m.recs.length} neighborhoods · ${(m.counts['No change'] || 0) + (m.counts['Skipped'] || 0)} no change · ${(m.counts['Adjusted'] || 0)} adjusted · ${m.counts['Capped'] || 0} capped · ${m.counts['Floored'] || 0} floored · ${m.counts['Low-n conservative'] || 0} low-n${m.counts['Skipped'] ? ` · ${m.counts['Skipped']} user-skipped` : ''}
+        ${m.overallCeilingExceeded ? `<div style="color: var(--alert-red); margin-top: 6px;"><strong>Warning:</strong> Simulated overall median exceeds set ceiling of ${pct(r.overallMedianCeiling)}.</div>` : ''}
+        ${m.unassigned ? `<div style="margin-top: 6px;"><strong>Sales with no neighborhood:</strong> ${escapeHtml(unassignedNbrSentence(m.unassigned, m.nAssigned))} Their median ratio is ${pct(m.unassigned.median)} and their COD is ${m.unassigned.cod.toFixed(2)}.</div>` : ''}
+      </div>
+      ${printBlocks(modifierRowsOf(m.recs), (r, all) => chartModifiers(r, all, PRINT_W), `<h4>Where Each Neighborhood Moves</h4>${modifierKey()}`)}
+      ${m.recs.length <= PRINT_FULL_MAX ? printModifierTable(d, false) : printModifierReview(d)}
+    `;
+  }
+
+  function printModifierTable(d, appendix) {
+    if (!d.modifier || (appendix && d.modifier.recs.length <= PRINT_FULL_MAX)) return '';
+    const m = d.modifier;
     const pctClass = (p) => p === 0 ? 'pct-zero' : p > 0 ? 'pct-positive' : 'pct-negative';
     const pctTxt = (p) => p === 0 ? '0.00%' : (p > 0 ? '+' : '') + p.toFixed(2) + '%';
 
     const splitColumns = !!(state.modifierRules.splitLandImps && mapping.land_av && mapping.imps_av);
-    const sortKey = d.sortModifier || 'neighborhood';
+    const sortKey = d.sortModifier || 'review';
 
     const tableRows = sortRecsForExport(m.recs, sortKey, splitColumns).map(rec => {
       const adjCellsHtml = splitColumns
@@ -17276,54 +17581,32 @@ ${stratumSection}
     `;
     }).join('');
 
-    const medDelta = m.post.median - m.pre.median;
-    const codDelta = m.post.cod - m.pre.cod;
-    const medDeltaTxt = (medDelta >= 0 ? '+' : '') + (medDelta * 100).toFixed(2) + '%';
-    const codDeltaTxt = (codDelta >= 0 ? '+' : '') + codDelta.toFixed(2);
-
-    // Rules summary: show split caps and safety rails when in split mode.
-    // Null cap values render as "no cap" so reviewers see what was applied.
-    const fmtCap = (v, suffix = '%') => v == null ? 'no cap' : `±${v.toFixed(0)}${suffix}`;
-    const capRow = splitColumns
-      ? `<tr><td>Downward floor</td><td class="num">${pct(r.downwardFloor)}</td><td>Max land / imps change</td><td class="num">${fmtCap(r.maxLandChangePct)} / ${fmtCap(r.maxImpsChangePct)}</td></tr>
-         <tr><td>Max land/imps spread</td><td class="num">${fmtCap(r.maxLandImpsSpreadPct, 'pp')}</td><td>Opposite-direction guard</td><td class="num">${r.disallowOppositeSplits ? 'On' : 'Off'}</td></tr>`
-      : `<tr><td>Downward floor</td><td class="num">${pct(r.downwardFloor)}</td><td>Max adjustment</td><td class="num">${fmtCap(r.maxChangePct)}</td></tr>`;
-    const splitNote = splitColumns
-      ? `<p style="font-size: 10pt; color: var(--ink-mute); margin: 0 0 8px;"><strong>Split mode active:</strong> separate land and improvement modifiers per neighborhood via OLS regression. Neighborhoods where land/improvement composition was too uniform to separate fall back to a single combined modifier (shown italicized in both columns).</p>`
-      : '';
-
     const adjHeaderCells = splitColumns
       ? '<th>Land %</th><th>Imps %</th>'
       : '<th>Suggested %</th>';
 
     return `
-      <div class="section-start"></div>
-      <h2>Modifier Recommendations</h2>
-      ${splitNote}
-      <h4>Decision Rules</h4>
-      <table>
-        <tbody>
-          <tr><td>Target ratio at low COD (≤ ${r.lowCodThreshold})</td><td class="num">${pct(r.lowCodTarget)}</td><td>Target at high COD (≥ ${r.highCodThreshold})</td><td class="num">${pct(r.highCodTarget)}</td></tr>
-          <tr><td>Low-n target (n &lt; ${r.lowNThreshold})</td><td class="num">${pct(r.lowNTarget)}</td><td>No-change zone</td><td class="num">${pct(r.noChangeMin)} to ${pct(r.noChangeMax)} (COD ≤ ${r.noChangeMaxCod})</td></tr>
-          ${capRow}
-          <tr><td>Min change for COV</td><td class="num">${covMinimum(r) ? '±' + covMinimum(r).toFixed(1) + '%' : 'off'}</td><td>Overall median ceiling</td><td class="num">${r.overallMedianCeiling == null ? 'no ceiling' : pct(r.overallMedianCeiling)}</td></tr>
-        </tbody>
-      </table>
-      <h4>Pre vs Simulated Overall</h4>
-      <div class="summary-box">
-        <strong>Overall median:</strong> ${pct(m.pre.median)} → ${pct(m.post.median)} (Δ ${medDeltaTxt})<br>
-        <strong>Overall COD:</strong> ${m.pre.cod.toFixed(2)} → ${m.post.cod.toFixed(2)} (Δ ${codDeltaTxt})<br>
-        <strong>Counts:</strong> ${m.recs.length} neighborhoods · ${(m.counts['No change'] || 0) + (m.counts['Skipped'] || 0)} no change · ${(m.counts['Adjusted'] || 0)} adjusted · ${m.counts['Capped'] || 0} capped · ${m.counts['Floored'] || 0} floored · ${m.counts['Low-n conservative'] || 0} low-n${m.counts['Skipped'] ? ` · ${m.counts['Skipped']} user-skipped` : ''}
-        ${m.overallCeilingExceeded ? `<div style="color: var(--alert-red); margin-top: 6px;"><strong>Warning:</strong> Simulated overall median exceeds set ceiling of ${pct(r.overallMedianCeiling)}.</div>` : ''}
-        ${m.unassigned ? `<div style="margin-top: 6px;"><strong>Sales with no neighborhood:</strong> ${escapeHtml(unassignedNbrSentence(m.unassigned, m.nAssigned))} Their median ratio is ${pct(m.unassigned.median)} and their COD is ${m.unassigned.cod.toFixed(2)}.</div>` : ''}
-      </div>
-      ${printBlocks(modifierRowsOf(m.recs), (r, all) => chartModifiers(r, all, PRINT_W), `<h4>Where Each Neighborhood Moves</h4>${modifierKey()}`)}
-      <h4>Per-Neighborhood Recommendations</h4>
+      ${appendix ? '<h3>Every Recommended Modifier</h3>' : '<h4>Every Neighborhood</h4>'}
       <table>
         <thead><tr><th>Neighborhood</th><th>n</th><th>Current Median</th><th>COD</th><th>Target</th><th>Decision</th>${adjHeaderCells}<th>Simulated</th><th>Conf</th></tr></thead>
         <tbody>${tableRows}</tbody>
       </table>
     `;
+  }
+
+  // Recommendations a person should look at before applying, with the reason.
+  function printModifierReview(d) {
+    const recs = sortRecsForExport(d.modifier.recs, 'review').map(r => ({ r, why: recReviewReasons(r) })).filter(x => x.why.length);
+    const low = d.modifier.recs.filter(r => (r.suggestedPct || r.landPct || r.impsPct) && ['L', 'X'].includes(r.conf && r.conf.grade) && !recReviewReasons(r).length).length;
+    const lowTxt = low ? ` ${recs.length ? 'Another ' : ''}${low} ${low === 1 ? 'carries' : 'carry'} a low confidence grade (L or X in the appendix), so read ${low === 1 ? 'it' : 'them'} as a hint.` : '';
+    if (!recs.length) return `<h4>Look at These Before Applying</h4><p>No recommendation hit a limit or rests on very few sales.${lowTxt} The appendix lists every neighborhood.</p>`;
+    const split = !!(state.modifierRules.splitLandImps && mapping.land_av && mapping.imps_av);
+    const s = (p) => (p > 0 ? '+' : '') + p.toFixed(2) + '%';
+    const mv = (r) => split && r.landPct != null && r.impsPct != null ? `${s(r.landPct)} land, ${s(r.impsPct)} imps` : s(r.suggestedPct || 0);
+    return `<h4>Look at These Before Applying</h4>
+      <p style="font-size: 10pt;">${recs.length} of ${d.modifier.recs.length} recommendations hit a limit or rest on very few sales.${lowTxt} The appendix lists every neighborhood.</p>
+      <table class="strat-print"><thead><tr><th>Neighborhood</th><th>Sales</th><th>Median now</th><th>Suggested</th><th>Median after</th><th>Why</th></tr></thead>
+      <tbody>${recs.map(({ r, why }) => `<tr><td>${escapeHtml(r.stratum)}</td><td class="num">${r.n}</td><td class="num">${pct(r.median)}</td><td class="num">${mv(r)}</td><td class="num">${pct(r.simulated)}</td><td>${escapeHtml(why.join('; '))}</td></tr>`).join('')}</tbody></table>`;
   }
 
   function printSecondary(d) {
@@ -17540,6 +17823,7 @@ ${stratumSection}
     summary.push([lbl('Duplicate rows dropped'), num(d.droppedDuplicate || 0)]);
     summary.push([]);
     summary.push([sect('SETTINGS')]);
+    summary.push([lbl('Values studied'), txt(STAGE_LABEL[state.studyStage || ''])]);
     summary.push([lbl('Property class'), txt(d.codRange.label)]);
     summary.push([lbl('COD range'), txt(`${d.codRange.min.toFixed(1)} to ${d.codRange.max.toFixed(1)}`)]);
     summary.push([lbl('Time adjustment'), txt(d.timeAdjusted ? 'Applied' : 'Not applied'), txt(trendUnappliedNote(d))]);
@@ -17672,7 +17956,7 @@ ${stratumSection}
         : [hdr('Neighborhood'), hdr('n', true), hdr('Current Median', true), hdr('COD', true), hdr('Target', true), hdr('Decision'), hdr('Suggested %', true), hdr('Simulated Median', true), hdr('Confidence'), hdr('Notes')];
       mod.push(headerRow);
       const headerRowIdx = mod.length - 1;  // 0-indexed row of header (for freeze pane)
-      sortRecsForExport(m.recs, state.printSortModifier || 'neighborhood', splitColumns).forEach(rec => {
+      sortRecsForExport(m.recs, state.printSortModifier || 'review', splitColumns).forEach(rec => {
         let notes = rec.notes;
         if (splitColumns && rec.splitFallback) {
           notes = `Split fallback: ${rec.splitFallbackReason}${notes ? ' · ' + notes : ''}`;
@@ -17840,11 +18124,11 @@ ${stratumSection}
     // ===== SHEETS 4+: STRATIFICATION (one per active stratifier) =====
     d.stratResults.forEach(strat => {
       const aoa = [];
-      aoa.push([ttl(`Stratified Analysis: By ${strat.labelWithDesc || strat.label}`)]);
+      aoa.push([ttl(`Results by Group: ${strat.labelWithDesc || strat.label}`)]);
       aoa.push([]);
-      aoa.push([hdr(strat.label), hdr('n', true), hdr('Median Ratio', true), hdr('COD', true), hdr('COD CI Low', true), hdr('COD CI High', true), hdr('PRD', true), hdr('PRD CI Low', true), hdr('PRD CI High', true), hdr('Mean Ratio', true), hdr('Weighted Mean', true), hdr('90% CI Low', true), hdr('90% CI High', true), hdr('vs. Overall', true), hdr('Within 5 percent of overall (Section 11.2.1)')]);
+      aoa.push([hdr(strat.label), hdr('n', true), hdr('Median Ratio', true), hdr('COD', true), hdr('COD CI Low', true), hdr('COD CI High', true), hdr('PRD', true), hdr('PRD CI Low', true), hdr('PRD CI High', true), hdr('Mean Ratio', true), hdr('Weighted Mean', true), hdr('90% CI Low', true), hdr('90% CI High', true), hdr('vs. Overall', true), hdr('Within 5 percent of overall (Section 11.2.1)'), hdr('Needs review')]);
       const headerRowIdx = aoa.length - 1;
-      const sortedRows = sortStrataForExport(strat.rows, state.printSortStrat || 'n');
+      const sortedRows = sortStrataForExport(strat.rows, state.printSortStrat || 'review', d.medCI);
       sortedRows.forEach(r => {
         aoa.push([
           lbl(r.stratum),
@@ -17860,7 +18144,7 @@ ${stratumSection}
           pctC(r.wmean),
           pctC(r.ciLo),
           pctC(r.ciHi),
-          ...(() => { const v = levelVsOverall(r, d.medCI); return v ? [pctC(v.diff / 100), txt(LEVEL_VS_TEXT[v.state])] : [txt('n/a'), txt('n/a')]; })(),
+          ...(() => { const v = levelVsOverall(r, d.medCI), w = txt(reviewText(groupReview(r, d.medCI, d.codRange)) || 'No'); return v ? [pctC(v.diff / 100), txt(LEVEL_VS_TEXT[v.state]), w] : [txt('n/a'), txt('n/a'), w]; })(),
         ]);
       });
       if (strat.unassigned) {
@@ -17869,9 +18153,9 @@ ${stratumSection}
         aoa.push([txt('Flagged: ' + strat.unassignedNote)]);
       }
       const ws = XLSX.utils.aoa_to_sheet(aoa);
-      ws['!cols'] = [{ wch: 26 }, { wch: 6 }, { wch: 14 }, { wch: 10 }, { wch: 11 }, { wch: 11 }, { wch: 10 }, { wch: 11 }, { wch: 11 }, { wch: 14 }, { wch: 14 }, { wch: 14 }, { wch: 14 }, { wch: 12 }, { wch: 60 }];
+      ws['!cols'] = [{ wch: 26 }, { wch: 6 }, { wch: 14 }, { wch: 10 }, { wch: 11 }, { wch: 11 }, { wch: 10 }, { wch: 11 }, { wch: 11 }, { wch: 14 }, { wch: 14 }, { wch: 14 }, { wch: 14 }, { wch: 12 }, { wch: 60 }, { wch: 60 }];
       ws['!merges'] = [
-        { s: { r: 0, c: 0 }, e: { r: 0, c: 14 } },
+        { s: { r: 0, c: 0 }, e: { r: 0, c: 15 } },
       ];
       ws['!views'] = [{ state: 'frozen', xSplit: 1, ySplit: headerRowIdx + 1 }];
       // Excel forbids : \ / ? * [ ] in sheet names, caps them at 31
@@ -18034,12 +18318,12 @@ ${stratumSection}
     'step-mapping': {
       body: `
         <p>Match each column in your file to what the tool needs. If you see a green "Common assessor schema detected" banner, the auto-mapping got everything: click Analyze. Otherwise, pick the right column from each dropdown.</p>
-        <p>Required fields (marked) must be mapped. Optional ones expand what's available downstream: <strong>Neighborhood</strong> enables Step 8 modifier recommendations, <strong>Land AV + Improvement AV</strong> enables split modifiers in Step 8, <strong>GLA / Year Built / Effective Age / Quality / Condition / Acreage</strong> each add a stratifier in Step 7.</p>
+        <p>Required fields (marked) must be mapped. Optional ones expand what's available downstream: <strong>Neighborhood</strong> enables Step 8 modifier recommendations, <strong>Land AV + Improvement AV</strong> enables split modifiers in Step 8, <strong>GLA / Year Built / Effective Age / Quality / Condition / Acreage</strong> each add a grouping in Step 7.</p>
       `,
     },
     'step-summary': {
       body: `
-        <p>This page shows how your file was prepared for analysis: total rows, how many were excluded, and how many were flagged but kept. A clean assessor export usually loses a few percent of rows to validation issues (zero sale prices, future dates, multi-parcel sales with bad stratifier values) and that's fine.</p>
+        <p>This page shows how your file was prepared for analysis: total rows, how many were excluded, and how many were flagged but kept. A clean assessor export usually loses a few percent of rows to validation issues (zero sale prices, future dates, multi-parcel sales with bad grouping values) and that's fine.</p>
         <p>If a <strong>large fraction</strong> of your file got excluded, scan the exclusion reasons. The most common cause is a column mapped to the wrong field (e.g., site address mapped as parcel ID), which makes every row look "missing required data." Re-check Step 2 if the counts look wrong.</p>
         <p><strong>Multi-Parcel Included</strong> counts rows where the dominant parcel was pre-assigned and slashes only appear in the parcel ID: those participate in the analysis and get an "MP" badge in tables. <strong>Multi-Parcel Dropped</strong> counts rows where the neighborhood or DOR-use column had slash-separated values; those can't be safely bucketed and were excluded. To include them, pre-assign and re-upload (see Step 1 help).</p>
       `,
@@ -18054,21 +18338,21 @@ ${stratumSection}
     'step-diagnostics': {
       body: `
         <p>The IAAO standard ratio-study statistics for your full sample. <strong>Median</strong> is your level: where most assessments sit relative to market. <strong>COD</strong> is uniformity: how spread out the ratios are. <strong>PRD</strong> and the <strong>VEI</strong> (the measure the 2026 IAAO standard prefers) are vertical-equity measures: whether high-value and low-value parcels get the same treatment.</p>
-        <p>Green ✓ means inside the IAAO acceptable range; red ✗ means outside. The synopsis paragraph below the table reads the pattern and tells you which step to look at next, typically Vertical Equity if PRB/VEI flagged, Stratification if COD flagged, or Modifier Recommendations if level flagged.</p>
+        <p>Green ✓ means inside the IAAO acceptable range; red ✗ means outside. The synopsis paragraph below the table reads the pattern and tells you which step to look at next, typically Vertical Equity if PRB/VEI flagged, Grouping if COD flagged, or Modifier Recommendations if level flagged.</p>
       `,
     },
     'step-vequity': {
       body: `
         <p><strong>PRB</strong> regresses ratio against a value proxy and tells you whether ratios drift with value. Inside ±0.05 = no significant bias. <strong>Spearman's ρ</strong> is the non-parametric version: looks at rank correlation instead of magnitude, so it catches monotonic bias even if the slope is curved. Rho is ranked against the same value proxy as PRB; inside ±0.39 is a common rule of thumb for weak or no correlation, not an IAAO threshold. The version against sale price alone is shown for comparison only.</p>
         <p>The decile chart plots median ratio across 10 value bins with 90% confidence intervals on each. The trend line through the medians shows direction and magnitude: slopes <strong>down</strong> means high-value parcels are <strong>under-assessed</strong> (regressive), slopes <strong>up</strong> means over-assessed (progressive). If the trend line is flat or sits inside the shaded IAAO band, you're fine.</p>
-        <p>The <strong>vertical equity by stratum</strong> table runs PRB and Spearman within each characteristic stratum you pick: age, quality, condition, or size. It answers a different question than the overall numbers: not "is there inequity" but "where does it come from, and can I fix it." The stratifiers are characteristics on purpose. A tilt by age points at the depreciation schedule, by quality or condition at grade multipliers, by size at the cost model, each a model component you can adjust. Vertical equity is not offered by neighborhood here, for two reasons. A neighborhood level modifier multiplies every ratio in the neighborhood by the same factor, which moves its median but leaves the within-neighborhood tilt essentially unchanged, so the modifier cannot correct it. And much of county-level regressivity lives between neighborhoods, low-value areas assessed higher than high-value ones, not inside them, so flattening every neighborhood individually need not improve the overall picture at all. VEI is left out at this level too; it needs the large value-sorted groups of the overall analysis. Strata below 15 sales are not tested. A stratum flags only when a metric is both outside its IAAO range and statistically significant, and because testing many strata at once produces some false positives by chance, treat the flags as a prioritized review list rather than proof.</p>
+        <p>The <strong>vertical equity by group</strong> table runs PRB and Spearman within each characteristic group you pick: age, quality, condition, or size. It answers a different question than the overall numbers: not "is there inequity" but "where does it come from, and can I fix it." The groupings are characteristics on purpose. A tilt by age points at the depreciation schedule, by quality or condition at grade multipliers, by size at the cost model, each a model component you can adjust. Vertical equity is not offered by neighborhood here, for two reasons. A neighborhood level modifier multiplies every ratio in the neighborhood by the same factor, which moves its median but leaves the within-neighborhood tilt essentially unchanged, so the modifier cannot correct it. And much of county-level regressivity lives between neighborhoods, low-value areas assessed higher than high-value ones, not inside them, so flattening every neighborhood individually need not improve the overall picture at all. VEI is left out at this level too; it needs the large value-sorted groups of the overall analysis. Groups below 15 sales are not tested. A group flags only when a metric is both outside its IAAO range and statistically significant, and because testing many groups at once produces some false positives by chance, treat the flags as a prioritized review list rather than proof.</p>
       `,
     },
     'step-strat': {
       body: `
-        <p>Same diagnostics, run within sub-groups instead of across the whole sample. Overall numbers can pass while a specific neighborhood, decade of construction, or quality grade fails badly: stratification surfaces that.</p>
-        <p>Add up to three stratifiers. <strong>Neighborhood</strong> is the most actionable (drives Step 8 recommendations). <strong>Quality / condition / DOR primary use</strong> catch cost-table miscalibration. <strong>GLA / Year Built / Effective Age / Acreage</strong> get a trend chart underneath: a clear slope there is a vertical-equity signal along that structural dimension, often a sign the underlying valuation model needs work.</p>
-        <p>Italicized rows have fewer than 10 sales. The IAAO standard sets no fixed minimum stratum size (Section 9.2); read the confidence intervals rather than discounting these rows.</p>
+        <p>Same diagnostics, run within sub-groups instead of across the whole sample. Overall numbers can pass while a specific neighborhood, decade of construction, or quality grade fails badly: grouping surfaces that.</p>
+        <p>Add up to three groupings. <strong>Neighborhood</strong> is the most actionable (drives Step 8 recommendations). <strong>Quality / condition / DOR primary use</strong> catch cost-table miscalibration. <strong>GLA / Year Built / Effective Age / Acreage</strong> get a trend chart underneath: a clear slope there is a vertical-equity signal along that structural dimension, often a sign the underlying valuation model needs work.</p>
+        <p>Italicized rows have fewer than 10 sales. The IAAO standard sets no fixed minimum group size (Section 9.2); read the confidence intervals rather than discounting these rows.</p>
       `,
     },
     'step-modifier': {
@@ -18081,8 +18365,8 @@ ${stratumSection}
     },
     'step-export': {
       body: `
-        <p>Print-ready PDF for a board packet, full Excel workbook with every diagnostic and every row for audit trails, or per-section CSVs. The Excel cover page is timestamped and notes which time-adjustment method, anchoring, and rule values produced these numbers: re-running with different settings produces a different cover.</p>
-        <p>Use the section toggles below to control what the PDF includes. Excel always contains everything; toggles only affect the print output.</p>
+        <p>Pick who the report is for. <strong>For my office</strong> opens the full study, which starts with a one page summary, and the Excel workbook, which holds every row behind it. <strong>For the Board of Equalization</strong> opens a formal evidence packet; choose a neighborhood for an appeal and it comes first. <strong>For the public</strong> opens a plain language page. Each one prints or saves as a PDF.</p>
+        <p>Tell the tool whether these are working or final values in the results panel at the top, and every report will say so.</p>
       `,
     },
   };
@@ -18146,7 +18430,7 @@ ${stratumSection}
         }
         case 'step-strat': {
           const active = (state.activeStratifiers || []).filter(s => s && s !== '__none__');
-          if (!active.length) return 'No stratifiers active';
+          if (!active.length) return 'No groupings active';
           return `${active.length} stratifier${active.length === 1 ? '' : 's'} active`;
         }
         case 'step-modifier': {
@@ -18160,7 +18444,7 @@ ${stratumSection}
             return `${result.recs.length} neighborhoods · ${changed} with proposed changes`;
           } catch { return ''; }
         }
-        case 'step-export': return 'PDF + Excel + per-section CSV available';
+        case 'step-export': return 'Reports for your office, the Board of Equalization, and the public';
         default: return '';
       }
     } catch { return ''; }
@@ -18482,7 +18766,7 @@ ${stratumSection}
     });
     const toggle = document.getElementById('apply-toggle');
     if (toggle) name(toggle, 'Apply time adjustment');
-    main.querySelectorAll('select[data-slot]').forEach(el => name(el, 'Stratifier ' + (parseInt(el.dataset.slot, 10) + 1)));
+    main.querySelectorAll('select[data-slot]').forEach(el => name(el, 'Grouping ' + (parseInt(el.dataset.slot, 10) + 1)));
     // Anything still unnamed takes its title or placeholder as a name.
     main.querySelectorAll('input:not([type="hidden"]):not([type="file"]), select, textarea').forEach(el => {
       if (el.getAttribute('aria-label') || el.getAttribute('aria-labelledby') || hasLabel(el)) return;
