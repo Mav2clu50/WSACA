@@ -33,7 +33,9 @@ Not in the tool: the ranges for blighted, distressed, and emerging markets (Tabl
 
 ## What it is not
 
-This tool was built with substantial help from AI. Its results are not an official determination; the Department of Revenue's ratio study remains the official county ratio. That sentence is on the page at all times and in every report the tool produces. The tool supports the assessor's own analysis and modifier decisions. It does not replace the Department of Revenue's ratio study, which remains the official county ratio for equalization, and it does not change the roll.
+The ratio study math comes from the IAAO Standard on Ratio Studies, approved in September 2026. The tool that runs it was coded with substantial help from AI.
+
+These results are not an official determination. The Department of Revenue's ratio study remains the official county ratio. Both statements are on the page at all times and in every report the tool produces. The tool supports the assessor's own analysis and modifier decisions. It does not replace the Department of Revenue's ratio study, which remains the official county ratio for equalization, and it does not change the roll.
 
 ## Defaults
 
