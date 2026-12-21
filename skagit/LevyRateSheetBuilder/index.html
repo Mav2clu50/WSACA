@@ -77,6 +77,8 @@ section.step h2{font-size:26px;margin-bottom:6px}
 .path h3{margin:0;font-size:18px}.path p{margin:0;font-size:15px}
 .path fieldset{border:0;padding:0;margin:0;display:grid;gap:6px}.path legend{font-size:16px;padding:0}
 .path label{display:flex;gap:10px;align-items:flex-start;font-size:16px;min-height:32px}.path label small{display:block;color:var(--mute);font-size:14px}
+.guide{font-size:15px;display:grid;gap:4px;padding:10px 12px;background:var(--zebra);border-left:4px solid var(--rule)}.guide:empty{display:none}
+.guide .ok{color:var(--ok);font-weight:600}.guide .off{color:var(--warn);font-weight:600}
 .path input[type=radio]{width:20px;height:20px;margin-top:2px;flex:none}
 [data-for][hidden]{display:none!important}
 </style>
@@ -124,6 +126,7 @@ details.more summary{cursor:pointer;font-weight:600;color:var(--blueink);min-hei
   <label class="f" data-for="rec">Personal property taxes<input id="q-t-pers" class="money" inputmode="decimal"></label>
   <label class="f" data-for="rec">Utilities taxes<input id="q-t-util" class="money" inputmode="decimal"></label>
  </div>
+ <div class="guide" id="q-guide" role="status" aria-live="polite"></div>
 </fieldset>
 <fieldset data-for="rec"><legend>Who signs</legend>
  <div class="grid3">
@@ -667,7 +670,8 @@ document.querySelector("#s2").addEventListener("input", e => {
   yearHint();
   if (M) renderChecks();
 });
-document.querySelectorAll("#s2 .money").forEach(i => i.addEventListener("change", () => { const n = pn(i.value); if (n != null) i.value = n.toLocaleString("en-US", { maximumFractionDigits: 2 }); if (M) renderChecks(); }));
+document.querySelectorAll("#s2 .money").forEach(i => i.addEventListener("input", () => guide()));
+document.querySelectorAll("#s2 .money").forEach(i => i.addEventListener("change", () => { const n = pn(i.value); if (n != null) i.value = n.toLocaleString("en-US", { maximumFractionDigits: 2 }); guide(); if (M) renderChecks(); }));
 
 // ---------------- uploads ----------------
 const got = {}, gotName = {};
@@ -722,7 +726,7 @@ function rebuild() {
   renderPath(); applyMode();
   if (!got.cert) return;
   M = buildModel(got.cert, got.tca || {}, got.sa || []);
-  renderEditor(); renderChecks(); yearHint(); stale = true;
+  renderEditor(); renderChecks(); yearHint(); guide(); stale = true;
   $("n1").disabled = false;
   document.querySelectorAll("[data-go]").forEach(b => b.disabled = false);
 }
@@ -1129,10 +1133,29 @@ const LEAD3 = {
   sheet: "Look over the items below and the preview of the rate sheet. If something is wrong, open its section under \"Make a correction\" and type over it.",
   both: "Look over the items below and the preview of the rate sheet. The recording copy uses the same levy lines. If something is wrong, open its section under \"Make a correction\" and type over it."
 };
+function guide() {
+  const el = $("q-guide");
+  if (!M) { el.innerHTML = ""; return; }
+  const a = A(), rows = [];
+  const line = (what, pacs, typed, fmt, tol) => {
+    const all = typed.every(v => v != null), sum = typed.reduce((x, v) => x + (v || 0), 0);
+    let tail;
+    if (pacs == null) tail = "";
+    else if (!typed.some(v => v != null)) tail = "";
+    else if (!all) tail = ` You have entered ${fmt(sum)} so far.`;
+    else if (Math.abs(sum - pacs) < tol) tail = ` <span class="ok">Your entries add up to the same.</span>`;
+    else tail = ` <span class="off">Your entries add up to ${fmt(sum)}, a difference of ${fmt(sum - pacs)}.</span>`;
+    rows.push(`<div>${what}: <b>${pacs == null ? "not found in the report" : fmt(pacs)}</b>.${tail}</div>`);
+  };
+  line("County taxable value in PACS", M.pacs.countyAv ?? null, [a.vals.real, a.vals.pers, a.vals.util], fD, 0.5);
+  if (makesRec()) line(`Taxes in PACS (all levy lines, less ${fC(M.pacs.tav)} timber tax)`, M.pacs.tax - M.pacs.tav, [a.taxes.real, a.taxes.pers, a.taxes.util], fC, 0.005);
+  el.innerHTML = `<div>Type these from the tax roll recap. For comparison, from the Certification of Levies:</div>` + rows.join("");
+}
 function applyMode() {
   document.querySelectorAll("[data-for]").forEach(el => { el.hidden = el.dataset.for === "rec" ? !makesRec() : !makesSheet(); });
   $("vt-legend").textContent = makesRec() ? "Values and taxes by type of property" : "Values by type of property";
   $("s3lead").textContent = LEAD3[mode()];
+  guide();
 }
 function renderPath() {
   const el = $("path");
