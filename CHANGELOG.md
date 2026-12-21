@@ -27,6 +27,8 @@ Moves the tool to the IAAO Standard on Ratio Studies approved in September 2026,
 - One question, working or final values, sets the wording in every report. Saved with the configuration and manifest.
 - The printed study opens with a one page summary, shows only what needs review in the body, with reasons, and moves the full tables to an appendix. Reports and Excel sort "needs review first" by default; saved configurations keep their own sort. The Excel group sheets gain a "Needs review" column.
 - Neighborhoods are listed by how far the median is from the overall level, however few sales they have, with a label for how well the sales back it up: confirmed, not enough sales to confirm, or fewer than 5 sales. Danny Hagen: 2 to 5 sales in a neighborhood is normal in Washington, more cannot be created, and every recommendation is reviewed.
+- Vertical equity by group is removed, with the recommended actions that rested on it. One action now covers vertical equity for the whole study. Danny Hagen: it was pointless. The overall VEI, PRB, PRD, and Spearman results do not change.
+- Two new sample files, a mid size county (1,511 sales) and a small one (247), replace the 954 sale sample. Made up by `sales-ratio/validation/generate_samples.py`, which says what is off in them and why.
 - BOE packet: a chosen neighborhood comes first, and long sections may cross pages, which removes most of the blank space.
 - Steps 4 to 7 have one short reading each, with detail under "More on this". Strata are called groups. Step 9 is organized by audience.
 

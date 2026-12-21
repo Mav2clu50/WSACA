@@ -12,7 +12,7 @@ Runs a complete ratio study from one validated sales file, in the browser, durin
 
 - **Level:** median ratio with a rank based 90 percent confidence interval. Since v1.5 it follows Appendix D of the 2026 IAAO standard, interpolated for 5 to 30 sales. No interval is given under 5 sales.
 - **Uniformity:** COD with a bootstrap 90 percent interval, against the IAAO range for residential improved property. The tool has no on-screen control for property class; another class takes effect only through a saved configuration file.
-- **Vertical equity:** PRD, PRB with HC3 heteroscedasticity consistent standard errors (Gloudemans 2011), Spearman rho, and VEI on the full sample. A 15 sale floor applies before PRB or rho is reported for a stratum.
+- **Vertical equity:** PRD, PRB with HC3 heteroscedasticity consistent standard errors (Gloudemans 2011), Spearman rho, and VEI on the full sample.
 - **Time adjustment:** log linear trend with a significance test on the slope and a confidence band.
 - **Stratification:** by neighborhood, characteristic, or up to three custom columns.
 - **Modifier engine:** bounded, editable neighborhood recommendations with a COD aware target curve, caps and floors, and calibration to a target overall ratio, landing within a tenth of a point of the target.

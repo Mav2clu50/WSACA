@@ -50,6 +50,8 @@ Added after the checks above and compared with the v1.5 build that passed them.
 - Choosing working or final values changed no result.
 - On every file the summary stayed on one page, no report held a missing value, and the page did not scroll sideways at 360 pixels.
 - A fictional small county file, 405 sales in 70 neighborhoods with 1 to 20 sales each, was added. It lists 47 neighborhoods to look at: 1 confirmed, 16 without enough sales to confirm, and 30 with fewer than 5 sales. Its statistics also match the earlier build.
+- After vertical equity by group was removed, every result in the manifest still matched on all of these files.
+- Both built in samples were run end to end. In the mid size file split entry is 9.8 percent above the overall level and tri level 8.2, both confirmed, ramblers are 1.4 below, the 1970s are the highest decade, and the VEI is 15.3 percent regressive (interval 18.2 to 12.3). The small file shows the same pattern with fewer sales, so most of it is not confirmed.
 - A saved configuration restores the working or final choice. A v1.4.1 manifest still loads and keeps its own sort order.
 
 ## Not tested
