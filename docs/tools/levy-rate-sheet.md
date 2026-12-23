@@ -2,13 +2,13 @@
 
 **Live:** [/skagit/LevyRateSheetBuilder/](https://mav2clu50.github.io/WSACA/skagit/LevyRateSheetBuilder/)
 **Audience:** the Assessor's levy staff, once a year after certification
-**Status:** version 1.3.0, December 2026. Replaces the Microsoft Publisher file the office used to lay out the sheet by hand.
+**Status:** version 1.4.0, December 2026. Replaces the Microsoft Publisher file the office used to lay out the sheet by hand.
 
 ## What it does
 
-Reads three PACS reports, shows the levy data as an editable draft with checks, and creates two PDFs from the same data:
+Reads four PACS reports, shows the levy data as an editable draft with checks, and creates two PDFs from the same data:
 
-1. **Levy rate sheet, 11x17, three pages.** The public sheet. Page 1 (framed each year) holds the letterhead, total taxable value, city and state levies, the consolidated rate for every levy code, and the county levies. Page 2 holds school and fire districts. Page 3 holds library, parks, hospital, cemetery, port, and special assessments.
+1. **Levy rate sheet, 11x17, three pages.** The public sheet. Page 1 (framed each year) holds the letterhead, total taxable value, county and city levies on the left, and the state, port, hospital, and library levies on the right. Page 2 holds school districts, then fire, cemetery, and parks and recreation. Page 3 holds the consolidated rate for every levy code and the special assessments. Every box is half the page wide, with the same number columns.
 2. **Recording copy, letter size.** Page 1 is the delivery of the tax rolls under [RCW 84.52.080](https://app.leg.wa.gov/RCW/default.aspx?cite=84.52.080): values and taxes by class, the timber assessed value (TAV) distribution, the order of levy, and the certification with signature lines for the Assessor, Treasurer, and Auditor. RCW 84.52.080 requires the certificate and the delivery of the rolls to the Treasurer and the abstract to the Auditor by January 15; it does not require recording. Recording the copy with the Auditor is Skagit practice. The pages after it repeat the levy panels (no special assessments, no levy code rates). The layout follows the Skagit County Auditor's [Document Standards Guide](https://www.skagitcountywa.gov/government/auditor-s-office/recording-department/document-standards-guide/): a clear 3 inch top margin on page 1, 1 inch margins elsewhere, no page numbers or logos in a margin, and no type smaller than 8 point.
 
 One data load produces both, so the public sheet and the recorded copy can no longer drift apart. (In 2026 they did: the recorded copy showed Darrington SD 330 taxes as $19,123, the TAV portion only, while the public sheet had $81,893.)
@@ -17,10 +17,10 @@ One data load produces both, so the public sheet and the recorded copy can no lo
 
 The page walks staff through four steps, one screen at a time.
 
-1. **Add the PACS reports.** Drop each report (below) on its box. Each box then says how many lines it read and the year the report says it is for, or "Year not found in this report". A wrong file dropped on a box that already holds a good one changes nothing, and the box says the earlier file is still in use. The Certification of Levies alone is enough for the recording copy, which is recorded first; the rate sheet needs all three. The Special Assessment report is usually not ready until the Treasurer's Office creates tax statements, so the office can make the recording copy first and come back for the rate sheet. They are read in the browser; nothing is sent anywhere. "Practice with last year's reports" loads the 2026 reports for training.
+1. **Add the PACS reports.** Drop each report (below) on its box. Each box then says how many lines it read and the year the report says it is for, or "Year not found in this report". A wrong file dropped on a box that already holds a good one changes nothing, and the box says the earlier file is still in use. The Certification of Levies alone is enough to start the recording copy, which is recorded first; the Total Taxes Levied Report fills in its three taxes. The rate sheet needs the Certification of Levies, the Levy Rates Report, and the Special Assessment report. The Special Assessment report is usually not ready until the Treasurer's Office creates tax statements, so the office can make the recording copy first and come back for the rate sheet. They are read in the browser; nothing is sent anywhere. "Practice with last year's reports" loads the 2026 reports for training.
 
-   **The path.** Once the Certification of Levies is in, a panel under the boxes says what this round makes. With the Certification of Levies alone (or with only one of the other two), the round makes the recording copy and says plainly that nothing more is needed today; the rate sheet is a later round. With all three reports, the panel asks what to make: both documents (the default), the rate sheet only (the certificate was already recorded in January), or the recording copy only. The path decides which questions, checks, previews, editor sections, downloads, and next steps appear. It never changes a printed number: both documents are built by the same code on every path.
-2. **Answer a few questions.** Levy year (it starts from the calendar: October through December show next year, January through September show this year; it must be four digits from 2000 to 2099, and the years found in the reports are listed under it); real property, personal property, and utilities values and the taxes on each (from the tax roll recap, not in the PACS reports); Assessor, Treasurer, and Auditor names; an optional certificate date. On the rate sheet only path the taxes, names, and certificate date belong to the certificate and are not asked for. Under the six boxes, a guide shows the county taxable value and the taxes (all levy lines less timber tax) from the Certification of Levies, and as figures are typed says whether they add up to the same or by how much they differ. The boxes are not filled in for you: the split by property type is not in the PACS reports, and typing the figures from the recap is what makes the match against PACS a check of two separate sources. The letterhead and office contact block sit behind a "change only when something changes" link. Names and contact details are remembered in that browser for next year.
+   **The path.** Once the Certification of Levies is in, a panel under the boxes says what this round makes. Until the Levy Rates and Special Assessment reports are both in, the round makes the recording copy, and the panel says the rate sheet is a later round. With both in, the panel asks what to make: both documents (the default), the rate sheet only (the certificate was already recorded in January), or the recording copy only. The path decides which questions, checks, previews, editor sections, downloads, and next steps appear. It never changes a printed number: both documents are built by the same code on every path.
+2. **Answer a few questions.** Levy year (it starts from the calendar: October through December show next year, January through September show this year; it must be four digits from 2000 to 2099, and the years found in the reports are listed under it); real property, personal property, and state assessed values (typed from the tax roll recap); the taxes on each, filled in from the Grand Totals of the Total Taxes Levied Report when it is loaded, or typed; Assessor, Treasurer, and Auditor names; an optional certificate date. On the rate sheet only path the taxes, names, and certificate date belong to the certificate and are not asked for. Under the six boxes, a guide shows the county taxable value and the taxes (all levy lines less timber tax) from the Certification of Levies, and as figures are typed says whether they add up to the same or by how much they differ. The Total Taxes Levied Report is a second PACS report, so filling the taxes from it still leaves two reports to check against each other. The values by type of property are typed because no report the tool reads has shown that split. The letterhead and office contact block sit behind a "change only when something changes" link. Names and contact details are remembered in that browser for next year.
 3. **Check the draft.** A plain language list of anything that needs attention (values or taxes that don't match PACS, new levy codes, missing reports), each with a link to the fix, then a preview of the rate sheet, or of the recording copy on the recording copy only path. Checks that belong to a document this round does not make are left out: the levy code checks on the recording copy path, and the tax, order of levy, and signer checks on the rate sheet only path. The Levy code rates and Special assessments sections appear only when the rate sheet is being made. "Make a correction" opens one section at a time: every name, valuation, rate, and amount can be typed over, and any line can be unticked so it does not print. A typed figure must be a number and cannot be below zero (a special assessment may be); anything else is refused and the earlier figure stays. Every typed figure that differs from PACS is listed in the checks. The PACS line names are hidden unless "Show the PACS line names" is ticked.
 4. **Download.** Builds only the documents this round makes, shows each page, offers each download, and lists what to do next for those documents (print, sign, collect the Treasurer's and Auditor's signatures, record, deliver by January 15 under RCW 84.52.080(4)). The recording copy is not built while any of the six values and taxes from step 2 is blank, and the rate sheet is not built while any of the three values is blank, because it prints the total taxable value; the page lists which are missing.
 
@@ -31,6 +31,7 @@ Defaults: Treasurer Jackie Brunson, Auditor Jeremy Harrison-Smith, office email 
 | Report | What the tool takes from it |
 |---|---|
 | Certification of Levies Report | Every district levy: fund, taxable value, rate (10 decimals), and taxes. TAV lines (no fund number, same rate as the line above) are added to their levy. County Road and the Road Diversion Fund print as one County Road line. "(Senior)" city lines print as Voted (RCW 84.36.381). Zero rate lines start unticked. The sum of the TAV lines is the TAV distribution on the certificate. |
+| Total Taxes Levied Report ("2025 Assessments for 2026 Tax Collection") | The Grand Totals on its last page: real, personal, and state assessed taxes for the certificate. Timber tax is not in it. Each district total is compared with the Certification of Levies. |
 | Levy Rates Report (by tax area) | The total rate for each levy code. AG codes, 901, 9901, 9999, R, and retired codes are ignored. Codes printed last year that are missing are reported. |
 | Special Assessment Calculation Comparison Report | The current year total for each assessment. These print on the rate sheet only. |
 
@@ -41,7 +42,10 @@ These were worked out by comparing PACS to the certified 2026 sheet; they are no
 - **Rates print to four decimals, cut off rather than rounded.** The PACS rate is first rounded to 8 decimals (so 2.4999999993 prints 2.5000), then truncated. Every 2026 district rate and all 107 levy code rates on the 2026 sheet match this rule; plain rounding would change 50 of the 107 levy code rates.
 - **Taxes print in whole dollars.** Each line is the PACS amount plus its TAV amount, rounded once. A group total is the sum of its printed lines, which is how the 2026 sheet totals were built (for example Anacortes SD 103 printed $17,148,930 against a PACS subtotal of $17,148,931.02).
 - **City totals** show valuation and taxes but no rate, because the general and voted levies apply to different values.
-- **A group's total rate is the sum of the full PACS rates, then cut off.** It is not the sum of the four decimal rates printed above it, so it can be 0.0001 higher than those added by hand. Example from the certified 2026 sheet: 0.8584, 0.0112, and 0.0122 print above a General Fund total of 0.8820. This matches past sheets and is left as it is. Whether to keep this convention is the Assessor's call.
+- **A group's total rate is the sum of the full PACS rates, then cut off.** It is not the sum of the four decimal rates printed above it, so it can be 0.0001 higher than those added by hand. Example from the certified 2026 sheet: 0.1173 and 0.1009 print above a Port 2 total of 0.2183. This matches past sheets and is left as it is. Whether to keep this convention is the Assessor's call.
+- **Labels and order set by the levy staff (version 1.4.0).** The county levies print as separate lines with no heading, indent, or total, and Current Expense prints as General Fund. School districts are in alphabetical order. The Hospital 2, Port 2, and Fire 9, 16, and 24 headings are not bold; their totals are. "Public utilities" prints as "State Assessed Properties". The certificate still says UTILITIES.
+- **State school levy.** RCW 84.52.065(2)(a), as amended by 2026 c 163 s 301, sets one state rate for taxes collected in 2027, so the sheet prints one line, "STATE SCHOOL LEVY", with no parts and no total. The reports decide, not the year box: while a Part 2 line carries a rate, as in 2026, Part I, Part II, and the total all print. Dropping Part II from a 2026 sheet would understate the levy by $27,636,121.
+- **Digits all have the same width**, so figures line up down a column.
 - **The certificate heading** reads "R.C.W. 84.52.080: DELIVERY OF TAX ROLLS". Version 1.2.0 printed a dash where the colon is.
 - **Both PDFs carry one sentence on how they were made.** The rate sheet footer says: "This sheet was laid out by a tool built with substantial help from AI. The tool's output is not an official determination; the figures are official only as certified by the Assessor." The recording copy says the same about itself, under the banner on its second page, in 8 point type inside the margins, and ends "it is official only when the Assessor certifies and signs it."
 - **A negative amount** prints as -$250 (version 1.2.0 printed $-250).
@@ -57,7 +61,8 @@ The checks are shown to the user. None of them changes a printed number.
 - **Lines not read.** Any line that has a levy rate in it but did not read as a levy line, any tax area with no Total Levy line, and any special assessment with no current year amount is listed. Nothing is dropped without being reported. (An assessment with no current year amount used to pick up the next assessment's amount; it no longer does.)
 - **Figures typed over.** Every typed figure that differs from PACS is listed.
 - Real plus personal plus utilities values must equal the county's taxable value in PACS.
-- Taxes by class (hand entered) must equal the PACS taxes before TAV, to the cent.
+- Taxes by class must equal the PACS taxes before TAV, to the cent when typed. When they are the Total Taxes Levied Report's own figures, a gap of up to 10 cents is reported as rounding, with the amount, because PACS rounds each type of property by itself. On the 2026 reports the gap is $0.02.
+- **The two tax reports.** Every district total in the Total Taxes Levied Report must match the Certification of Levies, less timber tax, within 3 cents. Districts found in only one report, a wrong year, and typed taxes that differ from the report are flagged.
 - New levy codes in PACS, and printed codes missing from PACS, are flagged.
 - PACS lines that do not match a known district are listed under Other Levies.
 - The rate sheet must come out at exactly three pages; the recording copy keeps each panel on one page and splits a very long panel between districts.
@@ -84,6 +89,15 @@ Differences from the 2026 sheet, all corrections toward PACS:
 
 Taxes by class on the January 2026 certificate total $311,043,245.65; the PACS report run December 18, 2026 gives $311,043,245.63. The tool flags a difference like this rather than choosing a number.
 
+The Total Taxes Levied Report run December 22, 2026 settles this: its Grand Totals are the January certificate's taxes by class, to the cent.
+
+### Version 1.4.0 (December 22, 2026)
+
+- The real Total Taxes Levied Report was loaded by file upload. All 58 districts and the Grand Totals read, and a separate script reading the same PDF got the same figures. 57 districts match the Certification of Levies, less timber tax, to the cent; Hospital District 2 is off by one cent.
+- Every number in both PDFs, built from the 2026 practice data, was compared with version 1.3.0. The only numbers gone are the county total (0.8820 and $31,123,956), removed on purpose. None were added or changed.
+- The width of every blue heading was measured in both PDFs: equal within half a point.
+- The single state levy line was tested by removing Part 2 from the practice data. No real 2027 report was available, so the name PACS will give that line is not known.
+
 ### Version 1.3.0 (December 19, 2026)
 
 Tested with fictional PACS style reports only (made for the audit; none are in the repository).
@@ -98,9 +112,9 @@ Not tested: Firefox, Safari, and Edge; real reports from any year (see above); a
 
 ## Annual runbook
 
-1. After certification, run the three PACS reports for the new tax year and save them as PDF.
+1. After certification, run the four PACS reports for the new tax year and save them as PDF.
 2. Open the tool, upload the reports, and answer the Questions.
-3. Work through every Check line until it reads OK or is explained. Start with Report years: it must show the right year for all three reports.
+3. Work through every Check line until it reads OK or is explained. Start with Report years: it must show the right year for every report.
 4. Decide on any highlighted new levy code. The decision is remembered.
 5. Create both documents and compare page 1 of the rate sheet against the PACS totals.
 6. Sign the recording copy's certificate, collect the Treasurer's and Auditor's signatures, and record it with the Auditor's blank cover sheet if one is needed. RCW 84.52.080(4) sets January 15 for delivering the tax rolls to the Treasurer.
@@ -123,9 +137,9 @@ The parsers read the standard PACS (Harris Govern) report layouts. Another count
 | Lines after `DEFAULTS` | Migration of older saved defaults (an earlier Auditor and the county's old email address) |
 | `REPORT_YEAR_MEANS` | Which year PACS prints on the reports: "assessment", "payable", or "either" |
 | `defaultYear` | The months in which the year box moves to next year (October through December) |
-| `SCHOOL_NAMES`, `SCHOOL_ORDER`, `SCHOOL_NOTES`, `schoolLine` | School district names and order, the "Rate includes Whatcom County value" note, the Conway label |
+| `SCHOOL_NAMES`, `SCHOOL_NOTES`, `schoolLine` | School district names (printed in alphabetical order), the "Rate includes Whatcom County value" note, the Conway label |
 | `LIB` and the hospital, port, parks, and cemetery labels in `buildModel` | Skagit district names |
-| `buildModel` | The General Fund is found by `district === "SKAGIT COUNTY"`. The county taxable value check depends on that match. Another county's lines would fall out of the General Fund group and the value check would have nothing to compare. |
+| `buildModel` | The county general levies are found by `district === "SKAGIT COUNTY"`. The county taxable value check depends on that match. Another county's lines would not be found and the value check would have nothing to compare. |
 | `parseCertification`, the `noise` pattern | `SKAGIT$` |
 | `saLabel` | Skagit special assessment codes (CODU, CWA, SCD, SFFP, LCFF, ESCWD, DK, DR, LMD) |
 | Section title, letterhead, footer | "SKAGIT COUNTY", "Skagit County", "Skagit County Assessor" |

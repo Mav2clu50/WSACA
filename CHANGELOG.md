@@ -2,6 +2,24 @@
 
 Changes to the tools in this repository, newest first. Each entry says what changed, whether results change, and where the evidence is.
 
+## Levy Rate Sheet Builder v1.4.0 (December 22, 2026)
+
+Requested by Annette DeVoe and Ida Ekkelkamp after reviewing the printed sheet. **No levy figure changes.** The county total line no longer prints.
+
+**Rate sheet.**
+- Boxes rearranged to match their marked up copy. Every blue heading is the same width, every levy box has the same number columns, and every digit is the same width.
+- County levies: no General Fund heading, indents, or total. Current Expense prints as General Fund.
+- "Public utilities" is now "State Assessed Properties". The county, port, hospital, library, cemetery, and parks headings end in "LEVIES".
+- School districts are alphabetical. The Port 2, Hospital 2, and Fire 9, 16, and 24 headings are no longer bold.
+- One "STATE SCHOOL LEVY" line when the reports carry a single state levy, as RCW 84.52.065(2)(a) provides for 2027. The 2026 practice sheet still shows Part I, Part II, and the total, because it had two levies.
+- The recording copy uses the same labels. Its box order did not change.
+
+**Recording copy.** A fourth upload, the Total Taxes Levied Report, fills in the real, personal, and state assessed taxes. The three values are still typed.
+
+**Learned.** The $0.02 difference the tool has flagged since version 1.1 is PACS rounding: this report's Grand Totals match the January 2026 certificate to the cent. It is now reported as rounding. Also, the footer of the report begins with the same words as its total line, which the reader first mistook for the total; loading the real file caught it.
+
+**Evidence and what was not tested.** [docs/tools/levy-rate-sheet.md](docs/tools/levy-rate-sheet.md), Version 1.4.0.
+
 ## Sales Ratio Analysis: banner and disclosure text (December 21, 2026)
 
 The banner at the top of the page named v1.5 but still described v1.4.1. It now describes v1.5. The statement about AI is also split in two, on the page, in the guide, and in every report: the math comes from the IAAO standard and the code was written with substantial help from AI, and, separately, the results are not an official determination. Danny Hagen: read together, it almost sounded like AI came up with the ratio study. **No number changes.** Found by reading the live page right after pull request 25 merged.
