@@ -85,11 +85,12 @@ section.step h2{font-size:26px;margin-bottom:6px}
 </style>
 <section class="step" id="s1" aria-labelledby="h1">
 <h2 id="h1" tabindex="-1">Add the PACS reports</h2>
-<p class="lead">After levies are certified, run these reports in PACS and save each one as a PDF. Then drop each file on its box below, or click a box to choose the file. The first report is enough to make the recording copy; the rate sheet needs all three.</p>
+<p class="lead">After levies are certified, run these reports in PACS and save each one as a PDF. Then drop each file on its box below, or click a box to choose the file. Reports 1 and 2 make the recording copy. Reports 1, 3, and 4 make the rate sheet.</p>
 <div class="drops">
  <label class="drop" id="d-cert"><span class="ic" aria-hidden="true">1</span><b>Certification of Levies Report</b><small>Every district's levy, value, rate, and taxes.</small><span class="st" role="status">Not added yet</span><input type="file" accept="application/pdf" data-kind="cert"></label>
- <label class="drop" id="d-tca"><span class="ic" aria-hidden="true">2</span><b>Levy Rates Report <span class="opt">(levy code rates)</span></b><small>The total tax rate for each levy code.</small><span class="st" role="status">Not added yet</span><input type="file" accept="application/pdf" data-kind="tca"></label>
- <label class="drop" id="d-sa"><span class="ic" aria-hidden="true">3</span><b>Special Assessment Comparison Report</b><small>Dike, drainage, and other assessment totals. Usually ready after the Treasurer's Office creates tax statements. Only the rate sheet needs it, so the recording copy can be made without it.</small><span class="st" role="status">Not added yet</span><input type="file" accept="application/pdf" data-kind="sa"></label>
+ <label class="drop" id="d-tt"><span class="ic" aria-hidden="true">2</span><b>Total Taxes Levied Report <span class="opt">(Assessments for Tax Collection)</span></b><small>Fills in the real, personal, and state assessed taxes on the recording copy. Without it, type those three on step 2.</small><span class="st" role="status">Not added yet</span><input type="file" accept="application/pdf" data-kind="tt"></label>
+ <label class="drop" id="d-tca"><span class="ic" aria-hidden="true">3</span><b>Levy Rates Report <span class="opt">(levy code rates)</span></b><small>The total tax rate for each levy code.</small><span class="st" role="status">Not added yet</span><input type="file" accept="application/pdf" data-kind="tca"></label>
+ <label class="drop" id="d-sa"><span class="ic" aria-hidden="true">4</span><b>Special Assessment Comparison Report</b><small>Dike, drainage, and other assessment totals. Usually ready after the Treasurer's Office creates tax statements. Only the rate sheet needs it, so the recording copy can be made without it.</small><span class="st" role="status">Not added yet</span><input type="file" accept="application/pdf" data-kind="sa"></label>
 </div>
 <p class="hint" style="margin-top:14px">The files are read right here on this computer. Nothing is sent anywhere. <button class="link" id="sample">Practice with last year's reports</button> <span id="upmsg" role="status"></span></p>
 <div id="path" class="path" hidden></div>
@@ -111,21 +112,21 @@ details.more summary{cursor:pointer;font-weight:600;color:var(--blueink);min-hei
 </style>
 <section class="step" id="s2" aria-labelledby="h2" hidden>
 <h2 id="h2" tabindex="-1">Answer a few questions</h2>
-<p class="lead">These numbers aren't in the PACS reports. Names and contact details are remembered on this computer for next year.</p>
+<p class="lead">The three values are typed in. The taxes are filled in when the Total Taxes Levied Report is loaded. Names and contact details are remembered on this computer for next year.</p>
 <div class="qs">
 <fieldset><legend>Which year?</legend>
  <div class="yearrow"><label class="f">Taxes payable in<input id="q-year" type="number" inputmode="numeric" min="2000" max="2099" step="1" aria-describedby="q-yearhint q-yearfound"></label><p class="hint" id="q-yearhint" style="padding-bottom:10px"></p></div>
  <p class="hint" id="q-yearfound" role="status"></p>
 </fieldset>
 <fieldset><legend id="vt-legend">Values and taxes by type of property</legend>
- <p class="hint">From the tax roll recap. Enter whole dollars for values and dollars and cents for taxes.</p>
+ <p class="hint">Values come from the tax roll recap, in whole dollars. Taxes come from the Total Taxes Levied Report, in dollars and cents.</p>
  <div class="grid3">
   <label class="f">Real property value<input id="q-v-real" class="money" inputmode="decimal"></label>
   <label class="f">Personal property value<input id="q-v-pers" class="money" inputmode="decimal"></label>
-  <label class="f">Utilities value (from DOR)<input id="q-v-util" class="money" inputmode="decimal"></label>
+  <label class="f">State assessed value (from DOR)<input id="q-v-util" class="money" inputmode="decimal"></label>
   <label class="f" data-for="rec">Real property taxes<input id="q-t-real" class="money" inputmode="decimal"></label>
   <label class="f" data-for="rec">Personal property taxes<input id="q-t-pers" class="money" inputmode="decimal"></label>
-  <label class="f" data-for="rec">Utilities taxes<input id="q-t-util" class="money" inputmode="decimal"></label>
+  <label class="f" data-for="rec">State assessed taxes<input id="q-t-util" class="money" inputmode="decimal"></label>
  </div>
  <div class="guide" id="q-guide" role="status" aria-live="polite"></div>
 </fieldset>
@@ -255,7 +256,7 @@ footer.about a{color:var(--blueink)}
 </style>
 <footer class="about">
 <h2>About this tool</h2>
-<p>Version 1.3.0, December 2026. Built for the Skagit County Assessor's Office. This tool was built with substantial help from AI. Its results are not an official determination; the documents become official only when the Assessor certifies and signs them, so check the draft against the PACS reports before signing.</p>
+<p>Version 1.4.0, December 2026. Built for the Skagit County Assessor's Office. This tool was built with substantial help from AI. Its results are not an official determination; the documents become official only when the Assessor certifies and signs them, so check the draft against the PACS reports before signing.</p>
 <p>The recording copy's first page is the delivery of the tax rolls under <a href="https://app.leg.wa.gov/RCW/default.aspx?cite=84.52.080">RCW 84.52.080</a>. Its layout follows the Skagit County Auditor's <a href="https://www.skagitcountywa.gov/government/auditor-s-office/recording-department/document-standards-guide/">Document Standards Guide</a>: 3 inch top margin on page 1, 1 inch margins elsewhere, nothing smaller than 8 point type. "Voted (RCW 84.36.381)" lines are the levies PACS reports for property in the senior and disabled exemption program under <a href="https://app.leg.wa.gov/RCW/default.aspx?cite=84.36.381">RCW 84.36.381</a>.</p>
 <p>Nothing leaves this browser: the PDFs are read and built on this computer, and settings are saved only in this browser. Documentation: <a href="https://github.com/Mav2clu50/WSACA/blob/main/docs/tools/levy-rate-sheet.md">docs/tools/levy-rate-sheet.md</a>.</p>
 </footer>
@@ -344,7 +345,7 @@ function toLines(items) {
 const num = s => +String(s).replace(/[$,]/g, "");
 
 // ---------- what a report says about itself ----------
-// Only fictional PACS style reports were on hand when these readers were written (version 1.3.0).
+// Only fictional PACS style reports were on hand when these readers were written (version 1.3.0); the Total Taxes Levied reader is the exception.
 // Each one fails soft: when its pattern is not in the report it returns "not found" and the page says so.
 // It never guesses and never stops the build on its own.
 function findYear(lines) {
@@ -426,6 +427,25 @@ function parseTcaRates(pages) {
   return withMeta(res, { year, noTotal: [...new Set(seen)].filter(c => !(c in res)) });
 }
 
+// ---------- Total Taxes Levied Report ("2025 Assessments for 2026 Tax Collection") ----------
+// Four amounts per district and four Grand Totals: real, personal, state assessed, and their total. Timber tax is not in it.
+// Written against the real report run December 22, 2026.
+function parseTotalTaxes(pages) {
+  const KINDS = [[/^1\.\s*Locally assessed real property/i, "real"], [/^2\.\s*Locally assessed personal property/i, "pers"], [/^3\.\s*State assessed real and personal property/i, "util"], [/^TOTAL Taxes Levied(?!\s+Report)/i, "total"]];
+  const amount = l => { const m = l.match(/\$\s*(\()?\s*(-?[\d,]*\d\.\d\d)\)?\s*$/); return m ? (m[1] ? -1 : 1) * num(m[2]) : null; };
+  const dists = [], years = []; let grand = null, cur = null;
+  for (const pg of pages) for (const raw of toLines(pg.items)) {
+    const l = raw.trim(); let m;
+    if ((m = l.match(/(20\d\d)\s+ASSESSMENTS\s+FOR\s+(20\d\d)\s+TAX\s+COLLECTION/i))) { const y = m[1] + "-" + m[2]; if (!years.includes(y)) years.push(y); cur = null; continue; }
+    if ((m = l.match(/^Totals for Tax District:\s*(.+)$/i))) { dists.push(cur = { district: m[1].replace(/\s+/g, " ").trim() }); continue; }
+    if (/^Grand Totals:?$/i.test(l)) { cur = grand = {}; continue; }
+    if (cur) for (const [re, k] of KINDS) if (re.test(l)) cur[k] = amount(l);
+  }
+  const whole = g => g && ["real", "pers", "util", "total"].every(k => g[k] != null);
+  if (!whole(grand)) return [];   // without a complete Grand Totals block nothing is filled in
+  return withMeta(dists, { grand, years, partial: dists.filter(d => !whole(d)).map(d => d.district) });
+}
+
 // ---------- Special assessments ----------
 function parseSpecial(pages) {
   const out = [], pairs = [], noAmount = [];
@@ -456,6 +476,8 @@ const FONTS = {"Regular": "AAEAAAAPAIAAAwBwR0RFRgstEGUAAFY4AAAAtEdQT1Nzn5jdAABW7
 const SAMPLE = {"cert":[{"type":"CF","district":"CONSERVATION FUTURES FUND","name":"CONSERVATION FUTURES","fund":"0000112200","av":35284582688,"rate":0.0303689348,"tax":1071555.19,"tav":0},{"type":"CI","district":"ANACORTES","name":"ANACORTES GENERAL","fund":"0000090001","av":6831017392,"rate":1.2740273096,"tax":8702902.71,"tav":0},{"type":"CI","district":"ANACORTES","name":"ANACORTES 2001 LIBRARY GO BOND","fund":"0000090003","av":6756803632,"rate":0,"tax":0,"tav":0},{"type":"CI","district":"BURLINGTON","name":"BURLINGTON GENERAL","fund":"0000091001","av":2927119760,"rate":1.2146721219,"tax":3555490.77,"tav":0},{"type":"CI","district":"CONCRETE","name":"CONCRETE GENERAL","fund":"0000092001","av":198956357,"rate":3.0413860061,"tax":605103.08,"tav":0},{"type":"CI","district":"HAMILTON","name":"HAMILTON GENERAL","fund":"0000093001","av":128476746,"rate":0.6110750968,"tax":78508.94,"tav":0},{"type":"CI","district":"LA CONNER","name":"LA CONNER BOND","fund":"0000094020","av":313195093,"rate":0,"tax":0,"tav":0},{"type":"CI","district":"LA CONNER","name":"LA CONNER GENERAL","fund":"0000094001","av":318353133,"rate":1.1850627523,"tax":377268.44,"tav":0},{"type":"CI","district":"LYMAN","name":"LYMAN GENERAL","fund":"0000095001","av":76670918,"rate":0.5935365219,"tax":45506.99,"tav":0},{"type":"CI","district":"MOUNT VERNON","name":"MOUNT VERNON GENERAL","fund":"0000096001","av":6221650335,"rate":2.2537,"tax":14021733.36,"tav":0},{"type":"CI","district":"MOUNT VERNON","name":"MOUNT VERNON GENERAL (Senior)","fund":"0000096001","av":95569798,"rate":1.5236725728,"tax":145617.08,"tav":0},{"type":"CI","district":"MOUNT VERNON BOND","name":"MOUNT VERNON BOND","fund":"0000096020","av":5945881774,"rate":0,"tax":0,"tav":0},{"type":"CI","district":"SEDRO WOOLLEY","name":"SEDRO WOOLLEY BOND","fund":"0000097020","av":2061577209,"rate":0,"tax":0,"tav":0},{"type":"CI","district":"SEDRO WOOLLEY","name":"SEDRO WOOLLEY GENERAL","fund":"0000097001","av":2061577209,"rate":2.4671533609,"tax":5086227.14,"tav":0},{"type":"CI","district":"SEDRO WOOLLEY","name":"SEDRO WOOLLEY GENERAL (Senior)","fund":"0000097001","av":29179200,"rate":1.1561434172,"tax":33735.34,"tav":0},{"type":"CE","district":"CEMETERY DISTRICT 1","name":"CEMETERY 1","fund":"0000020101","av":1113850682,"rate":0.0412920158,"tax":45993.14,"tav":0},{"type":"CE","district":"CEMETERY DISTRICT 2","name":"CEMETERY 2","fund":"0000020201","av":3250699432,"rate":0.0485323984,"tax":157764.24,"tav":0},{"type":"CE","district":"CEMETERY DISTRICT 3","name":"CEMETERY 3","fund":"0000020301","av":594219870,"rate":0.029408542,"tax":17475.14,"tav":0},{"type":"CE","district":"CEMETERY DISTRICT 4","name":"CEMETERY 4","fund":"0000020401","av":1389451762,"rate":0.0209877887,"tax":29161.52,"tav":0},{"type":"CE","district":"CEMETERY DISTRICT 5","name":"CEMETERY 5","fund":"0000020501","av":1092132356,"rate":0.0183127987,"tax":20000,"tav":0},{"type":"CE","district":"CEMETERY DISTRICT 6","name":"CEMETERY 6","fund":"0000020601","av":466180071,"rate":0.0324658452,"tax":15134.93,"tav":0},{"type":"CO","district":"SKAGIT COUNTY","name":"CURRENT EXPENSE","fund":"0000100100","av":35284582688,"rate":0.8584935329,"tax":30291586.05,"tav":0},{"type":"CO","district":"SKAGIT COUNTY","name":"MENTAL HEALTH/DEVELOPMTL DSBLY","fund":"0000111600","av":35284582688,"rate":0.0122969548,"tax":433892.92,"tav":0},{"type":"CO","district":"SKAGIT COUNTY","name":"VETERANS RELIEF","fund":"0000110700","av":35284582688,"rate":0.0112932383,"tax":398477.2,"tav":0},{"type":"EMS","district":"MEDIC 1 SERVICES","name":"MEDIC I SERVICES","fund":"0000112300","av":35241082268,"rate":0.4567610792,"tax":16096754.77,"tav":0},{"type":"FI","district":"FIRE DIST 24 EMS LEVY","name":"FIRE DISTRICT 24 EMS LEVY","fund":"0000032420","av":43500420,"rate":0.4702801918,"tax":20457.39,"tav":0},{"type":"FI","district":"FIRE DISTRICT 1","name":"FIRE DISTRICT 1 EXPENSE","fund":"0000030101","av":130711187,"rate":0.4197986512,"tax":54872.38,"tav":0},{"type":"FI","district":"FIRE DISTRICT 10","name":"FIRE DISTRICT 10 EXPENSE","fund":"0000031001","av":0,"rate":0,"tax":0,"tav":0},{"type":"FI","district":"FIRE DISTRICT 11","name":"FIRE DISTRICT 11 EXPENSE","fund":"0000031101","av":1789882323,"rate":0.389095602,"tax":696435.34,"tav":0},{"type":"FI","district":"FIRE DISTRICT 12","name":"FIRE DISTRICT 12 EXPENSE","fund":"0000031201","av":592396583,"rate":0.3731047854,"tax":221026,"tav":0},{"type":"FI","district":"FIRE DISTRICT 13","name":"FIRE DISTRICT 13 EXPENSE","fund":"0000031301","av":983183754,"rate":1.111481364,"tax":1092790.42,"tav":0},{"type":"FI","district":"FIRE DISTRICT 14","name":"FIRE DISTRICT 14 EXPENSE","fund":"0000031401","av":905601247,"rate":1.0734336478,"tax":972102.85,"tav":0},{"type":"FI","district":"FIRE DISTRICT 15","name":"FIRE DISTRICT 15 EXPENSE","fund":"0000031501","av":135729663,"rate":1.0019917312,"tax":136000,"tav":0},{"type":"FI","district":"FIRE DISTRICT 16","name":"FIRE DISTRICT 16 EXPENSE","fund":"0000031601","av":146284094,"rate":0.398640265,"tax":58314.73,"tav":0},{"type":"FI","district":"FIRE DISTRICT 16","name":"FIRE DISTRICT 16 BOND","fund":"0000031620","av":144297472,"rate":0.1247423101,"tax":18000,"tav":84.93},{"type":"FI","district":"FIRE DISTRICT 17","name":"FIRE DISTRICT 17 EXPENSE","fund":"0000031701","av":569747470,"rate":0.562534082,"tax":320502.37,"tav":0},{"type":"FI","district":"FIRE DISTRICT 2","name":"FIRE DISTRICT 2 EXPENSE","fund":"0000030201","av":1027332819,"rate":0.5787691282,"tax":594588.52,"tav":0},{"type":"FI","district":"FIRE DISTRICT 24","name":"FIRE DISTRICT 24 EXPENSE","fund":"0000032401","av":42292840,"rate":0.7636182425,"tax":32295.58,"tav":0},{"type":"FI","district":"FIRE DISTRICT 3","name":"FIRE DISTRICT 3 EXPENSE","fund":"0000030301","av":1223403502,"rate":0.7956222362,"tax":973367.03,"tav":0},{"type":"FI","district":"FIRE DISTRICT 4","name":"FIRE DISTRICT 4 EXPENSE","fund":"0000030401","av":706682320,"rate":0.5314814725,"tax":375588.56,"tav":0},{"type":"FI","district":"FIRE DISTRICT 4","name":"FIRE DIST 4 PENSION FUND","fund":"0000030470","av":706682320,"rate":0,"tax":0,"tav":0},{"type":"FI","district":"FIRE DISTRICT 5","name":"FIRE DISTRICT 5 EXPENSE","fund":"0000030501","av":1220279523,"rate":0.3363966962,"tax":410498,"tav":0},{"type":"FI","district":"FIRE DISTRICT 6","name":"FIRE DISTRICT 6 EXPENSE","fund":"0000030601","av":1585980140,"rate":0.9919611604,"tax":1573230.7,"tav":0},{"type":"FI","district":"FIRE DISTRICT 7","name":"FIRE DISTRICT 7 EXPENSE","fund":"0000030701","av":430389550,"rate":0.3785415329,"tax":162920.32,"tav":0},{"type":"FI","district":"FIRE DISTRICT 8","name":"FIRE DISTRICT 8 EXPENSE","fund":"0000030801","av":1864373084,"rate":0.8904641803,"tax":1660157.45,"tav":0},{"type":"FI","district":"FIRE DISTRICT 9","name":"FIRE DISTRICT 9 EXPENSE","fund":"0000030901","av":957308384,"rate":0.5708400857,"tax":546470,"tav":0},{"type":"FI","district":"FIRE DISTRICT 9","name":"FIRE DISTRICT 9 BOND","fund":"0000030920","av":947074282,"rate":0.2047345427,"tax":193898.81999999998,"tav":343.71},{"type":"FI","district":"REGIONAL FIRE AUTHORITY 1","name":"REGIONAL FIRE AUTHORITY 1","fund":"0000032421","av":904348581,"rate":0.828852774,"tax":749571.83,"tav":0},{"type":"H","district":"HOSPITAL DISTRICT 1","name":"HOSPITAL 1 2004 GO BOND","fund":"0000040121","av":9570377105,"rate":0.5810964332,"tax":5561312,"tav":20247.08},{"type":"H","district":"HOSPITAL DISTRICT 2","name":"HOSPITAL DISTRICT 2 2012 UTGO","fund":"0000042024","av":10407895002,"rate":0.271194179,"tax":2822560.54,"tav":221.19},{"type":"H","district":"HOSPITAL DISTRICT 2","name":"HOSPITAL DISTRICT 2 1996 UTGO","fund":"0000042023","av":10407079396,"rate":0,"tax":0,"tav":0},{"type":"H","district":"HOSPITAL DISTRICT 2","name":"HOSPITAL DISTRICT 2 1996 LTGO","fund":"0000042027","av":10510027553,"rate":0.75,"tax":7882520.66,"tav":0},{"type":"H","district":"HOSPITAL DISTRICT 304","name":"HOSPITAL 304 ANNUAL TAX LEVY","fund":"0000044108","av":13688013786,"rate":0.0901550394,"tax":1234043.42,"tav":0},{"type":"LI","district":"CENTRAL SKAGIT RURAL PARTIAL COUNTY LIBRARY DIST","name":"CENTRAL SKAGIT RURAL LIB","fund":"0000050301","av":4127455721,"rate":0.2403157991,"tax":991892.82,"tav":0},{"type":"LI","district":"DARRINGTON RURAL LIB","name":"DARRINGTON RURAL LIB","fund":"0000052001","av":48974027,"rate":0.2501707691,"tax":12251.87,"tav":0},{"type":"LI","district":"LACONNER LIBRARY DISTRICT","name":"LIBRARY DIST 1 LACONNER","fund":"0000050101","av":1067816414,"rate":0.2872385234,"tax":306718.01,"tav":0},{"type":"LI","district":"UPPER SKAGIT LIBRARY DISTRICT","name":"UPPER SKAGIT LIB","fund":"0000050201","av":1092283556,"rate":0.5,"tax":546141.78,"tav":0},{"type":"PO","district":"PORT DISTRICT 1","name":"PORT 1 ANACORTES TAXES","fund":"0000060008","av":11985057416,"rate":0.1538617886,"tax":1844042.37,"tav":0},{"type":"PO","district":"PORT DISTRICT 2","name":"PORT 2 SKAGIT GENERAL FUND","fund":"0000065001","av":23299525272,"rate":0.1173304725,"tax":2733744.31,"tav":0},{"type":"PO","district":"PORT DISTRICT 2","name":"PORT 2 SKAGIT IDD","fund":"0000065009","av":23299525272,"rate":0.1009864782,"tax":2352937,"tav":0},{"type":"PARK","district":"FIDALGO PARK & RECREATION DISTRICT","name":"FIDALGO PARK & RECREATION DIST","fund":"0000050001","av":9822634183,"rate":0.0906192701,"tax":890119.94,"tav":0},{"type":"RO","district":"COUNTY ROAD","name":"COUNTY ROAD","fund":"0000111700","av":16396011840,"rate":1.1461696816,"tax":18792611.67,"tav":0},{"type":"RO","district":"COUNTY ROAD","name":"ROAD DIVERSION FUND","fund":"0000100108","av":16396011840,"rate":0.0824382712,"tax":1351658.87,"tav":0},{"type":"SD","district":"SCHOOL DISTRICT 100","name":"BURLINGTON SD 100 GENERAL SPEC","fund":"0000072001","av":7228755070,"rate":1.7098821665,"tax":12360319.379999999,"tav":6699.01},{"type":"SD","district":"SCHOOL DISTRICT 100","name":"BURLINGTON SD 100 TECHNOLOGY LEVY","fund":"0000072002","av":7232672891,"rate":0.503822275,"tax":3643981.71,"tav":3947.77},{"type":"SD","district":"SCHOOL DISTRICT 100","name":"BURLINGTON SD 100 DEBT SERVICE","fund":"0000072020","av":7224837251,"rate":0,"tax":0,"tav":0},{"type":"SD","district":"SCHOOL DISTRICT 101","name":"SEDRO WOOLLEY SD 101 GENERAL","fund":"0000074001","av":6420961914,"rate":2.1475812333,"tax":13789537.31,"tav":88810.76},{"type":"SD","district":"SCHOOL DISTRICT 101","name":"SEDRO WOOLLEY SD 101 TECHNOLOGY LEVY","fund":"0000074002","av":6462315767,"rate":0.3869460112,"tax":2500567.31,"tav":32003.42},{"type":"SD","district":"SCHOOL DISTRICT 101","name":"SEDRO WOOLLEY SD 101 DEBT SERVICE","fund":"0000074020","av":6462315767,"rate":0.0772864759,"tax":499449.61,"tav":6392.19},{"type":"SD","district":"SCHOOL DISTRICT 103","name":"ANACORTES SD 103 GENERAL FUND","fund":"0000076001","av":10408559975,"rate":0.7826002165,"tax":8145741.29,"tav":335.8},{"type":"SD","district":"SCHOOL DISTRICT 103","name":"ANACORTES SD 103 TECHNOLOGY LEVY","fund":"0000076002","av":10408989054,"rate":0.293967011,"tax":3059899.4,"tav":252.27},{"type":"SD","district":"SCHOOL DISTRICT 103","name":"ANACORTES SD 103 DEBT SERVICE","fund":"0000076020","av":10408989054,"rate":0.5709767105,"tax":5943290.33,"tav":489.99},{"type":"SD","district":"SCHOOL DISTRICT 11","name":"CONCRETE SD 11 GEN SPECIAL","fund":"0000070001","av":1131652609,"rate":1.5797306129,"tax":1787706.27,"tav":97643.15},{"type":"SD","district":"SCHOOL DISTRICT 11","name":"CONCRETE SD11 CAPITAL PROJECT","fund":"0000070002","av":1193462607,"rate":1.6086843357,"tax":1919904.6,"tav":198865.55},{"type":"SD","district":"SCHOOL DISTRICT 311","name":"LA CONNER SD 311 GENERAL FUND","fund":"0000078001","av":1053310265,"rate":1.076870299,"tax":1134278.54,"tav":192.94},{"type":"SD","district":"SCHOOL DISTRICT 311","name":"LA CONNER SD 311 TECHNOLOGY LEVY","fund":"0000078002","av":1053131099,"rate":0,"tax":0,"tav":0},{"type":"SD","district":"SCHOOL DISTRICT 311","name":"LA CONNER SD 311 DEBT SERVICE","fund":"0000078020","av":1053489431,"rate":1.4829297039,"tax":1562250.7699999998,"tav":531.38},{"type":"SD","district":"SCHOOL DISTRICT 317","name":"CONWAY SD 317","fund":"0000710001","av":1005629013,"rate":1.3163809943,"tax":1323790.92,"tav":4849.96},{"type":"SD","district":"SCHOOL DISTRICT 317","name":"CONWAY SD 317 TECHNOLOGY LEVY","fund":"0000710002","av":1009313328,"rate":0.0801486692,"tax":80895.12,"tav":590.59},{"type":"SD","district":"SCHOOL DISTRICT 317","name":"CONWAY SD 317 DEBT SERVICE","fund":"0000710020","av":1009313328,"rate":0.5273763312,"tax":532287.9600000001,"tav":3886.04},{"type":"SD","district":"SCHOOL DISTRICT 320","name":"MT VERNON SD 320 GENERAL FUND","fund":"0000712001","av":7653088490,"rate":2.4999999993,"tax":19132721.22,"tav":617.75},{"type":"SD","district":"SCHOOL DISTRICT 320","name":"MT VERNON SD 320 TECHNOLOGY LEVY","fund":"0000712002","av":7653335589,"rate":0.9873029128,"tax":7556160.52,"tav":487.92},{"type":"SD","district":"SCHOOL DISTRICT 320","name":"MT VERNON SD 320 DEBT SERVICE","fund":"0000712020","av":7653335589,"rate":0.9776144262,"tax":7482011.279999999,"tav":483.14},{"type":"SD","district":"SCHOOL DISTRICT 330","name":"DARRINGTON SD 330 GENERAL SPEC","fund":"0000714001","av":63338715,"rate":1.2929390258,"tax":81893.1,"tav":19122.97},{"type":"SD","district":"SCHOOL DISTRICT 330","name":"SCHOOL DIST 330 TRANSPORTATION LEVY","fund":"0000714002","av":48548407,"rate":0,"tax":0,"tav":0},{"type":"SD","district":"SCHOOL DISTRICT 330","name":"DARRINGTON SD 330 CAPITAL PROJECT","fund":"0000714003","av":48548407,"rate":0,"tax":0,"tav":0},{"type":"SD","district":"SCHOOL DISTRICT 330","name":"DARRINGTON SD 330 BOND FUND","fund":"0000714020","av":48548407,"rate":0,"tax":0,"tav":0},{"type":"ST","district":"STATE SCHOOL LEVY","name":"STATE SCHOOL FUND","fund":"0000869032","av":35228466188,"rate":1.4744327704,"tax":51942005,"tav":0},{"type":"ST","district":"STATE SCHOOL LEVY","name":"STATE LEVY SCHOOL PART 2","fund":"0000869028","av":34782767912,"rate":0.7945348418,"tax":27636121,"tav":0},{"type":"ST","district":"STATE SCHOOL LEVY","name":"STATE SCHOOL REFUND FUND","fund":"0000869030","av":35228466188,"rate":0,"tax":0,"tav":0}],"tca":{"901":8.9400222431,"1100":7.2343555351,"1105":7.2988106972,"1110":7.3454983632,"1112":7.3245105745,"1115":7.4099535253,"1117":7.3889657366,"1118":7.3889657366,"1120":7.8131246633,"1125":7.6074603205,"1130":7.9032797027,"1135":7.6818950594,"1137":7.6609072707,"1140":7.7463502215,"1142":7.7253624328,"1145":7.6976153599,"1150":7.762070522,"1151":7.6719154826,"1155":8.4623993844,"1175":7.9677348648,"1195":8.380926897,"1196":8.2907718576,"1210":8.4833871731,"1300":8.5183322084,"1325":8.0273908146,"1327":8.0598566598,"1330":9.019351975,"1335":8.9178549949,"1340":9.1008244624,"1450":6.6681950316,"1455":7.6893892106,"1457":7.7800084807,"1460":7.8285408791,"1470":7.8702956657,"1480":6.7588143017,"1485":8.2176364811,"1490":8.9400222431,"1495":6.6976035736,"1500":8.2813318346,"1505":7.7187977526,"1550":7.8676896199,"1555":7.932144782,"1560":7.9734367978,"1565":8.4464587481,"1570":8.4877507639,"1575":8.552205926,"1580":8.9791709839,"1585":9.043626146,"1590":9.0204629997,"1595":9.0849181618,"1650":7.8459265024,"1700":9.4855684319,"1705":10.0643375601,"1710":10.1056295759,"1715":10.170084738,"1720":9.8586732173,"1790":9.5757234713,"1795":9.6401786334,"1800":10.1544925995,"1805":10.2189477616,"1810":9.9488282567,"1815":10.0132834188,"2170":7.8775798254,"2305":8.9381308596,"2307":8.8968737413,"2310":9.0498136809,"2315":9.2939068368,"2320":9.5203239396,"2610":9.1333023592,"2655":7.5901086836,"2660":7.6314006994,"2665":8.3857309198,"2670":8.4270229356,"2675":8.5921004148,"2725":10.1311200272,"2730":10.5509186784,"2740":10.1287927222,"2755":10.7098891554,"2760":10.172412043,"2765":10.7511811712,"2770":10.9267422634,"2775":10.6626014997,"2780":10.9066946556,"2805":10.2189477616,"3195":7.9241658178,"3220":8.2794299169,"3350":8.5588722871,"3352":8.5913381323,"3355":8.9178549949,"3360":8.8562435886,"3361":8.0273908146,"3365":8.5507733897,"3400":8.8819890424,"3402":8.8636762437,"3405":9.7108418164,"3406":8.8819890424,"3410":9.4053716175,"3415":9.7108418164,"3417":9.6925290177,"3418":8.8636762437,"3825":10.1716601059,"3850":6.71837109,"3855":7.4955084451,"3860":7.547223864,"3861":6.71837109,"3865":6.7318902026,"9901":1.4744327704,"9999":0.8584935329,"0900":7.8254278375,"0901":7.8739602359,"0905":7.3750299057,"0905AG":5.9005971353,"0910":10.6947670957,"0915":7.1695421595,"0920":7.9298915973,"0925":8.0424677649,"0930":11.1562120744,"0930AG":9.681779304,"0931":8.8121670627,"0932":9.3031084565,"0933":10.6652706806,"0934":11.1562120744,"0935":9.0256204236,"1120AG":6.3386918929,"1135AG":6.207462289,"1140AG":6.2719174511,"1142AG":6.2509296624,"1150AG":6.2876377516,"1195AG":6.9064941266,"1210AG":7.0089544027,"1330AG":7.5449192046,"1335AG":7.4434222245,"1455AG":6.2149564402,"1490AG":7.4655894727,"1500AG":6.8068990642,"1575AG":7.0777731556,"1580AG":7.5047382135,"1585AG":7.5691933756,"1595AG":7.6104853914,"1650AG":6.371493732,"1705AG":8.5899047897,"1715AG":8.6956519676,"1805AG":8.7445149912,"2310AG":7.5753809105,"2315AG":7.8194740664,"2610AG":7.6588695888,"2665AG":6.9112981494,"2670AG":6.9525901652,"2730AG":6.5764859087,"2740AG":8.6543599518,"2755AG":9.235456385,"2765AG":9.2767484008,"2770AG":9.452309493,"3350AG":7.0844395167,"3365AG":7.0763406193,"3405AG":7.407556272,"3415AG":7.7346594569,"3825AG":8.6972273355},"sa":[{"code":"CODU","name":"COUNTY DRAINAGE UTILITY FEE","amount":3226810.54},{"code":"CWA","name":"CLEAN WATER ASSESSMENT","amount":1740624.66},{"code":"DK01","name":"DIKE 1 GENERAL","amount":549711.57},{"code":"DK03","name":"DIKE 3 GENERAL","amount":499410.95},{"code":"DK04","name":"DIKE 4 GENERAL","amount":19500},{"code":"DK05","name":"DIKE 5 GENERAL","amount":54000},{"code":"DK09","name":"DIKE 9 GENERAL","amount":17000},{"code":"DK12","name":"DIKE 12 GENERAL","amount":2856718.49},{"code":"DK17","name":"DIKE 17 GENERAL","amount":824487.06},{"code":"DK19","name":"DIKE 19 GENERAL","amount":35000},{"code":"DK20","name":"DIKE 20 GENERAL","amount":2756.84},{"code":"DK22","name":"DIKE 22 GENERAL","amount":270000},{"code":"DK25","name":"DIKE 25 GENERAL","amount":65055.45},{"code":"DR14","name":"DRAINAGE DISTRICT 14","amount":279966.22},{"code":"DR15","name":"DRAINAGE DISTRICT 15","amount":324884.97},{"code":"DR16","name":"DRAINAGE DISTRICT 16","amount":60000},{"code":"DR17","name":"DRAINAGE DISTRICT 17","amount":224755.11},{"code":"DR18","name":"DRAINAGE DISTRICT 18","amount":40000},{"code":"DR19","name":"DRAINAGE DISTRICT 19","amount":219938.16},{"code":"DR20","name":"DRAINAGE DISTRICT 20","amount":14983.12},{"code":"DR21","name":"DRAINAGE DISTRICT 21","amount":10500},{"code":"DR22","name":"DRAINAGE DISTRICT 22","amount":104818.93},{"code":"ESCWD","name":"EDISON SUBAREA CLEAN WATER DIST","amount":92306.7},{"code":"LMD1","name":"LAKE MANAGEMENT DIST 1","amount":84624},{"code":"LMD2","name":"LAKE MANAGEMENT DIST 2","amount":15282.2},{"code":"LMD3","name":"LAKE MANAGEMENT DIST 3","amount":51109.17},{"code":"LMD4","name":"LAKE MANAGEMENT DIST 4","amount":20670},{"code":"SFFP","name":"STATE FIRE FUND","amount":201362.94},{"code":"DR12","name":"DRAINAGE DISTRICT 12","amount":100000},{"code":"SCD","name":"SKAGIT CONSERVATION DISTRICT","amount":260139},{"code":"LCFF","name":"LANDOWNER CONTINGENCY FOREST FIRE","amount":100913.05}]};
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+// practice copy of the Total Taxes Levied Report (district totals from the public 2026 certification, no parcel data)
+SAMPLE.tt = Object.defineProperty([{"district":"ANACORTES","real":8536032.57,"pers":107581.03,"util":59289.11,"total":8702902.71},{"district":"BURLINGTON","real":3344248.88,"pers":135298.56,"util":75943.33,"total":3555490.77},{"district":"CEMETERY DISTRICT 1","real":43820.37,"pers":1297.88,"util":874.89,"total":45993.14},{"district":"CEMETERY DISTRICT 2","real":149130.95,"pers":7062.37,"util":1570.92,"total":157764.24},{"district":"CEMETERY DISTRICT 3","real":17423.64,"pers":12.38,"util":39.12,"total":17475.14},{"district":"CEMETERY DISTRICT 4","real":28063.33,"pers":194.16,"util":904.03,"total":29161.52},{"district":"CEMETERY DISTRICT 5","real":17801.76,"pers":322.79,"util":1875.45,"total":20000.0},{"district":"CEMETERY DISTRICT 6","real":14595.67,"pers":323.32,"util":215.94,"total":15134.93},{"district":"CENTRAL SKAGIT RURAL PARTIAL COUNTY LIBRARY DIST","real":962594.02,"pers":12113.02,"util":17185.78,"total":991892.82},{"district":"CONCRETE","real":313505.57,"pers":37720.49,"util":253877.02,"total":605103.08},{"district":"CONSERVATION FUTURES FUND","real":1022498.98,"pers":30106.14,"util":18950.07,"total":1071555.19},{"district":"COUNTY ROAD","real":19075916.69,"pers":659321.3,"util":409032.55,"total":20144270.54},{"district":"DARRINGTON RURAL LIB","real":11044.57,"pers":341.96,"util":865.34,"total":12251.87},{"district":"FIDALGO PARK & RECREATION DISTRICT","real":863031.12,"pers":20759.57,"util":6329.25,"total":890119.94},{"district":"FIRE DIST 24 EMS LEVY","real":19872.17,"pers":585.22,"util":0.0,"total":20457.39},{"district":"FIRE DISTRICT 1","real":52588.11,"pers":1901.35,"util":382.92,"total":54872.38},{"district":"FIRE DISTRICT 10","real":0.0,"pers":0.0,"util":0.0,"total":0.0},{"district":"FIRE DISTRICT 11","real":692582.58,"pers":1791.82,"util":2060.94,"total":696435.34},{"district":"FIRE DISTRICT 12","real":213750.55,"pers":5641.08,"util":1634.37,"total":221026.0},{"district":"FIRE DISTRICT 13","real":1012427.9,"pers":43041.67,"util":37320.85,"total":1092790.42},{"district":"FIRE DISTRICT 14","real":929769.57,"pers":6940.71,"util":35392.57,"total":972102.85},{"district":"FIRE DISTRICT 15","real":119692.16,"pers":10460.91,"util":5846.93,"total":136000.0},{"district":"FIRE DISTRICT 16","real":74417.24,"pers":1427.79,"util":384.77,"total":76229.8},{"district":"FIRE DISTRICT 17","real":319517.35,"pers":236.77,"util":748.25,"total":320502.37},{"district":"FIRE DISTRICT 2","real":537044.5,"pers":25266.22,"util":32277.8,"total":594588.52},{"district":"FIRE DISTRICT 24","real":31345.34,"pers":950.25,"util":-0.01,"total":32295.58},{"district":"FIRE DISTRICT 3","real":926281.49,"pers":26531.85,"util":20553.69,"total":973367.03},{"district":"FIRE DISTRICT 4","real":359583.96,"pers":6647.13,"util":9357.47,"total":375588.56},{"district":"FIRE DISTRICT 5","real":392424.8,"pers":3920.43,"util":14152.77,"total":410498.0},{"district":"FIRE DISTRICT 6","real":1353219.33,"pers":194204.67,"util":25806.7,"total":1573230.7},{"district":"FIRE DISTRICT 7","real":162586.14,"pers":0.0,"util":334.18,"total":162920.32},{"district":"FIRE DISTRICT 8","real":1594487.26,"pers":30702.94,"util":34967.25,"total":1660157.45},{"district":"FIRE DISTRICT 9","real":730715.27,"pers":222.12,"util":9087.72,"total":740025.11},{"district":"HAMILTON","real":46241.4,"pers":30824.22,"util":1443.32,"total":78508.94},{"district":"HOSPITAL DISTRICT 1","real":5345406.21,"pers":119091.7,"util":76567.01,"total":5541064.92},{"district":"HOSPITAL DISTRICT 2","real":10397806.31,"pers":234370.7,"util":72683.01,"total":10704860.02},{"district":"HOSPITAL DISTRICT 304","real":1156155.81,"pers":45599.82,"util":32287.79,"total":1234043.42},{"district":"LA CONNER","real":355924.96,"pers":10863.59,"util":10479.89,"total":377268.44},{"district":"LACONNER LIBRARY DISTRICT","real":293289.51,"pers":6124.61,"util":7303.89,"total":306718.01},{"district":"LYMAN","real":45241.94,"pers":14.01,"util":251.04,"total":45506.99},{"district":"MEDIC 1 SERVICES","real":15359497.93,"pers":452240.1,"util":285016.74,"total":16096754.77},{"district":"MOUNT VERNON","real":13702952.59,"pers":304228.8,"util":160169.05,"total":14167350.44},{"district":"MOUNT VERNON BOND","real":0.0,"pers":0.0,"util":0.0,"total":0.0},{"district":"PORT DISTRICT 1","real":1783998.7,"pers":39869.27,"util":20174.4,"total":1844042.37},{"district":"PORT DISTRICT 2","real":4819221.75,"pers":159856.61,"util":107602.95,"total":5086681.31},{"district":"REGIONAL FIRE AUTHORITY 1","real":735830.6,"pers":4256.57,"util":9484.66,"total":749571.83},{"district":"SCHOOL DISTRICT 100","real":14851127.54,"pers":762605.91,"util":379920.86,"total":15993654.31},{"district":"SCHOOL DISTRICT 101","real":16027861.5,"pers":398829.18,"util":235657.18,"total":16662347.86},{"district":"SCHOOL DISTRICT 103","real":16652467.77,"pers":378122.04,"util":117263.15,"total":17147852.96},{"district":"SCHOOL DISTRICT 11","real":3028369.91,"pers":56199.64,"util":326532.62,"total":3411102.17},{"district":"SCHOOL DISTRICT 311","real":2576133.49,"pers":54581.08,"util":65090.42,"total":2695804.99},{"district":"SCHOOL DISTRICT 317","real":1810955.21,"pers":61799.9,"util":54892.3,"total":1927647.41},{"district":"SCHOOL DISTRICT 320","real":32726852.7,"pers":856921.22,"util":585530.29,"total":34169304.21},{"district":"SCHOOL DISTRICT 330","real":56530.53,"pers":1767.32,"util":4472.28,"total":62770.13},{"district":"SEDRO WOOLLEY","real":4953003.55,"pers":127875.52,"util":39083.41,"total":5119962.48},{"district":"SKAGIT COUNTY","real":29699089.52,"pers":874450.61,"util":550416.04,"total":31123956.17},{"district":"STATE SCHOOL LEVY","real":76040520.19,"pers":2121780.85,"util":1415824.96,"total":79578126.0},{"district":"UPPER SKAGIT LIBRARY DISTRICT","real":486122.57,"pers":8813.1,"util":51206.11,"total":546141.78}], "meta", { value: { grand: {"real":296872616.02,"pers":8484014.28,"util":5686615.35,"total":311043245.65}, years: ["2025-2026"], partial: [] } });
 $("seal").src = LOGO;
 
 // ---------------- remembered settings ----------------
@@ -493,7 +515,6 @@ const pn = s => { const v = String(s ?? "").replace(/[$,\s]/g, ""); return v ===
 
 // ---------------- labels: PACS lines to sheet lines ----------------
 const SCHOOL_NAMES = { "100": "BURLINGTON EDISON SD 100", "101": "SEDRO WOOLLEY SD 101", "103": "ANACORTES SD 103", "11": "CONCRETE SD 11", "311": "LA CONNER SD 311", "317": "CONWAY SD 317", "320": "MOUNT VERNON SD 320", "330": "DARRINGTON SD 330" };
-const SCHOOL_ORDER = ["100", "101", "103", "11", "311", "317", "320", "330"];
 const SCHOOL_NOTES = { "101": "Rate includes Whatcom County value", "11": "Rate includes Whatcom County value" };
 function schoolLine(name) {
   if (/DEBT|BOND/.test(name)) return ["Bond Service", 2];
@@ -510,14 +531,14 @@ function buildModel(rows, tca, sa) {
   const used = new Set();
   const take = (f) => rows.filter(r => !used.has(r) && f(r)).map(r => (used.add(r), r));
   const line = (r, label, extra = {}) => ({ k: key(r), src: r.name, label: S.labels[key(r)] ?? label, av: r.av, rate: r.rate, tax: Math.round(r.tax), orig: { av: r.av, rate: r.rate, tax: Math.round(r.tax) }, show: S.hidden[key(r)] === undefined ? r.rate > 0 : !S.hidden[key(r)], ...extra });
-  const grp = (id, name, lines, opt = {}) => ({ id, name: S.groupNames[id] ?? name, note: S.notes[id] ?? opt.note ?? "", rows: lines, sumAv: !!opt.sumAv, totalLabel: opt.totalLabel || "TOTAL" });
+  const grp = (id, name, lines, opt = {}) => ({ id, name: S.groupNames[id] ?? name, note: S.notes[id] ?? opt.note ?? "", rows: lines, sumAv: !!opt.sumAv, plainHead: /^(fi-|h\d|h-|po-)/.test(id), totalLabel: opt.totalLabel || "TOTAL" });
 
   // County
   const gf = take(r => r.type === "CO" && r.district === "SKAGIT COUNTY");
-  const coLabel = n => /CURRENT/.test(n) ? ["CURRENT EXPENSE", 1] : /VETERAN/.test(n) ? ["VETERANS RELIEF", 2] : /MENTAL/.test(n) ? ["MENTAL HEALTH / DEV. DISABILITY", 3] : [n, 9];
+  const coLabel = n => /CURRENT/.test(n) ? ["GENERAL FUND", 1] : /VETERAN/.test(n) ? ["VETERANS RELIEF", 2] : /MENTAL/.test(n) ? ["MENTAL HEALTH / DEV. DISABILITY", 3] : [n, 9];
   gf.sort((a, b) => coLabel(a.name)[1] - coLabel(b.name)[1]);
   const county = [];
-  if (gf.length) county.push(grp("co-gf", "GENERAL FUND", gf.map(r => line(r, coLabel(r.name)[0]))));
+  for (const r of gf) county.push(grp("co-" + r.name, "", [line(r, coLabel(r.name)[0])]));   // one line each: no heading, indent, or total
   for (const r of take(r => r.type === "CO")) county.push(grp("co-" + r.name, "", [line(r, coLabel(r.name)[0])]));
   for (const r of take(r => r.type === "EMS")) county.push(grp("ems", "", [line(r, "MEDIC 1 SERVICES")]));
   for (const r of take(r => r.type === "CF")) county.push(grp("cf", "", [line(r, "CONSERVATION FUTURES")]));
@@ -530,7 +551,11 @@ function buildModel(rows, tca, sa) {
 
   // State
   const st = take(r => r.type === "ST");
-  const state = [grp("st", "REAL & PERSONAL PROPERTY", st.map(r => line(r, /PART 2|PART II/.test(r.name) ? "STATE SCHOOL PART II" : /REFUND/.test(r.name) ? "STATE SCHOOL REFUND" : "STATE SCHOOL PART I")), { totalLabel: "TOTAL STATE SCHOOL LEVY" })];
+  // Taxes payable in 2018 through 2026 have two state school levies, Part I and Part II. RCW 84.52.065(2)(a)
+  // (2026 c 163 s 301) sets one rate for 2027, so one line prints with no parts and no total. The reports decide:
+  // while a Part 2 line carries a rate, both parts and their total print, because dropping one would understate the levy.
+  const twoParts = st.some(r => /PART 2|PART II/.test(r.name) && r.rate > 0);
+  const state = [grp("st", "REAL & PERSONAL PROPERTY", st.map(r => line(r, /PART 2|PART II/.test(r.name) ? "STATE SCHOOL PART II" : /REFUND/.test(r.name) ? "STATE SCHOOL REFUND" : twoParts ? "STATE SCHOOL PART I" : "STATE SCHOOL LEVY")), { totalLabel: "TOTAL STATE SCHOOL LEVY" })];
 
   // Cities
   const cities = [];
@@ -544,11 +569,12 @@ function buildModel(rows, tca, sa) {
   // Schools
   const schools = [];
   const sdNums = [...new Set(rows.filter(r => r.type === "SD").map(r => (r.district.match(/(\d+)/) || [])[1]))];
-  sdNums.sort((a, b) => (SCHOOL_ORDER.indexOf(a) + 1 || 99) - (SCHOOL_ORDER.indexOf(b) + 1 || 99));
+  const sdName = n => SCHOOL_NAMES[n] || ("SCHOOL DISTRICT " + n);
+  sdNums.sort((a, b) => sdName(a).localeCompare(sdName(b), "en", { numeric: true }));   // alphabetical by school name
   for (const n of sdNums) {
     const rs = take(r => r.type === "SD" && (r.district.match(/(\d+)/) || [])[1] === n);
     rs.sort((a, b) => schoolLine(a.name)[1] - schoolLine(b.name)[1]);
-    schools.push(grp("sd-" + n, SCHOOL_NAMES[n] || ("SCHOOL DISTRICT " + n), rs.map(r => line(r, schoolLine(r.name)[0])), { note: SCHOOL_NOTES[n] }));
+    schools.push(grp("sd-" + n, sdName(n), rs.map(r => line(r, schoolLine(r.name)[0])), { note: SCHOOL_NOTES[n] }));
   }
 
   // Fire
@@ -608,11 +634,11 @@ function buildModel(rows, tca, sa) {
   const all = rows;
   return {
     sections: [
-      { id: "county", title: "SKAGIT COUNTY", groups: county }, { id: "state", title: "WASHINGTON STATE PROPERTY TAX LEVY", groups: state },
+      { id: "county", title: "SKAGIT COUNTY LEVIES", groups: county }, { id: "state", title: "WASHINGTON STATE PROPERTY TAX LEVY", groups: state },
       { id: "cities", title: "CITY LEVIES", groups: cities }, { id: "schools", title: "SCHOOL DISTRICT LEVIES", groups: schools },
-      { id: "fire", title: "FIRE DISTRICT LEVIES", groups: fire }, { id: "library", title: "LIBRARY", groups: library },
-      { id: "parks", title: "PARKS & RECREATION", groups: parks }, { id: "hospital", title: "HOSPITAL", groups: hospital },
-      { id: "cemetery", title: "CEMETERY", groups: cemetery }, { id: "port", title: "PORT DISTRICT", groups: port },
+      { id: "fire", title: "FIRE DISTRICT LEVIES", groups: fire }, { id: "library", title: "LIBRARY LEVIES", groups: library },
+      { id: "parks", title: "PARKS & RECREATION LEVIES", groups: parks }, { id: "hospital", title: "HOSPITAL LEVIES", groups: hospital },
+      { id: "cemetery", title: "CEMETERY LEVIES", groups: cemetery }, { id: "port", title: "PORT DISTRICT LEVIES", groups: port },
       ...(other.length ? [{ id: "other", title: "OTHER LEVIES", groups: other }] : [])],
     codes: codeRows, missing, special,
     pacs: { tax: all.reduce((a, r) => a + r.tax, 0), tav: all.reduce((a, r) => a + (r.tav || 0), 0), countyAv: (gf.find(r => /CURRENT/.test(r.name)) || {}).av || null, unmapped: other.length }
@@ -631,7 +657,7 @@ function printRows(g) {
   if (on.length === 1 && !g.name) return [[on[0].label, on[0].av, on[0].rate, on[0].tax, "row"]];
   if (on.length === 1 && g.name && on[0].label === "GENERAL" && g.id.startsWith("ci-")) return [[g.name, on[0].av, on[0].rate, on[0].tax, "row"]];
   if (on.length === 1 && g.name && /^(EXPENSE)$/.test(on[0].label)) return [[g.name, on[0].av, on[0].rate, on[0].tax, "row"]];
-  const t = totals(g), out = [[g.name, null, null, null, "head"]];
+  const t = totals(g), out = [[g.name, null, null, null, g.plainHead ? "plainhead" : "head"]];
   if (g.note) out.push([g.note, null, null, null, "note"]);
   for (const r of on) out.push([r.label, r.av, r.rate, r.tax, "sub"]);
   if (on.length > 1 || /^sd-/.test(g.id)) out.push([g.totalLabel, t.av, t.rate, t.tax, "total"]);
@@ -660,7 +686,7 @@ function A() {
   return o;
 }
 // the six figures the certificate cannot go without
-const FIGURES = [["vals", "real", "real property value"], ["vals", "pers", "personal property value"], ["vals", "util", "utilities value"], ["taxes", "real", "real property taxes"], ["taxes", "pers", "personal property taxes"], ["taxes", "util", "utilities taxes"]];
+const FIGURES = [["vals", "real", "real property value"], ["vals", "pers", "personal property value"], ["vals", "util", "state assessed value"], ["taxes", "real", "real property taxes"], ["taxes", "pers", "personal property taxes"], ["taxes", "util", "state assessed taxes"]];
 const missingFigures = a => FIGURES.filter(([g, k]) => a[g][k] == null).map(f => f[2]);
 // one place figures the order of levy, so the check list and the certificate can never show different numbers
 const taxesEntered = a => (a.taxes.real || 0) + (a.taxes.pers || 0) + (a.taxes.util || 0);
@@ -676,11 +702,19 @@ document.querySelectorAll("#s2 .money").forEach(i => i.addEventListener("change"
 
 // ---------------- uploads ----------------
 const got = {}, gotName = {};
-const REPORT = { cert: "Certification of Levies", tca: "Levy Rates Report", sa: "Special Assessment report" };
+const REPORT = { cert: "Certification of Levies", tt: "Total Taxes Levied Report", tca: "Levy Rates Report", sa: "Special Assessment report" };
+// The Grand Totals of the Total Taxes Levied Report are the taxes by type of property on the certificate.
+const TAXKEYS = [["real", "real property taxes"], ["pers", "personal property taxes"], ["util", "state assessed taxes"]];
+function fillTaxes() { for (const [k] of TAXKEYS) $("q-t-" + k).value = got.tt.meta.grand[k].toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+const taxesFromReport = a => !!got.tt && TAXKEYS.every(([k]) => a.taxes[k] != null && Math.abs(a.taxes[k] - got.tt.meta.grand[k]) < 0.005);
+// PACS rounds each type of property in this report to the cent by itself, so its total can sit a few cents from the levy lines.
+// On the 2026 reports the gap is 2 cents. Up to 10 cents reads as rounding and is still stated; more is flagged.
+const ROUNDING = 0.10;
 // the year a loaded report says it is for, in plain words
 function yearNote(kind) {
   const g = got[kind];
   if (!g) return "";
+  if (kind === "tt" && g !== SAMPLE.tt) return g.meta.years.length ? `This report is ${g.meta.years.map(y => y.replace("-", " assessments for ") + " tax collection").join(" and ")}.` : "Year not found in this report.";
   if (g === SAMPLE[kind]) return "Practice copy, taxes payable in 2026.";
   const m = g.meta || {};
   if (kind === "sa") return m.pairs && m.pairs.length ? `This report compares ${m.pairs.join(" and ")}.` : "Year not found in this report.";
@@ -692,7 +726,7 @@ async function readFile(kind, file) {
   let res;
   try {
     const pages = await pdfPages(new Uint8Array(await file.arrayBuffer()));
-    res = kind === "cert" ? parseCertification(pages) : kind === "tca" ? parseTcaRates(pages) : parseSpecial(pages);
+    res = kind === "cert" ? parseCertification(pages) : kind === "tca" ? parseTcaRates(pages) : kind === "tt" ? parseTotalTaxes(pages) : parseSpecial(pages);
     const n = Array.isArray(res) ? res.length : Object.keys(res).length;
     if (!n) throw new Error("nothing found");
   } catch (e) {
@@ -704,7 +738,8 @@ async function readFile(kind, file) {
   got[kind] = res; gotName[kind] = file.name;
   const n = Array.isArray(res) ? res.length : Object.keys(res).length;
   $("d-" + kind).classList.add("got");
-  st.textContent = `Ready. Found ${n} ${kind === "cert" ? "levy lines" : kind === "tca" ? "levy codes" : "assessments"} in ${file.name}. ${yearNote(kind)}`;
+  st.textContent = `Ready. Found ${n} ${kind === "cert" ? "levy lines" : kind === "tca" ? "levy codes" : kind === "tt" ? "districts" : "assessments"} in ${file.name}. ${yearNote(kind)}`;
+  if (kind === "tt") fillTaxes();
   rebuild();
 }
 document.querySelectorAll(".drop input").forEach(inp => inp.addEventListener("change", () => inp.files[0] && readFile(inp.dataset.kind, inp.files[0])));
@@ -713,12 +748,12 @@ document.querySelectorAll(".drop").forEach(d => {
   d.addEventListener("drop", e => { e.preventDefault(); const f = e.dataTransfer.files[0]; if (f) readFile(d.querySelector("input").dataset.kind, f); });
 });
 $("sample").addEventListener("click", () => {
-  got.cert = SAMPLE.cert; got.tca = SAMPLE.tca; got.sa = SAMPLE.sa;
-  for (const k of ["cert", "tca", "sa"]) { gotName[k] = "practice copy"; $("d-" + k).classList.add("got"); const st = $("d-" + k).querySelector(".st"); st.className = "st"; st.textContent = "Practice copy of last year's report"; }
+  got.cert = SAMPLE.cert; got.tca = SAMPLE.tca; got.sa = SAMPLE.sa; got.tt = SAMPLE.tt;
+  for (const k of ["cert", "tca", "sa", "tt"]) { gotName[k] = "practice copy"; $("d-" + k).classList.add("got"); const st = $("d-" + k).querySelector(".st"); st.className = "st"; st.textContent = "Practice copy of last year's report"; }
   $("q-year").value = 2026;
   const set = (id, v) => { $("q-" + id).value = v.toLocaleString("en-US", { maximumFractionDigits: 2 }); };
   set("v-real", 33655337462); set("v-pers", 1005250000); set("v-util", 623995226);
-  set("t-real", 296872616.02); set("t-pers", 8484014.28); set("t-util", 5686615.35);
+  fillTaxes();
   $("upmsg").textContent = "Loaded the 2026 reports and last January's values for practice.";
   rebuild();
 });
@@ -823,6 +858,14 @@ function yearCheck(a) {
     if (!okA && !okP) bad.push(`the ${REPORT[k]} says ${y}, which does not fit taxes payable in ${P} (assessment year ${P - 1})`);
   }
   if (single.cert != null && single.tca != null && single.cert !== single.tca) bad.push(`the Certification of Levies says ${single.cert} but the Levy Rates Report says ${single.tca}, so the reports are from different years`);
+  if (got.tt && makesRec()) {
+    const ys = got.tt.meta.years;
+    if (!ys.length) { notes.push(`${REPORT.tt}: year not found in this report`); notFound.push(REPORT.tt); }
+    else {
+      notes.push(`${REPORT.tt}: ${ys.map(y => y.replace("-", " assessments for ") + " tax collection").join(" and ")}`);
+      for (const y of ys) { const [y1, y2] = y.split("-").map(Number); if (y2 !== P || y1 !== P - 1) bad.push(`the ${REPORT.tt} is ${y1} assessments for ${y2} tax collection, which does not fit taxes payable in ${P}`); }
+    }
+  }
   if (got.sa) {
     if (got.sa === SAMPLE.sa) { notes.push(`${REPORT.sa}: practice copy for taxes payable in 2026`); if (P !== 2026) bad.push(`the practice ${REPORT.sa} is for taxes payable in 2026, but the year box says ${P}`); }
     else {
@@ -886,19 +929,36 @@ function renderChecks() {
   }
 
   const blocked = makesRec() && makesSheet() ? "Neither document can be downloaded" : makesRec() ? "The recording copy cannot be downloaded" : "The rate sheet cannot be built";
-  if (a.vals.real == null || a.vals.pers == null || a.vals.util == null) add(false, "Values are missing", `Enter the real property, personal property, and utilities values. ${blocked} until they are in.`, 2);
+  if (a.vals.real == null || a.vals.pers == null || a.vals.util == null) add(false, "Values are missing", `Enter the real property, personal property, and state assessed values. ${blocked} until they are in.`, 2);
   else if (Math.abs(vSum - M.pacs.countyAv) < 0.5) add(true, "Values match PACS", `The values you entered add up to ${fD(vSum)}, the same as the county's taxable value in PACS.`);
   else add(false, "Values don't match PACS", `The values you entered add up to ${fD(vSum)}, but PACS shows ${fD(M.pacs.countyAv)} for the county. Check the numbers on step 2.`, 2);
   if (!makesRec()) { /* rate sheet only: taxes, the order of levy, and signers belong to the certificate, already recorded */ }
-  else if (!taxesIn) add(false, "Taxes are missing", "Enter the real property, personal property, and utilities taxes. They go on the certificate, and the recording copy cannot be downloaded until they are in.", 2);
+  else if (!taxesIn) add(false, "Taxes are missing", "Enter the real property, personal property, and state assessed taxes. They go on the certificate, and the recording copy cannot be downloaded until they are in.", 2);
   else if (Math.abs(tSum - adval) < 0.005) add(true, "Taxes match PACS", `The taxes you entered add up to ${fC(tSum)}, the same as PACS.`);
+  else if (taxesFromReport(a) && Math.abs(tSum - adval) < ROUNDING + 0.005) add(true, "Taxes match within rounding", `The Total Taxes Levied Report adds up to ${fC(tSum)}. The levy lines in the Certification of Levies, less timber tax, add up to ${fC(adval)}. The ${fC(tSum - adval)} between them is PACS rounding each type of property by itself. The certificate prints the report's figures.`);
   else add(false, "Taxes don't match PACS", `The taxes you entered add up to ${fC(tSum)}, but PACS shows ${fC(adval)}, a difference of ${fC(tSum - adval)}. Find the difference before the certificate is signed.`, 2);
 
   // order of levy: the same figure the certificate prints (orderOfLevy), never a different one
   if (!makesRec()) { /* see above */ }
   else if (!taxesIn) add(false, "Order of levy not figured yet", `The order of levy is the taxes you enter on step 2 plus the timber tax (TAV) from PACS, which is ${fC(M.pacs.tav)}. Enter the three taxes first.`, 2);
   else if (Math.abs(orderOfLevy(a) - M.pacs.tax) < 0.005) add(true, "Order of levy", `Timber tax (TAV) from PACS is ${fC(M.pacs.tav)}, so the order of levy on the certificate is ${fC(orderOfLevy(a))}.`);
+  else if (taxesFromReport(a) && Math.abs(orderOfLevy(a) - M.pacs.tax) < ROUNDING + 0.005) add(true, "Order of levy", `The three taxes plus ${fC(M.pacs.tav)} of timber tax (TAV) make the order of levy ${fC(orderOfLevy(a))}. All the levy lines in PACS add up to ${fC(M.pacs.tax)}, the same rounding difference.`);
   else add(false, "Order of levy differs from PACS", `Timber tax (TAV) from PACS is ${fC(M.pacs.tav)}. With the taxes you entered, the order of levy on the certificate will print as ${fC(orderOfLevy(a))}. All the levy lines in PACS add up to ${fC(M.pacs.tax)}.`, 2);
+
+  // the second report against the first, district by district
+  if (makesRec() && got.tt) {
+    const g = got.tt.meta.grand, sum = {}, norm = d => d.replace(/\s+/g, " ").trim();
+    for (const r of got.cert) sum[norm(r.district)] = (sum[norm(r.district)] || 0) + r.tax - (r.tav || 0);
+    const names = new Set(got.tt.map(d => d.district)), off = got.tt.filter(d => !(d.district in sum) || d.total == null || Math.abs(sum[d.district] - d.total) > 0.035);
+    const absent = Object.keys(sum).filter(d => !names.has(d) && Math.abs(sum[d]) > 0.005);
+    const parts = [];
+    if (!taxesFromReport(a)) parts.push(`The taxes on step 2 are not the report's Grand Totals (${TAXKEYS.map(([k, n]) => `${n} ${fC(g[k])}`).join("; ")})`);
+    if (Math.abs(g.real + g.pers + g.util - g.total) > 0.005) parts.push(`the report's three Grand Totals do not add up to its own total of ${fC(g.total)}`);
+    if (off.length) parts.push(`${off.length} district${off.length === 1 ? " differs" : "s differ"} from the Certification of Levies: ${listSome(off.map(d => `${d.district} report ${d.total == null ? "not read" : fC(d.total)}, levy lines ${d.district in sum ? fC(sum[d.district]) : "not found"}`), 6)}`);
+    if (absent.length) parts.push(`not in the Total Taxes Levied Report: ${listSome(absent, 8)}`);
+    if (parts.length) add(false, "Total Taxes Levied Report", parts.join(". ") + ". Make sure both reports were run from the same certified year.");
+    else add(true, "Both tax reports agree", `All ${got.tt.length} districts in the Total Taxes Levied Report match the Certification of Levies, less timber tax, within 3 cents.`);
+  }
 
   // rate times value, line by line
   const lc = lineCheck();
@@ -968,7 +1028,7 @@ function levyPanel(title, groups, o) {
   const fs = o.fs, body = [H(title, 4, o.sub), colHead(fs - 0.8, ["", "VALUATION", "LEVY RATE", "TOTAL TAXES"], ["left", "right", "right", "right"])];
   let z = 0;
   for (const g of groups) for (const [l, av, rate, tax, kind] of printRows(g)) {
-    if (kind === "head") { body.push([{ text: l, bold: true, colSpan: 4, fontSize: fs }, {}, {}, {}]); continue; }
+    if (kind === "head" || kind === "plainhead") { body.push([{ text: l, bold: kind === "head", colSpan: 4, fontSize: fs }, {}, {}, {}]); continue; }
     if (kind === "note") { body.push([{ text: l, italics: true, colSpan: 4, fontSize: Math.max(8, fs - 1.5), color: "#444" }, {}, {}, {}]); continue; }
     const b = kind === "total", fill = !b && (z++ % 2) ? ZEBRA : null;
     body.push([{ text: l, bold: b, margin: [kind === "sub" ? 8 : 0, 0, 0, 0] }, { text: av == null ? "" : fD(av), alignment: "right", bold: b }, { text: rate == null ? "" : fR(rate), alignment: "right", bold: b }, { text: tax == null ? "" : fD(tax), alignment: "right", bold: b }].map(c => ({ ...c, fontSize: fs, fillColor: fill })));
@@ -980,7 +1040,7 @@ function valuesPanel(a, o) {
   const fs = o.fs, v = a.vals, cty = (v.real || 0) + (v.pers || 0), all = cty + (v.util || 0);
   const r = (l, n, b, fill) => [{ text: l, bold: b, fontSize: fs, fillColor: fill }, { text: n == null ? "" : fD(n), alignment: "right", bold: b, fontSize: fs, fillColor: fill }];
   const sub = t => [{ text: t, bold: true, fontSize: fs - 1, colSpan: 2 }, {}];
-  return { table: { widths: ["*", "auto"], body: [H(`${a.year - 1} TOTAL TAXABLE VALUE`, 2), sub("ASSESSED BY COUNTY ASSESSOR"), r("Real property", v.real), r("Personal property", v.pers, false, ZEBRA), r("Total", cty, true), sub("ASSESSED BY DEPARTMENT OF REVENUE"), r("Public utilities", v.util), r("TOTAL TAXABLE VALUE", all, true, ZEBRA)] }, layout: panelLayout, margin: [0, 0, 0, o.gap ?? 10] };
+  return { table: { widths: ["*", "auto"], body: [H(`${a.year - 1} TOTAL TAXABLE VALUE`, 2), sub("ASSESSED BY COUNTY ASSESSOR"), r("Real property", v.real), r("Personal property", v.pers, false, ZEBRA), r("Total", cty, true), sub("ASSESSED BY DEPARTMENT OF REVENUE"), r("State Assessed Properties", v.util), r("TOTAL TAXABLE VALUE", all, true, ZEBRA)] }, layout: panelLayout, margin: [0, 0, 0, o.gap ?? 10] };
 }
 function ratesPanel(a, fs) {
   const inc = M.codes.filter(c => c.show && /^09/.test(c.code)), unc = M.codes.filter(c => c.show && !/^09/.test(c.code));
@@ -1001,7 +1061,8 @@ function ratesPanel(a, fs) {
     for (let k = 0; k < 4; k++) { const e = unc[k * per + i]; row.push(c(e ? e.code : "", "center", true, f), c(e ? fR(e.rate) : "", "right", false, f)); }
     body.push(row);
   }
-  return { table: { widths: Array(8).fill("*"), body }, layout: panelLayout, margin: [0, 0, 0, 10] };
+  // code columns are narrower than rate columns so the box stays exactly half the page wide
+  return { table: { widths: [28, "*", 28, "*", 28, "*", 28, "*"], body }, layout: { ...panelLayout, paddingLeft: () => 3.5, paddingRight: () => 3.5 }, margin: [0, 0, 0, 10] };
 }
 function specialPanel(fs) {
   const body = [H("SPECIAL ASSESSMENTS", 2), colHead(fs - 0.8, ["", "TOTAL TAXES"], ["left", "right"])];
@@ -1025,23 +1086,23 @@ const banner = (a, fs) => ({ table: { widths: ["*"], body: [[{ text: `${a.year -
 // Printed on both documents (approved December 2026): how they were made and what makes them official.
 const DISCLOSE_SHEET = "This sheet was laid out by a tool built with substantial help from AI. The tool's output is not an official determination; the figures are official only as certified by the Assessor.";
 const DISCLOSE_REC = "This document was laid out by a tool built with substantial help from AI. The tool's output is not an official determination; it is official only when the Assessor certifies and signs it.";
+const DIGITS = ["tnum"];   // every digit the same width, so figures line up down a column
 function sheetDoc(a) {
-  const P1 = 10.6, P = 10.2, W1 = ["*", 96, 42, 80], W = ["*", 96, 46, 80];
-  const panels = (ids, fs, w) => ids.filter(hasRows).map(id => levyPanel(sec(id).title, secG(id), { fs, widths: w }));
+  // Every box is half the page wide and every levy box has the same number columns, on all three pages.
+  const P = 10.4, W = ["*", 102, 42, 82];
+  const panels = ids => ids.filter(hasRows).map(id => levyPanel(sec(id).title, secG(id), { fs: P, widths: W }));
+  const two = (left, right) => ({ columns: [{ width: "*", stack: left }, { width: "*", stack: right }], columnGap: 12 });
   return {
     pageSize: { width: 792, height: 1224 }, pageMargins: [36, 32, 36, 40],
-    defaultStyle: { font: "PS", fontSize: P1, lineHeight: 1.05 },
+    defaultStyle: { font: "PS", fontSize: P, lineHeight: 1.05, fontFeatures: DIGITS },
     footer: (p, n) => ({ columns: [{ width: 110, text: "Skagit County Assessor", fontSize: 8.5, color: "#555" }, { width: "*", text: DISCLOSE_SHEET, fontSize: 8, color: "#555", alignment: "center" }, { width: 70, text: `Page ${p} of ${n}`, alignment: "right", fontSize: 8.5, color: "#555" }], columnGap: 10, margin: [36, 8, 36, 0] }),
     content: [
       letterhead(a, true), banner(a, 15),
-      { columns: [
-        { width: 350, stack: [valuesPanel(a, { fs: P1 }), ...panels(["cities", "state"], P1, W1)] },
-        { width: "*", stack: [ratesPanel(a, 10.2), ...panels(["county"], 10.6, ["*", 96, 44, 82])] }
-      ], columnGap: 12 },
+      two([valuesPanel(a, { fs: P }), ...panels(["county", "cities"])], panels(["state", "port", "hospital", "library"])),
       { ...banner(a, 15), pageBreak: "before" },
-      { columns: [{ width: "*", stack: panels(["schools", "other"], P, W) }, { width: "*", stack: panels(["fire"], P, W) }], columnGap: 12 },
+      two(panels(["schools", "other"]), panels(["fire", "cemetery", "parks"])),
       { ...banner(a, 15), pageBreak: "before" },
-      { columns: [{ width: "*", stack: panels(["library", "parks", "hospital", "cemetery", "port"], P, W) }, { width: "*", stack: M.special.some(s => s.show) ? [specialPanel(P)] : [] }], columnGap: 12 }
+      two([ratesPanel(a, 10)], M.special.some(s => s.show) ? [specialPanel(P)] : [])
     ]
   };
 }
@@ -1098,7 +1159,7 @@ function recordDoc(a) {
   }
   return {
     pageSize: "LETTER", pageMargins: [72, 72, 72, 72],
-    defaultStyle: { font: "PS", fontSize: fs, lineHeight: 1.05 },
+    defaultStyle: { font: "PS", fontSize: fs, lineHeight: 1.05, fontFeatures: DIGITS },
     content: [...cert, { ...letterhead(a, false), pageBreak: "before" }, banner(a, 11.5), { text: DISCLOSE_REC, fontSize: 8, color: "#333", margin: [0, -6, 0, 8] }, { stack: [valuesPanel(a, { fs })], unbreakable: true }, ...panels]
   };
 }
@@ -1138,19 +1199,20 @@ function guide() {
   const el = $("q-guide");
   if (!M) { el.innerHTML = ""; return; }
   const a = A(), rows = [];
-  const line = (what, pacs, typed, fmt, tol) => {
+  const line = (what, pacs, typed, fmt, tol, near) => {
     const all = typed.every(v => v != null), sum = typed.reduce((x, v) => x + (v || 0), 0);
     let tail;
     if (pacs == null) tail = "";
     else if (!typed.some(v => v != null)) tail = "";
     else if (!all) tail = ` You have entered ${fmt(sum)} so far.`;
     else if (Math.abs(sum - pacs) < tol) tail = ` <span class="ok">Your entries add up to the same.</span>`;
+    else if (near && Math.abs(sum - pacs) < near) tail = ` <span class="ok">The three taxes add up to ${fmt(sum)}, a rounding difference of ${fmt(sum - pacs)}.</span>`;
     else tail = ` <span class="off">Your entries add up to ${fmt(sum)}, a difference of ${fmt(sum - pacs)}.</span>`;
     rows.push(`<div>${what}: <b>${pacs == null ? "not found in the report" : fmt(pacs)}</b>.${tail}</div>`);
   };
   line("County taxable value in PACS", M.pacs.countyAv ?? null, [a.vals.real, a.vals.pers, a.vals.util], fD, 0.5);
-  if (makesRec()) line(`Taxes in PACS (all levy lines, less ${fC(M.pacs.tav)} timber tax)`, M.pacs.tax - M.pacs.tav, [a.taxes.real, a.taxes.pers, a.taxes.util], fC, 0.005);
-  el.innerHTML = `<div>Type these from the tax roll recap. For comparison, from the Certification of Levies:</div>` + rows.join("");
+  if (makesRec()) line(`Taxes in PACS (all levy lines, less ${fC(M.pacs.tav)} timber tax)`, M.pacs.tax - M.pacs.tav, [a.taxes.real, a.taxes.pers, a.taxes.util], fC, 0.005, taxesFromReport(a) ? ROUNDING + 0.005 : 0);
+  el.innerHTML = `${got.tt && makesRec() ? `<div>${taxesFromReport(a) ? "Taxes filled in from the Grand Totals of the Total Taxes Levied Report." : `<span class="off">The taxes above are not the Total Taxes Levied Report\'s Grand Totals.</span>`}</div>` : ""}<div>For comparison, from the Certification of Levies:</div>` + rows.join("");
 }
 function applyMode() {
   document.querySelectorAll("[data-for]").forEach(el => { el.hidden = el.dataset.for === "rec" ? !makesRec() : !makesSheet(); });
@@ -1165,11 +1227,11 @@ function renderPath() {
   if (!got.cert) { el.innerHTML = `<h3>Add the Certification of Levies Report</h3><p>Both documents start from it. The reports already added are kept.</p>`; return; }
   if (!canSheet()) {
     const miss = [!got.tca && "Levy Rates Report", !got.sa && "Special Assessment Comparison Report"].filter(Boolean);
-    el.innerHTML = `<h3>This round makes the recording copy</h3><p>The recording copy is the RCW 84.52.080 certificate and the abstract of the tax rolls, signed and recorded in January. The Certification of Levies is all it needs.</p><p>The 11 x 17 rate sheet is made in a later round, once the ${miss.join(" and ")} ${miss.length === 1 ? "is" : "are"} ready. Nothing more is needed today.</p>`;
+    el.innerHTML = `<h3>This round makes the recording copy</h3><p>The recording copy is the RCW 84.52.080 certificate and the abstract of the tax rolls, signed and recorded in January. ${got.tt ? "The Certification of Levies and the Total Taxes Levied Report are both in." : "Add the Total Taxes Levied Report to have the three taxes filled in, or type them on step 2."}</p><p>The 11 x 17 rate sheet is made in a later round, once the ${miss.join(" and ")} ${miss.length === 1 ? "is" : "are"} ready.</p>`;
     return;
   }
   const opt = (v, t, d) => `<label><input type="radio" name="want" value="${v}" ${want === v ? "checked" : ""}><span>${t}${d ? `<small>${d}</small>` : ""}</span></label>`;
-  el.innerHTML = `<fieldset><legend><b>All three reports are in. What do you want to make?</b></legend>`
+  el.innerHTML = `<fieldset><legend><b>The reports for both documents are in. What do you want to make?</b></legend>`
     + opt("both", "Both documents", "The 11 x 17 rate sheet and the recording copy.")
     + opt("sheet", "Rate sheet only", "The certificate was already recorded in January, so taxes and signers are not asked for.")
     + opt("rec", "Recording copy only", "") + `</fieldset>`;
