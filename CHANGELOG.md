@@ -16,7 +16,7 @@ Requested by Annette DeVoe and Ida Ekkelkamp after reviewing the printed sheet. 
 
 **Recording copy.** A fourth upload, the Total Taxes Levied Report, fills in the real, personal, and state assessed taxes. The three values are still typed.
 
-**Learned.** The $0.02 difference the tool has flagged since version 1.1 is PACS rounding: this report's Grand Totals match the January 2026 certificate to the cent. It is now reported as rounding. Also, the footer of the report begins with the same words as its total line, which the reader first mistook for the total; loading the real file caught it.
+**Learned.** The $0.02 difference the tool has been flagging is PACS rounding: this report's Grand Totals match the January 2026 certificate to the cent. It is now reported as rounding. Also, the footer of the report begins with the same words as its total line, which the reader first mistook for the total; loading the real file caught it.
 
 **Evidence and what was not tested.** [docs/tools/levy-rate-sheet.md](docs/tools/levy-rate-sheet.md), Version 1.4.0.
 
