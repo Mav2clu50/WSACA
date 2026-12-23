@@ -256,7 +256,7 @@ footer.about a{color:var(--blueink)}
 </style>
 <footer class="about">
 <h2>About this tool</h2>
-<p>Version 1.4.0, December 2026. Built for the Skagit County Assessor's Office. This tool was built with substantial help from AI. Its results are not an official determination; the documents become official only when the Assessor certifies and signs them, so check the draft against the PACS reports before signing.</p>
+<p>Version 1.5.0, December 2026. Built for the Skagit County Assessor's Office. AI helped build this tool, but it does not generate any figures: they come from the PACS reports and what you enter, and totals are plain addition. The results are not an official determination; the documents become official only when the Assessor certifies and signs them, so check the draft against the PACS reports before signing.</p>
 <p>The recording copy's first page is the delivery of the tax rolls under <a href="https://app.leg.wa.gov/RCW/default.aspx?cite=84.52.080">RCW 84.52.080</a>. Its layout follows the Skagit County Auditor's <a href="https://www.skagitcountywa.gov/government/auditor-s-office/recording-department/document-standards-guide/">Document Standards Guide</a>: 3 inch top margin on page 1, 1 inch margins elsewhere, nothing smaller than 8 point type. "Voted (RCW 84.36.381)" lines are the levies PACS reports for property in the senior and disabled exemption program under <a href="https://app.leg.wa.gov/RCW/default.aspx?cite=84.36.381">RCW 84.36.381</a>.</p>
 <p>Nothing leaves this browser: the PDFs are read and built on this computer, and settings are saved only in this browser. Documentation: <a href="https://github.com/Mav2clu50/WSACA/blob/main/docs/tools/levy-rate-sheet.md">docs/tools/levy-rate-sheet.md</a>.</p>
 </footer>
@@ -586,7 +586,10 @@ function buildModel(rows, tca, sa) {
     const rs = take(r => r.type === "FI" && (r.district === d || (n > 0 && /EMS LEVY/.test(r.district) && fdNum(r.district) === n)));
     const lines = rs.map(r => line(r, /EMS LEVY/.test(r.name) ? `FIRE ${n} EMS LEVY` : /BOND/.test(r.name) ? "BOND" : /PENSION/.test(r.name) ? "PENSION" : "EXPENSE"));
     lines.sort((a, b) => (/EMS/.test(a.label) ? 2 : /BOND/.test(a.label) ? 1 : 0) - (/EMS/.test(b.label) ? 2 : /BOND/.test(b.label) ? 1 : 0));
-    fire.push(grp("fi-" + d, n < 0 ? "SCRFA" : "FIRE DISTRICT " + n, lines));
+    // a fire district's EMS levy is a separate levy, so it prints on its own line and is never added into a combined rate
+    const ems = lines.filter(l => /EMS LEVY$/.test(l.label)), regular = lines.filter(l => !ems.includes(l));
+    if (regular.length) fire.push(grp("fi-" + d, n < 0 ? "SCRFA" : "FIRE DISTRICT " + n, regular));
+    if (ems.length) fire.push(grp("fi-ems-" + n, "", ems));
   }
   for (const r of take(r => r.type === "FI")) fire.push(grp("fi-x-" + r.name, r.district, [line(r, r.name)]));
 
@@ -1015,6 +1018,7 @@ $("attn").addEventListener("click", e => {
 pdfMake.vfs = { "PS-R.ttf": FONTS.Regular, "PS-B.ttf": FONTS.Bold, "PS-S.ttf": FONTS.SemiBold };
 pdfMake.fonts = { PS: { normal: "PS-R.ttf", bold: "PS-B.ttf", italics: "PS-R.ttf", bolditalics: "PS-B.ttf" } };
 const BLUE = "#1d4f7a", ZEBRA = "#f1f1f1", GRID = "#b5b5b5";
+const padded = (pad, more) => ({ ...panelLayout, ...(pad == null ? {} : { paddingTop: () => pad, paddingBottom: () => pad }), ...more });
 const panelLayout = {
   hLineWidth: (i, n) => (i === 0 || i === n.table.body.length) ? 1 : 0.5,
   vLineWidth: (i, n) => (i === 0 || i === n.table.widths.length) ? 1 : 0.5,
@@ -1033,41 +1037,42 @@ function levyPanel(title, groups, o) {
     const b = kind === "total", fill = !b && (z++ % 2) ? ZEBRA : null;
     body.push([{ text: l, bold: b, margin: [kind === "sub" ? 8 : 0, 0, 0, 0] }, { text: av == null ? "" : fD(av), alignment: "right", bold: b }, { text: rate == null ? "" : fR(rate), alignment: "right", bold: b }, { text: tax == null ? "" : fD(tax), alignment: "right", bold: b }].map(c => ({ ...c, fontSize: fs, fillColor: fill })));
   }
-  const layout = o.pad ? { ...panelLayout, paddingTop: () => o.pad, paddingBottom: () => o.pad } : panelLayout;
+  const layout = o.pad != null ? { ...panelLayout, paddingTop: () => o.pad, paddingBottom: () => o.pad, ...(o.side ? { paddingLeft: () => o.side, paddingRight: () => o.side } : {}) } : panelLayout;
   return { table: { headerRows: 2, dontBreakRows: true, widths: o.widths, body }, layout, margin: [0, 0, 0, o.gap ?? 10] };
 }
 function valuesPanel(a, o) {
   const fs = o.fs, v = a.vals, cty = (v.real || 0) + (v.pers || 0), all = cty + (v.util || 0);
   const r = (l, n, b, fill) => [{ text: l, bold: b, fontSize: fs, fillColor: fill }, { text: n == null ? "" : fD(n), alignment: "right", bold: b, fontSize: fs, fillColor: fill }];
   const sub = t => [{ text: t, bold: true, fontSize: fs - 1, colSpan: 2 }, {}];
-  return { table: { widths: ["*", "auto"], body: [H(`${a.year - 1} TOTAL TAXABLE VALUE`, 2), sub("ASSESSED BY COUNTY ASSESSOR"), r("Real property", v.real), r("Personal property", v.pers, false, ZEBRA), r("Total", cty, true), sub("ASSESSED BY DEPARTMENT OF REVENUE"), r("State Assessed Properties", v.util), r("TOTAL TAXABLE VALUE", all, true, ZEBRA)] }, layout: panelLayout, margin: [0, 0, 0, o.gap ?? 10] };
+  return { table: { widths: ["*", "auto"], body: [H(`${a.year - 1} TOTAL TAXABLE VALUE`, 2), sub("ASSESSED BY COUNTY ASSESSOR"), r("Real property", v.real), r("Personal property", v.pers, false, ZEBRA), r("Total", cty, true), sub("ASSESSED BY DEPARTMENT OF REVENUE"), r("State Assessed Properties", v.util), r("TOTAL TAXABLE VALUE", all, true, ZEBRA)] }, layout: padded(o.pad), margin: [0, 0, 0, o.gap ?? 10] };
 }
-function ratesPanel(a, fs) {
-  const inc = M.codes.filter(c => c.show && /^09/.test(c.code)), unc = M.codes.filter(c => c.show && !/^09/.test(c.code));
-  const half = Math.ceil(inc.length / 2), per = Math.ceil(unc.length / 4);
+function ratesPanel(a, fs, pad) {
+  // Two tables stacked into one box: cities two across, then the unincorporated codes three across, read down each column.
+  const SETS = 3, inc = M.codes.filter(c => c.show && /^09/.test(c.code)), unc = M.codes.filter(c => c.show && !/^09/.test(c.code));
+  const half = Math.ceil(inc.length / 2), per = Math.ceil(unc.length / SETS);
   const c = (t, al, b, fill) => ({ text: t, alignment: al, bold: b, fontSize: fs, fillColor: fill });
-  const body = [H(`${a.year} CONSOLIDATED LEVY RATES`, 8, "Combined rate per $1,000 of assessed value"),
-    [{ text: "INCORPORATED CITIES", bold: true, fontSize: fs - 1, colSpan: 8 }, {}, {}, {}, {}, {}, {}, {}],
-    colHead(fs - 1.2, ["CITY", "", "LEVY CODE", "TAX RATE", "CITY", "", "LEVY CODE", "TAX RATE"], ["left", "left", "center", "right", "left", "left", "center", "right"]).map((x, i) => i === 0 || i === 4 ? { ...x, colSpan: 2 } : i === 1 || i === 5 ? {} : x)];
+  const band = t => [{ text: t, bold: true, fontSize: fs - 1, colSpan: 6 }, {}, {}, {}, {}, {}];
+  const top = [H(`${a.year} CONSOLIDATED LEVY RATES`, 6, "Combined rate per $1,000 of assessed value"), band("INCORPORATED CITIES"),
+    colHead(fs - 1.2, ["CITY", "LEVY CODE", "TAX RATE", "CITY", "LEVY CODE", "TAX RATE"], ["left", "center", "right", "left", "center", "right"])];
   for (let i = 0; i < half; i++) {
-    const L = inc[i], R = inc[half + i], f = i % 2 ? ZEBRA : null;
-    body.push([{ ...c(L ? (S.cities[L.code] || "") : "", "left", false, f), colSpan: 2 }, {}, c(L ? L.code : "", "center", true, f), c(L ? fR(L.rate) : "", "right", false, f),
-      { ...c(R ? (S.cities[R.code] || "") : "", "left", false, f), colSpan: 2 }, {}, c(R ? R.code : "", "center", true, f), c(R ? fR(R.rate) : "", "right", false, f)]);
+    const f = i % 2 ? ZEBRA : null;
+    top.push([inc[i], inc[half + i]].flatMap(e => [c(e ? (S.cities[e.code] || "") : "", "left", false, f), c(e ? e.code : "", "center", true, f), c(e ? fR(e.rate) : "", "right", false, f)]));
   }
-  body.push([{ text: "UNINCORPORATED AREAS", bold: true, fontSize: fs - 1, colSpan: 8 }, {}, {}, {}, {}, {}, {}, {}]);
-  body.push(colHead(fs - 1.2, ["LEVY CODE", "TAX RATE", "LEVY CODE", "TAX RATE", "LEVY CODE", "TAX RATE", "LEVY CODE", "TAX RATE"], Array(8).fill("center")));
+  const low = [band("UNINCORPORATED AREAS"), colHead(fs - 1.2, Array(SETS).fill(["LEVY CODE", "TAX RATE"]).flat(), Array(SETS * 2).fill("center"))];
   for (let i = 0; i < per; i++) {
-    const f = i % 2 ? ZEBRA : null, row = [];
-    for (let k = 0; k < 4; k++) { const e = unc[k * per + i]; row.push(c(e ? e.code : "", "center", true, f), c(e ? fR(e.rate) : "", "right", false, f)); }
-    body.push(row);
+    const f = i % 2 ? ZEBRA : null;
+    low.push(Array.from({ length: SETS }, (_, k) => unc[k * per + i]).flatMap(e => [c(e ? e.code : "", "center", true, f), c(e ? fR(e.rate) : "", "center", false, f)]));
   }
-  // code columns are narrower than rate columns so the box stays exactly half the page wide
-  return { table: { widths: [28, "*", 28, "*", 28, "*", 28, "*"], body }, layout: { ...panelLayout, paddingLeft: () => 3.5, paddingRight: () => 3.5 }, margin: [0, 0, 0, 10] };
+  const side = { paddingLeft: () => 3.5, paddingRight: () => 3.5 };
+  return [
+    { table: { widths: ["*", 34, 54, "auto", 34, 54], body: top }, layout: padded(pad, side) },
+    { table: { widths: [44, "*", 44, "*", 44, "*"], body: low }, layout: padded(pad, { ...side, hLineWidth: (i, n) => i === 0 ? 0 : panelLayout.hLineWidth(i, n) }) }
+  ];
 }
-function specialPanel(fs) {
+function specialPanel(fs, pad) {
   const body = [H("SPECIAL ASSESSMENTS", 2), colHead(fs - 0.8, ["", "TOTAL TAXES"], ["left", "right"])];
   M.special.filter(s => s.show).forEach((s, i) => body.push([{ text: s.label, fontSize: fs, fillColor: i % 2 ? ZEBRA : null }, { text: fD(s.tax), alignment: "right", fontSize: fs, fillColor: i % 2 ? ZEBRA : null }]));
-  return { table: { headerRows: 2, widths: ["*", "auto"], body }, layout: panelLayout, margin: [0, 0, 0, 10] };
+  return { table: { headerRows: 2, widths: ["*", "auto"], body }, layout: padded(pad), margin: [0, 0, 0, 10] };
 }
 const secG = id => (sec(id) || { groups: [] }).groups;
 const hasRows = id => secG(id).some(g => printRows(g).length);
@@ -1084,28 +1089,47 @@ function letterhead(a, big) {
 const banner = (a, fs) => ({ table: { widths: ["*"], body: [[{ text: `${a.year - 1} PROPERTY TAX ASSESSMENTS AND LEVIES PAYABLE IN ${a.year}`, bold: true, fontSize: fs, alignment: "center", margin: [0, 3, 0, 3] }]] }, layout: { hLineWidth: () => 1.5, vLineWidth: () => 1.5 }, margin: [0, 0, 0, 12] });
 
 // Printed on both documents (approved December 2026): how they were made and what makes them official.
-const DISCLOSE_SHEET = "This sheet was laid out by a tool built with substantial help from AI. The tool's output is not an official determination; the figures are official only as certified by the Assessor.";
-const DISCLOSE_REC = "This document was laid out by a tool built with substantial help from AI. The tool's output is not an official determination; it is official only when the Assessor certifies and signs it.";
+const DISCLOSE_SHEET = "AI helped build the tool that laid out this sheet. No figures were generated by AI; they come from County assessment records and are official only as certified by the Assessor.";
+const DISCLOSE_REC = "AI helped build the tool that laid out this document. No figures were generated by AI; they come from County assessment records. This document is official only when the Assessor certifies and signs it.";
 const DIGITS = ["tnum"];   // every digit the same width, so figures line up down a column
-function sheetDoc(a) {
+// The six columns of the rate sheet, two to a page. Each is stretched by the space above and below its rows
+// until it ends at the bottom of the page. pads holds that space for each column (see fitSheet).
+const SHEET = { width: 792, height: 1224, side: 30, top: 28, bottom: 40, basePad: 1.5, maxPad: 10 };
+function sheetColumns(a, pads) {
   // Every box is half the page wide and every levy box has the same number columns, on all three pages.
-  const P = 10.4, W = ["*", 102, 42, 82];
-  const panels = ids => ids.filter(hasRows).map(id => levyPanel(sec(id).title, secG(id), { fs: P, widths: W }));
-  const two = (left, right) => ({ columns: [{ width: "*", stack: left }, { width: "*", stack: right }], columnGap: 12 });
+  const P = 11.5, W = ["*", 107.5, 44, 80];
+  const panels = (ids, pad) => ids.filter(hasRows).map(id => levyPanel(sec(id).title, secG(id), { fs: P, widths: W, pad, side: 3, gap: 12 }));
+  const cols = [
+    [valuesPanel(a, { fs: P, pad: pads[0], gap: 12 }), ...panels(["county", "cities"], pads[0])], panels(["state", "port", "hospital", "library"], pads[1]),
+    panels(["schools", "other"], pads[2]), panels(["fire", "cemetery", "parks"], pads[3]),
+    ratesPanel(a, P, pads[4]), M.special.some(s => s.show) ? [specialPanel(P + 1, pads[5])] : []
+  ];
+  for (const c of cols) if (c.length) c[c.length - 1].margin = [0, 0, 0, 0];
+  return cols;
+}
+function sheetDoc(a, pads = Array(6).fill(SHEET.basePad), onNode) {
+  const cols = sheetColumns(a, pads), stack = i => ({ width: "*", stack: [...cols[i], { text: " ", fontSize: 1, id: "end" + i }] });
+  const two = i => ({ columns: [stack(i), stack(i + 1)], columnGap: 12 });
   return {
-    pageSize: { width: 792, height: 1224 }, pageMargins: [36, 32, 36, 40],
-    defaultStyle: { font: "PS", fontSize: P, lineHeight: 1.05, fontFeatures: DIGITS },
-    footer: (p, n) => ({ columns: [{ width: 110, text: "Skagit County Assessor", fontSize: 8.5, color: "#555" }, { width: "*", text: DISCLOSE_SHEET, fontSize: 8, color: "#555", alignment: "center" }, { width: 70, text: `Page ${p} of ${n}`, alignment: "right", fontSize: 8.5, color: "#555" }], columnGap: 10, margin: [36, 8, 36, 0] }),
-    content: [
-      letterhead(a, true), banner(a, 15),
-      two([valuesPanel(a, { fs: P }), ...panels(["county", "cities"])], panels(["state", "port", "hospital", "library"])),
-      { ...banner(a, 15), pageBreak: "before" },
-      two(panels(["schools", "other"]), panels(["fire", "cemetery", "parks"])),
-      { ...banner(a, 15), pageBreak: "before" },
-      two([ratesPanel(a, 10)], M.special.some(s => s.show) ? [specialPanel(P)] : [])
-    ]
+    pageSize: { width: SHEET.width, height: SHEET.height }, pageMargins: [SHEET.side, SHEET.top, SHEET.side, SHEET.bottom],
+    defaultStyle: { font: "PS", fontSize: 11.5, lineHeight: 1.05, fontFeatures: DIGITS },
+    ...(onNode ? { pageBreakBefore: n => { onNode(n); return false; } } : {}),
+    footer: (p, n) => ({ columns: [{ width: 110, text: "Skagit County Assessor", fontSize: 8.5, color: "#555" }, { width: "*", text: DISCLOSE_SHEET, fontSize: 8, color: "#555", alignment: "center" }, { width: 70, text: `Page ${p} of ${n}`, alignment: "right", fontSize: 8.5, color: "#555" }], columnGap: 10, margin: [SHEET.side, 8, SHEET.side, 0] }),
+    content: [letterhead(a, true), banner(a, 16), two(0), { ...banner(a, 16), pageBreak: "before" }, two(2), { ...banner(a, 16), pageBreak: "before" }, two(4)]
   };
 }
+// Lay the sheet out once with the least row space, see where each column ends, and share what is left of the page among its rows.
+async function fitSheet(a) {
+  const ends = {}, base = SHEET.basePad;
+  await getBlob(sheetDoc(a, undefined, n => { if (/^end\d$/.test(n.id || "")) ends[n.id] = n.startPosition; }));
+  const target = SHEET.height - SHEET.bottom - 5;
+  return sheetColumns(a, Array(6).fill(base)).map((c, i) => {
+    const at = ends["end" + i], rows = c.reduce((t, x) => t + x.table.body.length, 0);
+    if (!at || !rows || at.pageNumber !== Math.floor(i / 2) + 1) return base;
+    return Math.max(base, Math.min(SHEET.maxPad, base + (target - at.top) / (2 * rows)));
+  });
+}
+const sheetBlob = async a => getBlob(sheetDoc(a, await fitSheet(a)));
 
 const ONES = ["", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"];
 const TENS = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"];
@@ -1121,16 +1145,20 @@ function recordDoc(a) {
   let witness;
   if (a.certdate) { const [yy, mm, dd] = a.certdate.split("-").map(Number); witness = `Witness my hand this ${ordinal(dd)} day of ${MONTHS[mm - 1]} ${yy}.`; }
   else witness = `Witness my hand this ______ day of ________________ ${a.year}.`;
-  const cell = (t, o = {}) => ({ text: t, fontSize: 10.5, margin: [2, 4, 2, 4], ...o });
+  const cell = (t, o = {}) => ({ text: t, fontSize: 10.5, margin: [2, 2.5, 2, 2.5], ...o });
   const money = n => "$ " + (n == null ? "" : (+n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
   const money0 = n => "$ " + (n == null ? "" : Math.round(n).toLocaleString("en-US"));
-  const sigLine = (name, role) => ({ stack: [{ canvas: [{ type: "line", x1: 0, y1: 0, x2: 190, y2: 0, lineWidth: 0.8 }], margin: [0, 26, 0, 2] }, { text: `${name}, ${role}`, fontSize: 9.5 }] });
+  // one official per line, signature then date, all inside the 1 inch margins (468 points wide)
+  const sigLine = (name, role) => ({ columns: [
+    { width: 300, stack: [{ canvas: [{ type: "line", x1: 0, y1: 0, x2: 300, y2: 0, lineWidth: 0.8 }], margin: [0, 25, 0, 2] }, { text: `${name}, ${role}`, fontSize: 9.5 }] },
+    { width: 130, stack: [{ canvas: [{ type: "line", x1: 0, y1: 0, x2: 130, y2: 0, lineWidth: 0.8 }], margin: [0, 25, 0, 2] }, { text: "Date", fontSize: 9.5 }] }
+  ], columnGap: 24 });
   const cert = [
     { text: "", margin: [0, 144, 0, 0] },   // with the 1 inch page margin, keeps the top 3 inches of page 1 clear for the Auditor
     { text: "R.C.W. 84.52.080: DELIVERY OF TAX ROLLS", bold: true, fontSize: 14, alignment: "center" },
-    { text: "REAL/PERSONAL PROPERTY TAX ROLL", bold: true, fontSize: 14, alignment: "center", margin: [0, 0, 0, 14] },
+    { text: "REAL/PERSONAL PROPERTY TAX ROLL", bold: true, fontSize: 14, alignment: "center", margin: [0, 0, 0, 8] },
     { text: "No paper roll printed per request of the County Treasurer.", italics: true, bold: true, fontSize: 9.5, margin: [0, 0, 0, 6] },
-    { table: { widths: [120, "*", "*"], body: [
+    { table: { widths: [134, "*", "*"], body: [
       [cell(""), cell("FULL ASSESSED VALUE\nTAXABLE PROPERTY", { bold: true, alignment: "center", fontSize: 9.5 }), cell(`${a.year}\nTAXES`, { bold: true, alignment: "center", fontSize: 9.5 })],
       [cell("REAL PROPERTY", { bold: true }), cell(money0(a.vals.real)), cell(money(a.taxes.real))],
       [cell("PERSONAL PROPERTY", { bold: true }), cell(money0(a.vals.pers)), cell(money(a.taxes.pers))],
@@ -1139,14 +1167,12 @@ function recordDoc(a) {
     ] }, layout: { hLineWidth: () => 0.8, vLineWidth: () => 0.8 }, margin: [0, 0, 0, 8] },
     { text: [{ text: "*  + " }, { text: money(tav), bold: true }, { text: "  Timber Assessed Value (TAV) Distribution," }], fontSize: 9.5, margin: [0, 0, 0, 8] },
     { text: "to equal the", italics: true, bold: true, decoration: "underline", fontSize: 10.5, margin: [10, 0, 0, 4] },
-    { table: { widths: ["auto"], body: [[{ text: `${a.year} "ORDER OF LEVY" :  ${money(order).replace("$ ", "$")}`, bold: true, fontSize: 15, margin: [14, 5, 14, 5] }]] }, layout: { hLineWidth: () => 1, vLineWidth: () => 1 }, margin: [10, 0, 0, 22] },
+    { table: { widths: ["auto"], body: [[{ text: `${a.year} "ORDER OF LEVY" :  ${money(order).replace("$ ", "$")}`, bold: true, fontSize: 15, margin: [14, 5, 14, 5] }]] }, layout: { hLineWidth: () => 1, vLineWidth: () => 1 }, margin: [10, 0, 0, 12] },
     { text: `I, ${a.assessor}, Assessor of Skagit County, State of Washington, do hereby certify that the foregoing is a correct list of taxes levied on real and personal property in the County of Skagit for the year ${yearWords(a.year)}. ${witness}`, italics: true, bold: true, fontSize: 10.5, lineHeight: 1.25, leadingIndent: 28, margin: [0, 0, 0, 4] },
-    { columns: [{ width: "*", text: "" }, { width: 180, stack: [{ canvas: [{ type: "line", x1: 0, y1: 0, x2: 180, y2: 0, lineWidth: 0.8 }], margin: [0, 30, 0, 2] }, { text: a.assessor, fontSize: 9.5 }] }, { width: 110, text: ", COUNTY ASSESSOR", bold: true, fontSize: 9.5, margin: [2, 22, 0, 0] }], margin: [0, 0, 0, 16] },
+    { columns: [{ width: "*", text: "" }, { width: 180, stack: [{ canvas: [{ type: "line", x1: 0, y1: 0, x2: 180, y2: 0, lineWidth: 0.8 }], margin: [0, 30, 0, 2] }, { text: a.assessor, fontSize: 9.5 }] }, { width: 110, text: ", COUNTY ASSESSOR", bold: true, fontSize: 9.5, margin: [2, 22, 0, 0] }], margin: [0, 0, 0, 8] },
     { text: "Receipt of the above statement of taxes is hereby acknowledged:", italics: true, bold: true, fontSize: 9.5 },
-    { columns: [
-      { width: "*", columns: [sigLine(a.treasurer, "Treasurer"), { width: 50, stack: [{ canvas: [{ type: "line", x1: 0, y1: 0, x2: 44, y2: 0, lineWidth: 0.8 }], margin: [0, 26, 0, 2] }, { text: "Date", fontSize: 9.5 }] }] },
-      { width: "*", columns: [sigLine(a.auditor, "Auditor"), { width: 50, stack: [{ canvas: [{ type: "line", x1: 0, y1: 0, x2: 44, y2: 0, lineWidth: 0.8 }], margin: [0, 26, 0, 2] }, { text: "Date", fontSize: 9.5 }] }] }
-    ], columnGap: 14 }
+    sigLine(a.treasurer, "Treasurer"),
+    sigLine(a.auditor, "Auditor")
   ];
   const fs = 9, W = ["*", 94, 46, 80];
   // each panel stays whole on one page so nothing runs onto the next
@@ -1244,7 +1270,7 @@ async function preview() {
   if (a.yearBad) { $("pv").innerHTML = ""; $("pvmsg").textContent = "No preview: the year on step 2 is not a four digit year."; return; }
   $("pvmsg").textContent = "Drawing the preview…";
   try {
-    if (makesSheet()) { blobs.sheet = await getBlob(sheetDoc(a)); const n = await thumbs(blobs.sheet, $("pv"), 1.6, true); $("pvmsg").textContent = n === 3 ? "" : `The rate sheet ran to ${n} pages instead of 3. Leave off a line or shorten a name.`; }
+    if (makesSheet()) { blobs.sheet = await sheetBlob(a); const n = await thumbs(blobs.sheet, $("pv"), 1.6, true); $("pvmsg").textContent = n === 3 ? "" : `The rate sheet ran to ${n} pages instead of 3. Leave off a line or shorten a name.`; }
     else { const miss = missingFigures(a); await thumbs(await getBlob(recordDoc(a)), $("pv"), 1.6, true); $("pvmsg").textContent = miss.length ? "Draft preview only. The recording copy cannot be downloaded until the values and taxes on step 2 are filled in." : ""; }
     stale = false; }
   catch (e) { $("pvmsg").textContent = "The preview could not be drawn: " + e.message; }
@@ -1273,7 +1299,7 @@ async function buildAll() {
         wait.innerHTML = `Not built. The rate sheet cannot print a blank taxable value. Still missing on step 2: ${esc(missV.join(", "))}. <button class="link" data-next="2">Go to step 2</button>`;
         said.push(`The rate sheet was not built because ${missV.length === 1 ? "this is" : "these are"} blank on step 2: ${missV.join(", ")}.`);
       } else {
-        blobs.sheet = await getBlob(sheetDoc(a));
+        blobs.sheet = await sheetBlob(a);
         const n1 = await thumbs(blobs.sheet, $("th-sheet"));
         said.push(n1 === 3 ? "The rate sheet is ready (3 pages)." : `The rate sheet ran to ${n1} pages instead of 3. Go back to the draft and leave off a line or shorten a name.`);
         $("dl-sheet").disabled = false;
@@ -1334,7 +1360,7 @@ function yearHint() {
 }
 yearHint();
 renderPath(); applyMode();
-window.__app = { get M() { return M; }, A, sheetDoc, recordDoc, getBlob, buildModel, got };
+window.__app = { get M() { return M; }, A, sheetBlob, sheetDoc, recordDoc, getBlob, buildModel, got };
 }
 </script>
 </body>
