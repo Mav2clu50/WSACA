@@ -682,7 +682,7 @@ details.doc[open] .doc-title::before{content:"▾ "}
 <header class="hero">
   <div class="wrap hero-wrap">
     <div class="hero-content">
-      <div class="agency-line">Independent analysis · Vibrant Cities Act</div>
+      <div class="agency-line">Independent analysis · Vibrant Cities Act · v1.1</div>
       <h1 class="hero-title">What a building exemption would do to property tax bills</h1>
       <p class="hero-lede">The Vibrant Cities Act would let a city exempt buildings from a property tax levy, so the same levy is paid on land instead. Its effects depend on every parcel's mix of land and building value. This page shows those effects using a real assessment roll, lets any county run its own city, and collects the supporting analysis in one place. <strong>It is meant to make the consequences visible, not to argue for or against the bill.</strong></p>
       <p class="hero-manual">On this page: <a href="#findings">what it shows in Mount Vernon</a>, <a href="#positions">what supporters and administrators each say</a>, <a href="#as-written">where the bill as written cannot be administered as drafted</a>, a <a href="#calc">calculator any county can run</a>, the <a href="#documents">full analysis and proposed amendments</a>, and <a href="#method">how the numbers are calculated</a>.</p>
@@ -1102,6 +1102,7 @@ const COLS = ['account_id','land_value','building_value','taxable_value','accoun
 const REQUIRED = ['account_id','land_value','building_value','taxable_value','account_type'];
 let rows = null, results = null, active = 0;
 
+const VERSION = 'v1.1'; // shown in the workbook and the printed report; also update the line above the page title
 const fmt0 = v => Math.round(v).toLocaleString('en-US');
 const money = v => (v < 0 ? '-$' : '$') + fmt0(Math.abs(v));
 const signed = v => { const r = Math.round(v); return r > 0 ? '+$' + fmt0(r) : r < 0 ? '$' + fmt0(-r) + ' less' : '$0'; };
@@ -1946,7 +1947,7 @@ async function exportWorkbook() {
   const S = [], H = {}, M = [];
   const add = (row, h) => { S.push(row); if (h) H[S.length - 1] = h; };
   add([{v: 'Vibrant Cities Act impact: ' + ((srcName || '').replace(/\.[^.]+$/, '') || 'your city'), s: X.title}], 26);
-  add([{v: 'Made ' + today + ' with the VCA impact calculator, from ' + fmt0(rows.length) + ' accounts in ' + (srcName || 'the loaded file') + '. ' + disclaimer, s: X.note}], 32); M.push('A2:' + colName(nD) + '2');
+  add([{v: 'Made ' + today + ' with the VCA impact calculator ' + VERSION + ', from ' + fmt0(rows.length) + ' accounts in ' + (srcName || 'the loaded file') + '. ' + disclaimer, s: X.note}], 32); M.push('A2:' + colName(nD) + '2');
   add([]);
   add([{v: 'The levy tested', s: X.section}]);
   add([{v: 'Levy amount (collected in full under every design)', s: X.txt}, {v: R.L, s: X.usd}]);
@@ -2089,7 +2090,7 @@ async function exportWorkbook() {
     ['Median', 'The true median. For a group with an even number of accounts it is the average of the two middle values.'],
     ['Repeated accounts and blanks', 'Every row in the file is counted. An account number that appears on more than one row is counted more than once, and blank values are read as zero. The calculator warns about both when the file is loaded.'],
     ['Responsibility', disclaimer + ' Final responsibility for any published figure rests with the assessor who publishes it.'],
-    ['Source', 'VCA impact calculator, WSACA Tools library: https://mav2clu50.github.io/WSACA/legislative-modeling/vibrant-cities-act/']
+    ['Source', 'VCA impact calculator ' + VERSION + ', WSACA Tools library: https://mav2clu50.github.io/WSACA/legislative-modeling/vibrant-cities-act/']
   ].forEach(([a, b]) => N.push([{v: a, s: X.bold}, {v: b, s: X.wrap}]));
   const NH = {0: 24}; N.forEach((r, i) => { if (i > 1) NH[i] = 48; });
   sheets.push({name: 'How it works', rows: N, heights: NH, cols: [34, 100], grid: false, portrait: true});
@@ -2150,7 +2151,7 @@ section.design{break-before:page}section.tables{break-before:page}section.design
 </style></head><body>
 <div class="printbar" role="region" aria-label="Print"><span>To save as PDF, print and choose "Save as PDF."</span><button type="button" onclick="window.print()">Print or save as PDF</button></div>
 <main class="page">`);
-  h.push(`<div class="eyebrow">Vibrant Cities Act impact report</div><h1>${esc(name)}</h1><div class="note">${esc(today)} · ${fmt0(rows.length)} accounts · VCA impact calculator</div>`);
+  h.push(`<div class="eyebrow">Vibrant Cities Act impact report</div><h1>${esc(name)}</h1><div class="note">${esc(today)} · ${fmt0(rows.length)} accounts · VCA impact calculator ${VERSION}</div>`);
   h.push(`<div class="disc"><strong>Not a WSACA position and not an official determination.</strong> Independent analysis that shows what the draft Vibrant Cities Act (September 15, 2026) would do to who pays a levy, limited to excess levies as the proposed amendments would require. Built with substantial help from AI. Check every figure before you rely on it. This is a first year, static model: it shows who would pay with values, building and prices held as they are, and does not model any change in construction, land prices or rents.</div>`);
 
   h.push(`<h2>The levy tested</h2><p>A new voter approved excess levy of <strong>${money(R.L)}</strong> a year on ${money(sumTax)} of taxable value. The city collects exactly that amount under every design; the exemption changes only who pays it.</p><p><strong>Step 1, the levy.</strong> It raises ${money(R.L)} a year. Every account that pays it owes more than today.<br><strong>Step 2, the exemption.</strong> It raises nothing more. Each design moves part of that ${money(R.L)} from some owners to others. Every change figure in this report is step 2 only, compared with the same levy without the exemption, not with today's bill.</p>`);
@@ -2203,7 +2204,7 @@ section.design{break-before:page}section.tables{break-before:page}section.design
     h.push(`<h2>The bill as drafted: the city's regular levy</h2><p>Exempting every building from the city's regular levy would raise its rate from $${d.R0.toFixed(2)} to $${d.R1.toFixed(2)} per $1,000. With the other levies entered ($${d.other.toFixed(4)}), the $5.90 stack (RCW 84.52.043) would be $${d.stack.toFixed(2)}: ${d.stack > 5.9 ? 'over the limit, which triggers the Section 8 cutback, with no formula for the assessor to follow.' : Math.round((5.9 - d.stack) * 100) + ' cents under the limit.'}</p>`);
   }
   h.push(`<h2>How these numbers were made</h2><p>The levy rate without the exemption is the levy divided by the taxable value of every account that pays it. With the exemption, held harmless accounts pay at the rate without, and the rest of the levy is divided by the taxable value left after the building exemption. Each account's exemption is the base (up to its building value) plus the percentage of building value above the base; other exemptions come off building value first (Sec. 5). "% of bill" compares the change with the account's whole current tax bill plus this levy. Property types follow the first digits of the DOR land use code. Results depend on the land and building split in the roll, the least tested number in most files.</p>`);
-  h.push(`<footer>Made with the VCA impact calculator in the WSACA Tools library, https://mav2clu50.github.io/WSACA/legislative-modeling/vibrant-cities-act/. Independent analysis by Danny Hagen, Skagit County Assessor; not a WSACA position and not endorsed by WSACA. Built with substantial help from AI. Not an official determination of any tax; final responsibility for any published figure rests with the assessor who publishes it.</footer></main></body></html>`);
+  h.push(`<footer>Made with the VCA impact calculator ${VERSION} in the WSACA Tools library, https://mav2clu50.github.io/WSACA/legislative-modeling/vibrant-cities-act/. Independent analysis by Danny Hagen, Skagit County Assessor; not a WSACA position and not endorsed by WSACA. Built with substantial help from AI. Not an official determination of any tax; final responsibility for any published figure rests with the assessor who publishes it.</footer></main></body></html>`);
   return h.join('\n');
 }
 $('btnReport').onclick = async () => {

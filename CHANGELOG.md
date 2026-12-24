@@ -2,7 +2,9 @@
 
 Changes to the tools in this repository, newest first. Each entry says what changed, whether results change, and where the evidence is.
 
-## Vibrant Cities Act Impact Calculator: two separate steps (December 23, 2026)
+## Vibrant Cities Act Impact Calculator v1.1: two separate steps (December 23, 2026)
+
+First numbered release. The December 11, 2026 original counts as v1.0, and the updates between them stay listed by date. The version now shows on the page, in the workbook, and in the printed report.
 
 Requested by Danny Hagen after another assessor read the page as saying two things at once: new revenue, and a net change that comes out neutral. **No number changes.**
 
