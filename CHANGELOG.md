@@ -2,6 +2,15 @@
 
 Changes to the tools in this repository, newest first. Each entry says what changed, whether results change, and where the evidence is.
 
+## Skagit page: Comparable Sales Finder added for staff testing (December 24, 2026)
+
+Requested by Danny Hagen so staff can test it.
+
+- **New card** under For office staff on the Skagit page, marked Internal, v0.11, staff testing.
+- **Its own repository.** The tool holds real parcel data from the county's public download, with no owner names. This library does not take parcel data, so the tool lives at [Mav2clu50/skagit-comparable-sales](https://github.com/Mav2clu50/skagit-comparable-sales) and this page only links to it.
+
+**No results change** in any tool in this library.
+
 ## Vibrant Cities Act Impact Calculator v2.0: the bill as supporters describe it (December 24, 2026)
 
 Requested by Danny Hagen as the bill gained attention. Version 1 opened on the author's amended version. Version 2.0 opens on the bill as its supporters describe it, and keeps the amended version as the second choice.
