@@ -2,7 +2,7 @@
 
 **Live:** [/legislative-modeling/vibrant-cities-act/](https://mav2clu50.github.io/WSACA/legislative-modeling/vibrant-cities-act/)
 **Audience:** legislators, city officials, assessors, and anyone following the bill
-**Status:** v1.1, independent analysis, December 2026 (last revised December 23, 2026)
+**Status:** v2.0, independent analysis, December 2026 (last revised December 24, 2026)
 
 > **Not a WSACA position.** This page is independent analysis by Danny Hagen, Skagit County Assessor. It is hosted in this library because that is where assessors share tools, but WSACA has not reviewed, endorsed, or supported it, and it does not speak for WSACA or any member. It takes no position on the Vibrant Cities Act. It tries to show what the bill would do.
 
@@ -23,6 +23,17 @@ It is the first page in `legislative-modeling/`, a folder for modeling the effec
 **This is a first year, static model with no behavior change.** It shows who would pay in year one with every value, building, land price and rent held as it is on the roll. It does not model any change in construction or prices, and it does not look past the first year. The bill is intended to change what gets built over time. The model cannot confirm or refute that, in either direction. The page says this next to the findings, in the Method limits, in the visual report, and in the results workbook.
 
 The page is analysis, not advocacy. It takes no position on the bill, and it keeps the label "Not a WSACA position" at the top, in the footer, and in both exports.
+
+## Two versions of the bill
+
+Step 3 of the calculator offers two versions:
+
+- **The bill as supporters describe it (default).** The city's existing regular levy. Designs: $200,000 plus 50 percent (the coalition's standard), every building, and $200,000 plus 75 percent (its example for Spokane). Source: [Vibrant Cities Coalition](https://vibrantcitiescoalition.org/vibrant-cities-act/), page updated December 18, 2026. Senior and disabled participants pay on the value they have left. "% of bill" uses total_tax as it is, because a regular levy is already in it.
+- **The author's proposed amendments.** A new voter approved excess levy only. This is all v1 did, with the same designs and the same results.
+
+**The $5.90 cutback.** In the first version, if the levy rate with the exemption plus the other rates entered passes $5.90 (RCW 84.52.043), the calculator finds the largest base that fits with the percentage held (to the nearest $100), and the largest percentage that fits with the base held (to the nearest hundredth). The September 15, 2026 draft (Sec. 8) leaves the choice to the assessor. Not tested: the 1 percent limit, overlapping districts that also adopt, and tax code areas with different totals. The user is told to enter the highest total.
+
+**Status on December 24, 2026.** No bill number; not on the Legislature's prefiled list; no public text found. When a bill is filed, compare it with the page and update both.
 
 ## Two separate steps
 
@@ -95,6 +106,7 @@ Property types follow the first two digits of the DOR land use code, so the calc
 - **December 18, 2026 revision.** A fictional 425 row roll (422 accounts read) was run through the earlier page and the revised page with a $1,250,000 levy, and both were compared with an independent model. Earlier page: 6,805 values checked, 0 mismatches against the model computing the upper middle value. Revised page: 6,805 values checked, 0 mismatches against the model computing the true median. Between the two pages the per account CSV is identical, and 24 of 7,195 workbook cells differ: the 3 "Median increase" figures on the Summary sheet and 21 "Median change per account" figures on the By property type sheet, all in groups with an even count. Every one of the 51 medians in the revised workbook equals numpy.median. No rate, dollar total, count, share, decile or per account figure changed. Edge cases run on the revised page: an .xls file after a run (results cleared, no script error on resize), a roll that is all building, a roll that is all senior participants, repeated account numbers, blank values, and formula text in an account number.
 - **Mount Vernon class figures do not net to zero.** The 13 property type figures embedded in the page add to minus $182 (A1), minus $76 (A2), minus $71 (A3) and plus $4,670 (W1), and the class table covers 12,581 of the 13,895 accounts. The page now says so under the charts and under the table. The 1,314 accounts outside the table have not been identified; that needs the roll.
 - **December 23, 2026 wording revision.** The sample city was run through the live page and the revised page. Rates, dollars moved, counts, collections, and every account's change are identical; so are the property type table and every number in all six workbook sheets. The Mount Vernon example was checked by hand from the rates shown. The printed report stays at six pages for the sample city, nothing scrolls sideways at 380 pixels, and the box hides when a design leaves nothing to tax. Not tested: a real county roll, Microsoft Excel, and browsers other than Chrome.
+- **v2.0, December 24, 2026.** On the sample city, the amended version matches v1.1 for every account, count, rate, and total. The new version was recomputed with a separate Python script from the sample file: rates, dollars moved, counts, every account's change, and both $5.90 cuts agree, and one step more in either cut would pass the limit. Also checked: a levy already over the limit, a limit left blank, a design that leaves nothing to tax, switching versions and back, both downloads, and phone width. Not tested: a real county roll, Mount Vernon with the standard design, Microsoft Excel, and browsers other than Chrome.
 - **Not tested.** No county other than Skagit has run the calculator yet. Land and building splits carry no separate tax weight today and are the least tested numbers in most rolls; results inherit their quality.
 
 ## The bill as written

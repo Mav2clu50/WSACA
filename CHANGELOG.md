@@ -2,6 +2,22 @@
 
 Changes to the tools in this repository, newest first. Each entry says what changed, whether results change, and where the evidence is.
 
+## Vibrant Cities Act Impact Calculator v2.0: the bill as supporters describe it (December 24, 2026)
+
+Requested by Danny Hagen as the bill gained attention. Version 1 opened on the author's amended version. Version 2.0 opens on the bill as its supporters describe it, and keeps the amended version as the second choice.
+
+- **Two versions in step 3.** The bill as supporters describe it: the city's existing regular levy, starting with the coalition's standard design, the first $200,000 of each building plus 50 percent of the rest. The author's proposed amendments: a new voter approved excess levy only, as in v1.
+- **The $5.90 limit.** When the exemption pushes the total over $5.90 per $1,000, the calculator shows what is left if the assessor cuts only the base, or only the percentage. The September 15, 2026 draft does not say which. This replaces the optional side test in v1.
+- **Seniors and whole bills.** On a regular levy, senior and disabled participants pay on the value they have left, and the levy is already inside each account's current bill. Both are handled separately from the excess levy case.
+- **Where the bill stands.** A dated note says there was no bill number or public text on December 24, 2026, and names the sources used.
+- **Mount Vernon** opens on the as written test already on the page. Its numbers did not change. The standard design has not been run there yet, and the page says so.
+
+**Results change** only for the new version. The amended version gives the same numbers as v1.1.
+
+**Learned.** Opening on the author's own amendments let the page be read as if it modeled the bill. Model the bill as proposed first.
+
+**Evidence and what was not tested.** [docs/tools/vibrant-cities-act.md](docs/tools/vibrant-cities-act.md), Validation.
+
 ## All Staff Agenda Builder v1.2 (December 23, 2026)
 
 Requested by Danny Hagen. An agenda that uses none of the new features prints the same as in v1.1.

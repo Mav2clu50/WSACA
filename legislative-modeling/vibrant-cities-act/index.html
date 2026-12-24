@@ -618,6 +618,14 @@ input[type=number]:focus{outline:2px solid transparent;box-shadow:var(--focus-ri
 .twostep ol{list-style:none;margin:0 0 10px;padding:0}
 .twostep li{margin:6px 0;font-size:15.5px;color:var(--ink)}
 .twostep .note{margin:0}
+.modes{border:0;padding:0;margin:0 0 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.modes legend{font-weight:600;margin-bottom:8px;padding:0}
+.modes label{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--rule);border-radius:3px;padding:12px 14px;cursor:pointer;background:var(--paper)}
+.modes label:has(input:checked){border-color:var(--wsaca-green-deep);box-shadow:inset 0 0 0 1px var(--wsaca-green-deep)}
+.modes label:focus-within{outline:3px solid var(--wsaca-green-soft);outline-offset:2px}
+.modes input{margin-top:4px;flex:none}
+.modes strong{display:block;color:var(--ink)}
+.modes span span{display:block;font-size:14px;color:var(--ink-soft)}
 @media (max-width:600px){
 .twostep table,.twostep tbody,.twostep tr,.twostep td{display:block}
 .twostep thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -682,9 +690,9 @@ details.doc[open] .doc-title::before{content:"▾ "}
 <header class="hero">
   <div class="wrap hero-wrap">
     <div class="hero-content">
-      <div class="agency-line">Independent analysis · Vibrant Cities Act · v1.1</div>
+      <div class="agency-line">Independent analysis · Vibrant Cities Act · v2.0</div>
       <h1 class="hero-title">What a building exemption would do to property tax bills</h1>
-      <p class="hero-lede">The Vibrant Cities Act would let a city exempt buildings from a property tax levy, so the same levy is paid on land instead. Its effects depend on every parcel's mix of land and building value. This page shows those effects using a real assessment roll, lets any county run its own city, and collects the supporting analysis in one place. <strong>It is meant to make the consequences visible, not to argue for or against the bill.</strong></p>
+      <p class="hero-lede">The Vibrant Cities Act would let a city, county, school district or public utility district exempt part or all of the value of buildings from the levies it chooses, so more of the same levy is paid on land. Its effects depend on every parcel's mix of land and building value. This page shows those effects using a real assessment roll, lets any county run its own city under the bill as supporters describe it or under proposed amendments, and collects the supporting analysis in one place. <strong>It is meant to make the consequences visible, not to argue for or against the bill.</strong></p>
       <p class="hero-manual">On this page: <a href="#findings">what it shows in Mount Vernon</a>, <a href="#positions">what supporters and administrators each say</a>, <a href="#as-written">where the bill as written cannot be administered as drafted</a>, a <a href="#calc">calculator any county can run</a>, the <a href="#documents">full analysis and proposed amendments</a>, and <a href="#method">how the numbers are calculated</a>.</p>
     </div>
     <div class="hero-actions">
@@ -698,10 +706,13 @@ details.doc[open] .doc-title::before{content:"▾ "}
 
     <p class="phase-note"><strong>Not a WSACA position.</strong> This is independent analysis by Danny Hagen, Skagit County Assessor. It is hosted in the WSACA Tools library because that is where assessors share tools, but the Washington State Association of County Assessors has not reviewed, endorsed or supported it, and it does not speak for WSACA or any of its members. It takes no position on the Vibrant Cities Act; it tries to show what the bill would do. Built with substantial help from AI. Results are estimates for discussion, not official determinations of any tax.</p>
 
+    <p class="phase-note"><strong>Where the bill stands, December 24, 2026.</strong> It has no bill number and was not on the Legislature's <a href="https://app.leg.wa.gov/billinfo/prefiled.aspx?year=2027" target="_blank" rel="noopener">list of prefiled bills</a> that day. No public copy of the text was found. This page relies on two sources: the <a href="https://vibrantcitiescoalition.org/vibrant-cities-act/" target="_blank" rel="noopener">Vibrant Cities Coalition's description</a>, updated December 18, 2026, and a draft dated September 15, 2026 that the author was given. Section numbers refer to that draft. When a bill is filed, its text may differ.</p>
+
     <section class="step" id="findings" aria-labelledby="findings-h">
       <div class="step-number">Findings</div>
       <h2 class="step-title" id="findings-h">What it shows in Mount Vernon</h2>
-      <p class="step-intro">Skagit County's 2026 assessment roll for the City of Mount Vernon, all 13,895 accounts. Mount Vernon has no excess levy today, so the test assumes voters approve a new one of $4.0 million, about the size of the city's 2025 lid lift. Choose a design to see who pays more and who pays less under it.</p>
+      <p class="step-intro">Skagit County's 2026 assessment roll for the City of Mount Vernon, all 13,895 accounts. The first tab applies the bill as written to the $14.0 million regular levy the city already collects, with every building exempt. The other three test the author's proposed amendments, which would limit the exemption to new voter approved levies: they assume a new $4.0 million levy, about the size of the city's 2025 lid lift.</p>
+      <p class="note"><strong>Not yet run here:</strong> the design supporters call standard, the first $200,000 of each building plus 50 percent of the rest, on the regular levy. These results were made earlier with other designs. The calculator below runs the standard design for any city.</p>
       <div class="tabs" role="tablist" id="mvTabs" aria-label="Exemption design"></div>
       <p class="finding" id="mvLead" aria-live="polite"></p>
       <div class="twostep" id="mvSteps"></div>
@@ -717,8 +728,8 @@ details.doc[open] .doc-title::before{content:"▾ "}
       </div>
       <p class="note" style="margin-top:12px">About the property type bars: they cover 12,581 of the 13,895 accounts, and they do not add to exactly zero (they add to minus $182, minus $76 and minus $71 for the three excess levy designs, and plus $4,670 for the as written test). The 1,314 accounts outside the bars have not yet been identified on this page. See the note under the class table in the full analysis below.</p>
       <ul class="findings">
-        <li><strong>The tax saved on new building.</strong> Even with every building exempt, a new $400,000 home saves about $254 a year on this levy, under 1 percent of its construction cost over 20 years.</li>
-        <li><strong>The design changes who pays.</strong> Exempting only the first $250,000 of each building reverses the pattern for homes, but moves the burden onto commercial and apartment buildings and raises the tax on new building above the base from $64 to $97 per $100,000.</li>
+        <li><strong>The tax saved on new building.</strong> On the amended $4.0 million levy with every building exempt, a new $400,000 home saves about $254 a year, under 1 percent of its construction cost over 20 years.</li>
+        <li><strong>The design changes who pays.</strong> On the amended levy, exempting only the first $250,000 of each building reverses the pattern for homes, but moves the burden onto commercial and apartment buildings and raises the tax on new building above the base from $64 to $97 per $100,000.</li>
         <li><strong>A city excess levy is a yearly vote.</strong> A city operating excess levy needs 60 percent approval and lasts one year (Const. art. VII, sec. 2(a); RCW 84.52.052), so under the amended version a city would return to voters each year.</li>
         <li><strong>Assessor costs recur for each city.</strong> Defending land values, added appeals and an extra levy calculation recur for every city that adopts.</li>
         <li><strong>What this model does not show.</strong> Every figure on this page is a first year, static result: values, construction, land prices and rents are held exactly as they are on the roll. The bill is intended to change what gets built over time. That response is not modeled here, in either direction, so these results neither confirm nor refute it.</li>
@@ -733,12 +744,14 @@ details.doc[open] .doc-title::before{content:"▾ "}
       <p class="step-intro">This page takes no position on the bill. The two views below are each given in their own terms, and neither is endorsed here.</p>
       <div class="grid2">
         <div class="card"><h3>The case supporters make</h3>
-          <p class="note">Source: Sightline Institute, <a href="https://www.sightline.org/wp-content/uploads/2026/01/Vibrant-Cities_Act_Policy-Explainer_Sightline-Institute_12-2025.pdf" target="_blank" rel="noopener">Vibrant Cities Act policy explainer</a>, December 2025.</p>
+          <p class="note">Source: Sightline Institute, <a href="https://www.sightline.org/wp-content/uploads/2026/01/Vibrant-Cities_Act_Policy-Explainer_Sightline-Institute_12-2025.pdf" target="_blank" rel="noopener">Vibrant Cities Act policy explainer</a>, December 2025, and the <a href="https://vibrantcitiescoalition.org/vibrant-cities-act/" target="_blank" rel="noopener">Vibrant Cities Coalition</a>, December 2026.</p>
           <ul class="findings" style="margin-top:0">
             <li><strong>An incentive to build.</strong> Supporters say today's property tax goes up when an owner builds or improves, and that exempting buildings removes that penalty, so more homes and improvements are built over time.</li>
             <li><strong>Less reward for holding land idle.</strong> A higher rate on land lowers the payoff from keeping a lot vacant or underused, which supporters say discourages speculation.</li>
             <li><strong>Value the public created.</strong> Supporters argue that land value comes largely from public investment and from the activity around a parcel, so taxing land returns part of that value to the public.</li>
             <li><strong>Who pays.</strong> The explainer describes the change as revenue neutral for a city that opts in. It says most homeowners would see little change in their bills, with larger reductions in lower income neighborhoods, and it refers to modeling for Spokane.</li>
+            <li><strong>The standard design.</strong> The coalition describes a standard exemption of the first $200,000 of each building plus 50 percent of the rest. Each district would choose its own amounts, up to every building, and which of its levies to cover, regular or voter approved.</li>
+            <li><strong>Protections.</strong> The coalition says each district collects the same total, the state school levy is not affected, and the assessor scales the exemption back where a regular levy would pass its rate limit.</li>
           </ul>
         </div>
         <div class="card"><h3>The administrability concerns</h3>
@@ -758,7 +771,7 @@ details.doc[open] .doc-title::before{content:"▾ "}
     <section class="step" id="as-written" aria-labelledby="aw-h">
       <div class="step-number">As written</div>
       <h2 class="step-title" id="aw-h">The bill as written, and where it cannot be administered as drafted</h2>
-      <p class="step-intro">The findings above model the bill amended so assessors could run it. This section runs the draft of September 15, 2026 as written, on the same Mount Vernon roll. As written, a city can exempt buildings from its regular levy and can reach a school district's levies. Each place where the assessor would have no rule to follow, or could not do the work as drafted, is listed below with a proposed amendment. Like the findings, these are first year figures with no change in building or prices.</p>
+      <p class="step-intro">This section looks closely at the draft of September 15, 2026 as written, on the same Mount Vernon roll as the findings above. As written, a city can exempt buildings from its regular levy and can reach a school district's levies. Each place where the assessor would have no rule to follow, or could not do the work as drafted, is listed below with a proposed amendment. Like the findings, these are first year figures with no change in building or prices.</p>
 
       <div class="card">
         <h3>Scenario W1: every building exempt from the city's regular levy</h3>
@@ -829,7 +842,7 @@ details.doc[open] .doc-title::before{content:"▾ "}
           <div class="udr-group">
             <div class="udr-group-label udr-optional">Recommended <span class="udr-group-sub">each improves the results</span></div>
             <ul class="udr-list">
-              <li><strong>senior_exempt</strong><span class="udr-effect"> Y if in the senior and disabled persons exemption program (RCW 84.36.381); these accounts pay no excess levies</span></li>
+              <li><strong>senior_exempt</strong><span class="udr-effect"> Y if in the senior and disabled persons exemption program (RCW 84.36.381); needed for the amended version, where these accounts pay no excess levies</span></li>
               <li><strong>land_use_code</strong><span class="udr-effect"> DOR land use code (11 or 110 for single family), to group results by property type</span></li>
               <li><strong>total_tax</strong><span class="udr-effect"> total tax on the current statement, to show changes as a share of the bill</span></li>
             </ul>
@@ -866,27 +879,24 @@ details.doc[open] .doc-title::before{content:"▾ "}
     <section class="step" id="s3" aria-labelledby="s3-h">
       <div class="step-number">Calculator · Step 3</div>
       <h2 class="step-title" id="s3-h">Set the levy</h2>
-      <p class="step-intro">The calculator models the version the author believes county assessors could administer: the exemption applies only to a new voter approved excess levy. Enter how much that levy would raise in a year. A levy the size of a typical lid lift is about 60 to 70 cents per $1,000.</p>
+      <fieldset class="modes" id="modes">
+        <legend>Which version of the bill?</legend>
+        <label><input type="radio" name="mode" value="bill" checked><span><strong>The bill as supporters describe it</strong><span>Exempts buildings from the regular levy the city already collects, with a check against the $5.90 limit.</span></span></label>
+        <label><input type="radio" name="mode" value="amend"><span><strong>The author's proposed amendments</strong><span>Exempts buildings only from a new voter approved excess levy, which sits outside the $5.90 limit.</span></span></label>
+      </fieldset>
+      <p class="step-intro" id="modeNote"></p>
       <div class="row">
-        <div><label class="f" for="levy">Levy amount, dollars per year</label><input id="levy" type="number" min="0" step="10000" inputmode="numeric"></div>
+        <div><label class="f" for="levy" id="levyLabel"></label><input id="levy" type="number" min="0" step="1000" inputmode="numeric"></div>
+        <div id="otherBox"><label class="f" for="otherRate">Other levies under the $5.90 limit, rate per $1,000</label><input id="otherRate" type="number" min="0" step="0.0001"></div>
         <div class="note" id="levyHint"></div>
         <div class="warn" id="levyWarn" role="status" hidden></div>
       </div>
+      <p class="note" id="otherNote">Add up the certified rates of the other regular levies that count toward the $5.90 limit in RCW 84.52.043: usually the county's current expense levy, plus library or fire districts where they overlap the city. If this differs across the city, use the highest total. Leave it blank to skip the limit check.</p>
       <details class="iaao-reference">
         <summary>Change the three exemption designs</summary>
         <div class="det-body">
-          <p class="note">Base: the first dollars of each building that are exempt. Percent: the share of building value above the base that is exempt.</p>
+          <p class="note">Base: the first dollars of each building that are exempt. Percent: the share of building value above the base that is exempt. <span id="designNote"></span></p>
           <div class="scroll"><table class="doc-table" id="designTbl"><thead><tr><th>Design</th><th>Base exemption ($)</th><th>Percent of the rest exempt</th></tr></thead><tbody></tbody></table></div>
-        </div>
-      </details>
-      <details class="iaao-reference">
-        <summary>Optional: test the bill as drafted against the $5.90 limit</summary>
-        <div class="det-body">
-          <p class="note">As drafted, a city could also exempt buildings from its regular levy. Enter the city's regular levy and the rate of the other levies counted toward the $5.90 limit in RCW 84.52.043 (usually county current expense, plus road, library or fire districts where they overlap).</p>
-          <div class="row">
-            <div><label class="f" for="regLevy">City regular levy, dollars</label><input id="regLevy" type="number" min="0" step="1000"></div>
-            <div><label class="f" for="otherRate">Other $5.90 levies, rate per $1,000</label><input id="otherRate" type="number" min="0" step="0.0001"></div>
-          </div>
         </div>
       </details>
       <div class="row" style="margin-top:18px"><button class="btn-primary" id="btnRun" type="button" disabled>Show the results</button><span class="note" id="runMsg" role="status"></span></div>
@@ -895,21 +905,21 @@ details.doc[open] .doc-title::before{content:"▾ "}
     <section class="step" id="results" hidden aria-labelledby="s4-h">
       <div class="step-number">Calculator · Step 4</div>
       <h2 class="step-title" id="s4-h">Results</h2>
-      <p class="step-intro">Pays more and pays less always mean compared with the same levy without the exemption, not compared with today's bill.</p>
+      <p class="step-intro" id="resIntro"></p>
       <p class="stale" id="staleNote" role="status" hidden>An input was changed after these results were made. They still show the earlier inputs. Press Show the results again to update them.</p>
       <div class="tabs" role="tablist" id="tabs" aria-label="Exemption design for the results"></div>
       <div class="twostep" id="steps"></div>
+      <div class="card" style="margin:0 0 16px" id="cutCard" hidden><h3 id="cutH"></h3><p class="finding" id="cutFind"></p><div id="cutTblBox" class="scroll"></div><p class="note" id="cutNote"></p></div>
       <p class="finding" id="lead"></p>
       <div class="kpis" id="kpis"></div>
       <div class="grid2">
         <div class="card"><h3>Who pays more and who pays less</h3><p class="note">Yearly change from the exemption alone for each type of property. Cedar pays more than without the exemption, gray pays less.</p><p class="finding" id="classFind"></p><div class="fig" id="figClass"></div></div>
         <div class="card"><h3>How the change falls across home values</h3><p class="note">Every home sorted by value into ten equal groups, lowest (D1) to highest (D10). Each bar is that group's change from the exemption alone, as a share of its tax bill.</p><p class="finding" id="decFind"></p><div class="fig" id="figDec"></div></div>
-        <div class="card"><h3>The tax break for new construction</h3><p class="note">Yearly tax on each added $100,000 of building value, without and with the exemption, for all three designs.</p><div class="fig" id="figInc"></div></div>
+        <div class="card"><h3>The tax break for new construction</h3><p class="note">Yearly tax on each added $100,000 of building value, without and with the exemption, for all three designs, before any cut for the $5.90 limit.</p><div class="fig" id="figInc"></div></div>
         <div class="card"><h3>Share of properties paying more, by land share</h3><p class="note">Land share is the part of a property's value that is land. A vacant lot is 100% land. Dollars at right are the yearly change from the exemption alone.</p><div class="fig" id="figBand"></div></div>
       </div>
-      <div class="card" style="margin-top:16px"><h3>Detail by type of property</h3><p class="note">Percent change is of the whole bill plus the new levy.</p><div class="scroll"><table class="doc-table" id="classTbl"></table></div></div>
-      <div class="card" style="margin-top:16px" id="draftCard" hidden><h3>The bill as drafted: the city's regular levy</h3><p class="finding" id="draftFind"></p></div>
-      <div class="row" style="margin-top:16px">
+      <div class="card" style="margin-top:16px"><h3>Detail by type of property</h3><p class="note"><span id="tblNote"></span></p><div class="scroll"><table class="doc-table" id="classTbl"></table></div></div>
+            <div class="row" style="margin-top:16px">
         <button class="btn-secondary first" id="btnReport" type="button">Download the visual report (prints to PDF)</button>
         <button class="btn-secondary" id="btnSummary" type="button">Download the results workbook (Excel)</button>
         <button class="btn-secondary" id="btnAccounts" type="button">Download every account's result (CSV)</button>
@@ -920,7 +930,7 @@ details.doc[open] .doc-title::before{content:"▾ "}
     <section class="step" id="documents" aria-labelledby="docs-h">
       <div class="step-number">Documents</div>
       <h2 class="step-title" id="docs-h">The supporting analysis</h2>
-      <p class="step-intro">Both documents are the author's own work, written to inform the discussion. Like the rest of this page, they are not WSACA positions.</p>
+      <p class="step-intro">Both documents are the author's own work, written to inform the discussion. They cover the amended version of the bill. Like the rest of this page, they are not WSACA positions.</p>
       <details class="doc" id="docFindings">
         <summary><span class="doc-title">Vibrant Cities Act: administrability, cost, and the Mount Vernon model</span><span class="doc-sub">What it would take to administer, what it would cost an assessor's office, and the full Mount Vernon results</span></summary>
         <div class="doc-body"><h3>Bottom line</h3>
@@ -1062,13 +1072,13 @@ details.doc[open] .doc-title::before{content:"▾ "}
     <section class="step" id="method" aria-labelledby="method-h">
       <div class="step-number">Method</div>
       <h2 class="step-title" id="method-h">How the numbers are calculated</h2>
-      <p class="step-intro">The calculator follows the draft bill's mechanics, limited to a voter approved excess levy. The levy amount is fixed, so the exemption never changes what the city collects; it changes the rate and who pays it.</p>
+      <p class="step-intro">The calculator follows the draft bill's mechanics for whichever version is chosen: the city's existing regular levy, as supporters describe the bill, or a new voter approved excess levy, under the author's proposed amendments. The levy amount is fixed, so the exemption never changes what the city collects; it changes the rate and who pays it.</p>
       <ol class="method">
-        <li><strong>Taxable value for the new levy</strong> is each account's regular taxable value. Senior and disabled participants pay no excess levies on their residence (RCW 84.36.381), so their accounts do not change.</li>
+        <li><strong>Taxable value for the levy</strong> is each account's regular taxable value. On a regular levy, senior and disabled participants pay on the value left after their own exemption. On an excess levy they pay nothing on their residence (RCW 84.36.381), so their accounts do not change.</li>
         <li><strong>Other exemptions come off building value first</strong> (draft Sec. 5), and the building exemption comes off what is left: a base amount, then a percentage of the rest (Sec. 4).</li>
         <li><strong>Business personal property and state assessed property get no building exemption</strong> (Sec. 4(2)). State assessed accounts are held harmless (Sec. 6): they pay what they would have without the exemption.</li>
         <li><strong>The rate is solved in one step.</strong> Without the exemption, the rate is the levy divided by total taxable value. With it, the rate is whatever collects the rest of the levy from the smaller base. Every design collects exactly the levy amount. The one exception is a file where a design leaves nothing to tax; the calculator says so instead of showing results for that design.</li>
-        <li><strong>The as drafted test</strong> applies a full building exemption to the city's regular levy and checks the result against the $5.90 limit (RCW 84.52.043).</li>
+        <li><strong>The $5.90 limit</strong> (RCW 84.52.043) is checked on the regular levy. If the levy's rate with the exemption plus the other rates entered passes $5.90, the calculator finds the largest exemption that fits, once by cutting only the base (to the nearest $100) and once by cutting only the percentage (to the nearest hundredth). The draft leaves that choice to each assessor. The 1 percent limit is not tested, one total for other levies is used for the whole city, and state assessed accounts, which keep the lower rate, are not part of the test.</li>
       </ol>
       <p class="note"><strong>Limits.</strong> Results are estimates for discussion, not a levy certification or an official determination of any tax. <strong>This is a first year, static model with no behavior change.</strong> It shows who would pay in year one with every value, building and price held as it is on the roll. It does not model any change in construction, land prices, rents or assessed values, and it does not look past the first year. The bill is intended to produce exactly that kind of change over time, so the model cannot say whether it would. Section numbers refer to the draft dated September 15, 2026; this page does not link to the draft text. "Median" in the tables is the true median: for a group with an even number of accounts it is the average of the two middle values. The calculator counts every row in the file, so an account that appears twice is counted twice; it warns when that happens, and it warns when blank values are read as zero. They rely on the land and building values on the roll, which today carry no separate tax weight and are the least tested numbers in most files. Current use parcels are taxed at their classified value and are not held harmless. The Mount Vernon results were checked against an independent recalculation from the county's raw data and agree to the cent; the as written regular levy test agrees within a dollar. The calculator groups property by statewide DOR land use codes, so its property types differ slightly from the Skagit groupings in the Findings section and the full analysis.</p>
     </section>
@@ -1093,16 +1103,27 @@ details.doc[open] .doc-title::before{content:"▾ "}
 <script>
 {
 const $ = id => document.getElementById(id);
-const DESIGNS = [
-  {id: 'A', name: '100% of buildings', base: 0, pct: 100},
-  {id: 'B', name: '$100,000 base plus 50%', base: 100000, pct: 50},
-  {id: 'C', name: '$250,000 base only', base: 250000, pct: 0}
-];
+// Two versions of the bill. "bill" is the version supporters describe: an exemption on the regular levy the city already
+// collects. "amend" is the author's proposed amendments: a new voter approved excess levy only (this was all of v1).
+// The first design in "bill" is the coalition's standard; B is its land only option; C is its example for Spokane.
+const MODES = {
+  bill: {designs: [{id: 'A', base: 200000, pct: 50}, {id: 'B', base: 0, pct: 100}, {id: 'C', base: 200000, pct: 75}],
+    label: 'City regular levy, dollars per year', title: 'The bill as supporters describe it',
+    note: "Enter the city's certified regular levy, including any lid lift, for the same tax year as your roll. The exemption does not change what the city collects, only who pays it. The bill would also cover voter approved levies and other districts' levies; run those one at a time.",
+    designNote: 'A is the design supporters call standard. B exempts every building, which they say the bill allows. C is their example for Spokane.'},
+  amend: {designs: [{id: 'A', base: 0, pct: 100}, {id: 'B', base: 100000, pct: 50}, {id: 'C', base: 250000, pct: 0}],
+    label: 'New excess levy, dollars per year', title: "The author's proposed amendments",
+    note: 'This is the version the author believes county assessors could administer: the exemption applies only to a new voter approved excess levy. Enter how much that levy would raise in a year. A levy the size of a typical lid lift is about 60 to 70 cents per $1,000.',
+    designNote: 'These are illustrations; the bill leaves the amounts to each district.'}
+};
+const LIMIT = 5.90; // per $1,000, RCW 84.52.043
+let mode = 'bill';
+const kept = {}; // what was typed under each version, so switching back does not lose it
 const COLS = ['account_id','land_value','building_value','taxable_value','account_type','senior_exempt','land_use_code','total_tax'];
 const REQUIRED = ['account_id','land_value','building_value','taxable_value','account_type'];
 let rows = null, results = null, active = 0;
 
-const VERSION = 'v1.1'; // shown in the workbook and the printed report; also update the line above the page title
+const VERSION = 'v2.0'; // shown in the workbook and the printed report; also update the line above the page title
 const fmt0 = v => Math.round(v).toLocaleString('en-US');
 const money = v => (v < 0 ? '-$' : '$') + fmt0(Math.abs(v));
 const signed = v => { const r = Math.round(v); return r > 0 ? '+$' + fmt0(r) : r < 0 ? '$' + fmt0(-r) + ' less' : '$0'; };
@@ -1112,11 +1133,38 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;',
 
 // ---------- design table ----------
 const dt = $('designTbl').querySelector('tbody');
-DESIGNS.forEach((d, i) => {
+MODES.bill.designs.forEach((d, i) => {
   const tr = document.createElement('tr');
-  tr.innerHTML = `<td>${esc(d.id)}</td><td><input type="number" id="base${i}" min="0" step="10000" value="${d.base}" aria-label="Base exemption for design ${d.id}"></td><td><input type="number" id="pct${i}" min="0" max="100" step="5" value="${d.pct}" aria-label="Percent exempt for design ${d.id}"></td>`;
+  tr.innerHTML = `<td>${esc(d.id)}</td><td><input type="number" id="base${i}" min="0" step="10000" aria-label="Base exemption for design ${d.id}"></td><td><input type="number" id="pct${i}" min="0" max="100" step="5" aria-label="Percent exempt for design ${d.id}"></td>`;
   dt.appendChild(tr);
 });
+const FIELDS = ['levy', 'base0', 'pct0', 'base1', 'pct1', 'base2', 'pct2'];
+function setMode(m, first) {
+  if (!first) kept[mode] = FIELDS.map(id => $(id).value);
+  mode = m; const M = MODES[m];
+  const v = kept[m] || ['', ...M.designs.flatMap(d => [d.base, d.pct])];
+  FIELDS.forEach((id, i) => { $(id).value = v[i]; });
+  $('levyLabel').textContent = M.label; $('modeNote').textContent = M.note; $('designNote').textContent = M.designNote;
+  $('otherBox').hidden = $('otherNote').hidden = m !== 'bill';
+  document.querySelectorAll('#modes input').forEach(e => { e.checked = e.value === m; });
+  $('levyWarn').hidden = true;
+  if (!first) { hintLevy(); markStale(); }
+}
+// The levy hint. The regular levy is a real certified number, so it is never filled in for the user; the new levy is hypothetical, so it is.
+function hintLevy() {
+  if (!rows) { $('levyHint').textContent = ''; return null; }
+  if (mode === 'bill') {
+    const t = rows.reduce((a, r) => a + r.tax, 0);
+    $('levyHint').textContent = `Every dollar per $1,000 on this roll raises about ${money(t / 1000)}. Use the certified amount from your levy records.`;
+    return null;
+  }
+  const sugg = Math.round(rows.reduce((a, r) => a + (r.sen ? 0 : r.tax), 0) * 0.00065 / 10000) * 10000;
+  if (!$('levy').value) $('levy').value = sugg;
+  $('levyHint').textContent = `At 65 cents per $1,000 this city's levy would raise about ${money(sugg)}.`;
+  return sugg;
+}
+document.querySelectorAll('#modes input').forEach(e => e.addEventListener('change', () => setMode(e.value)));
+setMode('bill', true);
 
 // ---------- downloads ----------
 // window.claude exists only when this same file is opened inside Claude as an artifact. On the published page this line does nothing and makes no request.
@@ -1391,11 +1439,8 @@ function showCheck(out, msgs, label) {
   stats.forEach(([b, s]) => { const d = document.createElement('div'); d.className = 'stat'; const bb = document.createElement('b'); bb.textContent = b; const ss = document.createElement('span'); ss.textContent = s; d.append(bb, ss); st.appendChild(d); });
   const ok = document.createElement('p'); ok.className = 'okmsg'; ok.textContent = (label ? label + ' loaded. ' : 'File loaded. ') + 'Check that the total taxable value matches your roll for the city.'; m.appendChild(ok);
   msgs.forEach(s => { const p = document.createElement('p'); p.className = 'warn'; p.textContent = s; m.appendChild(p); });
-  const base = sum(r => r.sen ? 0 : r.tax);
-  const sugg = Math.round(base * 0.00065 / 10000) * 10000;
   const had = $('levy').value;
-  if (!had) $('levy').value = sugg;
-  $('levyHint').textContent = `At 65 cents per $1,000 this city's levy would raise about ${money(sugg)}.`;
+  const sugg = hintLevy();
   // V-12: a levy amount typed for an earlier file is kept, never overwritten, but the user is told it is still there.
   const lw = $('levyWarn');
   if (had && +had !== sugg) { lw.textContent = 'The levy box still holds ' + money(+had) + ', entered before this file was loaded. Check it before you press Show the results.'; lw.hidden = false; }
@@ -1405,7 +1450,7 @@ function showCheck(out, msgs, label) {
 }
 // V-12: editing any input after a run leaves the old results on screen, so say so until Run is pressed again.
 function markStale() { if (results && !$('results').hidden) $('staleNote').hidden = false; }
-['levy', 'regLevy', 'otherRate', 'base0', 'pct0', 'base1', 'pct1', 'base2', 'pct2'].forEach(id => { const e = $(id); if (e) e.addEventListener('input', markStale); });
+['levy', 'otherRate', 'base0', 'pct0', 'base1', 'pct1', 'base2', 'pct2'].forEach(id => { const e = $(id); if (e) e.addEventListener('input', markStale); });
 $('levy').addEventListener('input', () => { $('levyWarn').hidden = true; });
 
 $('file').onchange = e => openFile(e.target.files[0]);
@@ -1449,8 +1494,9 @@ function sampleCity() {
 $('btnExample').onclick = () => {
   load(sampleCity(), 'Sample city (made up data)');
   const base = rows.reduce((a, r) => a + (r.sen ? 0 : r.tax), 0), all = rows.reduce((a, r) => a + r.tax, 0);
-  $('levy').value = Math.round(base * 0.00065 / 10000) * 10000;
-  $('regLevy').value = Math.round(all * 0.0022 / 1000) * 1000; $('otherRate').value = 0.88;
+  const amend = Math.round(base * 0.00065 / 10000) * 10000, bill = Math.round(all * 0.0022 / 1000) * 1000;
+  kept[mode === 'bill' ? 'amend' : 'bill'] = [mode === 'bill' ? amend : bill, ...MODES[mode === 'bill' ? 'amend' : 'bill'].designs.flatMap(d => [d.base, d.pct])];
+  $('levy').value = mode === 'bill' ? bill : amend; $('otherRate').value = 1.62;
   $('levyWarn').hidden = true;
 };
 
@@ -1479,24 +1525,24 @@ function twoSteps(o) {
     `</tbody></table></div><p class="note">${lead}Every change figure below is step 2 only.${o.rounded ? ' The examples use rates rounded to the cent, so they are approximate.' : ''}</p>`;
 }
 const MV_SCEN = {
-  A1: {tab: 'Every building exempt', steps: {levy: '$4.0 million', r0: 0.64, r1: 1.45, base: 0, pct: 100}, cls: MV_CLASS, dec: MV_DEC, moved: '$606,000', more: '5,196', less: '6,288 pay less than without it', inc: '$64 to $0', incSub: 'a year per $100,000 of new building', cost: '$401,000', costSub: 'over ten years, for one city',
+  A1: {tab: 'Amended: every building exempt', steps: {levy: '$4.0 million', r0: 0.64, r1: 1.45, base: 0, pct: 100}, cls: MV_CLASS, dec: MV_DEC, moved: '$606,000', more: '5,196', less: '6,288 pay less than without it', inc: '$64 to $0', incSub: 'a year per $100,000 of new building', cost: '$401,000', costSub: 'over ten years, for one city',
        decH: 'Lower value homes pay more, higher value homes pay less',
        lead: 'Every building exempt from the new $4.0 million levy. The lowest value tenth of homes pays 1.8 percent more on its whole bill and the highest pays 1.5 percent less.'},
-  A2: {tab: '$100,000 plus half', steps: {levy: '$4.0 million', r0: 0.64, r1: 0.99, base: 100000, pct: 50}, cls: [["Business personal property",58953],["Multifamily and MH parks",45761],["Vacant land",37001],["Commercial",15475],["Transport, utility, parking",3992],["Mobile home, owned land",3114],["Recreation, cultural, church",1704],["Current use, ag, open space",267],["Industrial",33],["Residential 2 to 4 units",-7726],["Condominium",-11844],["Mobile home, leased land",-22090],["Single family",-124716]],
+  A2: {tab: 'Amended: $100,000 plus half', steps: {levy: '$4.0 million', r0: 0.64, r1: 0.99, base: 100000, pct: 50}, cls: [["Business personal property",58953],["Multifamily and MH parks",45761],["Vacant land",37001],["Commercial",15475],["Transport, utility, parking",3992],["Mobile home, owned land",3114],["Recreation, cultural, church",1704],["Current use, ag, open space",267],["Industrial",33],["Residential 2 to 4 units",-7726],["Condominium",-11844],["Mobile home, leased land",-22090],["Single family",-124716]],
        dec: [["D1",0.0005,261000],["D2",-0.0002,389000],["D3",-0.0008,432000],["D4",-0.0016,466000],["D5",-0.0023,502000],["D6",-0.0029,536000],["D7",-0.0033,571000],["D8",-0.0038,609000],["D9",-0.0035,671000],["D10",-0.0036,858000]],
        moved: '$226,000', more: '3,609', less: '7,874 pay less than without it', inc: '$64 to $49', incSub: 'a year per $100,000 of new building', cost: '$401,000', costSub: 'over ten years, for one city',
        decH: 'Nearly flat across homes',
        lead: 'The first $100,000 of each building exempt, plus half of the rest. The shift is about a third as large, and nearly flat across homes; business personal property, apartments and vacant land pay more.'},
-  A3: {tab: '$250,000 base only', steps: {levy: '$4.0 million', r0: 0.64, r1: 0.97, base: 250000, pct: 0}, cls: [["Commercial",168881],["Multifamily and MH parks",79346],["Business personal property",56491],["Vacant land",36559],["Industrial",11444],["Recreation, cultural, church",6507],["Transport, utility, parking",6141],["Current use, ag, open space",245],["Mobile home, owned land",-1450],["Residential 2 to 4 units",-3888],["Mobile home, leased land",-28079],["Condominium",-28258],["Single family",-304010]],
+  A3: {tab: 'Amended: $250,000 base only', steps: {levy: '$4.0 million', r0: 0.64, r1: 0.97, base: 250000, pct: 0}, cls: [["Commercial",168881],["Multifamily and MH parks",79346],["Business personal property",56491],["Vacant land",36559],["Industrial",11444],["Recreation, cultural, church",6507],["Transport, utility, parking",6141],["Current use, ag, open space",245],["Mobile home, owned land",-1450],["Residential 2 to 4 units",-3888],["Mobile home, leased land",-28079],["Condominium",-28258],["Single family",-304010]],
        dec: [["D1",-0.005,261000],["D2",-0.0094,389000],["D3",-0.0123,432000],["D4",-0.0135,466000],["D5",-0.0122,502000],["D6",-0.0097,536000],["D7",-0.0074,571000],["D8",-0.0051,609000],["D9",-0.002,671000],["D10",0.0047,858000]],
        moved: '$432,000', more: '3,099', less: '8,385 pay less than without it', inc: '$64 to $97', incSub: 'a year per $100,000 above the first $250,000', cost: '$401,000', costSub: 'over ten years, for one city',
        decH: 'Most homes pay less; the highest value tenth pays more',
        lead: 'Only the first $250,000 of each building exempt. Every tenth of homes but the highest pays less; commercial and apartment buildings pay more, and building above the base is taxed more heavily than under the same levy without the exemption.'},
-  W1: {tab: 'As written: city regular levy', steps: {levy: '$14.0 million', r0: 2.20, r1: 4.99, base: 0, pct: 100, existing: true}, cls: AW_CLASS, dec: AW_DEC, moved: '$2.17M', more: '5,697', less: '6,463 pay less than without it', inc: '$220 to $0', incSub: 'a year per $100,000 of new building, city levy only', cost: 'Not estimated', costSub: 'adds a second roll every year; see the next section',
-       decH: 'The same pattern, nearly four times as steep',
-       lead: 'The bill as written: every building exempt from the city\'s $14.0 million regular levy instead of a new excess levy. The lowest value tenth of homes pays 6.7 percent more and the highest pays 5.5 percent less. A later section lists where this version cannot be administered as drafted.'}
+  W1: {tab: 'Bill as written: regular levy, every building', steps: {levy: '$14.0 million', r0: 2.20, r1: 4.99, base: 0, pct: 100, existing: true}, cls: AW_CLASS, dec: AW_DEC, moved: '$2.17M', more: '5,697', less: '6,463 pay less than without it', inc: '$220 to $0', incSub: 'a year per $100,000 of new building, city levy only', cost: 'Not estimated', costSub: 'adds a second roll every year; see the next section',
+       decH: 'Lower value homes pay more, higher value homes pay less',
+       lead: 'The bill as written, at its fullest: every building exempt from the city\'s existing $14.0 million regular levy. The lowest value tenth of homes pays 6.7 percent more and the highest pays 5.5 percent less. A later section lists where this version cannot be administered as drafted.'}
 };
-let mvCur = 'A1';
+let mvCur = 'W1';
 function renderMV() {
   const sc = MV_SCEN[mvCur];
   $('mvLead').textContent = sc.lead;
@@ -1512,7 +1558,7 @@ function renderMV() {
   const dd = $('docDec'); if (dd && dd.clientWidth) barsV(dd, MV_DEC.map(([k, v, avg]) => ({label: k, v, avg, n: null})));
 }
 (function mvTabs() {
-  const box = $('mvTabs'); const keys = Object.keys(MV_SCEN);
+  const box = $('mvTabs'); const keys = ['W1', 'A1', 'A2', 'A3'];
   keys.forEach((k) => {
     const b = document.createElement('button'); b.className = 'tab'; b.type = 'button'; b.setAttribute('role', 'tab');
     b.id = 'mvTab' + k; b.textContent = MV_SCEN[k].tab; b.setAttribute('aria-selected', k === mvCur ? 'true' : 'false'); b.tabIndex = k === mvCur ? 0 : -1;
@@ -1556,31 +1602,77 @@ function solve(L, T0, BT, S, base, pct) {
   return {R0, R1, before, after, empty: s1 === 0 && (L - R0 * sProt) > 0.005};
 }
 
+// The $5.90 limit (Sec. 8 of the draft). When the city's rate with the exemption plus the other levies passes the limit, the
+// assessor must cut the exemption, and the draft does not say how. This finds the largest exemption that fits when only the base
+// is cut, and when only the percentage is cut. The rate falls steadily as either is cut, so halving the interval finds it.
+function cutback(res, other, measure) {
+  const total = R => R * 1000 + other, fits = d => { const m = measure(d); return !m.empty && total(m.R1) <= LIMIT + 1e-9; };
+  const out = {before: total(res.R0), stack: total(res.R1)};
+  if (out.before > LIMIT + 1e-9) return {...out, state: 'over before'};
+  if (out.stack <= LIMIT + 1e-9) return {...out, state: 'fits'};
+  const find = (hi, make, step) => {
+    if (!hi) return {none: true};
+    if (!fits(make(0))) return {short: true};
+    let lo = 0, up = Math.floor(hi / step); // whole steps, rounded down, so the answer always fits
+    while (up - lo > 1) { const mid = Math.floor((lo + up) / 2); if (fits(make(mid * step))) lo = mid; else up = mid; }
+    const m = measure(make(lo * step)); return {res: m, stack: total(m.R1)};
+  };
+  return {...out, state: 'over', base: find(res.d.base, v => ({...res.d, base: v}), 100), pct: find(res.d.pct, v => ({...res.d, pct: Math.round(v * 100) / 100}), 0.01)};
+}
+// Words that differ between the two versions, used on the page, in the workbook and in the report.
+function words() {
+  const b = results.mode === 'bill', L = money(results.L);
+  return b ? {
+    levy: "the city's existing regular levy", one: `The city already collects this ${L} levy, so there is no new money.`,
+    vs: "compared with the same levy without the exemption, which is what these accounts pay today",
+    bill: 'whole tax bill today', billCol: 'Whole bill today', seniors: 'seniors pay on the value they have left',
+    billDef: 'The total_tax column from your file, which already includes this levy. If an account has none, this levy alone is used.'
+  } : {
+    levy: 'a new voter approved excess levy', one: `The new levy raises ${L} a year. Every account that pays it owes more than today.`,
+    vs: "compared with the same levy without the exemption, not with today's bill",
+    bill: 'whole tax bill including the new levy', billCol: 'Whole bill with this levy, no exemption', seniors: 'seniors do not change',
+    billDef: 'The total_tax column from your file plus this levy without the exemption.'
+  };
+}
+// The whole bill before the exemption. A regular levy is already inside total_tax; a new levy is not.
+const wholeBill = (res, i) => results.mode === 'bill' ? Math.max(rows[i].bill, res.before[i]) : rows[i].bill + res.before[i];
+// One sentence and, when the limit is passed, one row for each way to cut.
+function cutWords(res) {
+  const c = res.cut; if (!c) return null;
+  const f = v => '$' + v.toFixed(2);
+  if (c.state === 'over before') return {h: 'Already over the $5.90 limit', t: `Before any exemption, this levy and the other levies you entered add to ${f(c.before)} per $1,000. Check both numbers: a certified levy should not be over the limit.`, rows: []};
+  if (c.state === 'fits') return {h: 'Under the $5.90 limit', t: `With the exemption, this levy and the other levies you entered add to ${f(c.stack)} per $1,000, ${Math.round((LIMIT - c.stack) * 100)} cents under the limit. No cut is needed on these numbers.`, rows: []};
+  const row = (k, o) => o.none ? null : o.short ? {k, short: true} : {k, r: o.res, stack: o.stack};
+  const list = [{k: 'As adopted, not allowed', r: res, stack: c.stack}, row('Cut only the base', c.base), row('Cut only the percentage', c.pct)].filter(Boolean);
+  const a = c.base.res, b = c.pct.res;
+  const cmp = a && b ? ` Cutting the base moves ${money(a.moved)} a year and ${fmt0(a.more)} accounts pay more; cutting the percentage moves ${money(b.moved)} and ${fmt0(b.more)} pay more.` : '';
+  return {h: 'Over the $5.90 limit: the assessor would have to cut this exemption', t: `With the exemption, this levy and the other levies you entered add to ${f(c.stack)} per $1,000. The draft tells the assessor to cut the exemption until the total fits, ${c.base.none || c.pct.none ? 'but does not give a formula.' : 'but does not say whether to cut the base or the percentage.'}${cmp}`, rows: list};
+}
+
 function run() {
   const L = +$('levy').value;
   if (!rows || !(L > 0)) { $('runMsg').textContent = 'Enter a levy amount first.'; return; }
   $('runMsg').textContent = '';
   const n = rows.length, P = rows.map(prep);
-  const T0 = Float64Array.from(rows, r => r.sen ? 0 : r.tax);
+  // Senior and disabled participants pay no excess levies, but do pay regular levies on the taxable value they have left.
+  const amend = mode === 'amend', skip = r => amend && r.sen;
+  const T0 = Float64Array.from(rows, r => skip(r) ? 0 : r.tax);
   // V-11: nothing in the file pays an excess levy (for example, every account is a senior or disabled participant).
-  if (!T0.some(v => v > 0)) { clearResults(); $('runMsg').textContent = 'No account in this file has taxable value for an excess levy, so no rate can collect the levy and there are no results to show.'; return; }
-  const BT = Float64Array.from(rows, (r, i) => r.sen ? 0 : P[i].bt);
+  if (!T0.some(v => v > 0)) { clearResults(); $('runMsg').textContent = 'No account in this file has taxable value for this levy, so no rate can collect the levy and there are no results to show.'; return; }
+  const BT = Float64Array.from(rows, (r, i) => skip(r) ? 0 : P[i].bt);
   const S = rows.map(r => r.type === 'S');
-  const designs = DESIGNS.map((d, i) => ({...d, base: Math.max(0, +$('base' + i).value || 0), pct: Math.min(100, Math.max(0, +$('pct' + i).value || 0))}));
-  results = designs.map(d => {
+  const designs = MODES[mode].designs.map((d, i) => ({...d, base: Math.max(0, +$('base' + i).value || 0), pct: Math.min(100, Math.max(0, +$('pct' + i).value || 0))}));
+  const measure = d => {
     const s = solve(L, T0, BT, S, d.base, d.pct / 100);
     const change = new Float64Array(n); let moved = 0, more = 0, less = 0, coll = 0;
     for (let i = 0; i < n; i++) { change[i] = s.after[i] - s.before[i]; coll += s.after[i]; if (change[i] > 0.005) { moved += change[i]; more++; } else if (change[i] < -0.005) less++; }
     return {d, ...s, change, moved, more, less, coll, b100: s.R0 * 1e5, a100: s.R1 * (1 - d.pct / 100) * 1e5};
-  });
-  results.P = P; results.L = L;
-  // as drafted regular levy check
-  const reg = +$('regLevy').value, other = +$('otherRate').value || 0;
-  if (reg > 0) {
-    const T0r = Float64Array.from(rows, r => r.tax), BTr = Float64Array.from(rows, (r, i) => P[i].bt);
-    const s = solve(reg, T0r, BTr, S, 0, 1);
-    results.draft = {R0: s.R0 * 1000, R1: s.R1 * 1000, other, stack: s.R1 * 1000 + other};
-  } else results.draft = null;
+  };
+  results = designs.map(measure);
+  results.P = P; results.L = L; results.mode = mode;
+  const oth = $('otherRate').value;
+  results.other = amend || oth === '' ? null : Math.max(0, +oth || 0);
+  if (results.other != null) results.forEach(r => { if (!r.empty) r.cut = cutback(r, results.other, measure); });
   results.rows = rows;
   $('results').hidden = false; $('staleNote').hidden = true; $('levyWarn').hidden = true;
   renderTabs(); render();
@@ -1609,7 +1701,7 @@ function groupBy(res, keyFn) {
   const m = new Map();
   rows.forEach((r, i) => {
     const k = keyFn(r, i); if (k == null) return;
-    const before = res.before[i] + r.bill, ch = res.change[i];
+    const before = wholeBill(res, i), ch = res.change[i];
     if (res.before[i] === 0 && res.after[i] === 0 && !r.bill) return;
     let g = m.get(k); if (!g) { g = {k, n: 0, land: 0, mkt: 0, before: 0, ch: 0, more: 0, list: []}; m.set(k, g); }
     g.n++; g.before += before; g.ch += ch; g.mkt += results.P[i].mkt; g.land += results.P[i].mkt * (results.P[i].landShare || 0);
@@ -1626,21 +1718,23 @@ const txt = (parent, x, y, s, attrs = {}) => { const t = el('text', {x, y, ...at
 
 const EMPTY_MSG = id => `Design ${id} leaves nothing to tax. Every account that would pay this levy has all of its taxable value exempt under this design, so no rate can collect the levy. No results are shown for it. Try another design.`;
 function render() {
-  const res = results[active];
+  const res = results[active], w = words();
+  $('resIntro').textContent = MODES[results.mode].title + '. Pays more and pays less always mean ' + w.vs + '.';
+  $('tblNote').textContent = 'Percent change is of the ' + w.bill + '.';
   if (res.empty) {
     // V-11: say so instead of showing a $0.00 rate and a levy that collects nothing.
     $('lead').textContent = EMPTY_MSG(res.d.id); $('steps').hidden = true;
     ['kpis', 'figClass', 'figDec', 'figInc', 'figBand', 'classTbl'].forEach(id => $(id).replaceChildren());
-    $('classFind').textContent = ''; $('decFind').textContent = ''; $('draftCard').hidden = true;
+    $('classFind').textContent = ''; $('decFind').textContent = ''; $('cutCard').hidden = true;
     return;
   }
   $('steps').hidden = false;
-  $('steps').innerHTML = twoSteps({levy: bigMoney(results.L), moved: money(res.moved), r0: res.R0 * 1000, r1: res.R1 * 1000, base: res.d.base, pct: res.d.pct});
+  $('steps').innerHTML = twoSteps({levy: bigMoney(results.L), moved: money(res.moved), r0: res.R0 * 1000, r1: res.R1 * 1000, base: res.d.base, pct: res.d.pct, existing: results.mode === 'bill'});
   // lead and KPIs
   $('lead').textContent = `With design ${res.d.id}, ${money(res.moved)} a year moves off buildings and onto land. Compared with the same levy without the exemption, ${fmt0(res.more)} accounts pay more and ${fmt0(res.less)} pay less. Tax on new building goes from ${money(res.b100)} to ${money(res.a100)} per $100,000 a year.`;
   const k = $('kpis'); k.replaceChildren();
   [[short(res.moved), 'Moved from buildings to land, per year', 'The city collects ' + bigMoney(results.L) + ' with or without the exemption'],
-   [fmt0(res.more), 'Pay more than without the exemption', fmt0(res.less) + ' pay less than without it; seniors do not change'],
+   [fmt0(res.more), 'Pay more than without the exemption', fmt0(res.less) + ' pay less than without it; ' + w.seniors],
    ['$' + (res.R0 * 1000).toFixed(2) + ' → $' + (res.R1 * 1000).toFixed(2), 'Levy rate per $1,000', 'Rises because buildings leave the base'],
    [money(res.b100) + ' → ' + money(res.a100), 'Yearly tax on $100,000 of new building', res.a100 > res.b100 ? 'Higher: this design taxes new building more' : 'This drop is the incentive to build']
   ].forEach(([v, l, s]) => { const d = document.createElement('div'); d.className = 'kpi'; d.innerHTML = `<div class="l">${esc(l)}</div><div class="v">${esc(v)}</div><div class="s">${esc(s)}</div>`; k.appendChild(d); });
@@ -1657,7 +1751,7 @@ function render() {
   const dec = []; const per = resIdx.length / 10;
   for (let q = 0; q < 10 && resIdx.length >= 10; q++) {
     const part = resIdx.slice(Math.round(q * per), Math.round((q + 1) * per)).filter(i => res.before[i] > 0 || rows[i].bill > 0);
-    let before = 0, ch = 0, mkt = 0; part.forEach(i => { before += res.before[i] + rows[i].bill; ch += res.change[i]; mkt += results.P[i].mkt; });
+    let before = 0, ch = 0, mkt = 0; part.forEach(i => { before += wholeBill(res, i); ch += res.change[i]; mkt += results.P[i].mkt; });
     dec.push({label: 'D' + (q + 1), v: before ? ch / before : 0, avg: part.length ? mkt / part.length : 0, n: part.length});
   }
   if (dec.length) {
@@ -1684,12 +1778,16 @@ function render() {
   });
   tb.appendChild(body);
 
-  // as drafted
-  if (results.draft) {
-    const d = results.draft; $('draftCard').hidden = false;
-    $('draftFind').textContent = `Exempting all buildings from the city's regular levy would raise its rate from $${d.R0.toFixed(2)} to $${d.R1.toFixed(2)} per $1,000. With the other levies you entered ($${d.other.toFixed(4)}), the $5.90 stack would be $${d.stack.toFixed(2)}: ` + (d.stack > 5.9 ? 'over the limit, which triggers the Section 8 cutback.' : `${Math.round((5.9 - d.stack) * 100)} cents under the limit.`);
-  } else $('draftCard').hidden = true;
+  // the $5.90 limit
+  const cw = cutWords(res); $('cutCard').hidden = !cw;
+  if (cw) {
+    $('cutH').textContent = cw.h; $('cutFind').textContent = cw.t; $('cutTblBox').innerHTML = cw.rows.length ? cutTable(cw.rows) : '';
+    $('cutNote').textContent = cw.rows.length ? 'Everything below shows the design as adopted, before any cut.' : '';
+  }
 }
+const CUT_HEADS = ['Base', 'Percent', 'Rate per $1,000', 'Total against $5.90', 'Moved a year', 'Pay more', 'Pay less', 'Tax on $100,000 of new building'];
+const cutCells = x => ['$' + fmt0(x.r.d.base), (+x.r.d.pct.toFixed(2)) + '%', '$' + (x.r.R1 * 1000).toFixed(2), '$' + x.stack.toFixed(2), money(x.r.moved), fmt0(x.r.more), fmt0(x.r.less), money(x.r.a100)];
+const cutTable = list => `<table class="doc-table"><thead><tr><th>Choice</th>${CUT_HEADS.map(h => `<th class="n wrap">${h}</th>`).join('')}</tr></thead><tbody>${list.map(x => `<tr><td>${x.k}</td>${x.short ? `<td colspan="${CUT_HEADS.length}">Not enough by itself: even at zero, the total is still over $5.90.</td>` : cutCells(x).map(v => `<td class="n">${v}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 
 function barsH(fig, items) {
   fig.replaceChildren(); if (!items.length) return;
@@ -1918,7 +2016,7 @@ function decileData(res) {
   for (let q = 0; q < 10 && resIdx.length >= 10; q++) {
     const part = resIdx.slice(Math.round(q * per), Math.round((q + 1) * per)).filter(i => res.before[i] > 0 || rows[i].bill > 0);
     let before = 0, ch = 0, mkt = 0, lo = Infinity, hi = 0;
-    part.forEach(i => { before += res.before[i] + rows[i].bill; ch += res.change[i]; const m = results.P[i].mkt; mkt += m; lo = Math.min(lo, m); hi = Math.max(hi, m); });
+    part.forEach(i => { before += wholeBill(res, i); ch += res.change[i]; const m = results.P[i].mkt; mkt += m; lo = Math.min(lo, m); hi = Math.max(hi, m); });
     out.push({q: q + 1, n: part.length, before, ch, mkt, lo: part.length ? lo : 0, hi});
   }
   return out;
@@ -1937,7 +2035,7 @@ function plainWords(res) {
 }
 async function exportWorkbook() {
   if (!resultsMatch()) throw new Error('the results do not match the loaded file. Press Run again.');
-  const R = results, nD = R.length, today = new Date().toLocaleDateString('en-US', {year: 'numeric', month: 'long', day: 'numeric'});
+  const R = results, w = words(), nD = R.length, today = new Date().toLocaleDateString('en-US', {year: 'numeric', month: 'long', day: 'numeric'});
   const sumTax = rows.reduce((a, r) => a + r.tax, 0), sumB = rows.reduce((a, r) => a + r.bldg + (r.type === 'M' ? r.land : 0), 0), sumL = rows.reduce((a, r) => a + (r.type === 'M' ? 0 : r.land), 0);
   const nSen = rows.filter(r => r.sen).length, nS = rows.filter(r => r.type === 'S').length, nP = rows.filter(r => r.type === 'P').length;
   const disclaimer = 'Independent analysis, not a WSACA position and not an official determination of any tax. Built with substantial help from AI. Check every figure before you rely on it.';
@@ -1950,18 +2048,19 @@ async function exportWorkbook() {
   add([{v: 'Made ' + today + ' with the VCA impact calculator ' + VERSION + ', from ' + fmt0(rows.length) + ' accounts in ' + (srcName || 'the loaded file') + '. ' + disclaimer, s: X.note}], 32); M.push('A2:' + colName(nD) + '2');
   add([]);
   add([{v: 'The levy tested', s: X.section}]);
+  add([{v: 'Version of the bill', s: X.txt}, {v: MODES[R.mode].title, s: X.wrap}], 32);
   add([{v: 'Levy amount (collected in full under every design)', s: X.txt}, {v: R.L, s: X.usd}]);
   add([{v: 'Accounts in the file', s: X.txt}, {v: rows.length, s: X.int}]);
   add([{v: 'Total taxable value', s: X.txt}, {v: sumTax, s: X.usd}]);
   add([{v: 'Land value', s: X.txt}, {v: sumL, s: X.usd}]);
   add([{v: 'Building value', s: X.txt}, {v: sumB, s: X.usd}]);
-  add([{v: 'Senior and disabled participants (pay no excess levy, RCW 84.36.381)', s: X.txt}, {v: nSen, s: X.int}]);
+  add([{v: R.mode === 'bill' ? 'Senior and disabled participants (pay on the value they have left)' : 'Senior and disabled participants (pay no excess levy, RCW 84.36.381)', s: X.txt}, {v: nSen, s: X.int}]);
   add([{v: 'Business personal property accounts (no building exemption, Sec. 4(2))', s: X.txt}, {v: nP, s: X.int}]);
   add([{v: 'State assessed accounts (held harmless, Sec. 6)', s: X.txt}, {v: nS, s: X.int}]);
   add([]);
   add([{v: 'How to read the results: two separate steps', s: X.section}]);
-  add([{v: 'Step 1, the levy', s: X.boldTop}, {v: 'The new levy raises ' + money(R.L) + ' a year. Every account that pays it owes more than today.', s: X.wrap}], 32); M.push(`B${S.length}:${colName(nD)}${S.length}`);
-  add([{v: 'Step 2, the exemption', s: X.boldTop}, {v: 'The exemption raises nothing more. Each design moves part of that ' + money(R.L) + ' from some owners to others. Every change figure in this workbook is step 2 only, compared with the same levy without the exemption, not with today\'s bill.', s: X.wrap}], 48); M.push(`B${S.length}:${colName(nD)}${S.length}`);
+  add([{v: 'Step 1, the levy', s: X.boldTop}, {v: w.one, s: X.wrap}], 32); M.push(`B${S.length}:${colName(nD)}${S.length}`);
+  add([{v: 'Step 2, the exemption', s: X.boldTop}, {v: 'The exemption raises nothing more. Each design moves part of that ' + money(R.L) + ' from some owners to others. Every change figure in this workbook is step 2 only, ' + w.vs + '.', s: X.wrap}], 48); M.push(`B${S.length}:${colName(nD)}${S.length}`);
   add([]);
   add([{v: 'Results by design', s: X.section}]);
   add([{v: 'Measure', s: X.headL}, ...D], 32);
@@ -1991,15 +2090,15 @@ async function exportWorkbook() {
   add([]);
   add([{v: 'In plain words', s: X.section}]);
   R.forEach(r => { add([{v: 'Design ' + r.d.id, s: X.boldTop}, {v: plainWords(r), s: X.wrap}], 80); M.push(`B${S.length}:${colName(nD)}${S.length}`); });
-  if (R.draft) {
-    const d = R.draft;
+  if (R.some(r => r.cut)) {
     add([]);
-    add([{v: 'The bill as drafted: city regular levy test', s: X.section}]);
-    add([{v: 'City regular levy rate without the exemption, per $1,000', s: X.wrap}, {v: d.R0, s: X.rate}]);
-    add([{v: 'With every building exempt, per $1,000', s: X.wrap}, {v: d.R1, s: X.rate}]);
-    add([{v: 'Other levies under the $5.90 limit you entered, per $1,000', s: X.wrap}, {v: d.other, s: X.rate}]);
-    add([{v: 'Total against the $5.90 limit (RCW 84.52.043)', s: X.key}, {v: d.stack, s: X.keyRate}]);
-    add([{v: d.stack > 5.9 ? 'Over the limit: Section 8 of the draft would require the assessor to cut the exemption, with no formula.' : Math.round((5.9 - d.stack) * 100) + ' cents under the limit.', s: X.note}]); M.push(`A${S.length}:${colName(nD)}${S.length}`);
+    add([{v: 'The $5.90 limit (RCW 84.52.043), with $' + R.other.toFixed(4) + ' of other levies', s: X.section}]);
+    R.forEach(r => {
+      const c = cutWords(r); if (!c) return;
+      add([{v: 'Design ' + r.d.id, s: X.boldTop}, {v: c.t, s: X.wrap}], c.rows.length ? 80 : 48); M.push(`B${S.length}:${colName(nD)}${S.length}`);
+      c.rows.slice(1).forEach(x => { add([{v: x.k, s: X.wrap}, {v: x.short ? 'Not enough by itself: even at zero, the total is still over $5.90.' : CUT_HEADS.map((h, i) => h + ': ' + cutCells(x)[i]).join('; ') + '.', s: X.wrap}], 48); M.push(`B${S.length}:${colName(nD)}${S.length}`); });
+    });
+    add([{v: 'All other figures in this workbook show each design as adopted, before any cut.', s: X.note}]); M.push(`A${S.length}:${colName(nD)}${S.length}`);
   }
   const sheets = [{name: 'Summary', rows: S, heights: H, cols: [58, ...R.map(() => 30)], merges: M, grid: false, freeze: [1, 0]}];
   sheets[0].freeze = null;
@@ -2009,11 +2108,11 @@ async function exportWorkbook() {
   const keys = [...new Set(groups.flat().map(g => g.k))];
   const g0 = k => groups[0].find(g => g.k === k);
   keys.sort((a, b) => (g0(b) ? g0(b).before : 0) - (g0(a) ? g0(a).before : 0));
-  const T = [[{v: 'Who pays more and who pays less, by type of property', s: X.title}], [{v: 'The change is the yearly effect of the exemption alone for the whole group, compared with the same levy without the exemption. % of bill compares it with the group\'s whole tax bill including the new levy. Red pays more; green pays less.', s: X.note}], []];
-  const h1 = [{v: '', s: X.head}, {v: '', s: X.head}, {v: '', s: X.head}, {v: '', s: X.head}], h2 = [{v: 'Type of property', s: X.headL}, {v: 'Accounts', s: X.head}, {v: 'Land share of value', s: X.head}, {v: 'Whole bill with this levy, no exemption', s: X.head}];
+  const T = [[{v: 'Who pays more and who pays less, by type of property', s: X.title}], [{v: 'The change is the yearly effect of the exemption alone for the whole group, compared with the same levy without the exemption. % of bill compares it with the group\'s ' + w.bill + '. Red pays more; green pays less.', s: X.note}], []];
+  const h1 = [{v: '', s: X.head}, {v: '', s: X.head}, {v: '', s: X.head}, {v: '', s: X.head}], h2 = [{v: 'Type of property', s: X.headL}, {v: 'Accounts', s: X.head}, {v: 'Land share of value', s: X.head}, {v: w.billCol, s: X.head}];
   const TM = ['A4:A5', 'B4:B5', 'C4:C5', 'D4:D5'];
   R.forEach((r, i) => { const c = 4 + i * 4; h1.push({v: 'Design ' + r.d.id + ': ' + designLabel(r.d), s: X.head}, {v: '', s: X.head}, {v: '', s: X.head}, {v: '', s: X.head}); TM.push(`${colName(c)}4:${colName(c + 3)}4`); h2.push({v: 'Change from the exemption alone', s: X.head}, {v: '% of bill', s: X.head}, {v: 'Share paying more', s: X.head}, {v: 'Median change per account', s: X.head}); });
-  h1[0].v = 'Type of property'; h1[1].v = 'Accounts'; h1[2].v = 'Land share of value'; h1[3].v = 'Whole bill with this levy, no exemption';
+  h1[0].v = 'Type of property'; h1[1].v = 'Accounts'; h1[2].v = 'Land share of value'; h1[3].v = w.billCol;
   T.push(h1, h2);
   keys.forEach(k => {
     const a = g0(k) || groups.map(gs => gs.find(g => g.k === k)).find(Boolean);
@@ -2024,14 +2123,14 @@ async function exportWorkbook() {
   const tot = [{v: 'All property', s: X.key}, {v: groups[0].reduce((a, g) => a + g.n, 0), s: X.intB}, {v: '', s: X.key}, {v: groups[0].reduce((a, g) => a + g.before, 0), s: X.usdB}];
   groups.forEach(gs => tot.push({v: Math.round(gs.reduce((a, g) => a + g.ch, 0)) || 0, s: X.keyUsdS}, {v: '', s: X.key}, {v: '', s: X.key}, {v: '', s: X.key}));
   T.push(tot);
-  T.push([], [{v: 'Changes add to zero within each design because the exemption raises no money; it only moves who pays. The new levy itself still raises ' + money(R.L) + ' a year.', s: X.note}]);
+  T.push([], [{v: 'Changes add to zero within each design because the exemption raises no money; it only moves who pays. The levy itself still raises ' + money(R.L) + ' a year.', s: X.note}]);
   TM.push('A' + T.length + ':' + colName(3 + nD * 4) + T.length);
   TM.push('A2:' + colName(3 + nD * 4) + '2');
   sheets.push({name: 'By property type', rows: T, heights: {0: 24, 1: 32, 3: 30, 4: 46}, cols: [30, 10, 11, 15, ...R.flatMap(() => [14, 10, 11, 13])], merges: TM, freeze: [1, 5], landscape: true});
 
   // 3. Homes by value
-  const V = [[{v: 'Homes by value', s: X.title}], [{v: 'Homes (single family, condominiums, 2 to 4 units and other residential) sorted by market value and split into ten equal groups. The change is from the exemption alone, as a share of the whole tax bill including other levies and this one. Red pays more; green pays less.', s: X.note}], []];
-  const vh = [{v: 'Tenth of homes', s: X.headL}, {v: 'Homes', s: X.head}, {v: 'Lowest value', s: X.head}, {v: 'Highest value', s: X.head}, {v: 'Average value', s: X.head}, {v: 'Average whole bill with this levy, no exemption', s: X.head}];
+  const V = [[{v: 'Homes by value', s: X.title}], [{v: 'Homes (single family, condominiums, 2 to 4 units and other residential) sorted by market value and split into ten equal groups. The change is from the exemption alone, as a share of the ' + w.bill + ', other levies included. Red pays more; green pays less.', s: X.note}], []];
+  const vh = [{v: 'Tenth of homes', s: X.headL}, {v: 'Homes', s: X.head}, {v: 'Lowest value', s: X.head}, {v: 'Highest value', s: X.head}, {v: 'Average value', s: X.head}, {v: 'Average: ' + w.billCol.toLowerCase(), s: X.head}];
   R.forEach(r => vh.push({v: 'Design ' + r.d.id + ': average change', s: X.head}, {v: 'Design ' + r.d.id + ': % of bill', s: X.head}));
   V.push(vh);
   (decs[0] || []).forEach((d0, q) => {
@@ -2047,7 +2146,7 @@ async function exportWorkbook() {
   const bkey = (r, i) => { const s = results.P[i].landShare; if (r.type !== 'R' || s == null) return null; return bands[Math.min(4, Math.floor(s * 5 - 1e-9 < 0 ? 0 : s * 5 - 1e-9))]; };
   const bg = R.map(r => groupBy(r, bkey));
   const B = [[{v: 'Real property by land share', s: X.title}], [{v: 'Land share is land value divided by land plus building value. The higher the land share, the more of the levy moves onto the account. Real property only.', s: X.note}], []];
-  const bh = [{v: 'Land share', s: X.headL}, {v: 'Accounts', s: X.head}, {v: 'Whole bill with this levy, no exemption', s: X.head}];
+  const bh = [{v: 'Land share', s: X.headL}, {v: 'Accounts', s: X.head}, {v: w.billCol, s: X.head}];
   R.forEach(r => bh.push({v: 'Design ' + r.d.id + ': change from the exemption alone', s: X.head}, {v: 'Design ' + r.d.id + ': share paying more', s: X.head}));
   B.push(bh);
   bands.forEach(b => {
@@ -2075,15 +2174,16 @@ async function exportWorkbook() {
   // 6. About
   const N = [[{v: 'How these numbers were made', s: X.title}], []];
   [
-    ['What was tested', 'A new voter approved excess levy of the amount entered, with a building exemption under each design. This follows the Vibrant Cities Act draft of September 15, 2026, limited to excess levies as the proposed amendments would require.'],
+    ['What was tested', R.mode === 'bill' ? 'The regular levy the city already collects, of the amount entered, with a building exemption under each design. This follows the Vibrant Cities Coalition\'s description of the bill (December 18, 2026) and the draft of September 15, 2026. The bill had no number or public text on December 24, 2026.' : 'A new voter approved excess levy of the amount entered, with a building exemption under each design. This follows the Vibrant Cities Act draft of September 15, 2026, limited to excess levies as the proposed amendments would require.'],
+    ['The $5.90 limit', R.mode === 'bill' ? 'When the levy rate with the exemption plus the other levies entered passes $5.90 per $1,000, the calculator finds the largest exemption that fits, cutting only the base (to the nearest $100) or only the percentage (to the nearest hundredth). The draft does not say which to cut. The 1 percent limit is not tested, and one rate for other levies is used for the whole city.' : 'Does not apply to excess levies.'],
     ['Levy rate without', 'Levy amount divided by the taxable value of every account that pays the levy.'],
     ['Levy rate with', 'The levy amount, less what held harmless accounts pay at the rate without, divided by the taxable value left after the building exemption on every other account. Every design collects exactly the levy amount.'],
     ['Building exemption', 'Each account\'s exemption is the base (up to its building value) plus the percentage of building value above the base. Other exemptions come off building value first (Sec. 5).'],
-    ['Senior and disabled persons', 'Participants pay no excess levies on their residence (RCW 84.36.381), so they neither gain nor lose.'],
+    ['Senior and disabled persons', R.mode === 'bill' ? 'Participants pay regular levies on the taxable value left after their own exemption, which comes off building value first, so many have little or no building value left to exempt.' : 'Participants pay no excess levies on their residence (RCW 84.36.381), so they neither gain nor lose.'],
     ['Business personal property', 'Gets no building exemption (Sec. 4(2)), so it pays more under every design.'],
     ['Mobile homes on the personal property roll', 'The whole value is treated as building, so these accounts pay less under every design.'],
     ['State assessed property', 'Held harmless (Sec. 6): pays what it would pay without the exemption.'],
-    ['Whole bill with this levy, no exemption', 'The total_tax column from your file plus this levy without the exemption. Used for "% of bill."'],
+    [w.billCol, w.billDef + ' Used for "% of bill."'],
     ['Property types', 'Grouped by the first digits of the DOR land use code in your file.'],
     ['Data quality', 'Results depend on the land and building split in your roll, which carries no separate tax weight today and is the least tested number in most files.'],
     ['What is not modeled', 'This is a first year, static model with no behavior change. Values, construction, land prices and rents are held as they are in your file. The bill is intended to change what gets built over time; that response is not modeled, in either direction.'],
@@ -2117,7 +2217,7 @@ function reportItems(res) {
 }
 function exportReport() {
   if (!resultsMatch()) throw new Error('the results do not match the loaded file. Press Run again.');
-  const R = results, today = new Date().toLocaleDateString('en-US', {year: 'numeric', month: 'long', day: 'numeric'});
+  const R = results, w = words(), today = new Date().toLocaleDateString('en-US', {year: 'numeric', month: 'long', day: 'numeric'});
   const name = (srcName || '').replace(/\.[^.]+$/, '') || 'your city';
   const sumTax = rows.reduce((a, r) => a + r.tax, 0);
   const nSen = rows.filter(r => r.sen).length, nS = rows.filter(r => r.type === 'S').length, nP = rows.filter(r => r.type === 'P').length;
@@ -2147,15 +2247,15 @@ td.n,th.n{text-align:right}td.up{color:#8a4f22;font-weight:600}td.dn{color:var(-
 footer{margin-top:30px;font-size:12.5px;color:var(--ink-mute);border-top:1px solid var(--rule);padding-top:10px}
 section.design{break-before:page}section.tables{break-before:page}section.design h2,section.tables h2{margin-top:0;border-top:0;padding-top:0;border-bottom:2px solid var(--accent);padding-bottom:6px}.pair{display:grid;grid-template-columns:1.05fr 1fr;gap:12px;align-items:start;break-inside:avoid}.pair .chart{margin:0 0 10px}tr{break-inside:avoid}.tablewrap{overflow-x:auto}@media print{section.tables td.n{white-space:nowrap}section.tables table{font-size:12.5px}section.tables td{padding:3px 5px}}
 @media (max-width:640px){.kpis{grid-template-columns:repeat(2,1fr)}.page{padding:20px 16px}.pair{grid-template-columns:1fr}}
-@media print{.printbar{display:none}body{background:#fff;font-size:13px}.page{max-width:none;padding:0}@page{margin:.5in .5in}h2{break-after:avoid;margin-top:14px}h1{font-size:26px}.disc{margin:10px 0;padding:8px 12px}footer{margin-top:12px;padding-top:6px;font-size:10.5px}section.tables p{font-size:12px;margin:6px 0}.lead{font-size:14px}table{font-size:12px}th,td{padding:3px 6px}.chart{padding:8px 10px;margin:6px 0 10px}}
+@media print{p.note{font-size:11.5px}.printbar{display:none}body{background:#fff;font-size:13px}.page{max-width:none;padding:0}@page{margin:.5in .5in}h2{break-after:avoid;margin-top:14px}h1{font-size:26px}.disc{margin:10px 0;padding:8px 12px}footer{margin-top:12px;padding-top:6px;font-size:10.5px}section.tables p{font-size:12px;margin:6px 0}section.tables h3{margin-top:10px}.lead{font-size:14px}table{font-size:12px}th,td{padding:3px 6px}.chart{padding:8px 10px;margin:6px 0 10px}}
 </style></head><body>
 <div class="printbar" role="region" aria-label="Print"><span>To save as PDF, print and choose "Save as PDF."</span><button type="button" onclick="window.print()">Print or save as PDF</button></div>
 <main class="page">`);
   h.push(`<div class="eyebrow">Vibrant Cities Act impact report</div><h1>${esc(name)}</h1><div class="note">${esc(today)} · ${fmt0(rows.length)} accounts · VCA impact calculator ${VERSION}</div>`);
-  h.push(`<div class="disc"><strong>Not a WSACA position and not an official determination.</strong> Independent analysis that shows what the draft Vibrant Cities Act (September 15, 2026) would do to who pays a levy, limited to excess levies as the proposed amendments would require. Built with substantial help from AI. Check every figure before you rely on it. This is a first year, static model: it shows who would pay with values, building and prices held as they are, and does not model any change in construction, land prices or rents.</div>`);
+  h.push(`<div class="disc"><strong>Not a WSACA position and not an official determination.</strong> Independent analysis that shows what the draft Vibrant Cities Act (September 15, 2026) would do to who pays a levy, ${R.mode === 'bill' ? 'as supporters described it on December 18, 2026. The bill had no number or public text on December 24, 2026' : 'limited to excess levies as the proposed amendments would require'}. Built with substantial help from AI. Check every figure before you rely on it. This is a first year, static model: it shows who would pay with values, building and prices held as they are, and does not model any change in construction, land prices or rents.</div>`);
 
-  h.push(`<h2>The levy tested</h2><p>A new voter approved excess levy of <strong>${money(R.L)}</strong> a year on ${money(sumTax)} of taxable value. The city collects exactly that amount under every design; the exemption changes only who pays it.</p><p><strong>Step 1, the levy.</strong> It raises ${money(R.L)} a year. Every account that pays it owes more than today.<br><strong>Step 2, the exemption.</strong> It raises nothing more. Each design moves part of that ${money(R.L)} from some owners to others. Every change figure in this report is step 2 only, compared with the same levy without the exemption, not with today's bill.</p>`);
-  h.push(`<p class="note">Not affected by design: ${fmt0(nSen)} senior and disabled participants, who pay no excess levy (RCW 84.36.381), and ${fmt0(nS)} state assessed accounts, held harmless (Sec. 6). ${fmt0(nP)} business personal property accounts get no building exemption (Sec. 4(2)), so they pay more under every design.</p>`);
+  h.push(`<h2>The levy tested</h2><p><strong>${MODES[R.mode].title}.</strong> ${w.levy.charAt(0).toUpperCase() + w.levy.slice(1)}, <strong>${money(R.L)}</strong> a year, on ${money(sumTax)} of taxable value. The city collects exactly that amount under every design; the exemption changes only who pays it.</p><p><strong>Step 1, the levy.</strong> ${w.one}<br><strong>Step 2, the exemption.</strong> It raises nothing more. Each design moves part of that ${money(R.L)} from some owners to others. Every change figure in this report is step 2 only, ${w.vs}.</p>`);
+  h.push(`<p class="note">Not affected by design: ${R.mode === 'bill' ? '' : fmt0(nSen) + ' senior and disabled participants, who pay no excess levy (RCW 84.36.381), and '}${fmt0(nS)} state assessed accounts, held harmless (Sec. 6).${R.mode === 'bill' ? ' ' + fmt0(nSen) + ' senior and disabled participants pay on the value left after their own exemption.' : ''} ${fmt0(nP)} business personal property accounts get no building exemption (Sec. 4(2)), so they pay more under every design.</p>`);
 
   // at a glance
   h.push(`<h2>Three designs at a glance</h2><table><thead><tr><th></th>${R.map(r => `<th class="n">Design ${r.d.id}<br><span style="font-weight:400">${esc(designLabel(r.d))}</span></th>`).join('')}</tr></thead><tbody>`);
@@ -2169,7 +2269,9 @@ section.design{break-before:page}section.tables{break-before:page}section.design
   row('Lowest value tenth of homes', (r, i) => decs[i].length ? pctS(decs[i][0].ch / decs[i][0].before) : '');
   row('Highest value tenth of homes', (r, i) => decs[i].length ? pctS(decs[i][9].ch / decs[i][9].before) : '');
   h.push('</tbody></table>');
-  h.push(`<div class="chart"><h3 style="margin-top:0">The incentive to build</h3><div class="note">Yearly tax on $100,000 of new building, without and with each design.</div><div class="fig">${svgOf(f => incentive(f), W)}</div></div>`);
+  // Page 1 is full in the bill version, so there the chart prints under the property type table.
+  const incChart = `<div class="chart"><h3 style="margin-top:0">The incentive to build</h3><div class="note">Yearly tax on $100,000 of new building, without and with each design.</div><div class="fig">${svgOf(f => incentive(f), W)}</div></div>`;
+  if (R.mode !== 'bill') h.push(incChart);
 
   R.forEach(res => {
     const it = reportItems(res);
@@ -2192,18 +2294,19 @@ section.design{break-before:page}section.tables{break-before:page}section.design
   // one combined table for every design
   const groups = R.map(r => groupBy(r, x => x.cls).filter(g => g.k !== 'State assessed'));
   const ks = groups[0].slice().sort((a, b) => b.before - a.before).map(g => g.k);
-  h.push(`<section class="tables"><h2>By type of property</h2><p class="note">Yearly change from the exemption alone for each type of property under each design, with the change as a share of the group's whole tax bill. Every column adds to zero because the exemption raises no money; the new levy itself still raises ${money(R.L)}.</p><div class="tablewrap"><table><thead><tr><th>Type of property</th><th class="n">Accounts</th><th class="n">Land share</th>${R.map(r => `<th class="n">Design ${r.d.id}</th>`).join('')}</tr></thead><tbody>`);
+  h.push(`<section class="tables"><h2>By type of property</h2><p class="note">Yearly change from the exemption alone for each type of property under each design, with the change as a share of the group's whole tax bill. Every column adds to zero because the exemption raises no money; the levy itself still raises ${money(R.L)}.</p><div class="tablewrap"><table><thead><tr><th>Type of property</th><th class="n">Accounts</th><th class="n">Land share</th>${R.map(r => `<th class="n">Design ${r.d.id}</th>`).join('')}</tr></thead><tbody>`);
   ks.forEach(k => {
     const g0 = groups[0].find(g => g.k === k);
     h.push(`<tr><td>${esc(k)}</td><td class="n">${fmt0(g0.n)}</td><td class="n">${Math.round(g0.landShare * 100)}%</td>${groups.map(gs => { const g = gs.find(x => x.k === k) || {ch: 0, pct: 0}; const c = g.ch > 0.5 ? 'up' : g.ch < -0.5 ? 'dn' : ''; return `<td class="n ${c}">${signed(g.ch)} <span class="note">(${pctS(g.pct)})</span></td>`; }).join('')}</tr>`);
   });
-  h.push('</tbody></table></div></section>');
+  h.push('</tbody></table></div>' + (R.mode === 'bill' ? incChart : '') + '</section>');
 
-  if (R.draft) {
-    const d = R.draft;
-    h.push(`<h2>The bill as drafted: the city's regular levy</h2><p>Exempting every building from the city's regular levy would raise its rate from $${d.R0.toFixed(2)} to $${d.R1.toFixed(2)} per $1,000. With the other levies entered ($${d.other.toFixed(4)}), the $5.90 stack (RCW 84.52.043) would be $${d.stack.toFixed(2)}: ${d.stack > 5.9 ? 'over the limit, which triggers the Section 8 cutback, with no formula for the assessor to follow.' : Math.round((5.9 - d.stack) * 100) + ' cents under the limit.'}</p>`);
+  if (R.some(r => r.cut)) {
+    h.push(`<section class="tables"><h2>The $5.90 limit</h2><p>The other levies entered add to $${R.other.toFixed(4)} per $1,000 (RCW 84.52.043). The earlier pages show each design as adopted, before any cut.</p>`);
+    R.forEach(r => { const c = cutWords(r); if (c) h.push(`<h3>Design ${r.d.id}: ${esc(designLabel(r.d))}</h3><p>${esc(c.t)}</p>${c.rows.length ? '<div class="tablewrap">' + cutTable(c.rows) + '</div>' : ''}`); });
+    h.push('</section>');
   }
-  h.push(`<h2>How these numbers were made</h2><p>The levy rate without the exemption is the levy divided by the taxable value of every account that pays it. With the exemption, held harmless accounts pay at the rate without, and the rest of the levy is divided by the taxable value left after the building exemption. Each account's exemption is the base (up to its building value) plus the percentage of building value above the base; other exemptions come off building value first (Sec. 5). "% of bill" compares the change with the account's whole current tax bill plus this levy. Property types follow the first digits of the DOR land use code. Results depend on the land and building split in the roll, the least tested number in most files.</p>`);
+  h.push(`<h2>How these numbers were made</h2><p${R.mode === 'bill' ? ' class="note"' : ''}>The levy rate without the exemption is the levy divided by the taxable value of every account that pays it. With the exemption, held harmless accounts pay at the rate without, and the rest of the levy is divided by the taxable value left after the building exemption. Each account's exemption is the base (up to its building value) plus the percentage of building value above the base; other exemptions come off building value first (Sec. 5). "% of bill" compares the change with the account's ${w.bill}. Property types follow the first digits of the DOR land use code. Results depend on the land and building split in the roll, the least tested number in most files.</p>`);
   h.push(`<footer>Made with the VCA impact calculator ${VERSION} in the WSACA Tools library, https://mav2clu50.github.io/WSACA/legislative-modeling/vibrant-cities-act/. Independent analysis by Danny Hagen, Skagit County Assessor; not a WSACA position and not endorsed by WSACA. Built with substantial help from AI. Not an official determination of any tax; final responsibility for any published figure rests with the assessor who publishes it.</footer></main></body></html>`);
   return h.join('\n');
 }
@@ -2235,7 +2338,7 @@ $('btnAccounts').onclick = () => {
 let rt; new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(() => { renderMV(); if (results && rows && results.rows === rows && !$('results').hidden) render(); }, 150); }).observe(document.body);
 renderMV();
 // Regression test hook: lets a test script load text and run the model without clicking. It makes no request and changes nothing on its own.
-window.__vca = {load: (t) => load(t, 'test'), run: () => { run(); return results; }};
+window.__vca = {setMode: m => setMode(m), load: (t) => load(t, 'test'), run: () => { run(); return results; }};
 }
 
 </script>
