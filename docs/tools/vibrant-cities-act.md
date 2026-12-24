@@ -2,7 +2,7 @@
 
 **Live:** [/legislative-modeling/vibrant-cities-act/](https://mav2clu50.github.io/WSACA/legislative-modeling/vibrant-cities-act/)
 **Audience:** legislators, city officials, assessors, and anyone following the bill
-**Status:** independent analysis, December 2026 (last revised December 23, 2026)
+**Status:** v1.1, independent analysis, December 2026 (last revised December 23, 2026)
 
 > **Not a WSACA position.** This page is independent analysis by Danny Hagen, Skagit County Assessor. It is hosted in this library because that is where assessors share tools, but WSACA has not reviewed, endorsed, or supported it, and it does not speak for WSACA or any member. It takes no position on the Vibrant Cities Act. It tries to show what the bill would do.
 
@@ -123,5 +123,7 @@ The page sets `window.__vca` with two functions, `load` and `run`, so a regressi
 No parcel level data is embedded. The Mount Vernon section shows totals and charts only. The "Try with sample data" button generates a made up city in the browser.
 
 ## Updating
+
+Change the version in two places on the page: the line above the title and `VERSION` in the script, which feeds the workbook and the printed report. Then update this page, `docs/README.md`, the main `README.md`, and the changelog.
 
 When the bill is redrafted, update the method if the mechanics change, rerun the Mount Vernon figures, and update the findings, the two embedded documents, and this page in the same change.
