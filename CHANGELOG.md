@@ -10,9 +10,11 @@ Requested by Danny Hagen as the bill gained attention. Version 1 opened on the a
 - **The $5.90 limit.** When the exemption pushes the total over $5.90 per $1,000, the calculator shows what is left if the assessor cuts only the base, or only the percentage. The September 15, 2026 draft does not say which. This replaces the optional side test in v1.
 - **Seniors and whole bills.** On a regular levy, senior and disabled participants pay on the value they have left, and the levy is already inside each account's current bill. Both are handled separately from the excess levy case.
 - **Where the bill stands.** A dated note says there was no bill number or public text on December 24, 2026, and names the sources used.
-- **Mount Vernon** opens on the as written test already on the page. Its numbers did not change. The standard design has not been run there yet, and the page says so.
+- **Mount Vernon** was rerun from the December 2026 data download and opens on the standard design: $1,169,128 a year moves, 3,425 accounts pay more and 8,737 pay less, and the total against the $5.90 limit is $4.71. The $200,000 plus 75 percent design was added too. Every earlier headline figure was reproduced exactly.
+- **The 1,314 unexplained accounts are explained.** 1,304 are fully exempt with no tax, 8 are state assessed, and 2 have land use codes outside the groups shown. The as written chart had also left out 74 taxable accounts with no 2026 bill; single family, multifamily and leased land mobile homes moved by $1,088 to $2,522, and the bars now add to zero.
+- **Home value wording.** The calculator called any design "regressive" when the lowest tenth did worse than the highest. It now says how many of the ten groups pay more and less.
 
-**Results change** only for the new version. The amended version gives the same numbers as v1.1.
+**Results change** only for the new version and the three as written bars above. The amended version gives the same numbers as v1.1.
 
 **Learned.** Opening on the author's own amendments let the page be read as if it modeled the bill. Model the bill as proposed first.
 
