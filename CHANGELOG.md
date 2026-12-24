@@ -2,6 +2,21 @@
 
 Changes to the tools in this repository, newest first. Each entry says what changed, whether results change, and where the evidence is.
 
+## All Staff Agenda Builder v1.2 (December 23, 2026)
+
+Requested by Danny Hagen. An agenda that uses none of the new features prints the same as in v1.1.
+
+- **Paste a whole agenda.** One box reads the section names and fills every section. Lines that fit no section are handed back.
+- **Speaker notes.** A line starting with `>` prints only on a separate speaker copy, with the trivia question and answer.
+- **Start a new month** sorts by date. Outreach that has not happened yet stays under Outreach coming up, and conferences carry forward until they pass. Before, all outreach moved to the recap.
+- **Past agendas and undo.** Every agenda is kept in the browser and in the backup file. Starting a new month, pasting, and loading a backup can be undone.
+- **Promotions and growth** is its own section, right after the opening.
+- **Fixed.** The page now says so when the browser cannot store entries. Before, it failed silently.
+
+**Learned.** Moving a list by its box name instead of its dates put future events in the past. The date decides now, and lines with no date are pointed out instead of guessed.
+
+**Evidence and what was not tested.** [docs/tools/all-staff-agenda-builder.md](docs/tools/all-staff-agenda-builder.md), Validation.
+
 ## Skagit County page: Vibrant Cities Act calculator added (December 23, 2026)
 
 Requested by Danny Hagen, so staff and visitors can see what is possible. Listed in a new Legislative modeling section, since more bill models are expected, with the label that it is independent analysis and not a WSACA position. No tool changed.

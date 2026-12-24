@@ -10,7 +10,7 @@ This folder is the reference shelf for the WSACA tool library. Each tool lives a
 | Sales Ratio Analysis | Assessor staff | Current: v1.5 | [/sales-ratio/](https://mav2clu50.github.io/WSACA/sales-ratio/) | [sales-ratio.md](tools/sales-ratio.md) and the full [User and Methodology Guide](https://mav2clu50.github.io/WSACA/sales-ratio/manual.html) |
 | Tax District Levy Trends (Skagit) | Public | Live, v1.1 | [/skagit/levytrends/](https://mav2clu50.github.io/WSACA/skagit/levytrends/) | [levy-trends.md](tools/levy-trends.md) |
 | Remodel and Addition Worksheet (Skagit) | Appraisers | Internal, v1.4.1, in calibration | [/skagit/remodel/](https://mav2clu50.github.io/WSACA/skagit/remodel/) | [remodel-worksheet.md](tools/remodel-worksheet.md) |
-| All Staff Agenda Builder (Skagit) | Office staff | Internal, v1.1 | [/skagit/AllStaffAgendaBuilder/](https://mav2clu50.github.io/WSACA/skagit/AllStaffAgendaBuilder/) | [all-staff-agenda-builder.md](tools/all-staff-agenda-builder.md) |
+| All Staff Agenda Builder (Skagit) | Office staff | Internal, v1.2 | [/skagit/AllStaffAgendaBuilder/](https://mav2clu50.github.io/WSACA/skagit/AllStaffAgendaBuilder/) | [all-staff-agenda-builder.md](tools/all-staff-agenda-builder.md) |
 | Levy Rate Sheet Builder (Skagit) | Levy staff | Internal, v1.5.0 | [/skagit/LevyRateSheetBuilder/](https://mav2clu50.github.io/WSACA/skagit/LevyRateSheetBuilder/) | [levy-rate-sheet.md](tools/levy-rate-sheet.md) |
 | Vibrant Cities Act Impact Calculator | Legislators, cities, assessors | Independent analysis, v1.1, not a WSACA position | [/legislative-modeling/vibrant-cities-act/](https://mav2clu50.github.io/WSACA/legislative-modeling/vibrant-cities-act/) | [vibrant-cities-act.md](tools/vibrant-cities-act.md) |
 

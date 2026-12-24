@@ -55,7 +55,8 @@ h1{font-family:var(--font-display);font-size:22px;font-weight:700;margin:0;text-
 label,.lbl{font-weight:600;font-size:14px}
 .hint{color:var(--muted);font-size:12.5px;font-weight:400}
 .fillc{display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600}
-.fillc input{width:66px}
+.fillc{white-space:nowrap}
+.fillc input[type=number]{width:66px}
 input[type=text],input[type=date],input[type=number],select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:7px 9px;width:100%}
 textarea{resize:vertical;min-height:58px;line-height:1.4}
 input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible,button:focus-visible,a:focus-visible,.check input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -84,6 +85,11 @@ button[hidden]{display:none}
 .fold-in{display:flex;flex-direction:column;gap:12px;margin-top:12px}
 .reuse{align-self:flex-start;font-size:12.5px;font-weight:600;padding:3px 9px;color:var(--accent)}
 .reuse[hidden]{display:none}
+.hist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.hist li{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-top:1px solid var(--line);padding-top:8px}
+.hist .h-d{flex:1 1 170px;font-weight:600;font-size:14px}
+.hist .h-d span{display:block;color:var(--muted);font-size:12.5px;font-weight:400}
+.hist button{font-size:12.5px;padding:4px 10px}
 .side{position:sticky;top:12px;display:flex;flex-direction:column;gap:10px}
 @media (max-width:900px){.side{position:static}}
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -135,7 +141,7 @@ input[type=file]{font:inherit;font-size:13px;max-width:100%}
       <h1>All Staff Agenda Builder</h1>
       <p>Skagit County Assessor's Office. Fill in what applies this month. Blank sections stay off the agenda.</p>
     </div>
-    <div class="bar"><button type="button" id="bkTop">Save backup</button><button type="button" id="newMonth">Start a new month</button></div>
+    <div class="bar"><button type="button" id="bkTop">Save backup</button><button type="button" id="newMonth">Start a new month</button><button type="button" id="undo" hidden>Undo</button></div>
   </div>
 
   <div class="cols">
@@ -152,8 +158,16 @@ input[type=file]{font:inherit;font-size:13px;max-width:100%}
         <label class="check"><input type="checkbox" id="eoc"> Open with EOC assignment of duties</label>
       </div>
 
+      <details class="card fold" id="pasteFold">
+        <summary>Paste a whole agenda <span class="hint">fills every box at once</span></summary>
+        <div class="fold-in">
+          <div class="field"><label for="pasteAll">Agenda text <span class="hint">put each section name on its own line, with its items under it. Use the section names from the boxes below or from the printed agenda.</span></label><textarea id="pasteAll" rows="8" placeholder="Hot topics&#10;First item&#10;- A sub-point&#10;&gt; A speaker note&#10;&#10;Office work&#10;Another item"></textarea></div>
+          <div class="logo-row"><button type="button" id="pasteGo">Fill the boxes</button><span class="hint">Replaces only the boxes your text names. You can undo it.</span></div>
+          <div class="note" id="pasteNote" role="status" hidden></div>
+        </div>
+      </details>
       <div class="card" id="sections">
-        <h2>This month. One agenda item per line. Start a line with a dash to make it a sub-point.</h2>
+        <h2>This month. One agenda item per line. Start a line with a dash to make it a sub-point. Start a line with &gt; for a speaker note, which prints only on your copy.</h2>
         <label class="check"><input type="checkbox" id="std"> Standardize dates and times (12/4 becomes December 4th)</label>
       </div>
 
@@ -169,6 +183,10 @@ input[type=file]{font:inherit;font-size:13px;max-width:100%}
       <div class="card">
         <h2>Closing</h2>
         <label class="check"><input type="checkbox" id="trivia"> Trivia question of the month with prize</label>
+        <div class="row">
+          <div class="field"><label for="triviaQ">Trivia question <span class="hint">your copy only</span></label><input type="text" id="triviaQ"></div>
+          <div class="field"><label for="triviaA">Trivia answer <span class="hint">your copy only</span></label><input type="text" id="triviaA"></div>
+        </div>
         <div class="check" style="color:var(--muted)">Anything to add? is always the last item.</div>
         <div class="field"><label for="next">Next all staff meeting <span class="hint">optional, prints at the bottom</span></label><input type="date" id="next"></div>
       </div>
@@ -197,11 +215,18 @@ input[type=file]{font:inherit;font-size:13px;max-width:100%}
         <div class="logo-row"><input type="color" id="color" aria-label="Rule color"><label for="color">Rule color <span class="hint">starts as the blue from the seal</span></label></div>
         </div>
       </details>
+      <details class="card fold" id="histFold">
+        <summary>Past agendas <span class="hint" id="histCount"></span></summary>
+        <div class="fold-in">
+          <span class="hint">An agenda is kept here when you start a new month, download it, or open another one. They live only in this browser and go into your backup file.</span>
+          <ul class="hist" id="hist"></ul>
+        </div>
+      </details>
       <details class="card fold">
         <summary>Backup <span class="hint">your entries live only in this browser</span></summary>
         <div class="fold-in">
-          <div class="logo-row"><button type="button" id="bkSave">Save backup</button><span class="hint">Saves everything: this month's entries, roster, logo, and settings.</span></div>
-          <div class="field"><label for="bkLoad">Load a backup file <span class="hint">replaces what is here now</span></label><input type="file" id="bkLoad" accept=".json,application/json"></div>
+          <div class="logo-row"><button type="button" id="bkSave">Save backup</button><span class="hint">Saves everything: this month's entries, speaker notes, past agendas, roster, logo, and settings.</span></div>
+          <div class="field"><label for="bkLoad">Load a backup file <span class="hint">replaces this month's agenda and adds its past agendas to yours</span></label><input type="file" id="bkLoad" accept=".json,application/json"></div>
           <div class="field"><label for="bkPaste">Or paste backup text <span class="hint">if your backup was copied instead of saved as a file</span></label><textarea id="bkPaste" rows="2"></textarea><button type="button" class="reuse" id="bkPasteGo">Load pasted backup</button></div>
         </div>
       </details>
@@ -212,11 +237,13 @@ input[type=file]{font:inherit;font-size:13px;max-width:100%}
         <button type="button" class="primary" id="dlPdf">Download PDF</button>
         <button type="button" id="dl">Download Word file</button>
         <button type="button" id="copy">Copy as text</button>
+        <button type="button" id="dlMine">Download my copy (with notes)</button>
         <label class="fillc" for="fillPct">Fill up to <input type="number" id="fillPct" min="70" max="98" step="1" inputmode="numeric"> % of the page</label>
         <span class="status ok" id="status">Fits on one page</span>
       </div>
       <div class="msg" id="msg" role="status"></div>
       <div class="sr-only" id="fitLive" role="status"></div>
+      <div class="hint" id="noteCount" hidden></div>
       <div class="note" id="libWarn" role="alert" hidden></div>
       <div class="note" id="pdfWarn" hidden><span id="pdfWarnText" role="status"></span><br><button type="button" id="pdfAnyway">Download PDF without those characters</button></div>
       <div class="stage" id="stage"><div class="paper" id="paper"><img class="p-band" id="pband" alt="" hidden><div id="sheet"></div><div class="p-mission" id="pmission"></div></div></div>
@@ -648,7 +675,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 </script>
 <script>
 "use strict";
-var VERSION = "1.1";
+var VERSION = "1.2";
 /* The office identity that prints on every agenda. Another county replaces these three lines
    (and the seal, photos, and mission statement below). See docs/tools/all-staff-agenda-builder.md. */
 var OFFICE = {org:"Skagit County Assessor's Office", who:"Danny Hagen", whoTitle:"Skagit County Assessor"};
@@ -720,6 +747,7 @@ function bandOf(st){
 function logoOf(st){ if(st.logo) return {src:st.logo, w:st.logoW, h:st.logoH}; return st.logoRemoved ? null : SEAL; }
 var SECTIONS = [
   {id:"guest", label:"Guest presentation", ph:"Presentation from a community partner\n- Presenter name and title"},
+  {id:"growth", label:"Promotions and growth", hint:"Promotions, new hires, certifications, classes finished", ph:"Name promoted to Appraiser III"},
   {id:"hot", label:"Hot topics", hint:"For anything that spans buckets: list it here once, then add a dash line saying where else it came up.", ph:"Topic\n- Where else it came up"},
   {id:"work", label:"Office work", hint:"Reval, new construction, roll closure, appeals, tools, policies", ph:"Roll closure schedule\n- September 10th: certify values"},
   {id:"county", label:"Budget and county news", ph:"Budget update\n- October 5th budget meeting with Commissioners"},
@@ -734,7 +762,7 @@ var SECTIONS = [
 var EXAMPLE = {
   date:"2026-11-19", time:"", place:"", next:"", eoc:true, trivia:true, color:"#4488bb", logo:null, logoW:0, logoH:0, isExample:true,
   s:{guest:"Presentation from a community partner\n- Presenter name and title",
-     hot:"", work:"Revaluation progress update\n- Key milestone, 12/4", county:"Budget update",
+     growth:"", hot:"", work:"Revaluation progress update\n- Key milestone, 12/4", county:"Budget update",
      recap:"Senior center presentation, 10/28", upcoming:"",
      beyond:"Association conference, 12/7-10\nMembership update",
      archive:"", social:"", anniv:"", recog:"Employee recognition"}
@@ -744,8 +772,9 @@ var $ = function(id){ return document.getElementById(id); };
 
 function load(){
   try{ var raw = localStorage.getItem(KEY); if(raw){ var o = JSON.parse(raw); if(o && o.s){ if(o.color === "#205a8a") o.color = "#4488bb"; var c = cleanState(o); if(c) return c; } } }catch(e){}
-  return JSON.parse(JSON.stringify(EXAMPLE));
+  return cleanState(JSON.parse(JSON.stringify(EXAMPLE)));
 }
+function newId(){ return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
 /* Saved state and backup files are data from outside the page, so every field is checked before use.
    Only known fields are kept, each as its expected type. A logo must be a PNG or JPEG data URL.
    This is what stops a crafted backup file from running script in the page. */
@@ -758,6 +787,8 @@ function cleanState(o){
   var c = {date:day(o.date), time:str(o.time, 200), place:str(o.place, 200), next:day(o.next), eoc:!!o.eoc, trivia:!!o.trivia,
            color:(typeof o.color === "string" && /^#[0-9a-fA-F]{6}$/.test(o.color)) ? o.color : "#4488bb",
            logo:null, logoW:0, logoH:0, isExample:!!o.isExample, s:{}};
+  c.aid = (typeof o.aid === "string" && /^[a-z0-9]{4,40}$/.test(o.aid)) ? o.aid : newId();
+  c.triviaQ = str(o.triviaQ, 1000); c.triviaA = str(o.triviaA, 1000);
   if(o.logoRemoved) c.logoRemoved = true;
   if(o.std === false) c.std = false;
   if(+o.fill >= 70 && +o.fill <= 98) c.fill = Math.round(+o.fill);
@@ -774,35 +805,103 @@ function cleanState(o){
   if(typeof o.annivAuto === "string") c.annivAuto = o.annivAuto;
   return c;
 }
-function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+/* If the browser refuses to store the entries, the page says so once. It used to fail silently. */
+var storeWarned = false;
+function store(key, value){
+  try{ localStorage.setItem(key, value); return true; }
+  catch(e){ if(!storeWarned){ storeWarned = true; say("This browser could not store your entries. They will be lost when you close the page. Use Save backup now."); } return false; }
+}
+function save(){ store(KEY, JSON.stringify(state)); }
+
+/* ---------- past agendas and undo ---------- */
+/* Each agenda has its own id (aid), so two drafts for the same date are both kept and neither replaces the other.
+   Logo, roster, mission, and look are left out: they belong to the office, not to one month. */
+var HKEY = KEY + "-history", hist = loadHist(), undoBox = null;
+function slim(st){
+  var o = {}; ["aid","date","time","place","next","eoc","trivia","triviaQ","triviaA","std","callout","annivAuto","s"].forEach(function(k){ if(st[k] !== undefined) o[k] = st[k]; });
+  return JSON.parse(JSON.stringify(o));
+}
+function cleanHist(a){
+  if(!Array.isArray(a)) return [];
+  var out = [], seen = {};
+  a.slice(0, 2000).forEach(function(h){
+    var c = h && cleanState(h.state); if(!c || seen["_" + c.aid]) return;
+    seen["_" + c.aid] = true; out.push({saved:(+h.saved > 0 && +h.saved < 8e15) ? +h.saved : 0, state:slim(c)});
+  });
+  return out;
+}
+function loadHist(){ try{ return cleanHist(JSON.parse(localStorage.getItem(HKEY) || "[]")); }catch(e){ return []; } }
+function hasContent(st){ return SECTIONS.some(function(s){ return s.id !== "anniv" && String(st.s[s.id] || "").trim(); }) || !!((st.callout || {}).text || "").trim() || !!(st.triviaQ || st.triviaA); }
+function keepAgenda(){
+  if(state.isExample || !hasContent(state)) return;
+  var now = slim(state), at = -1; hist.forEach(function(h, i){ if(h.state.aid === now.aid) at = i; });
+  if(at >= 0){ if(JSON.stringify(hist[at].state) === JSON.stringify(now)) return; hist.splice(at, 1); }
+  hist.push({saved:Date.now(), state:now}); saveHist();
+}
+function saveHist(){ store(HKEY, JSON.stringify(hist)); drawHist(); }
+function mergeHist(more){
+  var added = 0;
+  more.forEach(function(h){
+    var mine = hist.filter(function(x){ return x.state.aid === h.state.aid; })[0];
+    if(!mine){ hist.push(h); added++; } else if(h.saved > mine.saved){ mine.saved = h.saved; mine.state = h.state; }
+  });
+  saveHist(); return added;
+}
+function drawHist(){
+  var ul = $("hist"); if(!ul) return; ul.textContent = "";
+  $("histCount").textContent = hist.length ? hist.length + " kept in this browser" : "none yet";
+  hist.slice().sort(function(a, b){ return a.state.date === b.state.date ? b.saved - a.saved : (a.state.date < b.state.date ? 1 : -1); }).forEach(function(h){
+    var li = document.createElement("li"), d = document.createElement("div"), sp = document.createElement("span"), name = fmtDate(h.state.date) || "No date";
+    d.className = "h-d"; d.textContent = name; sp.textContent = (h.state.aid === state.aid ? "On screen now. " : "") + (h.saved ? "Kept " + new Date(h.saved).toLocaleString("en-US", {dateStyle:"medium", timeStyle:"short"}) : ""); d.appendChild(sp); li.appendChild(d);
+    [["Open", function(){ openPast(h); }], ["Delete", function(){
+      remember("deleting " + name, true); hist = hist.filter(function(x){ return x !== h; }); saveHist(); say("Deleted the " + name + " agenda from Past agendas."); $("undo").focus();
+    }]].forEach(function(b){ var bt = document.createElement("button"); bt.type = "button"; bt.textContent = b[0]; bt.setAttribute("aria-label", b[0] + " the " + name + " agenda"); bt.addEventListener("click", b[1]); li.appendChild(bt); });
+    ul.appendChild(li);
+  });
+}
+function openPast(h){
+  var past = JSON.parse(JSON.stringify(h.state)), keep = {};
+  keepAgenda(); remember("opening a past agenda");
+  ["color","logo","logoW","logoH","logoRemoved","photo","fade","mission","roster","fill"].forEach(function(k){ if(state[k] !== undefined) keep[k] = state[k]; });
+  state = Object.assign(keep, past, {isExample:false}); save(); fill(); render(); drawHist();
+  say("Opened the agenda for " + (fmtDate(state.date) || "no date") + ".");
+}
+/* One step back. Pressing it swaps the two versions, so pressing it again brings the newer one back and no typing is lost. */
+function remember(what, withHist){ undoBox = {what:what, redo:false, state:JSON.stringify(state), hist:withHist ? JSON.stringify(hist) : null}; showUndo(); }
+function showUndo(){ var b = $("undo"); b.hidden = !undoBox; if(undoBox) b.textContent = (undoBox.redo ? "Redo " : "Undo ") + undoBox.what; }
+function doUndo(){
+  if(!undoBox) return;
+  var u = undoBox; undoBox = {what:u.what, redo:!u.redo, state:JSON.stringify(state), hist:u.hist ? JSON.stringify(hist) : null};
+  if(u.hist){ hist = cleanHist(JSON.parse(u.hist)); saveHist(); } else { state = JSON.parse(u.state); save(); fill(); render(); drawHist(); }
+  showUndo(); say((u.redo ? "Redid " : "Undid ") + u.what + ".");
+}
 
 /* ---------- agenda model ---------- */
+/* A line starting with > is a speaker note. It is kept apart from the item's text and sub-points, so the preview, the PDF,
+   the Word file, and Copy as text never see it. "at" is how many sub-points come before the note. */
+var NOTE = /^\s*>\s*/;
 function parseLines(text){
-  var items = [];
+  var items = [], early = [];
   String(text||"").split(/\r?\n/).forEach(function(line){
+    if(NOTE.test(line)){
+      var nt = line.replace(NOTE, "").trim(); if(!nt) return;
+      if(items.length) items[items.length-1].notes.push({at:items[items.length-1].subs.length, text:nt}); else early.push({at:0, text:nt});
+      return;
+    }
     var isSub = /^\s*[-*•]\s*/.test(line) || /^(\t| {2,})\S/.test(line);
     var t = line.replace(/^\s*[-*•]?\s*/, "").trim();
     if(!t) return;
     if(isSub && items.length) items[items.length-1].subs.push(t);
-    else items.push({text:t, subs:[]});
+    else { items.push({text:t, subs:[], notes:early}); early = []; }
   });
+  items.loose = early;
   return items;
 }
-function grouped(text, single, many){
-  var it = parseLines(text);
-  if(!it.length) return [];
-  if(it.length === 1){
-    var one = it[0], low = one.text.toLowerCase();
-    var has = low.indexOf(single.toLowerCase().split(" ")[0]) === 0;
-    return [{text: has ? one.text : single + one.text, subs: one.subs}];
-  }
-  var subs = [];
-  it.forEach(function(i){ subs.push(i.text); i.subs.forEach(function(s){ subs.push(s); }); });
-  return [{text: many, subs: subs}];
-}
+function notesOf(text){ return String(text||"").split(/\r?\n/).filter(function(l){ return NOTE.test(l); }).map(function(l){ return l.replace(NOTE, "").trim(); }).filter(Boolean); }
 function anniversaries(text){
-  var people = [];
+  var people = [], notes = notesOf(text).map(function(t){ return {at:0, text:t}; });
   String(text||"").split(/\r?\n/).forEach(function(l){
+    if(NOTE.test(l)) return;
     l = l.trim(); if(!l) return;
     var m = l.match(/^(.*?)[\s,(:]+(\d+)\D*$/);
     people.push(m ? {name:m[1].trim(), yrs:+m[2]} : {name:l, yrs:null});
@@ -811,11 +910,11 @@ function anniversaries(text){
   var y = function(n){ return n + (n === 1 ? " year" : " years"); };
   if(people.length === 1){
     var p = people[0];
-    return [{text:"Work anniversary this month is " + p.name + (p.yrs !== null ? " with " + y(p.yrs) : "") + "!", subs:[]}];
+    return [{text:"Work anniversary this month is " + p.name + (p.yrs !== null ? " with " + y(p.yrs) : "") + "!", subs:[], notes:notes}];
   }
   var parts = people.map(function(p){ return p.name + (p.yrs !== null ? " (" + y(p.yrs) + ")" : ""); });
   var last = parts.pop();
-  return [{text:"Work anniversaries this month are " + parts.join(", ") + " and " + last + "!", subs:[]}];
+  return [{text:"Work anniversaries this month are " + parts.join(", ") + " and " + last + "!", subs:[], notes:notes}];
 }
 function fmtDate(iso){
   if(!iso) return "";
@@ -889,8 +988,15 @@ function calloutOf(st){
 function buildModel(st){
   var S = st.s, groups = [];
   var g = function(title, items){ if(items.length) groups.push({title:title, items:items}); };
-  var one = function(t){ return {text:t, subs:[]}; };
+  var one = function(t){ return {text:t, subs:[], notes:[]}; };
+  var tn = [st.triviaQ && "Question: " + st.triviaQ, st.triviaA && "Answer: " + st.triviaA].filter(Boolean).map(function(t){ return {at:0, text:t}; });
+  var triv = one("Trivia question of the month with prize"); triv.notes = tn;
+  /* Notes with no agenda item to sit under still print on the speaker copy, under Other notes. */
+  var loose = [];
+  SECTIONS.forEach(function(sec){ (sec.id === "anniv" ? (anniversaries(S.anniv).length ? [] : notesOf(S.anniv).map(function(t){ return {text:t}; })) : parseLines(S[sec.id]).loose).forEach(function(n){ loose.push(sec.label + ": " + n.text); }); });
+  if(!st.trivia) tn.forEach(function(n){ loose.push("Trivia " + n.text.charAt(0).toLowerCase() + n.text.slice(1)); });
   g("Opening", (st.eoc ? [one("EOC assignment of duties")] : []).concat(parseLines(S.guest)));
+  g("Promotions and growth", parseLines(S.growth));
   g("Hot topics", parseLines(S.hot));
   g("Office work", parseLines(S.work));
   g("Budget and county news", parseLines(S.county));
@@ -899,11 +1005,11 @@ function buildModel(st){
   g("Associations and conferences", parseLines(S.beyond));
   g("From the archives", parseLines(S.archive));
   g("Celebrations", parseLines(S.social).concat(anniversaries(S.anniv), parseLines(S.recog)));
-  g("Wrap up", (st.trivia ? [one("Trivia question of the month with prize")] : []).concat([one("Anything to add?")]));
+  g("Wrap up", (st.trivia ? [triv] : []).concat([one("Anything to add?")]));
   if(st.std !== false) groups.forEach(function(gr){ gr.items.forEach(function(i){ i.text = stdDates(i.text); i.subs = i.subs.map(stdDates); }); });
   var sub = [st.time, st.place].filter(Boolean).join("  |  "), L = logoOf(st) || {};
   return {org:OFFICE.org, title:"All Staff Meeting", date:fmtDate(st.date), sub:sub,
-          groups:groups, next: st.next ? "Next all staff meeting: " + fmtDate(st.next) : "",
+          groups:groups, loose:loose, next: st.next ? "Next all staff meeting: " + fmtDate(st.next) : "",
           color:st.color || "#4488bb", head:shade(st.color, 0.68), tint:tint(st.color, 0.88), who:OFFICE.who, whoTitle:OFFICE.whoTitle, callout:calloutOf(st), mission:missionOf(st), band:bandOf(st), logo:L.src || null, logoW:L.w, logoH:L.h};
 }
 
@@ -944,6 +1050,8 @@ function render(){
   if(lastFits !== null && lastFits !== fits) $("fitLive").textContent = fits ? "The agenda fits on one page again." : "Too long for one page. Trim a few items.";
   lastFits = fits;
   renderNotes(m);
+  var nc = m.loose.length; m.groups.forEach(function(gr){ gr.items.forEach(function(i){ nc += i.notes.length; }); });
+  $("noteCount").hidden = !nc; $("noteCount").textContent = nc + (nc === 1 ? " speaker note. It prints" : " speaker notes. They print") + " only on Download my copy.";
   scalePaper();
 }
 var lastFits = null, lastRosterNote = "", lastPdfNote = "";
@@ -1077,10 +1185,11 @@ function rgbOf(hex){ var h = String(hex).replace("#",""); return [0,2,4].map(fun
    so the page can say so before a PDF is saved. pdfSafe then leaves those characters out. Nothing is dropped silently. */
 function pdfMap(t){ return String(t).replace(/[\u2018\u2019]/g,"'").replace(/[\u201C\u201D]/g,'"').replace(/[\u2013\u2014]/g,"-").replace(/\u2026/g,"...").replace(/[\u2009\u202F\u2002\u2003]/g," "); }
 function pdfSafe(t){ return pdfMap(t).replace(/[^\x00-\xFF]/g,""); }
-function pdfLost(m){
+function pdfLost(m, withNotes){
   var texts = [m.org, m.title, m.date, m.sub, m.who, m.whoTitle, m.next, m.mission], chars = [], where = [];
   m.groups.forEach(function(gr){ texts.push(gr.title); gr.items.forEach(function(i){ texts.push(i.text); i.subs.forEach(function(sv){ texts.push(sv); }); }); });
   if(m.callout) texts.push(m.callout.label, m.callout.text, m.callout.by);
+  if(withNotes){ m.groups.forEach(function(gr){ gr.items.forEach(function(i){ i.notes.forEach(function(n){ texts.push(n.text); }); }); }); texts = texts.concat(m.loose); }
   texts.forEach(function(t){
     if(!t) return;
     var hit = pdfMap(t).match(/[^\u0000-\u00FF]/gu);
@@ -1167,6 +1276,40 @@ function makePdfBlob(){
   }
   return {ok:true, blob:doc.output("blob")};
 }
+/* The speaker copy: the same agenda with the notes under each item, at a fixed 12 point size, on as many pages as it needs. */
+function makeSpeakerPdf(){
+  var m = buildModel(state), doc = new window.jspdf.jsPDF({unit:"pt", format:"letter"}), L = 57.6, R = 554.4, y = 0, head = rgbOf(m.head), n = 1;
+  var font = function(style, size, c){ doc.setFont("helvetica", style); doc.setFontSize(size); c = c || [17,17,17]; doc.setTextColor(c[0], c[1], c[2]); };
+  var page = function(){ font("bold", 10, [164,82,12]); doc.text("SPEAKER COPY WITH NOTES. NOT THE HANDOUT.", L, 40); y = 66; };
+  var put = function(text, x, style, size, c, bar, mark){
+    font(style, size, c);
+    doc.splitTextToSize(pdfSafe(text), R - x).forEach(function(ln, k){
+      if(y + size * 1.3 > 742){ doc.addPage(); page(); font(style, size, c); }
+      if(bar){ doc.setFillColor(164,82,12); doc.rect(x - 9, y, 2.5, size * 1.3, "F"); }
+      if(mark && !k) doc.text(mark, x - 6, y + size, {align:"right"});
+      doc.text(ln, x, y + size); y += size * 1.3;
+    });
+  };
+  var note = function(t, x){ y += 2; put(t, x, "italic", 12, [122,60,8], true); y += 3; };
+  page();
+  put(m.title, L, "bold", 20); put(m.date + (m.sub ? "  |  " + m.sub : ""), L, "normal", 12);
+  m.groups.forEach(function(gr){
+    y += 12; if(y > 690){ doc.addPage(); page(); }
+    put(gr.title, L, "bold", 13, head); y += 3;
+    gr.items.forEach(function(i){
+      var notesAt = function(k){ i.notes.forEach(function(nt){ if(nt.at === k) note(nt.text, k ? L + 58 : L + 40); }); };
+      put(i.text, L + 24, "normal", 12, null, false, (n++) + "."); notesAt(0);
+      i.subs.forEach(function(sv, k){ put(sv, L + 42, "normal", 12, null, false, "\u2022"); notesAt(k + 1); });
+      y += 3;
+    });
+  });
+  if(m.loose.length){ y += 12; put("Other notes", L, "bold", 13, head); y += 3; m.loose.forEach(function(t){ note(t, L + 24); }); }
+  if(m.callout){ y += 12; put(m.callout.label, L, "bold", 13, head); y += 3; put(m.callout.text, L, "normal", 12); if(m.callout.by) put(m.callout.by, L, "italic", 11, [68,68,68]); }
+  if(m.next){ y += 12; put(m.next, L, "normal", 12); }
+  var N = doc.getNumberOfPages();
+  for(var p = 1; p <= N; p++){ doc.setPage(p); font("normal", 9, [68,68,68]); doc.text("Page " + p + " of " + N, R, 770, {align:"right"}); }
+  return doc.output("blob");
+}
 function plainText(){
   var m = buildModel(state), out = [m.org, m.title, m.date + (m.sub ? "  |  " + m.sub : "")];
   var n = 1;
@@ -1190,8 +1333,8 @@ function buildForm(){
     ta.addEventListener("input", function(){ state.s[s.id] = ta.value; touched(); });
     d.appendChild(ta);
     var rb = document.createElement("button"); rb.type = "button"; rb.className = "reuse"; rb.id = "r_" + s.id; rb.textContent = "Reuse last month's"; rb.hidden = true;
-    rb.addEventListener("click", function(){ ta.value = (state.prev || {})[s.id] || ""; ta.rows = Math.max(2, ta.value.split("\n").length); state.s[s.id] = ta.value; rb.hidden = true; touched(); });
-    ta.addEventListener("input", function(){ rb.hidden = !(!ta.value && (state.prev || {})[s.id]); });
+    rb.addEventListener("click", function(){ var pv = (state.prev || {})[s.id] || ""; ta.value = ta.value.trim() ? ta.value.replace(/\s+$/, "") + "\n" + pv : pv; if(s.id === "beyond") state.prev.beyond = ""; ta.rows = Math.max(2, ta.value.split("\n").length); state.s[s.id] = ta.value; rb.hidden = true; touched(); });
+    ta.addEventListener("input", function(){ reuseLabel(s.id); });
     d.appendChild(rb);
     if(s.id === "anniv"){ var rh = document.createElement("div"); rh.className = "note"; rh.id = "rosterHint"; rh.hidden = true; d.appendChild(rh); }
     box.appendChild(d);
@@ -1202,8 +1345,9 @@ function fill(){
   $("fillPct").value = Math.round(fillOf(state) * 100); $("std").checked = state.std !== false; $("eoc").checked = !!state.eoc; $("trivia").checked = !!state.trivia; $("color").value = state.color || "#4488bb";
   SECTIONS.forEach(function(s){ var ta = $("s_" + s.id); ta.value = state.s[s.id] || ""; ta.rows = Math.max(2, ta.value.split("\n").length);
     var pv = (state.prev || {})[s.id]; ta.placeholder = pv ? "Last month:\n" + pv : (s.ph || ""); if(pv && !ta.value) ta.rows = Math.max(2, pv.split("\n").length + 1);
-    $("r_" + s.id).hidden = !(pv && !ta.value); });
+    reuseLabel(s.id); });
   var C = state.callout || {}; $("callType").value = C.type || "Quote of the month"; $("callText").value = C.text || ""; $("callBy").value = C.by || "";
+  $("triviaQ").value = state.triviaQ || ""; $("triviaA").value = state.triviaA || "";
   var ps = $("photo");
   if(!ps.options.length){
     PHOTOS.forEach(function(x){ var o = document.createElement("option"); o.value = x.id; o.textContent = x.name; ps.appendChild(o); });
@@ -1214,6 +1358,12 @@ function fill(){
   $("exampleNote").hidden = !state.isExample;
   var L = logoOf(state), t = $("logoThumb"); t.hidden = !L; if(L) t.src = L.src;
   $("logoClear").textContent = (state.logo || state.logoRemoved) ? "Use county seal" : "Remove logo";
+}
+/* The conferences box can hold carried items and still have lines left from last month, so its button adds instead of replacing. */
+function reuseLabel(id){
+  var pv = (state.prev || {})[id], full = !!$("s_" + id).value, b = $("r_" + id);
+  b.hidden = !(pv && (!full || id === "beyond"));
+  b.textContent = full ? "Add last month's other lines" : "Reuse last month's";
 }
 function touched(){ state.isExample = false; $("exampleNote").hidden = true; save(); render(); }
 function thirdThursday(from){
@@ -1228,7 +1378,9 @@ function iso(d){ return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(
 
 if(state.annivAuto === undefined) syncAnniv(false);
 $("ver").textContent = VERSION;
-buildForm(); fill(); render();
+buildForm(); fill(); render(); drawHist(); save();
+$("undo").addEventListener("click", doUndo);
+["triviaQ","triviaA"].forEach(function(k){ $(k).addEventListener("input", function(){ state[k] = $(k).value; touched(); }); });
 ["date","time","place","next"].forEach(function(k){ $(k).addEventListener("input", function(){
   state[k] = $(k).value;
   if(k === "date" && syncAnniv(false)){ var ta = $("s_anniv"); ta.value = state.s.anniv; ta.rows = Math.max(2, ta.value.split("\n").length); }
@@ -1253,20 +1405,65 @@ function nextMeetingAfter(isoDate){
   var p = isoDate.split("-"), d = new Date(+p[0], +p[1], 1);            /* first day of the following month */
   d.setDate(1 + ((4 - d.getDay() + 7) % 7) + 14); return d;             /* its third Thursday */
 }
+/* Every date written in a piece of text, as {start, end} days (yyyy-mm-dd). It reuses stdDates, so the same rules decide
+   what is a date and what is a fraction. With no year, the date is the first one on or after 90 days before "ref". */
+function findDates(text, ref){
+  var out = [], names = MONTHS.join("|"), m, t = stdDates(text);
+  var r = ref.split("-"), floor = iso(new Date(+r[0], +r[1] - 1, +r[2] - 90));
+  var mk = function(y, mo, d){ return y + "-" + String(mo).padStart(2, "0") + "-" + String(d).padStart(2, "0"); };
+  var year = function(mo, d){ var y = +floor.slice(0, 4); return mk(y, mo, d) >= floor ? y : y + 1; };
+  var re = new RegExp("\\b(" + names + ") (\\d{1,2})(?:st|nd|rd|th)?\\b(?:\\s*(?:to|and|&)\\s*(?:(" + names + ") (\\d{1,2})(?:st|nd|rd|th)?|(\\d{1,2})(?:st|nd|rd|th)))?(?:,?\\s+(20\\d{2})\\b)?", "g");
+  while((m = re.exec(t))){
+    var mo = MONTHS.indexOf(m[1]) + 1, d = +m[2]; if(d < 1 || d > DIM[mo - 1]) continue;
+    var mo2 = m[3] ? MONTHS.indexOf(m[3]) + 1 : mo, d2 = +(m[4] || m[5] || d); if(d2 < 1 || d2 > DIM[mo2 - 1]) { mo2 = mo; d2 = d; }
+    var cross = mk(1, mo2, d2) < mk(1, mo, d); if(cross && !m[3]){ d2 = d; cross = false; }
+    var y = m[6] ? +m[6] - (cross ? 1 : 0) : year(mo, d);
+    out.push({start:mk(y, mo, d), end:mk(y + (cross ? 1 : 0), mo2, d2)});
+  }
+  /* "in April" or "late March" with no day counts as the whole month. */
+  re = new RegExp("\\b(?:in|early|mid|late)[ -](" + names + ")\\b(?! \\d{1,2}(?!\\d))(?:,?\\s+(20\\d{2}))?", "gi");
+  while((m = re.exec(t))){ mo = MONTHS.map(function(x){ return x.toLowerCase(); }).indexOf(m[1].toLowerCase()) + 1; d = DIM[mo - 1]; y = m[2] ? +m[2] : year(mo, d); out.push({start:mk(y, mo, 1), end:mk(y, mo, d)}); }
+  return out;
+}
+/* Splits a box into its items, each with its sub-points and notes, and sorts them by last date: before the new meeting, on or after it, or no date. */
+function sortByDate(text, ref, meeting){
+  var blocks = [], res = {past:[], ahead:[], undated:[]}, pre = [];
+  String(text || "").split(/\r?\n/).forEach(function(l){
+    if(!l.trim()) return;
+    if(NOTE.test(l) || /^\s*[-*•]/.test(l) || /^(\t| {2,})\S/.test(l)){ if(blocks.length) blocks[blocks.length - 1].push(l); else pre.push(l); }
+    else { blocks.push(pre.concat([l])); pre = []; }
+  });
+  if(pre.length) blocks.push(pre);
+  blocks.forEach(function(b){
+    var ends = []; b.forEach(function(l){ if(!NOTE.test(l)) findDates(l, ref).forEach(function(d){ ends.push(d.end); }); });
+    ends.sort(); (ends.length ? (ends[ends.length - 1] >= meeting ? res.ahead : res.past) : res.undated).push(b.join("\n"));
+  });
+  return res;
+}
 $("newMonth").addEventListener("click", function(){
-  var old = JSON.parse(JSON.stringify(state.s)), hadNext = state.next, kept = [];
+  keepAgenda(); remember("starting a new month");
+  var ref = state.date || iso(new Date()), old = JSON.parse(JSON.stringify(state.s)), hadNext = state.next, kept = [];
   SECTIONS.forEach(function(s){ state.s[s.id] = ""; });
-  if(old.upcoming){ state.s.recap = old.upcoming; kept.push("outreach coming up moved to recap"); }
+  state.date = (hadNext && hadNext > (state.date || "")) ? hadNext : iso(nextMeetingAfter(state.date));
+  var many = function(k, a, b){ return k + " " + (k === 1 ? a : b); };
+  var up = sortByDate(old.upcoming, ref, state.date), bey = sortByDate(old.beyond, ref, state.date);
+  /* Order is kept: dated events still ahead first, then the ones with no date. */
+  state.s.recap = up.past.join("\n"); state.s.upcoming = up.ahead.concat(up.undated).join("\n"); state.s.beyond = bey.ahead.join("\n");
+  if(up.past.length) kept.push(many(up.past.length, "past outreach event", "past outreach events") + " moved to recap");
+  if(up.ahead.length) kept.push(many(up.ahead.length, "outreach event", "outreach events") + " still ahead kept");
+  if(up.undated.length) kept.push(many(up.undated.length, "outreach line has", "outreach lines have") + " no date and stayed under Outreach coming up, so check " + (up.undated.length === 1 ? "it" : "them"));
+  if(bey.ahead.length) kept.push(many(bey.ahead.length, "conference or association item", "conference or association items") + " still ahead kept");
   if(old.hot){ state.s.hot = old.hot; kept.push("hot topics kept"); }
   if(old.county){ state.s.county = old.county; kept.push("budget and county news kept"); }
   state.prev = old; ["anniv","recap","upcoming","hot","county"].forEach(function(k){ state.prev[k] = ""; });
+  state.prev.beyond = bey.past.concat(bey.undated).join("\n");
+  state.triviaQ = ""; state.triviaA = ""; state.aid = newId();
   state.callout = {type:(state.callout || {}).type, text:"", by:""};
-  state.date = (hadNext && hadNext > (state.date || "")) ? hadNext : iso(nextMeetingAfter(state.date));
   state.next = hadNext ? iso(nextMeetingAfter(state.date)) : "";
   state.isExample = false;
   syncAnniv(true);
-  save(); fill(); render();
-  say("New agenda for " + fmtDate(state.date) + ". " + (kept.length ? kept.join(", ").replace(/^./, function(c){ return c.toUpperCase(); }) + ". " : "") + "Everything else from last month shows as gray suggestions.");
+  save(); fill(); render(); drawHist();
+  say("New agenda for " + fmtDate(state.date) + ". " + kept.map(function(k){ return k.charAt(0).toUpperCase() + k.slice(1) + ". "; }).join("") + "Everything else from last month shows as gray suggestions.");
   $("s_guest").focus();
 });
 $("logo").addEventListener("change", function(){
@@ -1284,6 +1481,106 @@ $("logo").addEventListener("change", function(){
   img.src = url;
 });
 $("logoClear").addEventListener("click", function(){ state.logoRemoved = !(state.logo || state.logoRemoved); state.logo = null; $("logo").value = ""; save(); fill(); render(); });
+/* ---------- paste a whole agenda ---------- */
+/* Names that start a section on a line of their own. LOOSE names are everyday words, so they count only when the line is
+   marked as a heading (# or **bold**), ends with a colon, or is in capitals. */
+var HEADS = {
+  guest:["guest presentation","guest presentations","guest speaker"], growth:["promotions and growth","promotions and staff growth","staff growth","staff promotions"],
+  hot:["hot topics","hot topic"], work:["office work","office news"], county:["budget and county news","county news","budget news"], recap:["outreach recap"],
+  upcoming:["outreach coming up","upcoming outreach","outreach upcoming"], beyond:["wsaca waco iaao conferences travel","associations and conferences","conferences and travel"],
+  archive:["from the archives","this month in history"], social:["social and celebrations"], anniv:["work anniversaries"], recog:["employee recognition"],
+  callout:["something to think about","quote of the month","stat of the month","question of the month","did you know"], trivia:["trivia question of the month","trivia question"], wrap:["wrap up"], meta:["all staff meeting"]};
+var LOOSE = {opening:"guest", guest:"guest", promotions:"growth", budget:"county", conferences:"beyond", associations:"beyond", archives:"archive", social:"social", celebrations:"social", anniversaries:"anniv", recognition:"recog", trivia:"trivia", closing:"wrap", meeting:"meta", agenda:"meta"};
+function headKey(t){ return String(t).toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, " ").trim(); }
+function headOf(name, marked){
+  var k = headKey(name), hit = null;
+  Object.keys(HEADS).forEach(function(id){ if(HEADS[id].indexOf(k) >= 0) hit = id; });
+  return hit || (marked && Object.prototype.hasOwnProperty.call(LOOSE, k) ? LOOSE[k] : null);
+}
+function parseAgenda(text){
+  var r = {s:{}, callout:null, left:[]}, mode = "meta", dashTop = {}, today = iso(new Date());
+  var put = function(id, l){ (r.s[id] = r.s[id] || []).push(l); };
+  var callout = function(){ return r.callout = r.callout || {type:"", text:"", by:""}; };
+  var kindOf = function(t){ var k = headKey(t); return ["Quote of the month","Stat of the month","Question of the month","Did you know?"].filter(function(x){ return headKey(x) === k; })[0]; };
+  var body = function(raw){
+    var line = raw.replace(/\*\*|__/g, "").replace(/\s+$/, ""), t = line.trim(), m; if(!t) return;
+    if((m = t.match(/^next all staff meeting\s*:?\s*(.*)$/i))){ var nd = findDates(m[1], r.date || state.date || today)[0]; if(nd) r.next = nd.start; else r.left.push(t); return; }
+    if(mode === "lost"){ r.left.push(line); return; }
+    if(mode === "meta"){
+      if([headKey(OFFICE.org), "all staff meeting", "all staff meeting agenda"].indexOf(headKey(t)) >= 0) return;
+      if((m = t.match(/^(?:location|place)\s*:\s*(.+)$/i))){ r.place = m[1]; return; }
+      var rest = t, d = findDates(t, today)[0], bar = t.indexOf("|") >= 0;
+      var tm = t.match(/\b\d{1,2}(?::\d{2})?\s*[ap]\.?m\b\.?/i);
+      if(!d && !tm){ r.left.push(t); return; }
+      if(d) r.date = d.start; if(tm){ r.time = tm[0]; rest = rest.replace(tm[0], ""); }
+      if(bar){ var tail = rest.split("|").slice(1).map(function(x){ return x.trim(); }).filter(Boolean); if(tail.length) r.place = tail.join(", "); }
+      return;
+    }
+    if(mode === "callout"){
+      if((m = t.match(/^kind\s*:\s*(.+)$/i))){ callout().type = kindOf(m[1]) || callout().type; return; }
+      if((m = t.match(/^source\s*:\s*(.+)$/i))){ callout().by = m[1]; return; }
+      t = t.replace(/^text\s*:\s*/i, ""); if(t) callout().text += (callout().text ? " " : "") + t; return;
+    }
+    if(mode === "trivia"){
+      if((m = t.match(/^answer\s*:\s*(.+)$/i))){ r.triviaA = m[1]; return; }
+      t = t.replace(/^question\s*:\s*/i, "");
+      if((m = t.match(/^(.*?)\s*\(answer\s*:\s*(.+)\)\s*$/i))){ t = m[1]; r.triviaA = m[2]; }
+      if(t) r.triviaQ = (r.triviaQ ? r.triviaQ + " " : "") + t; return;
+    }
+    if(NOTE.test(t) && mode !== "wrap"){ put(mode, "> " + t.replace(NOTE, "")); return; }
+    var dash = t.match(/^[-*•]\s*/), num = t.match(/^\d{1,2}[.)]\s+/), indent = /^(\t| {2,})/.test(line);
+    var plain = t.replace(dash ? dash[0] : num ? num[0] : "", ""); if(!plain) return;
+    /* These lines come from the builder's own printed agenda. They are switches or the roster's work, not typed items. */
+    if(/^eoc assignment of duties$/i.test(plain)){ r.eoc = true; return; }
+    if(/^trivia question of the month( with prize)?$/i.test(plain)){ r.trivia = true; return; }
+    if(/^anything to add\??$/i.test(plain)) return;
+    if(mode === "wrap"){ r.left.push(t); return; }
+    if(/^work anniversar(y|ies) this month (is|are) /i.test(plain)){
+      var who = plain.replace(/^.*? this month (?:is|are) /i, "").replace(/!$/, ""), one = who.match(/^(.*) with (\d+) years?$/);
+      r.s.anniv = one ? [one[1] + ", " + one[2]] : (who.match(/[^()]+\(\d+ years?\)/g) || [who]).map(function(p){ return p.replace(/^\s*(?:,|and )\s*/, "").replace(/\s*\((\d+) years?\)$/, ", $1").trim(); });
+      if(mode === "social") mode = "recog";   /* on the printed agenda, what follows the anniversaries is employee recognition */
+      return;
+    }
+    /* Lists that mark every item with a dash: an unindented dash is an item, an indented one is a sub-point. */
+    if(!r.s[mode] || !r.s[mode].some(function(l){ return !NOTE.test(l); })) dashTop[mode] = !!dash;
+    var sub = dash ? (!dashTop[mode] || indent) : (indent && !num);
+    put(mode === "social" && /^employee recognition\b/i.test(plain) ? "recog" : mode, (sub ? "- " : "") + plain);
+  };
+  String(text || "").split(/\r?\n/).forEach(function(raw){
+    var t = raw.trim(); if(!t || /^```/.test(t) || /^[-*_]{3,}$/.test(t)) return;
+    var hash = t.match(/^#{1,6}\s+(.+)$/), bold = t.match(/^\*\*(.+?)\*\*\s*:?\s*(.*)$/), name, rest = "", marked = false, id;
+    if(hash){ name = hash[1].replace(/\*\*/g, ""); marked = true; }
+    else if(bold){ name = bold[1]; rest = bold[2]; marked = true; }
+    else { name = t; marked = /:$/.test(t) || (/[A-Z]{3}/.test(t) && t === t.toUpperCase()); }
+    if(!/^[-*•>]\s|^\d{1,2}[.)]\s/.test(t)) id = headOf(name, marked);
+    if(id && !(rest && /^next all staff/i.test(name))){
+      mode = id; if(id === "callout" && kindOf(name)) callout().type = kindOf(name);
+      if(rest) body(rest); return;
+    }
+    /* A marked heading this page does not know: its lines are handed back, never dropped into the box above. */
+    if(hash || (bold && !rest && !/^(kind|text|source|question|answer|date|time|location|place)\s*:?$/i.test(name))){ if(/all staff (meeting|agenda)/i.test(name)){ mode = "meta"; body(name); return; } mode = "lost"; r.left.push(name); return; }
+    body(raw);
+  });
+  return r;
+}
+$("pasteGo").addEventListener("click", function(){
+  var r = parseAgenda($("pasteAll").value), done = [], note = $("pasteNote");
+  SECTIONS.forEach(function(s){ if((r.s[s.id] || []).length) done.push(s.label); });
+  if(r.date || r.time || r.place) done.unshift("Meeting"); if(r.callout && r.callout.text) done.push("Something to think about");
+  if(r.triviaQ || r.triviaA) done.push("Trivia"); if(r.next) done.push("Next meeting");
+  if(!done.length){ note.hidden = false; note.textContent = "No section names were found, so nothing changed. Put a name such as Hot topics or Office work on its own line above its items."; return; }
+  if(state.isExample){ remember("filling the boxes"); SECTIONS.forEach(function(s){ state.s[s.id] = ""; }); syncAnniv(true); }
+  else { keepAgenda(); remember("filling the boxes"); }
+  ["date","time","place","next","triviaQ","triviaA"].forEach(function(k){ if(r[k]) state[k] = r[k]; });
+  if(r.eoc) state.eoc = true; if(r.trivia || r.triviaQ) state.trivia = true;
+  if(r.date) syncAnniv(false);
+  SECTIONS.forEach(function(s){ if((r.s[s.id] || []).length) state.s[s.id] = r.s[s.id].join("\n"); });
+  if(r.callout && r.callout.text) state.callout = {type:r.callout.type || (state.callout || {}).type || "Quote of the month", text:r.callout.text, by:r.callout.by};
+  touched(); fill();
+  $("pasteAll").value = r.left.join("\n");
+  note.hidden = false;
+  note.textContent = "Filled: " + done.join("; ") + "." + (r.left.length ? " " + r.left.length + (r.left.length === 1 ? " line" : " lines") + " did not fit a section and " + (r.left.length === 1 ? "is" : "are") + " still in the box above. Move " + (r.left.length === 1 ? "it" : "them") + " by hand." : " Every line was placed.");
+});
 $("copy").addEventListener("click", function(){
   try{ navigator.clipboard.writeText(plainText()).then(function(){ say("Agenda copied as text."); }, function(){ say("Copy was blocked by the browser."); }); }
   catch(e){ say("Copy was blocked by the browser."); }
@@ -1329,15 +1626,23 @@ function pdfClick(force){
   try{
     var r = makePdfBlob();
     if(!r.ok){ say("PDF not saved. The agenda is too long for one page, even at the smallest type size. Trim a few items, or use Download Word file, which runs onto a second page."); return; }
+    keepAgenda();
     saveFile(fileStem() + ".pdf", r.blob, lost.chars.length ? "PDF saved without the characters it cannot print: " + lost.chars.slice(0, 30).join(" ") + ". The Word file keeps them." : "PDF saved.");
   }catch(e){ say("The PDF could not be built. Try the Word file."); }
 }
 $("dlPdf").addEventListener("click", function(){ pdfClick(false); });
 $("pdfAnyway").addEventListener("click", function(){ pdfClick(true); });
+$("dlMine").addEventListener("click", function(){
+  if(!hasPdfLib()){ libCheck(); say(NO_PDF); return; }
+  try{
+    var lost = pdfLost(buildModel(state), true).chars, b = makeSpeakerPdf(); keepAgenda();
+    saveFile(fileStem() + "_SPEAKER_COPY.pdf", b, "Your copy with notes was saved." + (lost.length ? " It leaves out characters the PDF font cannot print: " + lost.slice(0, 30).join(" ") + "." : ""));
+  }catch(e){ say("Your copy could not be built."); }
+});
 $("dl").addEventListener("click", function(){
   if(!hasZipLib()){ libCheck(); say(NO_ZIP); return; }
   say("Building the Word file...");
-  makeDocxBlob().then(function(blob){ saveFile(fileStem() + ".docx", blob, "Word file saved."); }, function(){ say("The Word file could not be built."); });
+  makeDocxBlob().then(function(blob){ keepAgenda(); saveFile(fileStem() + ".docx", blob, "Word file saved."); }, function(){ say("The Word file could not be built."); });
 });
 /* Local date and time with the offset from UTC, so "Backup loaded from" shows the day it was saved here, not the UTC day. */
 function localStamp(){
@@ -1345,7 +1650,7 @@ function localStamp(){
   return iso(d) + "T" + p(d.getHours()) + ":" + p(d.getMinutes()) + ":" + p(d.getSeconds()) + (o < 0 ? "-" : "+") + p(Math.floor(Math.abs(o) / 60)) + ":" + p(Math.abs(o) % 60);
 }
 function backupText(){
-  return JSON.stringify({app:"all-staff-agenda", version:1, tool:VERSION, saved:localStamp(), state:Object.assign({}, state, {roster:rosterOf(state), mission:missionOf(state)})});
+  return JSON.stringify({app:"all-staff-agenda", version:1, tool:VERSION, saved:localStamp(), state:Object.assign({}, state, {roster:rosterOf(state), mission:missionOf(state)}), history:hist});
 }
 /* A file where files can be saved; otherwise the same text on the clipboard, to paste into another copy of the builder. */
 function doBackup(){
@@ -1362,7 +1667,9 @@ function loadBackup(txt, clear){
     if(!o || o.app !== "all-staff-agenda" || !o.state || !o.state.s) throw new Error("not a backup");
     var c = cleanState(o.state); if(!c) throw new Error("not a backup");
     var when = /^\d{4}-\d{2}-\d{2}/.test(String(o.saved || "")) ? " from " + String(o.saved).slice(0, 10) : "";
-    state = c; save(); fill(); render(); say("Backup loaded" + when + "."); if(clear) clear();
+    keepAgenda(); remember("loading a backup");
+    state = c; save(); fill(); render(); var added = mergeHist(cleanHist(o.history));
+    say("Backup loaded" + when + "." + (added ? " " + added + (added === 1 ? " past agenda" : " past agendas") + " added." : "")); if(clear) clear();
   }catch(e){ say("That is not an agenda backup."); }
 }
 $("bkTop").addEventListener("click", doBackup);
