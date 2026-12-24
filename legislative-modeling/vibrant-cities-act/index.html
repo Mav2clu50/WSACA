@@ -613,6 +613,21 @@ input[type=number]:focus{outline:2px solid transparent;box-shadow:var(--focus-ri
 .kpi .v{font-family:var(--serif);font-size:24px;font-weight:600;color:var(--wsaca-green-deep);font-variant-numeric:tabular-nums;white-space:nowrap}
 .kpi .s{font-size:13px;color:var(--ink-mute)}
 .finding{font-size:15.5px;margin:2px 0 10px;color:var(--ink)}
+.twostep{border:1px solid var(--rule);border-left:3px solid var(--wsaca-green-deep);border-radius:3px;background:var(--paper);padding:14px 16px;margin:12px 0 16px}
+.twostep h3{margin:0 0 8px}
+.twostep ol{list-style:none;margin:0 0 10px;padding:0}
+.twostep li{margin:6px 0;font-size:15.5px;color:var(--ink)}
+.twostep .note{margin:0}
+@media (max-width:600px){
+.twostep table,.twostep tbody,.twostep tr,.twostep td{display:block}
+.twostep thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.twostep tr{border-bottom:1px solid var(--rule);padding:4px 0 8px}
+.twostep .doc-table td{border:0;padding:3px 0}
+.twostep .doc-table td:first-child{font-weight:600}
+.twostep .doc-table td.n{display:flex;justify-content:space-between;gap:12px;white-space:normal}
+.twostep td.n::before{content:attr(data-label);color:var(--ink-mute);text-align:left}
+.twostep td.n:last-child{font-weight:600}
+}
 .up{color:var(--wsaca-cedar-text)}
 .dn{color:var(--ink-mute)}
 .scroll,.doc-scroll{overflow-x:auto}
@@ -620,6 +635,7 @@ input[type=number]:focus{outline:2px solid transparent;box-shadow:var(--focus-ri
 .doc-table th,.doc-table td{padding:7px 10px;border-bottom:1px solid var(--rule-soft);text-align:left;vertical-align:top}
 .doc-table th{background:var(--paper-warm);font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-mute)}
 .doc-table td.n,.doc-table th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.doc-table th.wrap,#classTbl th{white-space:normal}
 .det-body{padding:12px 16px}
 details.iaao-reference{margin-top:12px}
 details.doc{border:1px solid var(--rule);border-radius:4px;background:var(--paper);margin-top:14px}
@@ -688,15 +704,16 @@ details.doc[open] .doc-title::before{content:"▾ "}
       <p class="step-intro">Skagit County's 2026 assessment roll for the City of Mount Vernon, all 13,895 accounts. Mount Vernon has no excess levy today, so the test assumes voters approve a new one of $4.0 million, about the size of the city's 2025 lid lift. Choose a design to see who pays more and who pays less under it.</p>
       <div class="tabs" role="tablist" id="mvTabs" aria-label="Exemption design"></div>
       <p class="finding" id="mvLead" aria-live="polite"></p>
+      <div class="twostep" id="mvSteps"></div>
       <div class="summary-grid four">
         <div class="summary-stat"><div class="summary-stat-label">Moved to land</div><div class="summary-stat-value" id="mvMoved"></div><div class="summary-stat-sub">a year, from buildings to land</div></div>
-        <div class="summary-stat"><div class="summary-stat-label">Accounts paying more</div><div class="summary-stat-value" id="mvMore"></div><div class="summary-stat-sub" id="mvLess"></div></div>
+        <div class="summary-stat"><div class="summary-stat-label">Pay more than without the exemption</div><div class="summary-stat-value" id="mvMore"></div><div class="summary-stat-sub" id="mvLess"></div></div>
         <div class="summary-stat"><div class="summary-stat-label">Tax on new building</div><div class="summary-stat-value" id="mvInc"></div><div class="summary-stat-sub" id="mvIncSub"></div></div>
         <div class="summary-stat"><div class="summary-stat-label">Assessor cost</div><div class="summary-stat-value" id="mvCost"></div><div class="summary-stat-sub" id="mvCostSub"></div></div>
       </div>
       <div class="grid2">
-        <div class="card"><h3>Who pays more and who pays less</h3><p class="note">Net yearly change by type of property.</p><div class="fig" id="mvClass"></div></div>
-        <div class="card"><h3 id="mvDecH"></h3><p class="note">Change in the whole tax bill for each tenth of homes, sorted by value. Average value under each bar.</p><div class="fig" id="mvDec"></div></div>
+        <div class="card"><h3>Who pays more and who pays less</h3><p class="note">Yearly change from the exemption alone, by type of property, compared with the same levy without the exemption.</p><div class="fig" id="mvClass"></div></div>
+        <div class="card"><h3 id="mvDecH"></h3><p class="note">Change from the exemption alone, as a share of the whole tax bill, for each tenth of homes, sorted by value. Average value under each bar.</p><div class="fig" id="mvDec"></div></div>
       </div>
       <p class="note" style="margin-top:12px">About the property type bars: they cover 12,581 of the 13,895 accounts, and they do not add to exactly zero (they add to minus $182, minus $76 and minus $71 for the three excess levy designs, and plus $4,670 for the as written test). The 1,314 accounts outside the bars have not yet been identified on this page. See the note under the class table in the full analysis below.</p>
       <ul class="findings">
@@ -748,13 +765,13 @@ details.doc[open] .doc-title::before{content:"▾ "}
         <p class="note">Section 3(1)(a) allows it. The city's 2026 regular levy of $14.0 million, collected from land instead of land and buildings. The starting rate of $2.20 is that 2026 levy divided by the taxable value on this roll (the 2026 assessment roll, for taxes payable in 2027), so it mixes two years; the rate the city certified for 2026 was $2.2537. State assessed property held harmless (Sec. 6); business personal property gets no exemption (Sec. 4(2)).</p>
         <div class="summary-grid four">
           <div class="summary-stat"><div class="summary-stat-label">Moved to land</div><div class="summary-stat-value">$2.17M</div><div class="summary-stat-sub">a year, 3.6 times the amended test</div></div>
-          <div class="summary-stat"><div class="summary-stat-label">Accounts paying more</div><div class="summary-stat-value">5,697</div><div class="summary-stat-sub">6,463 pay less</div></div>
+          <div class="summary-stat"><div class="summary-stat-label">Pay more than without the exemption</div><div class="summary-stat-value">5,697</div><div class="summary-stat-sub">6,463 pay less than without it</div></div>
           <div class="summary-stat"><div class="summary-stat-label">City levy rate</div><div class="summary-stat-value">$2.20 to $4.99</div><div class="summary-stat-sub">per $1,000 of taxable value left</div></div>
           <div class="summary-stat"><div class="summary-stat-label">$5.90 limit</div><div class="summary-stat-value">Within cents</div><div class="summary-stat-sub">3 cents under on this roll, 9 over at the certified rate</div></div>
         </div>
         <div class="grid2">
-          <div class="card"><h3>Who pays more and who pays less</h3><p class="note">Net yearly change by type of property.</p><div class="fig" id="awClass"></div></div>
-          <div class="card"><h3>The pattern for homes is nearly four times as steep</h3><p class="note">Change in the whole tax bill for each tenth of homes, sorted by value. The lowest tenth pays 6.7 percent more; the highest pays 5.5 percent less.</p><div class="fig" id="awDec"></div></div>
+          <div class="card"><h3>Who pays more and who pays less</h3><p class="note">Yearly change from the exemption alone, by type of property, compared with the same levy without the exemption.</p><div class="fig" id="awClass"></div></div>
+          <div class="card"><h3>The pattern for homes is nearly four times as steep</h3><p class="note">Change from the exemption alone, as a share of the whole tax bill, for each tenth of homes, sorted by value. The lowest tenth pays 6.7 percent more; the highest pays 5.5 percent less.</p><div class="fig" id="awDec"></div></div>
         </div>
         <p class="finding" style="margin-top:14px">Whether Section 8 is triggered cannot be known until levies are certified in December. On this roll the city and county levies add to $5.87, three cents under $5.90. At the rate the city actually certified, they reach $5.99, and the assessor must then cut the exemption with no formula, choosing between the base and the percentage, in time for tax statements.</p>
       </div>
@@ -878,16 +895,17 @@ details.doc[open] .doc-title::before{content:"▾ "}
     <section class="step" id="results" hidden aria-labelledby="s4-h">
       <div class="step-number">Calculator · Step 4</div>
       <h2 class="step-title" id="s4-h">Results</h2>
-      <p class="step-intro">Pays more and pays less always mean compared with the same levy without the exemption.</p>
+      <p class="step-intro">Pays more and pays less always mean compared with the same levy without the exemption, not compared with today's bill.</p>
       <p class="stale" id="staleNote" role="status" hidden>An input was changed after these results were made. They still show the earlier inputs. Press Show the results again to update them.</p>
       <div class="tabs" role="tablist" id="tabs" aria-label="Exemption design for the results"></div>
+      <div class="twostep" id="steps"></div>
       <p class="finding" id="lead"></p>
       <div class="kpis" id="kpis"></div>
       <div class="grid2">
-        <div class="card"><h3>Who pays more and who pays less</h3><p class="note">Total yearly change for each type of property. Cedar pays more, gray pays less.</p><p class="finding" id="classFind"></p><div class="fig" id="figClass"></div></div>
-        <div class="card"><h3>How the change falls across home values</h3><p class="note">Every home sorted by value into ten equal groups, lowest (D1) to highest (D10). Each bar is that group's change as a share of its tax bill.</p><p class="finding" id="decFind"></p><div class="fig" id="figDec"></div></div>
+        <div class="card"><h3>Who pays more and who pays less</h3><p class="note">Yearly change from the exemption alone for each type of property. Cedar pays more than without the exemption, gray pays less.</p><p class="finding" id="classFind"></p><div class="fig" id="figClass"></div></div>
+        <div class="card"><h3>How the change falls across home values</h3><p class="note">Every home sorted by value into ten equal groups, lowest (D1) to highest (D10). Each bar is that group's change from the exemption alone, as a share of its tax bill.</p><p class="finding" id="decFind"></p><div class="fig" id="figDec"></div></div>
         <div class="card"><h3>The tax break for new construction</h3><p class="note">Yearly tax on each added $100,000 of building value, without and with the exemption, for all three designs.</p><div class="fig" id="figInc"></div></div>
-        <div class="card"><h3>Share of properties paying more, by land share</h3><p class="note">Land share is the part of a property's value that is land. A vacant lot is 100% land.</p><div class="fig" id="figBand"></div></div>
+        <div class="card"><h3>Share of properties paying more, by land share</h3><p class="note">Land share is the part of a property's value that is land. A vacant lot is 100% land. Dollars at right are the yearly change from the exemption alone.</p><div class="fig" id="figBand"></div></div>
       </div>
       <div class="card" style="margin-top:16px"><h3>Detail by type of property</h3><p class="note">Percent change is of the whole bill plus the new levy.</p><div class="scroll"><table class="doc-table" id="classTbl"></table></div></div>
       <div class="card" style="margin-top:16px" id="draftCard" hidden><h3>The bill as drafted: the city's regular levy</h3><p class="finding" id="draftFind"></p></div>
@@ -921,10 +939,10 @@ details.doc[open] .doc-title::before{content:"▾ "}
 <p>The model uses a hypothetical <strong>$4.0 million</strong> one year operating excess levy, sized to the city&#x27;s own description of the 2025 lid lift (about $1 a day on a $550,000 home, roughly $0.66 per $1,000).</p>
 <h3>Mount Vernon results</h3>
 <p>Under a full building exemption on a $4.0 million levy, 5,196 accounts pay more and 6,288 pay less than they would under the same levy without the exemption. Senior and disabled participants do not move at all because they are already exempt from excess levies. Results use the 2026 assessment roll (taxes payable 2027) for all 13,895 accounts in levy codes 0930 to 0934.</p>
-<div class="doc-scroll"><table class="doc-table"><tr><th>Scenario</th><th>Dollars moved per year</th><th>Accounts paying more</th><th>Accounts paying less</th><th>Levy rate per $1,000 taxable</th><th>Tax on $100,000 of new building</th></tr><tr><td>A1: $4.0M levy, 100% building exemption</td><td>$605,938</td><td>5,196</td><td>6,288</td><td>$0.64 to $1.45</td><td>$64 to $0</td></tr><tr><td>A2: $4.0M levy, $100,000 base plus 50%</td><td>$225,727</td><td>3,609</td><td>7,874</td><td>$0.64 to $0.99</td><td>$64 to $49</td></tr><tr><td>A3: $4.0M levy, $250,000 base only</td><td>$432,411</td><td>3,099</td><td>8,385</td><td>$0.64 to $0.97</td><td>$64 to $97</td></tr></table></div>
+<div class="doc-scroll"><table class="doc-table"><tr><th>Scenario</th><th>Dollars moved per year</th><th>Pay more than without the exemption</th><th>Pay less than without the exemption</th><th>Levy rate per $1,000 taxable</th><th>Tax on $100,000 of new building</th></tr><tr><td>A1: $4.0M levy, 100% building exemption</td><td>$605,938</td><td>5,196</td><td>6,288</td><td>$0.64 to $1.45</td><td>$64 to $0</td></tr><tr><td>A2: $4.0M levy, $100,000 base plus 50%</td><td>$225,727</td><td>3,609</td><td>7,874</td><td>$0.64 to $0.99</td><td>$64 to $49</td></tr><tr><td>A3: $4.0M levy, $250,000 base only</td><td>$432,411</td><td>3,099</td><td>8,385</td><td>$0.64 to $0.97</td><td>$64 to $97</td></tr></table></div>
 <p>By property class, the burden lands on vacant land, business personal property (which the bill does not exempt), multifamily, and owner occupied mobile homes on their own land. Mobile homes on leased land gain the most in percentage terms because they are all building. Under the base only design (A3) the pattern changes: commercial buildings take the largest dollar increase, because only the first $250,000 of each building is exempt. Percent change is of the whole 2026 tax bill plus the new levy.</p>
-<div class="doc-scroll"><table class="doc-table"><tr><th>Property class</th><th>Accounts</th><th>Land share of value</th><th>A1 change, % of bill</th><th>A1 share paying more</th><th>A1 median change</th><th>A2 net change</th><th>A3 net change</th></tr><tr><td>Vacant land</td><td>502</td><td>96%</td><td>+7.6%</td><td>92%</td><td>+$74</td><td>+$37,001</td><td>+$36,559</td></tr><tr><td>Personal property</td><td>594</td><td>0%</td><td>+6.7%</td><td>98%</td><td>+$32</td><td>+$58,953</td><td>+$56,491</td></tr><tr><td>Multifamily and MH parks</td><td>161</td><td>62%</td><td>+2.5%</td><td>75%</td><td>+$282</td><td>+$45,761</td><td>+$79,346</td></tr><tr><td>Transport, utility, parking</td><td>143</td><td>59%</td><td>+2.4%</td><td>31%</td><td>$0</td><td>+$3,992</td><td>+$6,141</td></tr><tr><td>Residential MH, owned land</td><td>151</td><td>62%</td><td>+2.3%</td><td>85%</td><td>+$86</td><td>+$3,114</td><td>$1,450 less</td></tr><tr><td>Current use, ag, open space</td><td>48</td><td>55%</td><td>+1.4%</td><td>88%</td><td>+$2</td><td>+$267</td><td>+$245</td></tr><tr><td>Recreation, cultural, church</td><td>102</td><td>34%</td><td>+0.2%</td><td>23%</td><td>$0</td><td>+$1,704</td><td>+$6,507</td></tr><tr><td>Residential SFR</td><td>8,402</td><td>41%</td><td>0.4% less</td><td>38%</td><td>$11 less</td><td>$124,716 less</td><td>$304,010 less</td></tr><tr><td>Residential condo</td><td>479</td><td>39%</td><td>0.5% less</td><td>27%</td><td>$12 less</td><td>$11,844 less</td><td>$28,258 less</td></tr><tr><td>Commercial</td><td>862</td><td>34%</td><td>0.6% less</td><td>43%</td><td>$0</td><td>+$15,475</td><td>+$168,881</td></tr><tr><td>Residential 2 to 4 units</td><td>351</td><td>36%</td><td>0.9% less</td><td>20%</td><td>$67 less</td><td>$7,726 less</td><td>$3,888 less</td></tr><tr><td>Industrial</td><td>30</td><td>33%</td><td>1.3% less</td><td>60%</td><td>+$42</td><td>+$33</td><td>+$11,444</td></tr><tr><td>Mobile home, leased land</td><td>756</td><td>0%</td><td>5.5% less</td><td>0%</td><td>$16 less</td><td>$22,090 less</td><td>$28,079 less</td></tr></table></div>
-<p class="note"><strong>What this table covers.</strong> The rows add to 12,581 of the 13,895 accounts. The other 1,314 accounts are not in any row, and this page does not yet say which they are. Because of that the net changes shown do not add to exactly zero, as a fixed levy must across all accounts: the property type figures add to minus $182 for A1, minus $76 for A2 and minus $71 for A3, and to plus $4,670 for the as written test (W1). The gaps are 0.03 to 0.4 percent of the dollars shown. They have not been reconciled against the roll.</p>
+<div class="doc-scroll"><table class="doc-table"><tr><th>Property class</th><th>Accounts</th><th>Land share of value</th><th>A1 change from the exemption alone, % of bill</th><th>A1 share paying more</th><th>A1 median change</th><th>A2 change from the exemption alone</th><th>A3 change from the exemption alone</th></tr><tr><td>Vacant land</td><td>502</td><td>96%</td><td>+7.6%</td><td>92%</td><td>+$74</td><td>+$37,001</td><td>+$36,559</td></tr><tr><td>Personal property</td><td>594</td><td>0%</td><td>+6.7%</td><td>98%</td><td>+$32</td><td>+$58,953</td><td>+$56,491</td></tr><tr><td>Multifamily and MH parks</td><td>161</td><td>62%</td><td>+2.5%</td><td>75%</td><td>+$282</td><td>+$45,761</td><td>+$79,346</td></tr><tr><td>Transport, utility, parking</td><td>143</td><td>59%</td><td>+2.4%</td><td>31%</td><td>$0</td><td>+$3,992</td><td>+$6,141</td></tr><tr><td>Residential MH, owned land</td><td>151</td><td>62%</td><td>+2.3%</td><td>85%</td><td>+$86</td><td>+$3,114</td><td>$1,450 less</td></tr><tr><td>Current use, ag, open space</td><td>48</td><td>55%</td><td>+1.4%</td><td>88%</td><td>+$2</td><td>+$267</td><td>+$245</td></tr><tr><td>Recreation, cultural, church</td><td>102</td><td>34%</td><td>+0.2%</td><td>23%</td><td>$0</td><td>+$1,704</td><td>+$6,507</td></tr><tr><td>Residential SFR</td><td>8,402</td><td>41%</td><td>0.4% less</td><td>38%</td><td>$11 less</td><td>$124,716 less</td><td>$304,010 less</td></tr><tr><td>Residential condo</td><td>479</td><td>39%</td><td>0.5% less</td><td>27%</td><td>$12 less</td><td>$11,844 less</td><td>$28,258 less</td></tr><tr><td>Commercial</td><td>862</td><td>34%</td><td>0.6% less</td><td>43%</td><td>$0</td><td>+$15,475</td><td>+$168,881</td></tr><tr><td>Residential 2 to 4 units</td><td>351</td><td>36%</td><td>0.9% less</td><td>20%</td><td>$67 less</td><td>$7,726 less</td><td>$3,888 less</td></tr><tr><td>Industrial</td><td>30</td><td>33%</td><td>1.3% less</td><td>60%</td><td>+$42</td><td>+$33</td><td>+$11,444</td></tr><tr><td>Mobile home, leased land</td><td>756</td><td>0%</td><td>5.5% less</td><td>0%</td><td>$16 less</td><td>$22,090 less</td><td>$28,079 less</td></tr></table></div>
+<p class="note"><strong>What this table covers.</strong> The rows add to 12,581 of the 13,895 accounts. The other 1,314 accounts are not in any row, and this page does not yet say which they are. Because of that the changes shown do not add to exactly zero, as the effect of the exemption alone must across all accounts: the property type figures add to minus $182 for A1, minus $76 for A2 and minus $71 for A3, and to plus $4,670 for the as written test (W1). The gaps are 0.03 to 0.4 percent of the dollars shown. They have not been reconciled against the roll.</p>
 <h3>Vertical equity</h3>
 <div class="fig" id="docDec"></div>
 <p>In Mount Vernon, a percentage exemption shifts tax toward lower value homes. Lower value homes here sit on lots that are a larger share of their value, so moving tax from buildings to land raises their bills and lowers bills at the top. A base only exemption (A3) reverses it for homes by shifting the burden onto larger commercial and multifamily buildings, which are among the buildings the bill is intended to encourage. The pattern depends on a city's land shares and can differ elsewhere.</p>
@@ -1440,21 +1458,40 @@ const MV_CLASS = [["Business personal property",135978],["Vacant land",84957],["
 const MV_DEC = [["D1",0.018,261000],["D2",0.0117,389000],["D3",0.007,432000],["D4",0.0027,466000],["D5",-0.0012,502000],["D6",-0.0045,536000],["D7",-0.007,571000],["D8",-0.0098,609000],["D9",-0.0106,671000],["D10",-0.015,858000]];
 const AW_CLASS = [["Business personal property",464793],["Vacant land",290341],["Multifamily and MH parks",277794],["Mobile home, owned land",49004],["Transport, utility, parking",27888],["Recreation, cultural, church",2577],["Current use, ag, open space",2374],["Industrial",-26040],["Condominium",-34442],["Residential 2 to 4 units",-85112],["Mobile home, leased land",-100207],["Commercial",-238570],["Single family",-625730]];
 const AW_DEC = [["D1",0.0674,262000],["D2",0.0443,389000],["D3",0.028,432000],["D4",0.0107,466000],["D5",-0.0039,502000],["D6",-0.015,536000],["D7",-0.025,571000],["D8",-0.0352,609000],["D9",-0.0386,671000],["D10",-0.0549,858000]];
+// The two effects, kept apart: the levy adds money, the exemption only moves it. Added after an assessor
+// read "net change" as saying the levy raised nothing new. Rates are per $1,000. "existing" marks a levy the
+// city already collects (W1), where step 1 adds no money and the starting point is today's bill.
+const bigMoney = v => v >= 1e6 && v < 1e9 ? '$' + (v % 1e5 === 0 ? (v / 1e6).toFixed(1) : (v / 1e6).toFixed(2)) + ' million' : money(v);
+function twoSteps(o) {
+  const ex = [['Home, $200,000 land and $300,000 building', 200000, 300000], ['Vacant lot, $200,000 land', 200000, 0]].map(([k, land, b]) => {
+    const off = Math.min(o.base, b) + o.pct / 100 * Math.max(0, b - o.base);
+    const x = Math.round((land + b) / 1000 * o.r0), y = Math.round((land + b - off) / 1000 * o.r1);
+    return [k, x, y, y - x];
+  });
+  const heads = o.existing ? ['This levy today', 'With the exemption', 'Change from the exemption alone'] : ['Today', 'New levy, no exemption', 'New levy with the exemption', 'Change from the exemption alone'];
+  const one = o.existing ? `The city already collects this ${o.levy} levy, so there is no new money.` : `The new levy raises ${o.levy} a year. Every account that pays it owes more than today.`;
+  const two = `The exemption raises nothing more. It moves ${o.moved} of that from some owners to others.`;
+  const lead = o.existing ? '' : ex[0][3] < 0 && ex[0][2] > 0 ? `The home pays ${money(-ex[0][3])} less than without the exemption, and still ${money(ex[0][2])} more than today. ` : '';
+  return `<h3>Two separate steps</h3><ol><li><strong>Step 1, the levy.</strong> ${one}</li><li><strong>Step 2, the exemption.</strong> ${two}</li></ol>` +
+    `<div class="scroll"><table class="doc-table"><thead><tr><th scope="col">Example, tax on this levy only</th>${heads.map(h => `<th scope="col" class="n wrap">${h}</th>`).join('')}</tr></thead><tbody>` +
+    ex.map(([k, x, y, d]) => `<tr><td>${k}</td>${[...(o.existing ? [] : ['$0']), money(x), money(y), signed(d)].map((v, i) => `<td class="n" data-label="${heads[i]}">${v}</td>`).join('')}</tr>`).join('') +
+    `</tbody></table></div><p class="note">${lead}Every change figure below is step 2 only.${o.rounded ? ' The examples use rates rounded to the cent, so they are approximate.' : ''}</p>`;
+}
 const MV_SCEN = {
-  A1: {tab: 'Every building exempt', cls: MV_CLASS, dec: MV_DEC, moved: '$606,000', more: '5,196', less: '6,288 pay less', inc: '$64 to $0', incSub: 'a year per $100,000 of new building', cost: '$401,000', costSub: 'over ten years, for one city',
+  A1: {tab: 'Every building exempt', steps: {levy: '$4.0 million', r0: 0.64, r1: 1.45, base: 0, pct: 100}, cls: MV_CLASS, dec: MV_DEC, moved: '$606,000', more: '5,196', less: '6,288 pay less than without it', inc: '$64 to $0', incSub: 'a year per $100,000 of new building', cost: '$401,000', costSub: 'over ten years, for one city',
        decH: 'Lower value homes pay more, higher value homes pay less',
        lead: 'Every building exempt from the new $4.0 million levy. The lowest value tenth of homes pays 1.8 percent more on its whole bill and the highest pays 1.5 percent less.'},
-  A2: {tab: '$100,000 plus half', cls: [["Business personal property",58953],["Multifamily and MH parks",45761],["Vacant land",37001],["Commercial",15475],["Transport, utility, parking",3992],["Mobile home, owned land",3114],["Recreation, cultural, church",1704],["Current use, ag, open space",267],["Industrial",33],["Residential 2 to 4 units",-7726],["Condominium",-11844],["Mobile home, leased land",-22090],["Single family",-124716]],
+  A2: {tab: '$100,000 plus half', steps: {levy: '$4.0 million', r0: 0.64, r1: 0.99, base: 100000, pct: 50}, cls: [["Business personal property",58953],["Multifamily and MH parks",45761],["Vacant land",37001],["Commercial",15475],["Transport, utility, parking",3992],["Mobile home, owned land",3114],["Recreation, cultural, church",1704],["Current use, ag, open space",267],["Industrial",33],["Residential 2 to 4 units",-7726],["Condominium",-11844],["Mobile home, leased land",-22090],["Single family",-124716]],
        dec: [["D1",0.0005,261000],["D2",-0.0002,389000],["D3",-0.0008,432000],["D4",-0.0016,466000],["D5",-0.0023,502000],["D6",-0.0029,536000],["D7",-0.0033,571000],["D8",-0.0038,609000],["D9",-0.0035,671000],["D10",-0.0036,858000]],
-       moved: '$226,000', more: '3,609', less: '7,874 pay less', inc: '$64 to $49', incSub: 'a year per $100,000 of new building', cost: '$401,000', costSub: 'over ten years, for one city',
+       moved: '$226,000', more: '3,609', less: '7,874 pay less than without it', inc: '$64 to $49', incSub: 'a year per $100,000 of new building', cost: '$401,000', costSub: 'over ten years, for one city',
        decH: 'Nearly flat across homes',
        lead: 'The first $100,000 of each building exempt, plus half of the rest. The shift is about a third as large, and nearly flat across homes; business personal property, apartments and vacant land pay more.'},
-  A3: {tab: '$250,000 base only', cls: [["Commercial",168881],["Multifamily and MH parks",79346],["Business personal property",56491],["Vacant land",36559],["Industrial",11444],["Recreation, cultural, church",6507],["Transport, utility, parking",6141],["Current use, ag, open space",245],["Mobile home, owned land",-1450],["Residential 2 to 4 units",-3888],["Mobile home, leased land",-28079],["Condominium",-28258],["Single family",-304010]],
+  A3: {tab: '$250,000 base only', steps: {levy: '$4.0 million', r0: 0.64, r1: 0.97, base: 250000, pct: 0}, cls: [["Commercial",168881],["Multifamily and MH parks",79346],["Business personal property",56491],["Vacant land",36559],["Industrial",11444],["Recreation, cultural, church",6507],["Transport, utility, parking",6141],["Current use, ag, open space",245],["Mobile home, owned land",-1450],["Residential 2 to 4 units",-3888],["Mobile home, leased land",-28079],["Condominium",-28258],["Single family",-304010]],
        dec: [["D1",-0.005,261000],["D2",-0.0094,389000],["D3",-0.0123,432000],["D4",-0.0135,466000],["D5",-0.0122,502000],["D6",-0.0097,536000],["D7",-0.0074,571000],["D8",-0.0051,609000],["D9",-0.002,671000],["D10",0.0047,858000]],
-       moved: '$432,000', more: '3,099', less: '8,385 pay less', inc: '$64 to $97', incSub: 'a year per $100,000 above the first $250,000', cost: '$401,000', costSub: 'over ten years, for one city',
+       moved: '$432,000', more: '3,099', less: '8,385 pay less than without it', inc: '$64 to $97', incSub: 'a year per $100,000 above the first $250,000', cost: '$401,000', costSub: 'over ten years, for one city',
        decH: 'Most homes pay less; the highest value tenth pays more',
-       lead: 'Only the first $250,000 of each building exempt. Every tenth of homes but the highest pays less; commercial and apartment buildings pay more, and building above the base is taxed more heavily than today.'},
-  W1: {tab: 'As written: city regular levy', cls: AW_CLASS, dec: AW_DEC, moved: '$2.17M', more: '5,697', less: '6,463 pay less', inc: '$220 to $0', incSub: 'a year per $100,000 of new building, city levy only', cost: 'Not estimated', costSub: 'adds a second roll every year; see the next section',
+       lead: 'Only the first $250,000 of each building exempt. Every tenth of homes but the highest pays less; commercial and apartment buildings pay more, and building above the base is taxed more heavily than under the same levy without the exemption.'},
+  W1: {tab: 'As written: city regular levy', steps: {levy: '$14.0 million', r0: 2.20, r1: 4.99, base: 0, pct: 100, existing: true}, cls: AW_CLASS, dec: AW_DEC, moved: '$2.17M', more: '5,697', less: '6,463 pay less than without it', inc: '$220 to $0', incSub: 'a year per $100,000 of new building, city levy only', cost: 'Not estimated', costSub: 'adds a second roll every year; see the next section',
        decH: 'The same pattern, nearly four times as steep',
        lead: 'The bill as written: every building exempt from the city\'s $14.0 million regular levy instead of a new excess levy. The lowest value tenth of homes pays 6.7 percent more and the highest pays 5.5 percent less. A later section lists where this version cannot be administered as drafted.'}
 };
@@ -1462,13 +1499,14 @@ let mvCur = 'A1';
 function renderMV() {
   const sc = MV_SCEN[mvCur];
   $('mvLead').textContent = sc.lead;
+  $('mvSteps').innerHTML = twoSteps({...sc.steps, moved: sc.moved, rounded: true});
   $('mvMoved').textContent = sc.moved; $('mvMore').textContent = sc.more; $('mvLess').textContent = sc.less;
   $('mvInc').textContent = sc.inc; $('mvIncSub').textContent = sc.incSub;
   $('mvCost').textContent = sc.cost; $('mvCostSub').textContent = sc.costSub;
   $('mvDecH').textContent = sc.decH;
-  barsH($('mvClass'), sc.cls.map(([k, v]) => ({label: k, v, tip: [k, 'Net change ' + signed(v) + ' a year']})));
+  barsH($('mvClass'), sc.cls.map(([k, v]) => ({label: k, v, tip: [k, 'From the exemption alone: ' + signed(v) + ' a year']})));
   barsV($('mvDec'), sc.dec.map(([k, v, avg]) => ({label: k, v, avg, n: null})));
-  barsH($('awClass'), AW_CLASS.map(([k, v]) => ({label: k, v, tip: [k, 'Net change ' + signed(v) + ' a year']})));
+  barsH($('awClass'), AW_CLASS.map(([k, v]) => ({label: k, v, tip: [k, 'From the exemption alone: ' + signed(v) + ' a year']})));
   barsV($('awDec'), AW_DEC.map(([k, v, avg]) => ({label: k, v, avg, n: null})));
   const dd = $('docDec'); if (dd && dd.clientWidth) barsV(dd, MV_DEC.map(([k, v, avg]) => ({label: k, v, avg, n: null})));
 }
@@ -1590,16 +1628,18 @@ function render() {
   const res = results[active];
   if (res.empty) {
     // V-11: say so instead of showing a $0.00 rate and a levy that collects nothing.
-    $('lead').textContent = EMPTY_MSG(res.d.id);
+    $('lead').textContent = EMPTY_MSG(res.d.id); $('steps').hidden = true;
     ['kpis', 'figClass', 'figDec', 'figInc', 'figBand', 'classTbl'].forEach(id => $(id).replaceChildren());
     $('classFind').textContent = ''; $('decFind').textContent = ''; $('draftCard').hidden = true;
     return;
   }
+  $('steps').hidden = false;
+  $('steps').innerHTML = twoSteps({levy: bigMoney(results.L), moved: money(res.moved), r0: res.R0 * 1000, r1: res.R1 * 1000, base: res.d.base, pct: res.d.pct});
   // lead and KPIs
-  $('lead').textContent = `With design ${res.d.id}, ${money(res.moved)} a year moves off buildings and onto land. ${fmt0(res.more)} accounts pay more and ${fmt0(res.less)} pay less. Tax on new building goes from ${money(res.b100)} to ${money(res.a100)} per $100,000 a year.`;
+  $('lead').textContent = `With design ${res.d.id}, ${money(res.moved)} a year moves off buildings and onto land. Compared with the same levy without the exemption, ${fmt0(res.more)} accounts pay more and ${fmt0(res.less)} pay less. Tax on new building goes from ${money(res.b100)} to ${money(res.a100)} per $100,000 a year.`;
   const k = $('kpis'); k.replaceChildren();
-  [[short(res.moved), 'Moved from buildings to land, per year', 'The city collects the same total'],
-   [fmt0(res.more), 'Accounts paying more', fmt0(res.less) + ' pay less; seniors do not change'],
+  [[short(res.moved), 'Moved from buildings to land, per year', 'The city collects ' + bigMoney(results.L) + ' with or without the exemption'],
+   [fmt0(res.more), 'Pay more than without the exemption', fmt0(res.less) + ' pay less than without it; seniors do not change'],
    ['$' + (res.R0 * 1000).toFixed(2) + ' → $' + (res.R1 * 1000).toFixed(2), 'Levy rate per $1,000', 'Rises because buildings leave the base'],
    [money(res.b100) + ' → ' + money(res.a100), 'Yearly tax on $100,000 of new building', res.a100 > res.b100 ? 'Higher: this design taxes new building more' : 'This drop is the incentive to build']
   ].forEach(([v, l, s]) => { const d = document.createElement('div'); d.className = 'kpi'; d.innerHTML = `<div class="l">${esc(l)}</div><div class="v">${esc(v)}</div><div class="s">${esc(s)}</div>`; k.appendChild(d); });
@@ -1608,7 +1648,7 @@ function render() {
   const cls = groupBy(res, r => r.cls).filter(g => g.k !== 'State assessed').sort((a, b) => b.ch - a.ch);
   const up = cls.filter(g => g.ch > 0.5).slice(0, 3), dn = cls.filter(g => g.ch < -0.5).slice(-1)[0];
   $('classFind').textContent = up.length ? `The largest increases fall on ${up.map(g => g.k.toLowerCase() + ' (' + signed(g.ch) + ')').join(', ')}${dn ? '; the largest decrease goes to ' + dn.k.toLowerCase() + ' (' + signed(dn.ch) + ')' : ''}.` : '';
-  barsH($('figClass'), cls.map(g => ({label: g.k, v: g.ch, tip: [g.k, 'Net change ' + signed(g.ch) + ' a year', pctS(g.pct) + ' of bill, ' + Math.round(g.share * 100) + '% pay more', fmt0(g.n) + ' accounts']})));
+  barsH($('figClass'), cls.map(g => ({label: g.k, v: g.ch, tip: [g.k, 'From the exemption alone: ' + signed(g.ch) + ' a year', pctS(g.pct) + ' of bill, ' + Math.round(g.share * 100) + '% pay more', fmt0(g.n) + ' accounts']})));
 
   // deciles (residential only)
   const resIdx = rows.map((r, i) => i).filter(i => RESIDENTIAL.has(rows[i].cls));
@@ -1634,7 +1674,7 @@ function render() {
   bandChart($('figBand'), bands.map(b => bg.find(g => g.k === b)).filter(Boolean));
 
   // table
-  const tb = $('classTbl'); tb.innerHTML = '<thead><tr><th>Type of property</th><th class="n">Accounts</th><th class="n">Land share</th><th class="n">Net change</th><th class="n">Change, % of bill</th><th class="n">Paying more</th><th class="n">Median change</th></tr></thead>';
+  const tb = $('classTbl'); tb.innerHTML = '<thead><tr><th>Type of property</th><th class="n">Accounts</th><th class="n">Land share</th><th class="n">Change from the exemption alone</th><th class="n">Change, % of bill</th><th class="n">Paying more</th><th class="n">Median change</th></tr></thead>';
   const body = document.createElement('tbody');
   cls.slice().sort((a, b) => b.pct - a.pct).forEach(g => {
     const tr = document.createElement('tr'); const c = g.ch > 0.5 ? 'up' : 'dn';
@@ -1655,7 +1695,7 @@ function barsH(fig, items) {
   const W = fig.clientWidth || 440, rowH = 26, lw = Math.min(200, W * 0.42), vw = 66, H = items.length * rowH + 8;
   const max = Math.max(...items.map(d => Math.abs(d.v)), 1), hasNeg = items.some(d => d.v < 0), hasPos = items.some(d => d.v > 0);
   const lo = hasNeg ? -max : 0, hi = hasPos ? max : 0, x = v => lw + vw + (v - lo) / (hi - lo || 1) * (W - lw - 2 * vw);
-  const svg = el('svg', {viewBox: `0 0 ${W} ${H}`, height: H, role: 'img', 'aria-label': 'Net change by type of property'}, fig);
+  const svg = el('svg', {viewBox: `0 0 ${W} ${H}`, height: H, role: 'img', 'aria-label': 'Change from the exemption alone, by type of property'}, fig);
   el('line', {x1: x(0), x2: x(0), y1: 0, y2: H, stroke: 'currentColor', 'stroke-opacity': .3}, svg);
   const t = tipFor(fig);
   items.forEach((d, i) => {
@@ -1713,7 +1753,7 @@ function bandChart(fig, items) {
     const r = el('rect', {x: lw, y: y + 8, width: Math.max(1, x(g.share) - lw), height: rowH - 18, rx: 2, style: 'fill:var(--up);fill-opacity:.75'}, svg);
     r.addEventListener('pointermove', ev => showTip(fig, t, ev, ['Land share ' + g.k, Math.round(g.share * 100) + '% pay more', 'Net ' + signed(g.ch)])); r.addEventListener('pointerleave', () => t.hidden = true);
     txt(svg, x(g.share) + 5, y + 24, Math.round(g.share * 100) + '%', {class: 'vl'});
-    txt(svg, W, y + 24, short(g.ch) + ' net', {'text-anchor': 'end', style: `fill:${g.ch > 0 ? '#8a4f22' : 'var(--muted)'}`});
+    txt(svg, W, y + 24, short(g.ch) , {'text-anchor': 'end', style: `fill:${g.ch > 0 ? '#8a4f22' : 'var(--muted)'}`});
   });
 }
 
@@ -1887,7 +1927,7 @@ function plainWords(res) {
   const up = cls.filter(g => g.ch > 0.5).slice(0, 3), dn = cls.filter(g => g.ch < -0.5).slice(-2).reverse();
   const dec = decileData(res);
   if (res.empty) return EMPTY_MSG(res.d.id) + ' The figures listed for this design are not meaningful.';
-  let s = `${money(res.moved)} a year moves off buildings and onto land; ${fmt0(res.more)} accounts pay more and ${fmt0(res.less)} pay less. `;
+  let s = `${money(res.moved)} a year moves off buildings and onto land; compared with the same levy without the exemption, ${fmt0(res.more)} accounts pay more and ${fmt0(res.less)} pay less. `;
   if (up.length) s += `The largest increases fall on ${up.map(g => g.k.toLowerCase() + ' (' + signed(g.ch) + ')').join(', ')}. `;
   if (dn.length) s += `The largest decreases go to ${dn.map(g => g.k.toLowerCase() + ' (' + signed(g.ch) + ')').join(' and ')}. `;
   if (dec.length === 10) { const lo = dec[0].ch / dec[0].before, hi = dec[9].ch / dec[9].before; s += `Among homes, the lowest value tenth changes ${pctS(lo)} and the highest ${pctS(hi)}` + (lo > hi ? ', so the shift moves tax toward lower value homes. ' : ', so the shift favors lower value homes. '); }
@@ -1918,6 +1958,10 @@ async function exportWorkbook() {
   add([{v: 'Business personal property accounts (no building exemption, Sec. 4(2))', s: X.txt}, {v: nP, s: X.int}]);
   add([{v: 'State assessed accounts (held harmless, Sec. 6)', s: X.txt}, {v: nS, s: X.int}]);
   add([]);
+  add([{v: 'How to read the results: two separate steps', s: X.section}]);
+  add([{v: 'Step 1, the levy', s: X.boldTop}, {v: 'The new levy raises ' + money(R.L) + ' a year. Every account that pays it owes more than today.', s: X.wrap}], 32); M.push(`B${S.length}:${colName(nD)}${S.length}`);
+  add([{v: 'Step 2, the exemption', s: X.boldTop}, {v: 'The exemption raises nothing more. Each design moves part of that ' + money(R.L) + ' from some owners to others. Every change figure in this workbook is step 2 only, compared with the same levy without the exemption, not with today\'s bill.', s: X.wrap}], 48); M.push(`B${S.length}:${colName(nD)}${S.length}`);
+  add([]);
   add([{v: 'Results by design', s: X.section}]);
   add([{v: 'Measure', s: X.headL}, ...D], 32);
   const share = r => r.more / Math.max(1, r.more + r.less);
@@ -1931,8 +1975,8 @@ async function exportWorkbook() {
     ['Levy rate with the exemption, per $1,000', r => ({v: r.R1 * 1000, s: X.rate})],
     ['Change in the levy rate', r => ({v: r.R0 ? r.R1 / r.R0 - 1 : 0, s: X.pctS})],
     ['Dollars moved from buildings to land, per year', r => ({v: r.moved, s: X.keyUsd}), true],
-    ['Accounts paying more', r => ({v: r.more, s: X.keyInt}), true],
-    ['Accounts paying less', r => ({v: r.less, s: X.int})],
+    ['Pay more than without the exemption (accounts)', r => ({v: r.more, s: X.keyInt}), true],
+    ['Pay less than without the exemption (accounts)', r => ({v: r.less, s: X.int})],
     ['Share of changed accounts paying more', r => ({v: share(r), s: X.pct})],
     ['Median increase, for accounts paying more', r => ({v: medUp(r), s: X.usd2})],
     ['Largest single increase', r => ({v: maxUp(r), s: X.usd})],
@@ -1964,11 +2008,11 @@ async function exportWorkbook() {
   const keys = [...new Set(groups.flat().map(g => g.k))];
   const g0 = k => groups[0].find(g => g.k === k);
   keys.sort((a, b) => (g0(b) ? g0(b).before : 0) - (g0(a) ? g0(a).before : 0));
-  const T = [[{v: 'Who pays more and who pays less, by type of property', s: X.title}], [{v: 'Net change is the yearly change in tax for the whole group. % of bill compares it with the group\'s whole tax bill today. Red pays more; green pays less.', s: X.note}], []];
-  const h1 = [{v: '', s: X.head}, {v: '', s: X.head}, {v: '', s: X.head}, {v: '', s: X.head}], h2 = [{v: 'Type of property', s: X.headL}, {v: 'Accounts', s: X.head}, {v: 'Land share of value', s: X.head}, {v: 'Tax today (whole bill)', s: X.head}];
+  const T = [[{v: 'Who pays more and who pays less, by type of property', s: X.title}], [{v: 'The change is the yearly effect of the exemption alone for the whole group, compared with the same levy without the exemption. % of bill compares it with the group\'s whole tax bill including the new levy. Red pays more; green pays less.', s: X.note}], []];
+  const h1 = [{v: '', s: X.head}, {v: '', s: X.head}, {v: '', s: X.head}, {v: '', s: X.head}], h2 = [{v: 'Type of property', s: X.headL}, {v: 'Accounts', s: X.head}, {v: 'Land share of value', s: X.head}, {v: 'Whole bill with this levy, no exemption', s: X.head}];
   const TM = ['A4:A5', 'B4:B5', 'C4:C5', 'D4:D5'];
-  R.forEach((r, i) => { const c = 4 + i * 4; h1.push({v: 'Design ' + r.d.id + ': ' + designLabel(r.d), s: X.head}, {v: '', s: X.head}, {v: '', s: X.head}, {v: '', s: X.head}); TM.push(`${colName(c)}4:${colName(c + 3)}4`); h2.push({v: 'Net change', s: X.head}, {v: '% of bill', s: X.head}, {v: 'Share paying more', s: X.head}, {v: 'Median change per account', s: X.head}); });
-  h1[0].v = 'Type of property'; h1[1].v = 'Accounts'; h1[2].v = 'Land share of value'; h1[3].v = 'Tax today (whole bill)';
+  R.forEach((r, i) => { const c = 4 + i * 4; h1.push({v: 'Design ' + r.d.id + ': ' + designLabel(r.d), s: X.head}, {v: '', s: X.head}, {v: '', s: X.head}, {v: '', s: X.head}); TM.push(`${colName(c)}4:${colName(c + 3)}4`); h2.push({v: 'Change from the exemption alone', s: X.head}, {v: '% of bill', s: X.head}, {v: 'Share paying more', s: X.head}, {v: 'Median change per account', s: X.head}); });
+  h1[0].v = 'Type of property'; h1[1].v = 'Accounts'; h1[2].v = 'Land share of value'; h1[3].v = 'Whole bill with this levy, no exemption';
   T.push(h1, h2);
   keys.forEach(k => {
     const a = g0(k) || groups.map(gs => gs.find(g => g.k === k)).find(Boolean);
@@ -1979,14 +2023,14 @@ async function exportWorkbook() {
   const tot = [{v: 'All property', s: X.key}, {v: groups[0].reduce((a, g) => a + g.n, 0), s: X.intB}, {v: '', s: X.key}, {v: groups[0].reduce((a, g) => a + g.before, 0), s: X.usdB}];
   groups.forEach(gs => tot.push({v: Math.round(gs.reduce((a, g) => a + g.ch, 0)) || 0, s: X.keyUsdS}, {v: '', s: X.key}, {v: '', s: X.key}, {v: '', s: X.key}));
   T.push(tot);
-  T.push([], [{v: 'Net changes add to zero within each design: the city collects the same levy, only who pays it moves.', s: X.note}]);
+  T.push([], [{v: 'Changes add to zero within each design because the exemption raises no money; it only moves who pays. The new levy itself still raises ' + money(R.L) + ' a year.', s: X.note}]);
   TM.push('A' + T.length + ':' + colName(3 + nD * 4) + T.length);
   TM.push('A2:' + colName(3 + nD * 4) + '2');
   sheets.push({name: 'By property type', rows: T, heights: {0: 24, 1: 32, 3: 30, 4: 46}, cols: [30, 10, 11, 15, ...R.flatMap(() => [14, 10, 11, 13])], merges: TM, freeze: [1, 5], landscape: true});
 
   // 3. Homes by value
-  const V = [[{v: 'Homes by value', s: X.title}], [{v: 'Homes (single family, condominiums, 2 to 4 units and other residential) sorted by market value and split into ten equal groups. The change is in the whole tax bill, including other levies. Red pays more; green pays less.', s: X.note}], []];
-  const vh = [{v: 'Tenth of homes', s: X.headL}, {v: 'Homes', s: X.head}, {v: 'Lowest value', s: X.head}, {v: 'Highest value', s: X.head}, {v: 'Average value', s: X.head}, {v: 'Average tax today', s: X.head}];
+  const V = [[{v: 'Homes by value', s: X.title}], [{v: 'Homes (single family, condominiums, 2 to 4 units and other residential) sorted by market value and split into ten equal groups. The change is from the exemption alone, as a share of the whole tax bill including other levies and this one. Red pays more; green pays less.', s: X.note}], []];
+  const vh = [{v: 'Tenth of homes', s: X.headL}, {v: 'Homes', s: X.head}, {v: 'Lowest value', s: X.head}, {v: 'Highest value', s: X.head}, {v: 'Average value', s: X.head}, {v: 'Average whole bill with this levy, no exemption', s: X.head}];
   R.forEach(r => vh.push({v: 'Design ' + r.d.id + ': average change', s: X.head}, {v: 'Design ' + r.d.id + ': % of bill', s: X.head}));
   V.push(vh);
   (decs[0] || []).forEach((d0, q) => {
@@ -2002,8 +2046,8 @@ async function exportWorkbook() {
   const bkey = (r, i) => { const s = results.P[i].landShare; if (r.type !== 'R' || s == null) return null; return bands[Math.min(4, Math.floor(s * 5 - 1e-9 < 0 ? 0 : s * 5 - 1e-9))]; };
   const bg = R.map(r => groupBy(r, bkey));
   const B = [[{v: 'Real property by land share', s: X.title}], [{v: 'Land share is land value divided by land plus building value. The higher the land share, the more of the levy moves onto the account. Real property only.', s: X.note}], []];
-  const bh = [{v: 'Land share', s: X.headL}, {v: 'Accounts', s: X.head}, {v: 'Tax today (whole bill)', s: X.head}];
-  R.forEach(r => bh.push({v: 'Design ' + r.d.id + ': net change', s: X.head}, {v: 'Design ' + r.d.id + ': share paying more', s: X.head}));
+  const bh = [{v: 'Land share', s: X.headL}, {v: 'Accounts', s: X.head}, {v: 'Whole bill with this levy, no exemption', s: X.head}];
+  R.forEach(r => bh.push({v: 'Design ' + r.d.id + ': change from the exemption alone', s: X.head}, {v: 'Design ' + r.d.id + ': share paying more', s: X.head}));
   B.push(bh);
   bands.forEach(b => {
     const a = bg[0].find(g => g.k === b); if (!a) return;
@@ -2038,7 +2082,7 @@ async function exportWorkbook() {
     ['Business personal property', 'Gets no building exemption (Sec. 4(2)), so it pays more under every design.'],
     ['Mobile homes on the personal property roll', 'The whole value is treated as building, so these accounts pay less under every design.'],
     ['State assessed property', 'Held harmless (Sec. 6): pays what it would pay without the exemption.'],
-    ['Tax today (whole bill)', 'The total_tax column from your file plus this levy without the exemption. Used for "% of bill."'],
+    ['Whole bill with this levy, no exemption', 'The total_tax column from your file plus this levy without the exemption. Used for "% of bill."'],
     ['Property types', 'Grouped by the first digits of the DOR land use code in your file.'],
     ['Data quality', 'Results depend on the land and building split in your roll, which carries no separate tax weight today and is the least tested number in most files.'],
     ['What is not modeled', 'This is a first year, static model with no behavior change. Values, construction, land prices and rents are held as they are in your file. The bill is intended to change what gets built over time; that response is not modeled, in either direction.'],
@@ -2109,7 +2153,7 @@ section.design{break-before:page}section.tables{break-before:page}section.design
   h.push(`<div class="eyebrow">Vibrant Cities Act impact report</div><h1>${esc(name)}</h1><div class="note">${esc(today)} · ${fmt0(rows.length)} accounts · VCA impact calculator</div>`);
   h.push(`<div class="disc"><strong>Not a WSACA position and not an official determination.</strong> Independent analysis that shows what the draft Vibrant Cities Act (September 15, 2026) would do to who pays a levy, limited to excess levies as the proposed amendments would require. Built with substantial help from AI. Check every figure before you rely on it. This is a first year, static model: it shows who would pay with values, building and prices held as they are, and does not model any change in construction, land prices or rents.</div>`);
 
-  h.push(`<h2>The levy tested</h2><p>A new voter approved excess levy of <strong>${money(R.L)}</strong> a year on ${money(sumTax)} of taxable value. The city collects exactly that amount under every design; the exemption changes only who pays it.</p>`);
+  h.push(`<h2>The levy tested</h2><p>A new voter approved excess levy of <strong>${money(R.L)}</strong> a year on ${money(sumTax)} of taxable value. The city collects exactly that amount under every design; the exemption changes only who pays it.</p><p><strong>Step 1, the levy.</strong> It raises ${money(R.L)} a year. Every account that pays it owes more than today.<br><strong>Step 2, the exemption.</strong> It raises nothing more. Each design moves part of that ${money(R.L)} from some owners to others. Every change figure in this report is step 2 only, compared with the same levy without the exemption, not with today's bill.</p>`);
   h.push(`<p class="note">Not affected by design: ${fmt0(nSen)} senior and disabled participants, who pay no excess levy (RCW 84.36.381), and ${fmt0(nS)} state assessed accounts, held harmless (Sec. 6). ${fmt0(nP)} business personal property accounts get no building exemption (Sec. 4(2)), so they pay more under every design.</p>`);
 
   // at a glance
@@ -2117,8 +2161,8 @@ section.design{break-before:page}section.tables{break-before:page}section.design
   const decs = R.map(decileData);
   const row = (label, f) => h.push(`<tr><td>${esc(label)}</td>${R.map((r, i) => `<td class="n">${f(r, i)}</td>`).join('')}</tr>`);
   row('Moved from buildings to land, per year', r => money(r.moved));
-  row('Accounts paying more', r => fmt0(r.more));
-  row('Accounts paying less', r => fmt0(r.less));
+  row('Pay more than without the exemption', r => fmt0(r.more));
+  row('Pay less than without the exemption', r => fmt0(r.less));
   row('Levy rate per $1,000, without and with', r => '$' + (r.R0 * 1000).toFixed(2) + ' to $' + (r.R1 * 1000).toFixed(2));
   row('Tax on $100,000 of new building, without and with', r => money(r.b100) + ' to ' + money(r.a100));
   row('Lowest value tenth of homes', (r, i) => decs[i].length ? pctS(decs[i][0].ch / decs[i][0].before) : '');
@@ -2131,23 +2175,23 @@ section.design{break-before:page}section.tables{break-before:page}section.design
     h.push(`<section class="design"><h2>Design ${res.d.id}: ${esc(designLabel(res.d))}</h2><p class="lead">${esc(plainWords(res))}</p>`);
     h.push(`<div class="kpis">${[
       [short(res.moved), 'Moved to land', 'per year'],
-      [fmt0(res.more), 'Paying more', fmt0(res.less) + ' pay less'],
+      [fmt0(res.more), 'Pay more', fmt0(res.less) + ' pay less'],
       ['$' + (res.R0 * 1000).toFixed(2) + ' → $' + (res.R1 * 1000).toFixed(2), 'Levy rate', 'per $1,000'],
       [money(res.b100) + ' → ' + money(res.a100), 'New building', 'tax per $100,000']
     ].map(([v, l, s]) => `<div class="kpi"><div class="l">${esc(l)}</div><div class="v">${esc(v)}</div><div class="s">${esc(s)}</div></div>`).join('')}</div>`);
     const key = '<p class="key"><span class="sw" style="background:var(--up);opacity:.75;margin-left:0"></span>pays more<span class="sw" style="background:var(--down)"></span>pays less</p>';
     h.push('<div class="pair">');
-    h.push(`<div class="chart"><h3 style="margin-top:0">Who pays more and who pays less</h3><div class="note">Net yearly change by type of property.</div><div class="fig">${svgOf(f => barsH(f, it.cls.map(g => ({label: g.k, v: g.ch, tip: []}))), 400)}</div>${key}</div>`);
+    h.push(`<div class="chart"><h3 style="margin-top:0">Who pays more and who pays less</h3><div class="note">Yearly change from the exemption alone.</div><div class="fig">${svgOf(f => barsH(f, it.cls.map(g => ({label: g.k, v: g.ch, tip: []}))), 400)}</div>${key}</div>`);
     h.push('<div>');
-    if (it.dec.length) h.push(`<div class="chart"><h3 style="margin-top:0">Homes by value</h3><div class="note">Change in the whole bill for each tenth of homes, lowest value on the left.</div><div class="fig">${svgOf(f => barsV(f, it.dec), 380)}</div></div>`);
-    if (it.band.length) h.push(`<div class="chart"><h3 style="margin-top:0">Land share</h3><div class="note">Real property by how much of its value is land, with the share paying more.</div><div class="fig">${svgOf(f => bandChart(f, it.band), 380)}</div></div>`);
+    if (it.dec.length) h.push(`<div class="chart"><h3 style="margin-top:0">Homes by value</h3><div class="note">Change from the exemption alone, % of whole bill. Lowest value homes on the left.</div><div class="fig">${svgOf(f => barsV(f, it.dec), 380)}</div></div>`);
+    if (it.band.length) h.push(`<div class="chart"><h3 style="margin-top:0">Land share</h3><div class="note">Share paying more, by how much of the value is land. Dollars are the exemption alone.</div><div class="fig">${svgOf(f => bandChart(f, it.band), 380)}</div></div>`);
     h.push('</div></div></section>');
   });
 
   // one combined table for every design
   const groups = R.map(r => groupBy(r, x => x.cls).filter(g => g.k !== 'State assessed'));
   const ks = groups[0].slice().sort((a, b) => b.before - a.before).map(g => g.k);
-  h.push(`<section class="tables"><h2>By type of property</h2><p class="note">Net yearly change for each type of property under each design, with the change as a share of the group's whole tax bill. Every column nets to zero.</p><div class="tablewrap"><table><thead><tr><th>Type of property</th><th class="n">Accounts</th><th class="n">Land share</th>${R.map(r => `<th class="n">Design ${r.d.id}</th>`).join('')}</tr></thead><tbody>`);
+  h.push(`<section class="tables"><h2>By type of property</h2><p class="note">Yearly change from the exemption alone for each type of property under each design, with the change as a share of the group's whole tax bill. Every column adds to zero because the exemption raises no money; the new levy itself still raises ${money(R.L)}.</p><div class="tablewrap"><table><thead><tr><th>Type of property</th><th class="n">Accounts</th><th class="n">Land share</th>${R.map(r => `<th class="n">Design ${r.d.id}</th>`).join('')}</tr></thead><tbody>`);
   ks.forEach(k => {
     const g0 = groups[0].find(g => g.k === k);
     h.push(`<tr><td>${esc(k)}</td><td class="n">${fmt0(g0.n)}</td><td class="n">${Math.round(g0.landShare * 100)}%</td>${groups.map(gs => { const g = gs.find(x => x.k === k) || {ch: 0, pct: 0}; const c = g.ch > 0.5 ? 'up' : g.ch < -0.5 ? 'dn' : ''; return `<td class="n ${c}">${signed(g.ch)} <span class="note">(${pctS(g.pct)})</span></td>`; }).join('')}</tr>`);
