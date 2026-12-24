@@ -2,6 +2,20 @@
 
 Changes to the tools in this repository, newest first. Each entry says what changed, whether results change, and where the evidence is.
 
+## Vibrant Cities Act Impact Calculator: two separate steps (December 23, 2026)
+
+Requested by Danny Hagen after another assessor read the page as saying two things at once: new revenue, and a net change that comes out neutral. **No number changes.**
+
+- **Two steps box** above the Mount Vernon findings and the calculator results. Step 1, the levy adds money. Step 2, the exemption adds nothing and moves part of it between owners. The as written test says the levy already exists, so it adds no new money.
+- **Worked example** in the same box: a home and a vacant lot, today, with the new levy, and with the exemption. A home can pay less than without the exemption and still pay more than today.
+- **Labels.** "Net change" is now "Change from the exemption alone". "Accounts paying more" and "paying less" now say than without the exemption. "The city collects the same total" now gives the amount.
+- **Workbook and printed report** carry the same wording.
+- **Corrected.** Workbook columns headed "Tax today (whole bill)" and "Average tax today" already included the new levy. They now say so. One Mount Vernon sentence compared the $250,000 base design with today; it now compares it with the same levy without the exemption.
+
+**Learned.** "Pays less" needs its comparison beside it. One sentence above the results did not carry to the charts, the workbook, or the Mount Vernon section.
+
+**Evidence and what was not tested.** [docs/tools/vibrant-cities-act.md](docs/tools/vibrant-cities-act.md), Validation.
+
 ## Levy Rate Sheet Builder v1.5.0 (December 23, 2026)
 
 Requested by Danny Hagen and Annette DeVoe. **No levy figure changes.** The Fire 24 combined total no longer prints.
