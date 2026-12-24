@@ -7,16 +7,20 @@ Changes to the tools in this repository, newest first. Each entry says what chan
 Requested by Danny Hagen as the bill gained attention. Version 1 opened on the author's amended version. Version 2.0 opens on the bill as its supporters describe it, and keeps the amended version as the second choice.
 
 - **Two versions in step 3.** The bill as supporters describe it: the city's existing regular levy, starting with the coalition's standard design, the first $200,000 of each building plus 50 percent of the rest. The author's proposed amendments: a new voter approved excess levy only, as in v1.
-- **The $5.90 limit.** When the exemption pushes the total over $5.90 per $1,000, the calculator shows what is left if the assessor cuts only the base, or only the percentage. The September 15, 2026 draft does not say which. This replaces the optional side test in v1.
+- **Three challenges.** A new section, linked from the top of the page, covers running it, appeals, and other districts' say over their own levies. Each gives what the bill asks, what supporters say, the challenge, and Mount Vernon figures.
+- **How much the city rate changes** now leads the findings and the results: before, after, the change, the city's own limit, and the aggregate.
+- **Two rate limits.** The city's own limit ($3.375 per $1,000, or $3.60 with a firefighters' pension levy) is now checked along with the $5.90 aggregate. When either is passed, the calculator shows what is left if the assessor cuts only the base, or only the percentage. The September 15, 2026 draft does not say which. This replaces the optional side test in v1.
 - **Seniors and whole bills.** On a regular levy, senior and disabled participants pay on the value they have left, and the levy is already inside each account's current bill. Both are handled separately from the excess levy case.
 - **Where the bill stands.** A dated note says there was no bill number or public text on December 24, 2026, and names the sources used.
-- **Mount Vernon** was rerun from the December 2026 data download and opens on the standard design: $1,169,128 a year moves, 3,425 accounts pay more and 8,737 pay less, and the total against the $5.90 limit is $4.71. The $200,000 plus 75 percent design was added too. Every earlier headline figure was reproduced exactly.
+- **Mount Vernon** was rerun from the December 2026 data download and opens on the standard design: $1,169,128 a year moves, 3,425 accounts pay more and 8,737 pay less, the city rate goes from $2.2048 to $3.8273, and the aggregate from $3.09 to $4.71. That passes the city's own limit of $3.60, so the exemption would have to be cut: to a base of $144,700, or to 36.47 percent. The $200,000 plus 75 percent design was added too. Every earlier headline figure was reproduced exactly.
+- **Correction.** v1.1 said the every building exempt design came within 3 cents of the limit in Mount Vernon. That was the $5.90 aggregate only. The design passes the city's own limit by $1.39, and in the levy codes that include Hospital District 304 the aggregate is $5.96.
+- **School levies.** The coalition now says a city cannot reach a district that extends beyond the city. The September 15 draft's appendix says it can. The page gives both.
 - **The 1,314 unexplained accounts are explained.** 1,304 are fully exempt with no tax, 8 are state assessed, and 2 have land use codes outside the groups shown. The as written chart had also left out 74 taxable accounts with no 2026 bill; single family, multifamily and leased land mobile homes moved by $1,088 to $2,522, and the bars now add to zero.
 - **Home value wording.** The calculator called any design "regressive" when the lowest tenth did worse than the highest. It now says how many of the ten groups pay more and less.
 
 **Results change** only for the new version and the three as written bars above. The amended version gives the same numbers as v1.1.
 
-**Learned.** Opening on the author's own amendments let the page be read as if it modeled the bill. Model the bill as proposed first.
+**Learned.** Opening on the author's own amendments let the page be read as if it modeled the bill. Model the bill as proposed first. Check every rate limit that applies to a levy, not only the best known one: the city's own limit was missed until the supporters' FAQ was read closely.
 
 **Evidence and what was not tested.** [docs/tools/vibrant-cities-act.md](docs/tools/vibrant-cities-act.md), Validation.
 

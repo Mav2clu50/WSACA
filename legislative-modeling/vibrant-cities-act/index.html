@@ -568,6 +568,17 @@ footer.page-foot{background: var(--wsaca-green-deep);
 body{overflow-x:clip}
 .summary-grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media (max-width:720px){.summary-grid.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.rate-h{font-family:var(--serif);font-size:20px;color:var(--wsaca-green-deep);margin:18px 0 8px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 18px}
+.three a{display:block;border:1px solid var(--rule);border-top:3px solid var(--wsaca-cedar);border-radius:4px;background:var(--paper);padding:14px 16px;text-decoration:none;color:var(--ink-soft);font-size:15px;line-height:1.45}
+.three a:hover{background:var(--paper-warm)}
+.three strong{display:block;font-family:var(--serif);font-size:18px;color:var(--wsaca-green-deep);margin-bottom:4px}
+.chal{margin-top:16px}
+.chal dl{margin:0;display:grid;grid-template-columns:170px minmax(0,1fr);gap:0 18px}
+.chal dt{font-weight:700;color:var(--wsaca-green-deep);font-size:14.5px;padding:10px 0;border-top:1px solid var(--rule-soft)}
+.chal dd{margin:0;padding:10px 0;border-top:1px solid var(--rule-soft);font-size:15.5px;color:var(--ink-soft)}
+.chal dd ul{margin:6px 0 0;padding-left:20px}.chal dd li{margin:4px 0}.chal dd strong{color:var(--ink)}
+@media (max-width:720px){.three{grid-template-columns:1fr}.chal dl{grid-template-columns:1fr}.chal dt{padding-bottom:0}.chal dd{border-top:0;padding-top:4px}}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:16px;margin-top:6px}
 .card{background:var(--paper);border:1px solid var(--rule);border-radius:4px;padding:18px 20px;box-shadow:var(--shadow-panel)}
 .card h3{font-family:var(--serif);font-weight:600;font-size:18.5px;color:var(--wsaca-green-deep);margin:0 0 4px;line-height:1.3}
@@ -679,6 +690,7 @@ details.doc[open] .doc-title::before{content:"▾ "}
     <div class="mb-brand"><strong>WSACA Tools library</strong></div>
     <div class="mb-secondary">
       <a href="#findings">Findings</a><span class="mb-divider">·</span>
+      <a href="#challenges">Challenges</a><span class="mb-divider">·</span>
       <a href="#as-written">As written</a><span class="mb-divider">·</span>
       <a href="#calc">Calculator</a><span class="mb-divider">·</span>
       <a href="#documents">Documents</a><span class="mb-divider">·</span>
@@ -693,7 +705,7 @@ details.doc[open] .doc-title::before{content:"▾ "}
       <div class="agency-line">Independent analysis · Vibrant Cities Act · v2.0</div>
       <h1 class="hero-title">What a building exemption would do to property tax bills</h1>
       <p class="hero-lede">The Vibrant Cities Act would let a city, county, school district or public utility district exempt part or all of the value of buildings from the levies it chooses, so more of the same levy is paid on land. Its effects depend on every parcel's mix of land and building value. This page shows those effects using a real assessment roll, lets any county run its own city under the bill as supporters describe it or under proposed amendments, and collects the supporting analysis in one place. <strong>It is meant to make the consequences visible, not to argue for or against the bill.</strong></p>
-      <p class="hero-manual">On this page: <a href="#findings">what it shows in Mount Vernon</a>, <a href="#positions">what supporters and administrators each say</a>, <a href="#as-written">where the bill as written cannot be administered as drafted</a>, a <a href="#calc">calculator any county can run</a>, the <a href="#documents">full analysis and proposed amendments</a>, and <a href="#method">how the numbers are calculated</a>.</p>
+      <p class="hero-manual">On this page: <a href="#findings">what it shows in Mount Vernon</a>, <a href="#challenges">three challenges: running it, appeals, and other districts' say</a>, <a href="#positions">what supporters and administrators each say</a>, <a href="#as-written">where the bill as written cannot be administered as drafted</a>, a <a href="#calc">calculator any county can run</a>, the <a href="#documents">full analysis and proposed amendments</a>, and <a href="#method">how the numbers are calculated</a>.</p>
     </div>
     <div class="hero-actions">
       <a href="#calc" class="btn-manual">Run the calculator</a>
@@ -708,13 +720,24 @@ details.doc[open] .doc-title::before{content:"▾ "}
 
     <p class="phase-note"><strong>Where the bill stands, December 24, 2026.</strong> It has no bill number and was not on the Legislature's <a href="https://app.leg.wa.gov/billinfo/prefiled.aspx?year=2027" target="_blank" rel="noopener">list of prefiled bills</a> that day. No public copy of the text was found. This page relies on two sources: the <a href="https://vibrantcitiescoalition.org/vibrant-cities-act/" target="_blank" rel="noopener">Vibrant Cities Coalition's description</a>, updated December 18, 2026, and a draft dated September 15, 2026 that the author was given. Section numbers refer to that draft. When a bill is filed, its text may differ.</p>
 
+    <div class="three" role="group" aria-label="Three challenges, in brief">
+      <a href="#ch-run"><strong>Running it</strong>A second set of taxable values and rates every year, and a cut to the exemption with no formula.</a>
+      <a href="#ch-appeal"><strong>Appeals</strong>The land and building split would decide the tax, and each half could be appealed.</a>
+      <a href="#ch-other"><strong>Other districts</strong>A city could change who pays the levies of other districts inside it.</a>
+    </div>
+
     <section class="step" id="findings" aria-labelledby="findings-h">
       <div class="step-number">Findings</div>
       <h2 class="step-title" id="findings-h">What it shows in Mount Vernon</h2>
       <p class="step-intro">Skagit County's 2026 assessment roll for the City of Mount Vernon, all 13,895 accounts. The first three tabs apply the bill to the $14.0 million regular levy the city already collects, starting with the design supporters call standard. The last three test the author's proposed amendments, which would limit the exemption to new voter approved levies: they assume a new $4.0 million levy, about the size of the city's 2025 lid lift.</p>
       <div class="tabs" role="tablist" id="mvTabs" aria-label="Exemption design"></div>
       <p class="finding" id="mvLead" aria-live="polite"></p>
+      <h3 class="rate-h" id="mvRateH">What happens to the rate</h3>
+      <div class="summary-grid four" id="mvRates"></div>
+      <p class="note" id="mvRateNote"></p>
+      <div class="card" id="mvCutCard" style="margin:0 0 16px"><h3>What the assessor would be left with</h3><p class="finding" id="mvCutFind"></p><div class="scroll" id="mvCutTbl"></div><p class="note" id="mvCutNote"></p></div>
       <div class="twostep" id="mvSteps"></div>
+      <h3 class="rate-h" id="mvWhoH">Who pays</h3>
       <div class="summary-grid four">
         <div class="summary-stat"><div class="summary-stat-label">Moved to land</div><div class="summary-stat-value" id="mvMoved"></div><div class="summary-stat-sub">a year, from buildings to land</div></div>
         <div class="summary-stat"><div class="summary-stat-label">Pay more than without the exemption</div><div class="summary-stat-value" id="mvMore"></div><div class="summary-stat-sub" id="mvLess"></div></div>
@@ -727,7 +750,7 @@ details.doc[open] .doc-title::before{content:"▾ "}
       </div>
       <p class="note" style="margin-top:12px">About the property type bars: they cover every account that pays or could pay the levy, and add to zero. Of the 13,895 accounts, 1,304 are fully exempt with no tax to change, and 8 are state assessed and held harmless. Five account numbers appear twice in the county download and are counted twice, which adds $4.5 million, or 0.07 percent, to taxable value.</p>
       <ul class="findings">
-        <li><strong>The tax saved on new building.</strong> On the existing city levy with the standard design, the building value of a new $400,000 home would be taxed about $383 a year instead of $882, a saving of about $499 before the higher rate on its land. On the amended $4.0 million levy with every building exempt, a new $400,000 home saves about $254 a year, under 1 percent of its construction cost over 20 years.</li>
+        <li><strong>The tax saved on new building.</strong> On the existing city levy with the standard design, the building value of a new $400,000 home would be taxed about $383 a year instead of $882, a saving of about $499 before the higher rate on its land and before any cut for the city's rate limit. On the amended $4.0 million levy with every building exempt, a new $400,000 home saves about $254 a year, under 1 percent of its construction cost over 20 years.</li>
         <li><strong>The design changes who pays.</strong> On the amended levy, exempting only the first $250,000 of each building reverses the pattern for homes, but moves the burden onto commercial and apartment buildings and raises the tax on new building above the base from $64 to $97 per $100,000.</li>
         <li><strong>A city excess levy is a yearly vote.</strong> A city operating excess levy needs 60 percent approval and lasts one year (Const. art. VII, sec. 2(a); RCW 84.52.052), so under the amended version a city would return to voters each year.</li>
         <li><strong>Assessor costs recur for each city.</strong> Defending land values, added appeals and an extra levy calculation recur for every city that adopts.</li>
@@ -736,6 +759,47 @@ details.doc[open] .doc-title::before{content:"▾ "}
     </section>
 
 
+
+    <section class="step" id="challenges" aria-labelledby="ch-h">
+      <div class="step-number">Challenges</div>
+      <h2 class="step-title" id="ch-h">Three challenges: running it, appeals, and other districts' say</h2>
+      <p class="step-intro">These do not depend on which design is chosen or on who ends up paying. They are the concerns of the author, a county assessor, set beside what supporters say in the <a href="https://vibrantcitiescoalition.org/faq/" target="_blank" rel="noopener">Vibrant Cities Coalition's FAQ</a> (read December 24, 2026). They are about how the bill would be run, not about whether taxing land more is good policy.</p>
+
+      <div class="card chal" id="ch-run"><h3>1. Running it</h3><dl>
+        <dt>What the bill asks</dt><dd>For every government that adopts, every year, the assessor would:<ul>
+          <li>subtract the exemption from each building and keep a second set of taxable values for those levies;</li>
+          <li>work out a second rate that collects the same levy;</li>
+          <li>check the levy's own rate limit, the $5.90 aggregate and the 1 percent limit in each levy code, and shrink the exemption if one is passed;</li>
+          <li>hold chosen property harmless, if the ordinance says so;</li>
+          <li>work out the levy limit and any tax increment revenue again, as if there were no exemption.</li></ul></dd>
+        <dt>What supporters say</dt><dd>Assessors keep valuing land and buildings as they do now. Where the bill sets a result, it leaves the method to the assessor.</dd>
+        <dt>The challenge</dt><dd><strong>Leaving the method to the assessor means 39 counties can reach 39 answers, and the choice decides who pays.</strong> The limits can only be checked once levies are certified, at the end of November and in mid December, with tax statements due out early the next year. The draft also applies to 2027 taxes, which rest on values set as of January 1, 2026.</dd>
+        <dt>In Mount Vernon</dt><dd>The standard design passes the city's own rate limit, so the assessor must cut it. Cutting the base leaves the lowest value tenth of homes about even and apartments paying $191,000 more a year. Cutting the percentage leaves those homes paying 0.5 percent less and apartments paying $228,000 more. The draft does not say which. The narrower version the author proposes was estimated at about $97,000 to set up and $30,000 a year for one city. The version described here has more steps and has not been estimated.</dd>
+      </dl></div>
+
+      <div class="card chal" id="ch-appeal"><h3>2. Appeals</h3><dl>
+        <dt>What the bill asks</dt><dd>Owners in adopting areas could appeal land value and building value separately. Today only the total can be appealed.</dd>
+        <dt>What supporters say</dt><dd>The assessor's values keep their presumption of correctness, now for each half, and an owner still needs clear, cogent and convincing evidence (RCW 84.40.0301). They say that standard has long limited the number of appeals.</dd>
+        <dt>The challenge</dt><dd><ul>
+          <li><strong>The split would carry real weight.</strong> Today it changes few tax bills. Sales of built property show one price for land and building together. Dividing that price is a judgment, and in a built up city there are few vacant land sales to test it against.</li>
+          <li><strong>An owner can agree with the total and still gain.</strong> Moving value from land to building lowers the tax without changing what the property is worth.</li>
+          <li><strong>One parcel could end up with two land values,</strong> one for the levies with the exemption and one for every other levy. Tax rolls carry one.</li>
+          <li><strong>The dates do not line up.</strong> Appeals are due by July 1 or within 30 days of the value notice, whichever is later, and a county may allow up to 60 days (RCW 84.40.038). Nothing found in the draft requires a city to adopt before then, so an owner may learn the split matters after the time to appeal it has passed.</li></ul></dd>
+        <dt>In Mount Vernon</dt><dd>9,450 of the 12,162 taxable accounts have both land and a taxable building. Take a home valued at $500,000. With $200,000 of that in land it would pay the city $957 a year under the standard design. With $150,000 in land it would pay $861. Same total value, $96 a year apart, and $250 apart with every building exempt. Today both pay $1,102.</dd>
+      </dl></div>
+
+      <div class="card chal" id="ch-other"><h3>3. Other districts' say over their own levies</h3><dl>
+        <dt>What the bill asks</dt><dd>A city, county, school district or public utility district adopts by a vote of its own council or board. A city can also apply its exemption to <strong>any district entirely inside the city</strong>, such as fire, library, parks or EMS. Levies voters already approved can be included.</dd>
+        <dt>What supporters say</dt><dd>No other district's certified levy can be cut because of an exemption: the adopting government's exemption shrinks instead. Voters still approve or reject voted levies. A city cannot apply its exemption to a district that extends beyond the city.</dd>
+        <dt>The challenge</dt><dd><ul>
+          <li><strong>The dollars are protected. The say over who pays them is not.</strong> A city council could change who pays another district's levy. The coalition's description does not mention that district's consent, and it says no public vote is required.</li>
+          <li><strong>Voters may have approved something else.</strong> A levy passed on one set of tax bills could be collected on a different set partway through its term.</li>
+          <li><strong>The answers go to the wrong place.</strong> The district's name is on the tax statement, but its board did not make the choice.</li>
+          <li><strong>The sources disagree on schools.</strong> The September 15 draft has an appendix that lets a city reach a school district extending beyond the city. The coalition's FAQ now says a city cannot. The text that is filed will settle it.</li></ul></dd>
+        <dt>In Mount Vernon</dt><dd>The school district's enrichment levy is already at its $2.50 limit. Whoever adopts, if that limit is measured after the exemption, the standard design inside the city would remove about $6.7 million a year of the district's capacity, 35 percent of the $19.1 million certified for 2026. The draft does not say whether it is measured before or after.</dd>
+      </dl></div>
+      <p class="note" style="margin-top:14px">The <a href="#as-written">section by section table</a> lists each point with a proposed amendment, and the <a href="#documents">documents</a> give the amendment text.</p>
+    </section>
 
     <section class="step" id="positions" aria-labelledby="pos-h">
       <div class="step-number">Positions</div>
@@ -757,20 +821,21 @@ details.doc[open] .doc-title::before{content:"▾ "}
           <p class="note">Source: the author of this page, a county assessor. Detail is in the sections that follow.</p>
           <ul class="findings" style="margin-top:0">
             <li><strong>The calendar.</strong> The draft's first collection year falls before values and levies for that year could reflect it.</li>
+            <li><strong>Separate appeals.</strong> Land and building could each be appealed, on a split that sales do not show directly.</li>
             <li><strong>Missing rules.</strong> Several steps are left to each assessor to design, including how to cut the exemption when a rate limit is reached.</li>
-            <li><strong>Other districts' levies.</strong> As drafted, one district's ordinance can change who pays another district's voter approved levy.</li>
-            <li><strong>Land values and cost.</strong> The land and building split would carry tax for the first time, and defending it takes staff time in every adopting city.</li>
+            <li><strong>Other districts' levies.</strong> A city's ordinance can change who pays the levies of districts inside the city, including ones voters approved.</li>
+            <li><strong>Land values and cost.</strong> The land and building split would decide the tax on most parcels, and defending it takes staff time in every adopting city.</li>
           </ul>
           <p class="note">These are concerns about how the bill would be run. They are not a view on whether moving tax from buildings to land is good policy.</p>
         </div>
       </div>
-      <p class="finding" style="margin-top:14px"><strong>What the evidence can and cannot say.</strong> Published evidence for the supporters' first point comes mainly from Pennsylvania cities that tax land at a higher rate than buildings. Banzhaf and Lavery (Journal of Urban Economics, volume 67, 2010, pages 169 to 179) found more housing units relative to land in those cities, as the theory predicts. That evidence concerns a tax on a city's whole levy over many years, and this page does not review the wider literature. The model on this page is different in kind. It is a first year, static picture with no change in building, land prices or rents. It can show who would pay on day one. It cannot confirm or refute the long run claims. With the standard design, most Mount Vernon homes shown above pay somewhat less, which is close to what the explainer describes for homeowners in Spokane. The lowest value homes are the exception: they pay slightly more here. Results depend on each city's mix of land and building value, which is why the calculator below lets any county run its own city.</p>
+      <p class="finding" style="margin-top:14px"><strong>What the evidence can and cannot say.</strong> Published evidence for the supporters' first point comes mainly from Pennsylvania cities that tax land at a higher rate than buildings. Banzhaf and Lavery (Journal of Urban Economics, volume 67, 2010, pages 169 to 179) found more housing units relative to land in those cities, as the theory predicts. That evidence concerns a tax on a city's whole levy over many years, and this page does not review the wider literature. The model on this page is different in kind. It is a first year, static picture with no change in building, land prices or rents. It can show who would pay on day one. It cannot confirm or refute the long run claims. With the standard design, before any cut for the city's rate limit, most Mount Vernon homes shown above pay somewhat less, which is close to what the explainer describes for homeowners in Spokane. The lowest value homes are the exception: they pay slightly more here. Results depend on each city's mix of land and building value, which is why the calculator below lets any county run its own city.</p>
     </section>
 
     <section class="step" id="as-written" aria-labelledby="aw-h">
       <div class="step-number">As written</div>
       <h2 class="step-title" id="aw-h">The bill as written, and where it cannot be administered as drafted</h2>
-      <p class="step-intro">This section looks closely at the draft of September 15, 2026 as written, on the same Mount Vernon roll as the findings above. As written, a city can exempt buildings from its regular levy and can reach a school district's levies. Each place where the assessor would have no rule to follow, or could not do the work as drafted, is listed below with a proposed amendment. Like the findings, these are first year figures with no change in building or prices.</p>
+      <p class="step-intro">This section looks closely at the draft of September 15, 2026 as written, on the same Mount Vernon roll as the findings above. As written, a city can exempt buildings from its regular levy and, through an appendix, can reach a school district's levies. The coalition now says a city cannot reach a district that extends beyond it. Each place where the assessor would have no rule to follow, or could not do the work as drafted, is listed below with a proposed amendment. Like the findings, these are first year figures with no change in building or prices.</p>
 
       <div class="card">
         <h3>Scenario W1: every building exempt from the city's regular levy</h3>
@@ -778,26 +843,26 @@ details.doc[open] .doc-title::before{content:"▾ "}
         <div class="summary-grid four">
           <div class="summary-stat"><div class="summary-stat-label">Moved to land</div><div class="summary-stat-value">$2.17M</div><div class="summary-stat-sub">a year, 3.6 times the amended test</div></div>
           <div class="summary-stat"><div class="summary-stat-label">Pay more than without the exemption</div><div class="summary-stat-value">5,697</div><div class="summary-stat-sub">6,463 pay less than without it</div></div>
-          <div class="summary-stat"><div class="summary-stat-label">City levy rate</div><div class="summary-stat-value">$2.20 to $4.99</div><div class="summary-stat-sub">per $1,000 of taxable value left</div></div>
-          <div class="summary-stat"><div class="summary-stat-label">$5.90 limit</div><div class="summary-stat-value">Within cents</div><div class="summary-stat-sub">3 cents under on this roll, 9 over at the certified rate</div></div>
+          <div class="summary-stat"><div class="summary-stat-label">City levy rate</div><div class="summary-stat-value">$2.20 to $4.99</div><div class="summary-stat-sub">up $2.79 per $1,000, or 126 percent</div></div>
+          <div class="summary-stat"><div class="summary-stat-label">City's own rate limit</div><div class="summary-stat-value">$1.39 over</div><div class="summary-stat-sub">a limit of $3.60, or $3.375 with no firefighters' pension levy</div></div>
         </div>
         <div class="grid2">
           <div class="card"><h3>Who pays more and who pays less</h3><p class="note">Yearly change from the exemption alone, by type of property, compared with the same levy without the exemption.</p><div class="fig" id="awClass"></div></div>
           <div class="card"><h3>The pattern for homes is nearly four times as steep</h3><p class="note">Change from the exemption alone, as a share of the whole tax bill, for each tenth of homes, sorted by value. The lowest tenth pays 6.7 percent more; the highest pays 5.5 percent less.</p><div class="fig" id="awDec"></div></div>
         </div>
-        <p class="finding" style="margin-top:14px">Whether Section 8 is triggered cannot be known until levies are certified in December. On this roll the city and county levies add to $5.87, three cents under $5.90. At the rate the city actually certified, they reach $5.99, and the assessor must then cut the exemption with no formula, choosing between the base and the percentage, in time for tax statements. This is with every building exempt. Under the standard design the total is $4.71, or $4.79 at the certified rate, and no cut is needed.</p>
+        <p class="finding" style="margin-top:14px"><strong>This design would have to be cut.</strong> The city's rate would pass its own limit by $1.39, and the percentage would have to come down from 100 to about 69. The aggregate against the $5.90 limit is a second test, and it turns on cents: $5.87 for most accounts on this roll, $5.96 where Hospital District 304 also counts, and $5.99 at the rate the city certified for 2026. Levies are certified in late November and December, so the assessor would find out then and have to finish the cut in time for tax statements.</p>
       </div>
 
       <div class="card" style="margin-top:16px">
-        <h3>Scenario W2: the city reaches the school district's levy</h3>
-        <p class="note">The appendix lets a city apply its exemption to a school district that extends beyond the city, holding parcels outside the city harmless. Mount Vernon School District's enrichment levy is at the $2.50 per $1,000 cap (RCW 84.52.0531). For taxes payable in 2026 it was certified at $19,132,721, which is $2.50 on $7,653,088,490 of value (<a href="https://classic.skagitcountywa.gov/Assessor/Documents/2026%20LevyRate%20Sheet%20final.pdf">Skagit County 2026 levy rate sheet</a>). The <a href="https://mountvernonschools.org/node/760">district's levy page</a> lists a larger estimate, about $24.5 million for 2027; a levy at the cap on about $7.65 billion of value is about $19.1 million, so the certified 2026 figure is used here. The statute sets the limit at the lesser of $2.50 per $1,000 and a per pupil amount; this estimate assumes the $2.50 limit is the one that binds after the exemption.</p>
+        <h3>Scenario W2: the September 15 draft's appendix, where a city reaches the school district's levy</h3>
+        <p class="note"><strong>This may no longer be in the bill.</strong> The coalition's FAQ now says a city cannot apply its exemption to a district that extends beyond the city. The draft the author was given has the appendix, so it stays here until a bill is filed. The question about the $2.50 limit remains if a school board adopts the exemption itself. The appendix lets a city apply its exemption to a school district that extends beyond the city, holding parcels outside the city harmless. Mount Vernon School District's enrichment levy is at the $2.50 per $1,000 cap (RCW 84.52.0531). For taxes payable in 2026 it was certified at $19,132,721, which is $2.50 on $7,653,088,490 of value (<a href="https://classic.skagitcountywa.gov/Assessor/Documents/2026%20LevyRate%20Sheet%20final.pdf">Skagit County 2026 levy rate sheet</a>). The <a href="https://mountvernonschools.org/node/760">district's levy page</a> lists a larger estimate, about $24.5 million for 2027; a levy at the cap on about $7.65 billion of value is about $19.1 million, so the certified 2026 figure is used here. The statute sets the limit at the lesser of $2.50 per $1,000 and a per pupil amount; this estimate assumes the $2.50 limit is the one that binds after the exemption.</p>
         <div class="summary-grid four">
           <div class="summary-stat"><div class="summary-stat-label">Building value exempted</div><div class="summary-stat-value">$3.53B</div><div class="summary-stat-sub">inside the city, every building</div></div>
           <div class="summary-stat"><div class="summary-stat-label">Levy capacity at risk</div><div class="summary-stat-value">$8.8M</div><div class="summary-stat-sub">a year, at least, if the cap counts value after the exemption</div></div>
           <div class="summary-stat"><div class="summary-stat-label">Share of the levy</div><div class="summary-stat-value">About 46%</div><div class="summary-stat-sub">of the $19.1 million certified for 2026</div></div>
-          <div class="summary-stat"><div class="summary-stat-label">Who decides</div><div class="summary-stat-value">City council</div><div class="summary-stat-sub">not the school board or its voters</div></div>
+          <div class="summary-stat"><div class="summary-stat-label">Who decides</div><div class="summary-stat-value">City council</div><div class="summary-stat-sub">under the appendix, not the school board or its voters</div></div>
         </div>
-        <p class="finding" style="margin-top:14px">The cap is $2.50 per $1,000 of "the assessed value of property in the school district," and the bill never says whether that is measured before or after the building exemption. Read after, every $1,000 of building value exempted takes $2.50 of capacity from a levy the district's voters approved. The equalization exemptions for parcels outside the city would take more. Read before, the district keeps its capacity but the rate on what is left of the city rises well above $2.50. Under either reading, a city council's ordinance changes who pays a levy that the school board set and the district's voters approved. The 46 percent compares $8.8 million of capacity, figured on building value from the 2026 assessment roll (taxes payable 2027), with the levy certified for 2026, the latest certified figure available here. The two are one year apart. Against the district's own $24.5 million estimate the same dollars would be 36 percent.</p>
+        <p class="finding" style="margin-top:14px">The cap is $2.50 per $1,000 of "the assessed value of property in the school district," and the bill never says whether that is measured before or after the building exemption. Read after, every $1,000 of building value exempted takes $2.50 of capacity from a levy the district's voters approved. The equalization exemptions for parcels outside the city would take more. Read before, the district keeps its capacity but the rate on what is left of the city rises well above $2.50. Under the appendix, a city council's ordinance changes who pays a levy that the school board set and the district's voters approved. The 46 percent compares $8.8 million of capacity, figured on building value from the 2026 assessment roll (taxes payable 2027), with the levy certified for 2026, the latest certified figure available here. The two are one year apart. Against the district's own $24.5 million estimate the same dollars would be 36 percent.</p>
       </div>
 
       <div class="card" style="margin-top:16px">
@@ -808,12 +873,12 @@ details.doc[open] .doc-title::before{content:"▾ "}
           <tbody>
             <tr><td>12</td><td>Applies to taxes collected in 2027.</td><td>2027 taxes rest on values as of January 1, 2026 (RCW 84.40.020) and levies certified to the assessor by November 30 and December 15, 2026 (RCW 84.52.070). A bill passed in 2027 takes effect 90 days after the session (Const. art. II, sec. 1(c)), after the first half is due April 30 (RCW 84.56.020).</td><td><span class="sev cant">Cannot be done</span></td><td>First collection year at least 24 months after DOR adopts rules (Secs. 12, 13).</td></tr>
             <tr><td>7</td><td>Separate land and building appeals, for exempt levies only.</td><td>A board decision could set one land value for the city's levy and another for every other levy on the same parcel. Tax rolls carry one value per parcel.</td><td><span class="sev cant">Cannot be done</span></td><td>Strike. Appeals of total value continue under RCW 84.40.038.</td></tr>
-            <tr><td>3, 8</td><td>Exemption on regular levies; when the $5.90 or 1 percent limit is exceeded, the assessor cuts the exemption "in the manner the assessor determines to be most administrable."</td><td>No formula. The assessor picks base or percentage and splits cuts among districts, changing every bill in the tax code area. Once one levy runs on a smaller base, the "aggregate rate" is no longer one number. In Mount Vernon the trigger turns on cents (W1).</td><td><span class="sev norule">No rule</span></td><td>Excess levies only (Sec. 3); they sit outside both limits (RCW 84.52.043, 84.52.050). Strike Sec. 8.</td></tr>
+            <tr><td>3, 8</td><td>Exemption on regular levies; when a rate limit is exceeded, the assessor cuts the exemption "in the manner the assessor determines to be most administrable."</td><td>No formula. The assessor picks base or percentage and splits cuts among districts, changing every bill in the tax code area. Once one levy runs on a smaller base, the "aggregate rate" is no longer one number. In Mount Vernon all three designs tested pass the city's own limit of $3.60, so a cut is certain.</td><td><span class="sev norule">No rule</span></td><td>Excess levies only (Sec. 3); they sit outside both limits (RCW 84.52.043, 84.52.050). Strike Sec. 8.</td></tr>
             <tr><td>6</td><td>Equalization exemption backed out so each protected parcel's tax matches a hypothetical; "any method that produces this result."</td><td>With Sec. 8, the protected amount depends on a rate that depends on the cut, which depends on the protected amount. It is circular, and counties would solve it differently.</td><td><span class="sev norule">No rule</span></td><td>A stated two rate formula, one calculation per levy (Sec. 6(2), (3)).</td></tr>
             <tr><td>4</td><td>Base exemption for "each taxable building," but "applied separately to each separately assessed unit or account."</td><td>445 Mount Vernon accounts carry two or more building records, mostly apartment complexes and commercial sites. With a $250,000 base, reading it per building instead of per account exempts $38 million more and moves $34,000 a year. Building records do not map cleanly to buildings.</td><td><span class="sev norule">No rule</span></td><td>Base applies once to each account (Sec. 4(4)).</td></tr>
             <tr><td>9</td><td>Levy limit and new construction computed as though no exemption existed.</td><td>Two complete rolls and two rates for every adopting district, every year: one to bill, one to set next year's limit.</td><td><span class="sev twice">Double work</span></td><td>Excess levies only; chapter 84.55 RCW governs regular levies. Strike Sec. 9.</td></tr>
             <tr><td>10</td><td>Tax increment revenue computed as though no exemption existed, as a first claim on the district's collections.</td><td>A third shadow calculation for every increment area, with any shortfall pushed onto the district's other collections.</td><td><span class="sev twice">Double work</span></td><td>Excess levies only; increment revenue excludes them (RCW 39.114.010). Strike Sec. 10.</td></tr>
-            <tr><td>2, appendix</td><td>A city may apply its exemption to other districts' levies, and through the appendix to a school district reaching beyond the city.</td><td>A city council changes who pays a levy the school board set and its voters approved; in Mount Vernon at least $8.8 million of enrichment capacity is at risk (W2).</td><td><span class="sev over">Overrides others</span></td><td>Each district acts only on its own excess levies; drop the appendix; measure the enrichment cap on full taxable value.</td></tr>
+            <tr><td>2, appendix</td><td>A city may apply its exemption to other districts' levies, and through the appendix to a school district reaching beyond the city.</td><td>A city council changes who pays a levy another board set. The coalition confirms this for districts entirely inside the city, and now says a city cannot reach one that extends beyond it. Under the appendix, at least $8.8 million of Mount Vernon's school enrichment capacity is at risk (W2).</td><td><span class="sev over">Overrides others</span></td><td>Each district acts only on its own excess levies; drop the appendix; measure the enrichment cap on full taxable value.</td></tr>
             <tr><td>3, 4</td><td>Any voted levy or bond may be covered, named only in the ordinance, adopted at any time.</td><td>Voters approved those levies without it. The ordinance can change who pays partway through a levy's term, and nothing tells the assessor before values are certified.</td><td><span class="sev over">Overrides others</span></td><td>Ballot must state the exemption; fixed for the levy's term; certified to the assessor by December 1 (Secs. 3(2), 3(3), 4(3)).</td></tr>
           </tbody>
         </table></div>
@@ -880,17 +945,18 @@ details.doc[open] .doc-title::before{content:"▾ "}
       <h2 class="step-title" id="s3-h">Set the levy</h2>
       <fieldset class="modes" id="modes">
         <legend>Which version of the bill?</legend>
-        <label><input type="radio" name="mode" value="bill" checked><span><strong>The bill as supporters describe it</strong><span>Exempts buildings from the regular levy the city already collects, with a check against the $5.90 limit.</span></span></label>
-        <label><input type="radio" name="mode" value="amend"><span><strong>The author's proposed amendments</strong><span>Exempts buildings only from a new voter approved excess levy, which sits outside the $5.90 limit.</span></span></label>
+        <label><input type="radio" name="mode" value="bill" checked><span><strong>The bill as supporters describe it</strong><span>Exempts buildings from the regular levy the city already collects, with a check against the city's own rate limit and the $5.90 aggregate.</span></span></label>
+        <label><input type="radio" name="mode" value="amend"><span><strong>The author's proposed amendments</strong><span>Exempts buildings only from a new voter approved excess levy, which sits outside both rate limits.</span></span></label>
       </fieldset>
       <p class="step-intro" id="modeNote"></p>
       <div class="row">
         <div><label class="f" for="levy" id="levyLabel"></label><input id="levy" type="number" min="0" step="1000" inputmode="numeric"></div>
+        <div id="ownBox"><label class="f" for="ownRate">City's own rate limit, per $1,000</label><input id="ownRate" type="number" min="0" step="0.0001" value="3.6"></div>
         <div id="otherBox"><label class="f" for="otherRate">Other levies under the $5.90 limit, rate per $1,000</label><input id="otherRate" type="number" min="0" step="0.0001"></div>
         <div class="note" id="levyHint"></div>
         <div class="warn" id="levyWarn" role="status" hidden></div>
       </div>
-      <p class="note" id="otherNote">Add up the certified rates of the other regular levies that count toward the $5.90 limit in RCW 84.52.043: usually the county's current expense levy, plus library or fire districts where they overlap the city. If this differs across the city, use the highest total. Leave it blank to skip the limit check.</p>
+      <p class="note" id="otherNote"><strong>City's own limit:</strong> $3.375, or $3.60 if the city has a firefighters' pension levy (RCW 84.52.043, 41.16.060). It is lower where the city has joined a library or fire district. <strong>Other levies:</strong> the certified rates of the other regular levies counted in the $5.90 aggregate, usually the county general fund, plus library, fire or hospital districts that overlap the city. If this differs across the city, use the highest total. Leave either box blank to skip that check.</p>
       <details class="iaao-reference">
         <summary>Change the three exemption designs</summary>
         <div class="det-body">
@@ -908,13 +974,13 @@ details.doc[open] .doc-title::before{content:"▾ "}
       <p class="stale" id="staleNote" role="status" hidden>An input was changed after these results were made. They still show the earlier inputs. Press Show the results again to update them.</p>
       <div class="tabs" role="tablist" id="tabs" aria-label="Exemption design for the results"></div>
       <div class="twostep" id="steps"></div>
-      <div class="card" style="margin:0 0 16px" id="cutCard" hidden><h3 id="cutH"></h3><p class="finding" id="cutFind"></p><div id="cutTblBox" class="scroll"></div><p class="note" id="cutNote"></p></div>
+      <div class="card" style="margin:0 0 16px" id="cutCard" hidden><h3 id="cutH"></h3><div class="summary-grid four" id="cutRates"></div><p class="finding" id="cutFind"></p><div id="cutTblBox" class="scroll"></div><p class="note" id="cutNote"></p></div>
       <p class="finding" id="lead"></p>
       <div class="kpis" id="kpis"></div>
       <div class="grid2">
         <div class="card"><h3>Who pays more and who pays less</h3><p class="note">Yearly change from the exemption alone for each type of property. Cedar pays more than without the exemption, gray pays less.</p><p class="finding" id="classFind"></p><div class="fig" id="figClass"></div></div>
         <div class="card"><h3>How the change falls across home values</h3><p class="note">Every home sorted by value into ten equal groups, lowest (D1) to highest (D10). Each bar is that group's change from the exemption alone, as a share of its tax bill.</p><p class="finding" id="decFind"></p><div class="fig" id="figDec"></div></div>
-        <div class="card"><h3>The tax break for new construction</h3><p class="note">Yearly tax on each added $100,000 of building value, without and with the exemption, for all three designs, before any cut for the $5.90 limit.</p><div class="fig" id="figInc"></div></div>
+        <div class="card"><h3>The tax break for new construction</h3><p class="note">Yearly tax on each added $100,000 of building value, without and with the exemption, for all three designs, before any cut for the rate limits.</p><div class="fig" id="figInc"></div></div>
         <div class="card"><h3>Share of properties paying more, by land share</h3><p class="note">Land share is the part of a property's value that is land. A vacant lot is 100% land. Dollars at right are the yearly change from the exemption alone.</p><div class="fig" id="figBand"></div></div>
       </div>
       <div class="card" style="margin-top:16px"><h3>Detail by type of property</h3><p class="note"><span id="tblNote"></span></p><div class="scroll"><table class="doc-table" id="classTbl"></table></div></div>
@@ -964,7 +1030,7 @@ details.doc[open] .doc-title::before{content:"▾ "}
 <p>No vendor bill is included. The estimate assumes the software vendor makes the change under the existing maintenance contract at no extra charge, so the cost is that other software improvements wait while the legislative change goes first. A county whose contract does not cover legislative changes would have a vendor bill as well.</p>
 <p>The hours are planning estimates and the hourly rates are placeholder loaded rates (Assessor $85, levy staff $75, appraiser $60, customer service $45, IT $70); each county should use its own. Land values carry most of the cost: once the land and building split sets a tax, the office has to defend land values in a built up city with few vacant land sales. Treasurer costs are not included.</p>
 <h3>The bill as drafted: the city regular levy</h3>
-<p>If the city applied a full building exemption to its $14.0 million regular levy, as the draft allows, the city rate would rise from about $2.20 to $4.99 and $2.17 million a year would move onto land. That puts the $5.90 stack (city plus county current expense) at $5.87 on this roll, only 3 cents under the limit. Scaled to the 2026 certified rate of $2.2537, the same exemption reaches about $5.99 and breaches it, which triggers the Section 8 loop and leaves the Assessor to decide whose exemption is cut.</p>
+<p>If the city applied a full building exemption to its $14.0 million regular levy, as the draft allows, the city rate would rise from about $2.20 to $4.99 and $2.17 million a year would move onto land. That is $1.39 over the city's own limit of $3.60 per $1,000 ($3.375 with no firefighters' pension levy), so the Section 8 cut applies and the percentage falls to about 69. The aggregate against the $5.90 limit (city plus the county general fund) would be $5.87 on this roll, $5.96 where Hospital District 304 also counts, and about $5.99 scaled to the 2026 certified rate of $2.2537.</p>
 <p>The as drafted version also adds the Section 9 shadow rate, Section 10 tax increment tracking, and a much larger stake in every land value appeal. Those are the costs the excess levy limit removes.</p>
 <h3>Running it for another city</h3>
 <p>The <a href="#calc">calculator on this page</a> runs in a web browser with nothing to install, and the county&#x27;s file never leaves the computer. Each county pulls one spreadsheet (Excel or CSV) from its own system:</p>
@@ -1077,9 +1143,9 @@ details.doc[open] .doc-title::before{content:"▾ "}
         <li><strong>Other exemptions come off building value first</strong> (draft Sec. 5), and the building exemption comes off what is left: a base amount, then a percentage of the rest (Sec. 4).</li>
         <li><strong>Business personal property and state assessed property get no building exemption</strong> (Sec. 4(2)). State assessed accounts are held harmless (Sec. 6): they pay what they would have without the exemption.</li>
         <li><strong>The rate is solved in one step.</strong> Without the exemption, the rate is the levy divided by total taxable value. With it, the rate is whatever collects the rest of the levy from the smaller base. Every design collects exactly the levy amount. The one exception is a file where a design leaves nothing to tax; the calculator says so instead of showing results for that design.</li>
-        <li><strong>The $5.90 limit</strong> (RCW 84.52.043) is checked on the regular levy. If the levy's rate with the exemption plus the other rates entered passes $5.90, the calculator finds the largest exemption that fits, once by cutting only the base (to the nearest $100) and once by cutting only the percentage (to the nearest hundredth). The draft leaves that choice to each assessor. The 1 percent limit is not tested, one total for other levies is used for the whole city, and state assessed accounts, which keep the lower rate, are not part of the test.</li>
+        <li><strong>Two rate limits</strong> (RCW 84.52.043) are checked on the regular levy: the city's own limit, and the $5.90 aggregate of the city's rate and the other rates entered. If either is passed, the calculator finds the largest exemption that fits, once by cutting only the base (to the nearest $100) and once by cutting only the percentage (to the nearest hundredth). The draft leaves that choice to each assessor. The 1 percent limit is not tested, one total for other levies is used for the whole city, and state assessed accounts, which keep the lower rate, are not part of the test.</li>
       </ol>
-      <p class="note"><strong>Limits.</strong> Results are estimates for discussion, not a levy certification or an official determination of any tax. <strong>This is a first year, static model with no behavior change.</strong> It shows who would pay in year one with every value, building and price held as it is on the roll. It does not model any change in construction, land prices, rents or assessed values, and it does not look past the first year. The bill is intended to produce exactly that kind of change over time, so the model cannot say whether it would. Section numbers refer to the draft dated September 15, 2026; this page does not link to the draft text. "Median" in the tables is the true median: for a group with an even number of accounts it is the average of the two middle values. The calculator counts every row in the file, so an account that appears twice is counted twice; it warns when that happens, and it warns when blank values are read as zero. They rely on the land and building values on the roll, which today carry no separate tax weight and are the least tested numbers in most files. Current use parcels are taxed at their classified value and are not held harmless. The Mount Vernon results were checked against an independent recalculation from the county's raw data and agree to the cent; the as written regular levy test agrees within a dollar. The calculator groups property by statewide DOR land use codes, so its property types differ slightly from the Skagit groupings in the Findings section and the full analysis.</p>
+      <p class="note"><strong>Limits.</strong> Results are estimates for discussion, not a levy certification or an official determination of any tax. <strong>This is a first year, static model with no behavior change.</strong> It shows who would pay in year one with every value, building and price held as it is on the roll. It does not model any change in construction, land prices, rents or assessed values, and it does not look past the first year. The bill is intended to produce exactly that kind of change over time, so the model cannot say whether it would. Section numbers refer to the draft dated September 15, 2026; this page does not link to the draft text. "Median" in the tables is the true median: for a group with an even number of accounts it is the average of the two middle values. The calculator counts every row in the file, so an account that appears twice is counted twice; it warns when that happens, and it warns when blank values are read as zero. They rely on the land and building values on the roll, which today carry no separate tax weight and are the least tested numbers in most files. Current use parcels are taxed at their classified value and are not held harmless. Supporters say that where another exemption already covers a building, what is left of this one carries over to the land. This model does not do that; on the Mount Vernon roll, doing it for the standard design would make the city rate $3.88 instead of $3.83. The Mount Vernon results were checked against an independent recalculation from the county's raw data and agree to the cent; the as written regular levy test agrees within a dollar. The calculator groups property by statewide DOR land use codes, so its property types differ slightly from the Skagit groupings in the Findings section and the full analysis.</p>
     </section>
 
   </div>
@@ -1144,7 +1210,7 @@ function setMode(m, first) {
   const v = kept[m] || ['', ...M.designs.flatMap(d => [d.base, d.pct])];
   FIELDS.forEach((id, i) => { $(id).value = v[i]; });
   $('levyLabel').textContent = M.label; $('modeNote').textContent = M.note; $('designNote').textContent = M.designNote;
-  $('otherBox').hidden = $('otherNote').hidden = m !== 'bill';
+  $('ownBox').hidden = $('otherBox').hidden = $('otherNote').hidden = m !== 'bill';
   document.querySelectorAll('#modes input').forEach(e => { e.checked = e.value === m; });
   $('levyWarn').hidden = true;
   if (!first) { hintLevy(); markStale(); }
@@ -1449,7 +1515,7 @@ function showCheck(out, msgs, label) {
 }
 // V-12: editing any input after a run leaves the old results on screen, so say so until Run is pressed again.
 function markStale() { if (results && !$('results').hidden) $('staleNote').hidden = false; }
-['levy', 'otherRate', 'base0', 'pct0', 'base1', 'pct1', 'base2', 'pct2'].forEach(id => { const e = $(id); if (e) e.addEventListener('input', markStale); });
+['levy', 'ownRate', 'otherRate', 'base0', 'pct0', 'base1', 'pct1', 'base2', 'pct2'].forEach(id => { const e = $(id); if (e) e.addEventListener('input', markStale); });
 $('levy').addEventListener('input', () => { $('levyWarn').hidden = true; });
 
 $('file').onchange = e => openFile(e.target.files[0]);
@@ -1522,13 +1588,13 @@ function twoSteps(o) {
 }
 const MV_SCEN = {
   S1: {tab: 'Standard design: $200,000 plus 50%', steps: {levy: '$14.0 million', r0: 2.2048, r1: 3.8273, base: 200000, pct: 50, existing: true}, ...MV.S1,
-       moved: '$1.17M', more: '3,425', less: '8,737 pay less than without it', inc: '$220 to $191', incSub: 'a year per $100,000 above the first $200,000, city levy only', cost: 'Not estimated', costSub: 'adds a second roll every year; see the next section',
+       moved: '$1.17M', more: '3,425', less: '8,737 pay less than without it', inc: '$220 to $191', incSub: 'a year per $100,000 above the first $200,000, city levy only', cost: 'Not estimated', costSub: 'adds a second roll every year; see Challenges',
        decH: 'Nine of ten groups of homes pay less; the lowest value tenth pays slightly more',
-       lead: 'The design supporters call standard: the first $200,000 of each building exempt, plus 50 percent of the rest, on the city\'s existing $14.0 million regular levy. The lowest value tenth of homes pays 0.7 percent more on its whole bill; the other nine pay 0.9 to 2.0 percent less. Businesses, apartments and vacant land pay more. The total against the $5.90 limit would be $4.71, so no cut is needed.'},
+       lead: 'The design supporters call standard: the first $200,000 of each building exempt, plus 50 percent of the rest, on the city\'s existing $14.0 million regular levy. The lowest value tenth of homes pays 0.7 percent more on its whole bill; the other nine pay 0.9 to 2.0 percent less. Businesses, apartments and vacant land pay more. These are the results as adopted. The city\'s rate would pass its own limit, so the exemption would have to be cut first.'},
   S2: {tab: '$200,000 plus 75%', steps: {levy: '$14.0 million', r0: 2.2048, r1: 4.3330, base: 200000, pct: 75, existing: true}, ...MV.S2,
-       moved: '$1.51M', more: '4,602', less: '7,559 pay less than without it', inc: '$220 to $108', incSub: 'a year per $100,000 above the first $200,000, city levy only', cost: 'Not estimated', costSub: 'adds a second roll every year; see the next section',
+       moved: '$1.51M', more: '4,602', less: '7,559 pay less than without it', inc: '$220 to $108', incSub: 'a year per $100,000 above the first $200,000, city levy only', cost: 'Not estimated', costSub: 'adds a second roll every year; see Challenges',
        decH: 'The three lowest value groups of homes pay more; the rest pay less',
-       lead: 'The example supporters give for Spokane, applied to Mount Vernon\'s $14.0 million regular levy. The lowest value tenth of homes pays 3.3 percent more and the highest pays 3.0 percent less. The total against the $5.90 limit would be $5.22, so no cut is needed.'},
+       lead: 'The example supporters give for Spokane, applied to Mount Vernon\'s $14.0 million regular levy. The lowest value tenth of homes pays 3.3 percent more and the highest pays 3.0 percent less. These are the results as adopted. The city\'s rate would pass its own limit, so the exemption would have to be cut first.'},
   A1: {tab: 'Amended: every building exempt', steps: {levy: '$4.0 million', r0: 0.6352, r1: 1.4508, base: 0, pct: 100}, ...MV.A1,
        moved: '$606,000', more: '5,196', less: '6,288 pay less than without it', inc: '$64 to $0', incSub: 'a year per $100,000 of new building', cost: '$401,000', costSub: 'over ten years, for one city',
        decH: 'Lower value homes pay more, higher value homes pay less',
@@ -1542,15 +1608,42 @@ const MV_SCEN = {
        decH: 'Most homes pay less; the highest value tenth pays more',
        lead: 'Only the first $250,000 of each building exempt. Every tenth of homes but the highest pays less; commercial and apartment buildings pay more, and building above the base is taxed more heavily than under the same levy without the exemption.'},
   W1: {tab: 'Every building exempt', steps: {levy: '$14.0 million', r0: 2.2048, r1: 4.9928, base: 0, pct: 100, existing: true}, ...MV.W1,
-       moved: '$2.17M', more: '5,697', less: '6,463 pay less than without it', inc: '$220 to $0', incSub: 'a year per $100,000 of new building, city levy only', cost: 'Not estimated', costSub: 'adds a second roll every year; see the next section',
+       moved: '$2.17M', more: '5,697', less: '6,463 pay less than without it', inc: '$220 to $0', incSub: 'a year per $100,000 of new building, city levy only', cost: 'Not estimated', costSub: 'adds a second roll every year; see Challenges',
        decH: 'Lower value homes pay more, higher value homes pay less',
-       lead: 'The bill as written, at its fullest: every building exempt from the city\'s existing $14.0 million regular levy. The lowest value tenth of homes pays 6.7 percent more and the highest pays 5.5 percent less. A later section lists where this version cannot be administered as drafted.'}
+       lead: 'The bill as written, at its fullest: every building exempt from the city\'s existing $14.0 million regular levy. The lowest value tenth of homes pays 6.7 percent more and the highest pays 5.5 percent less. These are the results as adopted. The city\'s rate would pass its own limit, so the exemption would have to be cut first.'}
 };
+const MV_CUT = {"S1": {"rows": [["As adopted, over the limit", "$200,000 plus 50%", "$3.83", "$4.71", "$1,169,128", "3,425", "8,737", "+0.7%", "-1.1%"], ["Cut only the base", "$144,700 plus 50%", "$3.60", "$4.48", "$952,535", "3,457", "8,705", "0.0%", "-1.2%"], ["Cut only the percentage", "$200,000 plus 36.47%", "$3.60", "$4.48", "$1,113,572", "3,221", "8,941", "-0.5%", "-0.2%"]], "alt": "a base of $88,200 or a percentage of 21.29"}, "S2": {"rows": [["As adopted, over the limit", "$200,000 plus 75%", "$4.33", "$5.21", "$1,513,439", "4,602", "7,559", "+3.3%", "-3.0%"], ["Cut only the base", null], ["Cut only the percentage", "$200,000 plus 36.47%", "$3.60", "$4.48", "$1,113,572", "3,221", "8,941", "-0.5%", "-0.2%"]], "alt": "a percentage of 21.29"}, "W1": {"rows": [["As adopted, over the limit", "100%", "$4.99", "$5.87", "$2,167,418", "5,697", "6,463", "+6.7%", "-5.5%"], ["Cut only the percentage", "69.4%", "$3.60", "$4.48", "$1,084,541", "5,697", "6,463", "+3.3%", "-2.8%"]], "alt": "a percentage of 62.09"}};
+const MV_OTHER = 0.8820, MV_H304 = 0.0901, MV_OWN = 3.60; // 2026 certified: county general fund; Hospital District 304; the city's own limit with a firefighters' pension
+// The levy rate before and after, how much it changes, and where that leaves the two limits. Used in the findings and the results.
+const usd2 = v => '$' + v.toFixed(2), cents = v => v < 0.995 ? Math.round(v * 100) + ' cents' : usd2(v);
+const upBy = (a, b) => a ? `up ${Math.round((b / a - 1) * 100)} percent` : '';
+function rateCards(o) {
+  const over = v => v > 1e-9, c = [
+    [o.label, `${usd2(o.r0)} to ${usd2(o.r1)}`, 'per $1,000 of taxable value, without and with the exemption'],
+    ['Change in that rate', '+' + usd2(o.r1 - o.r0), `${upBy(o.r0, o.r1)}, from $${o.r0.toFixed(4)} to $${o.r1.toFixed(4)}`]];
+  if (o.voted) c.push(["City's own rate limit", 'Not counted', 'a voter approved excess levy is outside this limit'], ['Aggregate, $5.90 limit', 'Not counted', 'a voter approved excess levy is outside this limit']);
+  else {
+    if (o.own != null) c.push(["City's own rate limit", usd2(o.own), over(o.r1 - o.own) ? `passed by ${cents(o.r1 - o.own)}, so the exemption must be cut` : `${cents(o.own - o.r1)} of room left`]);
+    if (o.other != null) c.push(['Aggregate, $5.90 limit', `${usd2(o.r0 + o.other)} to ${usd2(o.r1 + o.other)}`, over(o.r1 + o.other - LIMIT) ? `passed by ${cents(o.r1 + o.other - LIMIT)}, so the exemption must be cut` : `${o.what}; ${cents(LIMIT - o.r1 - o.other)} of room left`]);
+  }
+  return c.map(([l, v, t]) => `<div class="summary-stat"><div class="summary-stat-label">${esc(l)}</div><div class="summary-stat-value">${esc(v)}</div><div class="summary-stat-sub">${esc(t)}</div></div>`).join('');
+}
 let mvCur = 'S1';
 function renderMV() {
   const sc = MV_SCEN[mvCur];
   $('mvLead').textContent = sc.lead;
   $('mvSteps').innerHTML = twoSteps({...sc.steps, moved: sc.moved});
+  const ex = !!sc.steps.existing;
+  $('mvRates').innerHTML = rateCards({label: ex ? 'City levy rate' : 'New levy rate', r0: sc.steps.r0, r1: sc.steps.r1, voted: !ex, own: MV_OWN, other: MV_OTHER, what: 'city plus county general fund'});
+  $('mvRateNote').textContent = ex ? `The aggregate is the city levy plus the county general fund levy ($0.88), the only levies counted against the $5.90 limit for 13,256 of the 13,895 accounts. The other 639 also count Hospital District 304 ($0.09), which makes theirs ${usd2(sc.steps.r1 + MV_OTHER + MV_H304)}. The state school levy, school levies, bonds, EMS, conservation futures and the port are not counted (RCW 84.52.043). The city's own limit is $3.375, or $3.60 with a firefighters' pension levy (RCW 41.16.060); $3.60 is used here. The $2.20 starting rate is the certified 2026 levy divided by this newer roll. The rate certified for 2026 was $2.2537.` : 'The rate for a new voter approved levy, without and with the exemption. The city\'s regular levy does not change.';
+  const cut = MV_CUT[mvCur]; $('mvCutCard').hidden = !cut;
+  if (cut) {
+    const none = cut.rows.some(x => x[1] === null);
+    $('mvCutFind').innerHTML = `<strong>Mount Vernon could not use this design as adopted.</strong> The city's rate would be ${usd2(sc.steps.r1)}, over its own limit of $3.60. Supporters say the exemption shrinks until the rate fits. ` + (none ? 'Cutting the base is not enough even at zero, so the percentage has to be cut.' : cut.rows.length > 2 ? 'The draft does not say whether to cut the base or the percentage, and the two leave different people paying.' : 'With no base in this design, only the percentage can be cut.');
+    $('mvCutTbl').innerHTML = `<table class="doc-table"><thead><tr><th>Choice</th>${['Exemption left', 'City rate', 'Aggregate', 'Moved a year', 'Pay more', 'Pay less', 'Lowest value tenth of homes', 'Highest value tenth'].map(h => `<th class="n wrap">${h}</th>`).join('')}</tr></thead><tbody>${cut.rows.map(x => `<tr><td>${x[0]}</td>${x[1] === null ? '<td colspan="8">Not enough by itself: even at zero, the city\'s rate is still over its limit.</td>' : x.slice(1).map(v => `<td class="n">${v}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+    $('mvCutNote').textContent = `Without a firefighters' pension levy the limit is $3.375, and the cut goes deeper: ${cut.alt}.` + ' At its limit the city would have no room under its own rate for a later lid lift unless the exemption shrinks again. The last two columns are the change as a share of the whole tax bill.';
+  }
+  $('mvWhoH').textContent = ex ? 'Who pays, as adopted and before any cut' : 'Who pays';
   $('mvMoved').textContent = sc.moved; $('mvMore').textContent = sc.more; $('mvLess').textContent = sc.less;
   $('mvInc').textContent = sc.inc; $('mvIncSub').textContent = sc.incSub;
   $('mvCost').textContent = sc.cost; $('mvCostSub').textContent = sc.costSub;
@@ -1606,20 +1699,21 @@ function solve(L, T0, BT, S, base, pct) {
   return {R0, R1, before, after, empty: s1 === 0 && (L - R0 * sProt) > 0.005};
 }
 
-// The $5.90 limit (Sec. 8 of the draft). When the city's rate with the exemption plus the other levies passes the limit, the
-// assessor must cut the exemption, and the draft does not say how. This finds the largest exemption that fits when only the base
-// is cut, and when only the percentage is cut. The rate falls steadily as either is cut, so halving the interval finds it.
-function cutback(res, other, measure) {
-  const total = R => R * 1000 + other, fits = d => { const m = measure(d); return !m.empty && total(m.R1) <= LIMIT + 1e-9; };
-  const out = {before: total(res.R0), stack: total(res.R1)};
-  if (out.before > LIMIT + 1e-9) return {...out, state: 'over before'};
-  if (out.stack <= LIMIT + 1e-9) return {...out, state: 'fits'};
+// The rate limits (Sec. 8 of the draft): the city's own limit, and the $5.90 aggregate. When either is passed, the assessor must cut
+// the exemption, and the draft does not say how. This finds the largest exemption that fits when only the base is cut, and when only
+// the percentage is cut. The rate falls steadily as either is cut, so halving the interval finds it. A blank limit is not checked.
+function cutback(res, own, other, measure) {
+  const k = R => R * 1000, sum = R => other == null ? null : k(R) + other;
+  const ok = R => (own == null || k(R) <= own + 1e-9) && (other == null || k(R) + other <= LIMIT + 1e-9), fits = d => { const m = measure(d); return !m.empty && ok(m.R1); };
+  const out = {own, other, r0: k(res.R0), r1: k(res.R1), before: sum(res.R0), stack: sum(res.R1)};
+  if (!ok(res.R0)) return {...out, state: 'over before'};
+  if (ok(res.R1)) return {...out, state: 'fits'};
   const find = (hi, make, step) => {
     if (!hi) return {none: true};
     if (!fits(make(0))) return {short: true};
     let lo = 0, up = Math.floor(hi / step); // whole steps, rounded down, so the answer always fits
     while (up - lo > 1) { const mid = Math.floor((lo + up) / 2); if (fits(make(mid * step))) lo = mid; else up = mid; }
-    const m = measure(make(lo * step)); return {res: m, stack: total(m.R1)};
+    const m = measure(make(lo * step)); return {res: m, stack: sum(m.R1)};
   };
   return {...out, state: 'over', base: find(res.d.base, v => ({...res.d, base: v}), 100), pct: find(res.d.pct, v => ({...res.d, pct: Math.round(v * 100) / 100}), 0.01)};
 }
@@ -1641,16 +1735,20 @@ function words() {
 // The whole bill before the exemption. A regular levy is already inside total_tax; a new levy is not.
 const wholeBill = (res, i) => results.mode === 'bill' ? Math.max(rows[i].bill, res.before[i]) : rows[i].bill + res.before[i];
 // One sentence and, when the limit is passed, one row for each way to cut.
+const limitWords = R => 'The rate limits checked: ' + [R.own != null ? `the city's own limit, $${R.own.toFixed(4)} per $1,000` : '', R.other != null ? `the $5.90 aggregate, with $${R.other.toFixed(4)} of other levies` : ''].filter(Boolean).join(', and ') + ' (RCW 84.52.043).';
 function cutWords(res) {
   const c = res.cut; if (!c) return null;
-  const f = v => '$' + v.toFixed(2);
-  if (c.state === 'over before') return {h: 'Already over the $5.90 limit', t: `Before any exemption, this levy and the other levies you entered add to ${f(c.before)} per $1,000. Check both numbers: a certified levy should not be over the limit.`, rows: []};
-  if (c.state === 'fits') return {h: 'Under the $5.90 limit', t: `With the exemption, this levy and the other levies you entered add to ${f(c.stack)} per $1,000, ${f(LIMIT - c.stack)} under the limit. No cut is needed on these numbers.`, rows: []};
+  const own = c.own != null, agg = c.other != null;
+  const rate = `The city's rate goes from ${usd2(c.r0)} to ${usd2(c.r1)} per $1,000, ${upBy(c.r0, c.r1)}.`;
+  const o1 = !own ? '' : c.r1 > c.own + 1e-9 ? ` That is ${cents(c.r1 - c.own)} over the city's own limit of ${usd2(c.own)}.` : ` The city's own limit is ${usd2(c.own)}.`;
+  const o2 = !agg ? '' : ` The aggregate goes from ${usd2(c.before)} to ${usd2(c.stack)}, ${c.stack > LIMIT + 1e-9 ? cents(c.stack - LIMIT) + ' over' : cents(LIMIT - c.stack) + ' under'} the $5.90 limit.`;
+  if (c.state === 'over before') return {h: 'Already over a rate limit', t: `Before any exemption, the city's rate is ${usd2(c.r0)} per $1,000${agg ? ' and the aggregate is ' + usd2(c.before) : ''}. Check the numbers entered: a certified levy should not be over ${own && c.r0 > c.own + 1e-9 ? "the city's own limit of " + usd2(c.own) : 'the $5.90 limit'}.`, rows: []};
+  if (c.state === 'fits') return {h: 'Under the rate limits checked', t: `${rate}${o1}${o2} No cut is needed on these numbers.`, rows: []};
   const row = (k, o) => o.none ? null : o.short ? {k, short: true} : {k, r: o.res, stack: o.stack};
-  const list = [{k: 'As adopted, not allowed', r: res, stack: c.stack}, row('Cut only the base', c.base), row('Cut only the percentage', c.pct)].filter(Boolean);
+  const list = [{k: 'As adopted', r: res, stack: c.stack}, row('Cut the base', c.base), row('Cut the percent', c.pct)].filter(Boolean);
   const a = c.base.res, b = c.pct.res;
   const cmp = a && b ? ` Cutting the base moves ${money(a.moved)} a year and ${fmt0(a.more)} accounts pay more; cutting the percentage moves ${money(b.moved)} and ${fmt0(b.more)} pay more.` : '';
-  return {h: 'Over the $5.90 limit: the assessor would have to cut this exemption', t: `With the exemption, this levy and the other levies you entered add to ${f(c.stack)} per $1,000. The draft tells the assessor to cut the exemption until the total fits, ${c.base.none || c.pct.none ? 'but does not give a formula.' : 'but does not say whether to cut the base or the percentage.'}${cmp}`, rows: list};
+  return {h: 'Over a rate limit: the assessor would have to cut this exemption', t: `${rate}${o1}${o2} The draft tells the assessor to cut the exemption until it fits, ${!c.base.res || !c.pct.res ? 'but does not give a formula.' : 'but does not say whether to cut the base or the percentage.'}${cmp}`, rows: list};
 }
 
 function run() {
@@ -1676,7 +1774,9 @@ function run() {
   results.P = P; results.L = L; results.mode = mode;
   const oth = $('otherRate').value;
   results.other = amend || oth === '' ? null : Math.max(0, +oth || 0);
-  if (results.other != null) results.forEach(r => { if (!r.empty) r.cut = cutback(r, results.other, measure); });
+  const ow = $('ownRate').value;
+  results.own = amend || ow === '' ? null : Math.max(0, +ow || 0);
+  if (results.other != null || results.own != null) results.forEach(r => { if (!r.empty) r.cut = cutback(r, results.own, results.other, measure); });
   results.rows = rows;
   $('results').hidden = false; $('staleNote').hidden = true; $('levyWarn').hidden = true;
   renderTabs(); render();
@@ -1739,7 +1839,7 @@ function render() {
   const k = $('kpis'); k.replaceChildren();
   [[short(res.moved), 'Moved from buildings to land, per year', 'The city collects ' + bigMoney(results.L) + ' with or without the exemption'],
    [fmt0(res.more), 'Pay more than without the exemption', fmt0(res.less) + ' pay less than without it; ' + w.seniors],
-   ['$' + (res.R0 * 1000).toFixed(2) + ' → $' + (res.R1 * 1000).toFixed(2), 'Levy rate per $1,000', 'Rises because buildings leave the base'],
+   ['$' + (res.R0 * 1000).toFixed(2) + ' → $' + (res.R1 * 1000).toFixed(2), 'Levy rate per $1,000', (upBy(res.R0, res.R1) + ', because buildings leave the base').replace(/^u/, 'U')],
    [money(res.b100) + ' → ' + money(res.a100), 'Yearly tax on $100,000 of new building', res.a100 > res.b100 ? 'Higher: this design taxes new building more' : 'This drop is the incentive to build']
   ].forEach(([v, l, s]) => { const d = document.createElement('div'); d.className = 'kpi'; d.innerHTML = `<div class="l">${esc(l)}</div><div class="v">${esc(v)}</div><div class="s">${esc(s)}</div>`; k.appendChild(d); });
 
@@ -1782,16 +1882,17 @@ function render() {
   });
   tb.appendChild(body);
 
-  // the $5.90 limit
+  // the rate limits
   const cw = cutWords(res); $('cutCard').hidden = !cw;
   if (cw) {
+    $('cutRates').innerHTML = rateCards({label: 'City levy rate', r0: res.cut.r0, r1: res.cut.r1, own: results.own, other: results.other, what: 'city plus the other levies entered'});
     $('cutH').textContent = cw.h; $('cutFind').textContent = cw.t; $('cutTblBox').innerHTML = cw.rows.length ? cutTable(cw.rows) : '';
     $('cutNote').textContent = cw.rows.length ? 'Everything below shows the design as adopted, before any cut.' : '';
   }
 }
-const CUT_HEADS = ['Base', 'Percent', 'Rate per $1,000', 'Total against $5.90', 'Moved a year', 'Pay more', 'Pay less', 'Tax on $100,000 of new building'];
-const cutCells = x => ['$' + fmt0(x.r.d.base), (+x.r.d.pct.toFixed(2)) + '%', '$' + (x.r.R1 * 1000).toFixed(2), '$' + x.stack.toFixed(2), money(x.r.moved), fmt0(x.r.more), fmt0(x.r.less), money(x.r.a100)];
-const cutTable = list => `<table class="doc-table"><thead><tr><th>Choice</th>${CUT_HEADS.map(h => `<th class="n wrap">${h}</th>`).join('')}</tr></thead><tbody>${list.map(x => `<tr><td>${x.k}</td>${x.short ? `<td colspan="${CUT_HEADS.length}">Not enough by itself: even at zero, the total is still over $5.90.</td>` : cutCells(x).map(v => `<td class="n">${v}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+const CUT_HEADS = ['Base', 'Percent', 'Rate per $1,000', 'Aggregate', 'Moved a year', 'Pay more', 'Pay less', 'Tax on $100,000 of new building'];
+const cutCells = x => ['$' + fmt0(x.r.d.base), (+x.r.d.pct.toFixed(2)) + '%', '$' + (x.r.R1 * 1000).toFixed(2), x.stack == null ? 'not checked' : '$' + x.stack.toFixed(2), money(x.r.moved), fmt0(x.r.more), fmt0(x.r.less), money(x.r.a100)];
+const cutTable = list => `<table class="doc-table"><thead><tr><th>Choice</th>${CUT_HEADS.map(h => `<th class="n wrap">${h}</th>`).join('')}</tr></thead><tbody>${list.map(x => `<tr><td>${x.k}</td>${x.short ? `<td colspan="${CUT_HEADS.length}">Not enough by itself: even at zero, a rate limit is still passed.</td>` : cutCells(x).map(v => `<td class="n">${v}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 
 function barsH(fig, items) {
   fig.replaceChildren(); if (!items.length) return;
@@ -2102,11 +2203,12 @@ async function exportWorkbook() {
   R.forEach(r => { add([{v: 'Design ' + r.d.id, s: X.boldTop}, {v: plainWords(r), s: X.wrap}], 80); M.push(`B${S.length}:${colName(nD)}${S.length}`); });
   if (R.some(r => r.cut)) {
     add([]);
-    add([{v: 'The $5.90 limit (RCW 84.52.043), with $' + R.other.toFixed(4) + ' of other levies', s: X.section}]);
+    add([{v: 'The rate limits', s: X.section}]);
+    add([{v: limitWords(R), s: X.note}]); M.push(`A${S.length}:${colName(nD)}${S.length}`);
     R.forEach(r => {
       const c = cutWords(r); if (!c) return;
       add([{v: 'Design ' + r.d.id, s: X.boldTop}, {v: c.t, s: X.wrap}], c.rows.length ? 80 : 48); M.push(`B${S.length}:${colName(nD)}${S.length}`);
-      c.rows.slice(1).forEach(x => { add([{v: x.k, s: X.wrap}, {v: x.short ? 'Not enough by itself: even at zero, the total is still over $5.90.' : CUT_HEADS.map((h, i) => h + ': ' + cutCells(x)[i]).join('; ') + '.', s: X.wrap}], 48); M.push(`B${S.length}:${colName(nD)}${S.length}`); });
+      c.rows.slice(1).forEach(x => { add([{v: x.k, s: X.wrap}, {v: x.short ? 'Not enough by itself: even at zero, a rate limit is still passed.' : CUT_HEADS.map((h, i) => h + ': ' + cutCells(x)[i]).join('; ') + '.', s: X.wrap}], 48); M.push(`B${S.length}:${colName(nD)}${S.length}`); });
     });
     add([{v: 'All other figures in this workbook show each design as adopted, before any cut.', s: X.note}]); M.push(`A${S.length}:${colName(nD)}${S.length}`);
   }
@@ -2185,7 +2287,7 @@ async function exportWorkbook() {
   const N = [[{v: 'How these numbers were made', s: X.title}], []];
   [
     ['What was tested', R.mode === 'bill' ? 'The regular levy the city already collects, of the amount entered, with a building exemption under each design. This follows the Vibrant Cities Coalition\'s description of the bill (December 18, 2026) and the draft of September 15, 2026. The bill had no number or public text on December 24, 2026.' : 'A new voter approved excess levy of the amount entered, with a building exemption under each design. This follows the Vibrant Cities Act draft of September 15, 2026, limited to excess levies as the proposed amendments would require.'],
-    ['The $5.90 limit', R.mode === 'bill' ? 'When the levy rate with the exemption plus the other levies entered passes $5.90 per $1,000, the calculator finds the largest exemption that fits, cutting only the base (to the nearest $100) or only the percentage (to the nearest hundredth). The draft does not say which to cut. The 1 percent limit is not tested, and one rate for other levies is used for the whole city.' : 'Does not apply to excess levies.'],
+    ['The rate limits', R.mode === 'bill' ? 'When the levy rate with the exemption passes the city\'s own limit, or that rate plus the other levies entered passes $5.90 per $1,000, the calculator finds the largest exemption that fits, cutting only the base (to the nearest $100) or only the percentage (to the nearest hundredth). The draft does not say which to cut. The 1 percent limit is not tested, and one rate for other levies is used for the whole city.' : 'Do not apply to excess levies.'],
     ['Levy rate without', 'Levy amount divided by the taxable value of every account that pays the levy.'],
     ['Levy rate with', 'The levy amount, less what held harmless accounts pay at the rate without, divided by the taxable value left after the building exemption on every other account. Every design collects exactly the levy amount.'],
     ['Building exemption', 'Each account\'s exemption is the base (up to its building value) plus the percentage of building value above the base. Other exemptions come off building value first (Sec. 5).'],
@@ -2311,12 +2413,14 @@ section.design{break-before:page}section.tables{break-before:page}section.design
   });
   h.push('</tbody></table></div>' + (R.mode === 'bill' ? incChart : '') + '</section>');
 
+  const howMade = `${R.mode === 'bill' ? '<p class="note"><strong>How these numbers were made.</strong> ' : '<h2>How these numbers were made</h2><p>'}The levy rate without the exemption is the levy divided by the taxable value of every account that pays it. With the exemption, held harmless accounts pay at the rate without, and the rest of the levy is divided by the taxable value left after the building exemption. Each account's exemption is the base (up to its building value) plus the percentage of building value above the base; other exemptions come off building value first (Sec. 5). "% of bill" compares the change with the account's ${w.bill}. Property types follow the first digits of the DOR land use code. Results depend on the land and building split in the roll, the least tested number in most files.</p>`;
+  if (R.mode === 'bill') h.push(howMade); // sits under the building chart, so the rate limits page can end the report
   if (R.some(r => r.cut)) {
-    h.push(`<section class="tables"><h2>The $5.90 limit</h2><p>The other levies entered add to $${R.other.toFixed(4)} per $1,000 (RCW 84.52.043). The earlier pages show each design as adopted, before any cut.</p>`);
+    h.push(`<section class="tables"><h2>The rate limits</h2><p>${esc(limitWords(R))} The earlier pages show each design as adopted, before any cut.</p>`);
     R.forEach(r => { const c = cutWords(r); if (c) h.push(`<h3>Design ${r.d.id}: ${esc(designLabel(r.d))}</h3><p>${esc(c.t)}</p>${c.rows.length ? '<div class="tablewrap">' + cutTable(c.rows) + '</div>' : ''}`); });
     h.push('</section>');
   }
-  h.push(`<h2>How these numbers were made</h2><p${R.mode === 'bill' ? ' class="note"' : ''}>The levy rate without the exemption is the levy divided by the taxable value of every account that pays it. With the exemption, held harmless accounts pay at the rate without, and the rest of the levy is divided by the taxable value left after the building exemption. Each account's exemption is the base (up to its building value) plus the percentage of building value above the base; other exemptions come off building value first (Sec. 5). "% of bill" compares the change with the account's ${w.bill}. Property types follow the first digits of the DOR land use code. Results depend on the land and building split in the roll, the least tested number in most files.</p>`);
+  if (R.mode !== 'bill') h.push(howMade);
   h.push(`<footer>Made with the VCA impact calculator ${VERSION} in the WSACA Tools library, https://mav2clu50.github.io/WSACA/legislative-modeling/vibrant-cities-act/. Independent analysis by Danny Hagen, Skagit County Assessor; not a WSACA position and not endorsed by WSACA. Built with substantial help from AI. Not an official determination of any tax; final responsibility for any published figure rests with the assessor who publishes it.</footer></main></body></html>`);
   return h.join('\n');
 }
