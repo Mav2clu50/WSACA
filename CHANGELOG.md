@@ -4,7 +4,7 @@ Changes to the tools in this repository, newest first. Each entry says what chan
 
 ## Skagit County page: Vibrant Cities Act calculator added (December 23, 2026)
 
-Requested by Danny Hagen, so staff and visitors can see what is possible. Listed under office staff as an example, with the label that it is independent analysis and not a WSACA position. No tool changed.
+Requested by Danny Hagen, so staff and visitors can see what is possible. Listed in a new Legislative modeling section, since more bill models are expected, with the label that it is independent analysis and not a WSACA position. No tool changed.
 
 ## Vibrant Cities Act Impact Calculator v1.1: two separate steps (December 23, 2026)
 
