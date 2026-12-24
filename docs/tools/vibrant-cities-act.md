@@ -124,6 +124,6 @@ No parcel level data is embedded. The Mount Vernon section shows totals and char
 
 ## Updating
 
-Change the version in two places on the page: the line above the title and `VERSION` in the script, which feeds the workbook and the printed report. Then update this page, `docs/README.md`, the main `README.md`, and the changelog.
+Change the version in two places on the page: the line above the title and `VERSION` in the script, which feeds the workbook and the printed report. Then update this page, `docs/README.md`, the main `README.md`, the card on the home page, and the changelog.
 
 When the bill is redrafted, update the method if the mechanics change, rerun the Mount Vernon figures, and update the findings, the two embedded documents, and this page in the same change.
