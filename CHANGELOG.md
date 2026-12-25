@@ -6,7 +6,7 @@ Changes to the tools in this repository, newest first. Each entry says what chan
 
 Requested by Danny Hagen so staff can test it.
 
-- **New card** under For office staff on the Skagit page, marked Internal, v0.12, staff testing.
+- **New card** under For office staff on the Skagit page, marked Internal, v0.13, staff testing.
 - **Its own repository.** The tool holds real parcel data from the county's public download, with no owner names. This library does not take parcel data, so the tool lives at [Mav2clu50/skagit-comparable-sales](https://github.com/Mav2clu50/skagit-comparable-sales) and this page only links to it.
 
 **No results change** in any tool in this library.
