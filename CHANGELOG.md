@@ -24,7 +24,8 @@ Requested by Danny Hagen, so the Skagit tools look like they came from one offic
 
 Requested by Danny Hagen so staff can test it.
 
-- **New card** under For office staff on the Skagit page, marked Internal, v0.15, staff testing.
+- **New card** under For office staff on the Skagit page, marked Internal, now v0.16, staff testing.
+- **v0.16** adds appeal packets, stipulations, a withdrawal form, and the first letter to a taxpayer who appeals. The card says so.
 - **Its own repository.** The tool holds real parcel data from the county's public download, with no owner names. This library does not take parcel data, so the tool lives at [Mav2clu50/skagit-comparable-sales](https://github.com/Mav2clu50/skagit-comparable-sales) and this page only links to it.
 
 **No results change** in any tool in this library.
