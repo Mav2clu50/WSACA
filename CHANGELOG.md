@@ -2,6 +2,12 @@
 
 Changes to the tools in this repository, newest first. Each entry says what changed, whether results change, and where the evidence is.
 
+## Skagit page: Comparable Sales Finder v0.18 (December 24, 2026)
+
+- **Version number only** on this page and in the docs. In the tool's own repository, v0.18 puts condos and manufactured homes on leased land on the map, which changes some picks because the real distance is now used. The [tool's change log](https://github.com/Mav2clu50/skagit-comparable-sales/blob/main/CHANGELOG.md) has the counts.
+
+**No results change** in any tool in this library.
+
 ## Documentation refresh (December 24, 2026)
 
 Requested by Danny Hagen, so other offices can use the readmes as they are.
