@@ -2,7 +2,7 @@
 
 **Live:** [/skagit/LevyRateSheetBuilder/](https://mav2clu50.github.io/WSACA/skagit/LevyRateSheetBuilder/)
 **Audience:** the Assessor's levy staff, once a year after certification
-**Status:** version 1.5.0, December 2026. Replaces the Microsoft Publisher file the office used to lay out the sheet by hand.
+**Status:** version 1.6.0, December 2026. Replaces the Microsoft Publisher file the office used to lay out the sheet by hand.
 
 ## What it does
 
@@ -93,6 +93,12 @@ Differences from the 2026 sheet, all corrections toward PACS:
 Taxes by class on the January 2026 certificate total $311,043,245.65; the PACS report run December 18, 2026 gives $311,043,245.63. The tool flags a difference like this rather than choosing a number.
 
 The Total Taxes Levied Report run December 22, 2026 settles this: its Grand Totals are the January certificate's taxes by class, to the cent.
+
+### Version 1.6.0 (December 24, 2026)
+
+- Only the screens changed. Both PDFs were built from the 2026 practice data in version 1.5.0 and version 1.6.0. All 3 pages of the rate sheet and all 5 pages of the recording copy have the same words and are the same picture for picture.
+- The page previews on the last step can now be reached and scrolled with the keyboard.
+- Not tested: a real screen reader, printing on paper, and browsers other than Chrome.
 
 ### Version 1.5.0 (December 23, 2026)
 

@@ -2,6 +2,24 @@
 
 Changes to the tools in this repository, newest first. Each entry says what changed, whether results change, and where the evidence is.
 
+## The Skagit look: one style for the Skagit pages (December 24, 2026)
+
+Requested by Danny Hagen, so the Skagit tools look like they came from one office. The style grows out of the printed levy rate sheet: the county seal, sheet blue section bars, ruled lines, and black type.
+
+- **Pages changed.** The Skagit tools page, Make your own version, Tax District Levy Trends v1.2, Remodel and Addition Worksheet v1.4.2, All Staff Agenda Builder v1.3, and the screens of the Levy Rate Sheet Builder v1.6.0.
+- **Not changed.** The levy rate sheet and the recording copy, the printed agenda, and everything with the association's branding, including Sales Ratio Analysis and the exemption screener.
+- **What is different.** The seal hangs from the top bar. Rounded cards, colored stripes, pills, and gradients are gone. A chosen button is black, and every warning has a sign and words, not color alone. Text is larger and buttons are at least 44 pixels tall.
+- **Light screens only.** The Agenda Builder and the Levy Rate Sheet Builder no longer switch to a dark version.
+- **On a phone,** the county list in Levy Trends puts each name, bar, and amount on its own line, so the names no longer wrap one word at a time. The Levy Rate Sheet Builder names the step you are on.
+- **Header photo removed** from the Skagit page and Make your own version, along with its credit.
+- **Fonts.** The Remodel worksheet and Levy Trends now embed only Public Sans.
+
+**No results change.** Old and new were run side by side. Rate sheet and recording copy: all 8 pages are the same picture for picture. Agenda: the PDF, the speaker copy, and the Word file are the same. Remodel: 400 made up cases gave the same text. Levy Trends: all 10 starting questions and all 107 levy codes gave the same words and numbers.
+
+**Checked.** Automated accessibility checks (axe, WCAG 2.1 A and AA) found no problems on any page at phone and computer widths, and nothing runs off the side at 320 pixels or with text at 200 percent. Not tested: a real screen reader, printing on paper, and browsers other than Chrome.
+
+**Learned.** White type on a filled button prints as pale gray when the browser drops backgrounds. Chosen buttons now keep their black fill on paper.
+
 ## Skagit page: Comparable Sales Finder added for staff testing (December 24, 2026)
 
 Requested by Danny Hagen so staff can test it.

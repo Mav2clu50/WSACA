@@ -17,7 +17,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
+<body class="sk">
 <style>
 header{background:var(--blue);color:#fff}
 header .in{max-width:1000px;margin:auto;padding:24px 20px 20px;display:flex;gap:18px;align-items:center}
@@ -49,7 +49,9 @@ section.step h2{font-size:26px;margin-bottom:6px}
 .skip:focus{left:8px;top:8px}
 </style>
 <a class="skip" href="#main">Skip to the steps</a>
-<header><div class="in"><img id="seal" alt=""><div><h1>Levy Rate Sheet Builder</h1><p>Make this year's levy rate sheet and the copy for the Auditor in four steps.</p></div></div></header>
+<header class="sk-head sk-head-open"><div class="sk-head-bar"><p><span class="in1">Skagit County</span><span class="in2" aria-hidden="true">Levy Rate Sheet Builder</span></p><div><a href="../">All Skagit tools</a></div></div>
+<img class="sk-seal" id="seal" alt="Skagit County seal"><div class="sk-head-room"></div>
+<div class="sk-head-title"><h1>Levy Rate Sheet Builder</h1><p>Skagit County Assessor</p><p class="sk-lead">Make this year's levy rate sheet and the copy for the Auditor in four steps.</p></div></header>
 <nav aria-label="Steps"><ol class="steps">
  <li><button data-go="1" aria-current="step"><b>1</b><span>Add the PACS reports</span></button></li>
  <li><button data-go="2" disabled><b>2</b><span>Answer a few questions</span></button></li>
@@ -233,8 +235,8 @@ body:not(.tech) .src{display:none}
 <h2 id="h4" tabindex="-1">Download</h2>
 <p class="lead" id="cmsg" role="status">Building the documents…</p>
 <div class="outs">
- <div class="out" data-for="sheet"><h3>Levy rate sheet (11 x 17)</h3><p class="hint">Three pages. Print on 11 x 17 paper.</p><div class="thumbs" id="th-sheet"></div><p class="hint" id="sheetwait" hidden></p><button class="btn pri" id="dl-sheet" disabled>Download rate sheet</button></div>
- <div class="out" data-for="rec"><h3>Copy for recording (letter)</h3><p class="hint">Page 1 is the certificate for the Assessor, Treasurer, and Auditor to sign.</p><div class="thumbs" id="th-rec"></div><p class="hint bad" id="recwait" hidden></p><button class="btn pri" id="dl-rec" disabled>Download recording copy</button></div>
+ <div class="out" data-for="sheet"><h3>Levy rate sheet (11 x 17)</h3><p class="hint">Three pages. Print on 11 x 17 paper.</p><div class="thumbs" id="th-sheet" tabindex="0" role="group" aria-label="Rate sheet pages"></div><p class="hint" id="sheetwait" hidden></p><button class="btn pri" id="dl-sheet" disabled>Download rate sheet</button></div>
+ <div class="out" data-for="rec"><h3>Copy for recording (letter)</h3><p class="hint">Page 1 is the certificate for the Assessor, Treasurer, and Auditor to sign.</p><div class="thumbs" id="th-rec" tabindex="0" role="group" aria-label="Recording copy pages"></div><p class="hint bad" id="recwait" hidden></p><button class="btn pri" id="dl-rec" disabled>Download recording copy</button></div>
 </div>
 <h3 style="margin-top:24px;font-size:19px">What to do next</h3>
 <ol class="next">
@@ -254,12 +256,282 @@ footer.about h2{font-size:17px;color:var(--ink)}
 footer.about p{margin:0 0 8px;max-width:90ch}
 footer.about a{color:var(--blueink)}
 </style>
+<style>
+/* SKAGIT TOOL STYLE, version 1.0, December 24, 2026
+   One look for every Skagit County Assessor browser tool. It grows out of the levy rate sheet.
+   Change settings here at the top. Everything below reads from them. */
+
+:root{
+  /* Colors */
+  --sheet-blue:#1D4F7A;   /* section bars, links, bars in charts. The rate sheet's own blue. */
+  --ink:#111111;          /* text, box outlines, main buttons, the chosen option */
+  --paper:#FFFFFF;        /* every page background */
+  --zebra:#F3F4F5;        /* every other row */
+  --rule:#C4C8CC;         /* thin lines between rows */
+  --quiet:#4A5157;        /* "Same" and other text that can step back */
+  --river:#D9E8F1;        /* the one row that is about this home or this result */
+  --evergreen:#23603F;    /* good. Always with a check mark and a word. */
+  --drygrass:#7A5200;     /* look again. Always with a triangle and a word. */
+  --lotline:#8E949A;      /* parcel lines on maps only */
+  --focus:#E0A526;        /* the ring around the thing the keyboard is on */
+
+  /* Letters. All sizes grow together when someone picks Larger text. */
+  --font:"Public Sans",Arial,sans-serif;
+  --size-title:1.4375rem; /* 23 */
+  --size-key:1.3125rem;   /* 21, the number that matters most */
+  --size-price:1.1875rem; /* 19 */
+  --size-row:1.0625rem;   /* 17 */
+  --size-text:1rem;       /* 16 */
+  --size-small:.9375rem;  /* 15, the smallest size for anything people need */
+  --size-foot:.875rem;    /* 14, the footer only */
+  --larger:120%;          /* how much Larger text grows the page */
+
+  /* Space and lines */
+  --edge:16px;            /* page edge to text */
+  --gap:14px;             /* between sections */
+  --tap:48px;             /* shortest button or box */
+  --heavy:2px;            /* outlines and the line under a heading row */
+  --bar-chart:9px;        /* thickness of a bar in a row */
+}
+
+/* Base */
+.sk{margin:0;background:var(--paper);color:var(--ink);font:400 var(--size-text)/1.4 var(--font);color-scheme:light;overflow-wrap:break-word;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html.sk-larger{font-size:var(--larger)}
+.sk *,.sk *::before,.sk *::after{box-sizing:border-box}
+.sk [hidden]{display:none!important}
+.sk a{color:var(--sheet-blue);text-decoration:underline;text-underline-offset:3px}
+.sk b,.sk strong,.sk-strong{font-weight:700}
+.sk p{margin:0}
+.sk .sk-num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.sk svg{flex:none}
+.sk :focus-visible{outline:3px solid var(--ink);outline-offset:0;box-shadow:0 0 0 7px var(--focus);position:relative;z-index:3}
+.sk-skip{position:absolute;left:-9999px}
+.sk-skip:focus{left:8px;top:8px;background:var(--paper);padding:12px 16px;z-index:20}
+.sk-out{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.sk *,.sk *::before,.sk *::after{animation:none!important;transition:none!important}}
+
+/* 1. Header. The seal hangs from the blue bar. Add sk-head-open on a tool's first screen. */
+.sk-head{position:relative;background:var(--paper)}
+.sk-head-bar{background:var(--sheet-blue);color:#fff;min-height:50px;display:flex;align-items:stretch;justify-content:space-between}
+.sk-head-bar h1,.sk-head-bar p{margin:0;font-size:var(--size-small);line-height:1.3;font-weight:700;padding:0 0 0 var(--edge);align-self:center;max-width:calc(50% - 40px)}
+.sk-head-bar button{font:700 var(--size-text)/1.3 var(--font);background:none;color:#fff;border:0;border-radius:0;min-height:50px;padding:0 var(--edge);cursor:pointer}
+.sk-head-bar button[aria-pressed=true],.sk-head-bar button[aria-expanded=true]{background:#fff;color:var(--ink)}
+.sk-seal{position:absolute;left:50%;top:6px;width:70px;height:70px;margin-left:-35px;padding:3px;background:#fff;border-radius:50%;z-index:1}
+.sk-head-room{height:34px}
+.sk-head-open .sk-seal{width:88px;height:88px;margin-left:-44px;padding:4px}
+.sk-head-open .sk-head-room{height:52px}
+.sk-head-title{text-align:center;padding:0 var(--edge) 14px}
+.sk-head-title h1{margin:0;font-size:var(--size-title);line-height:1.2}
+.sk-head-title p{font-size:var(--size-small)}
+.sk-head-search{padding:0 var(--edge) var(--gap)}
+/* The bar that stays at the top after scrolling */
+.sk-stick{position:fixed;z-index:9;left:0;right:0;top:0;background:var(--paper);border-bottom:var(--heavy) solid var(--ink);display:flex;align-items:center;gap:10px;padding:4px 0 4px var(--edge);font-size:var(--size-row);font-weight:700}
+.sk-stick img{width:40px;height:40px}
+.sk-stick span{flex:1;min-width:0}
+.sk-stick button{font:700 var(--size-text)/1.3 var(--font);background:none;color:var(--ink);border:0;min-height:44px;padding:0 var(--edge);cursor:pointer}
+/* The menu: one plain list */
+.sk-menu{background:var(--paper);border-bottom:var(--heavy) solid var(--ink);padding-top:34px}
+.sk-menu button,.sk-menu a{display:block;width:100%;text-align:left;font:400 var(--size-row)/1.4 var(--font);background:none;color:var(--ink);text-decoration:none;border:0;border-top:1px solid var(--rule);min-height:var(--tap);padding:12px var(--edge);cursor:pointer}
+
+/* 2. Section bar. The only place for capitals. */
+.sk-section{margin:0 0 var(--gap)}
+.sk-bar{margin:0;background:var(--sheet-blue);color:#fff;font-size:var(--size-text);line-height:1.375;font-weight:700;padding:10px var(--edge);display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.sk-bar>:first-child{text-transform:uppercase}
+.sk-bar .sk-bar-note{font-size:var(--size-small);font-weight:400}
+.sk-pad{padding:10px var(--edge)}
+.sk-line{border-bottom:1px solid var(--rule)}
+.sk-split{display:flex;justify-content:space-between;align-items:center;gap:6px 12px;flex-wrap:wrap}
+
+/* 3. The number that matters, closed with the double rule. Once on a screen. */
+.sk-key{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 12px;padding:10px var(--edge);background:var(--river);border-top:1px solid var(--ink);font-weight:700;font-size:var(--size-row)}
+.sk-key .sk-num{font-size:var(--size-key);line-height:1.35;margin-left:auto}
+.sk-double{border:0;margin:0;height:8px;border-top:3px solid var(--ink);border-bottom:2px solid var(--ink);background:var(--paper)}
+
+/* 4. Rows that open. Use <details class="sk-row"> so they work with no script. */
+.sk-row{border-bottom:1px solid var(--rule);background:var(--paper)}
+.sk-row>summary,.sk-row-flat{display:grid;grid-template-columns:26px minmax(0,1fr) auto 16px;gap:0 8px;padding:9px var(--edge) 11px;list-style:none;font-size:var(--size-small);line-height:1.4}
+.sk-row>summary{cursor:pointer}
+.sk-row>summary::-webkit-details-marker{display:none}
+.sk-row-n{font-size:var(--size-price);line-height:1.37;font-weight:700}
+.sk-row-name{display:block;font-size:var(--size-row);line-height:1.53;font-weight:700}
+.sk-row-right{text-align:right}
+.sk-row-right .sk-num{display:block;font-size:var(--size-price);line-height:1.37;font-weight:700}
+.sk-plus{color:var(--sheet-blue);width:16px;height:16px;margin-top:5px;background:linear-gradient(currentColor,currentColor) center/14px 2.4px no-repeat,linear-gradient(currentColor,currentColor) center/2.4px 14px no-repeat}
+.sk-row[open]>summary .sk-plus{background-size:14px 2.4px,0 0}
+.sk-row-full{grid-column:2/4}
+.sk-row[open]>summary .sk-row-closed{display:none}   /* a short note that the opened row says in full */
+.sk-row-body{padding:0 var(--edge) 12px 50px}
+.sk-row-body dl{margin:0}
+.sk-row-body dl>div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 14px;padding:6px 0;border-top:1px solid var(--rule)}
+.sk-row-body dd{margin:0 0 0 auto;text-align:right;font-variant-numeric:tabular-nums}
+.sk-row-body>a{display:inline-block;font-weight:700;padding:11px 0 9px}
+.sk-row-this{background:var(--river);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);margin-top:-1px}
+
+/* 5. Good, look again, information, stop. Color, sign, and word together. */
+.sk-good,.sk-look{font-weight:600}
+.sk-good svg,.sk-look svg{margin-right:5px;vertical-align:-.1em}
+.sk-good{color:var(--evergreen)}
+.sk-look{color:var(--drygrass)}
+.sk-way{display:inline-flex;align-items:flex-start;gap:6px}
+.sk-way svg{margin-top:.38em}
+/* A message is a row. The sign sits where the row number would. */
+.sk-msg{display:grid;grid-template-columns:26px minmax(0,1fr);gap:0 8px;padding:11px var(--edge);border-bottom:1px solid var(--rule);background:var(--paper)}
+.sk-msg>svg{margin-top:1px}
+.sk-msg b{display:block}
+.sk-msg-good b{color:var(--evergreen)}
+.sk-msg-look b{color:var(--drygrass)}
+.sk-row .sk-msg{border:0;border-top:1px solid var(--rule);margin:0 40px 0 var(--edge);padding:9px 0 11px;background:none}
+
+/* 6. Bars. Square ends, always start at zero, longest is full width. */
+.sk-barline{display:block;height:var(--bar-chart);margin-top:6px}
+.sk-barline i{display:block;height:100%;background:var(--sheet-blue);print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.sk-row-this .sk-barline i{background:var(--ink)}
+
+/* 7. Buttons, boxes, choices, steps */
+.sk-btn{display:inline-block;font:700 var(--size-text)/1.375 var(--font);min-height:var(--tap);padding:11px 18px;border:var(--heavy) solid var(--ink);border-radius:0;background:var(--paper);color:var(--ink);cursor:pointer;text-align:center}
+.sk-btn-main{background:var(--ink);color:#fff}
+.sk-btn:hover{text-decoration:underline;text-underline-offset:3px}
+.sk-btn:disabled{border-style:dashed;background:var(--paper);color:var(--quiet);cursor:default}
+.sk-btns{display:flex;flex-wrap:wrap;gap:10px;padding:12px var(--edge)}
+.sk-box{display:flex;border:var(--heavy) solid var(--ink);background:var(--paper)}
+.sk-box input,.sk-box select{flex:1;min-width:0;width:100%;height:var(--tap);font:400 var(--size-row)/1.4 var(--font);color:var(--ink);background:var(--paper);border:0;border-radius:0;padding:0 12px}
+.sk-box input::placeholder{color:var(--quiet);opacity:1}
+.sk-box select{appearance:none;-webkit-appearance:none;padding-right:34px;background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23111' stroke-width='2.2'/%3E%3C/svg%3E") right 12px center no-repeat}
+.sk-box button{width:var(--tap);min-height:var(--tap);display:grid;place-items:center;background:none;border:0;border-radius:0;color:var(--ink);cursor:pointer}
+.sk-box-pick input{font-weight:700;font-size:1.125rem}
+.sk-label{display:block;font-size:var(--size-small);margin-bottom:5px}
+.sk-choice{display:inline-flex;border:var(--heavy) solid var(--ink)}
+.sk-choice button{font:700 var(--size-text)/1.3 var(--font);min-height:44px;padding:8px 16px;background:var(--paper);color:var(--ink);border:0;border-left:var(--heavy) solid var(--ink);border-radius:0;cursor:pointer}
+.sk-choice button:first-child{border-left:0}
+.sk-choice button[aria-pressed=true],.sk-steps [aria-current=step]{background:var(--ink);color:#fff}
+.sk-steps{list-style:none;margin:0;padding:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);border:var(--heavy) solid var(--ink)}
+.sk-steps li+li{border-left:var(--heavy) solid var(--ink)}
+.sk-steps button{width:100%;min-height:var(--tap);display:flex;align-items:center;justify-content:center;gap:4px;font:700 var(--size-text)/1.2 var(--font);background:none;color:inherit;border:0;border-radius:0;padding:6px 2px;cursor:pointer}
+.sk-steps-name{font-size:var(--size-row);font-weight:700;padding:10px 0 0}
+/* What to do next, at the bottom of a phone */
+.sk-next{position:sticky;bottom:0;z-index:7;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);background:var(--paper);border-top:var(--heavy) solid var(--ink);padding-bottom:env(safe-area-inset-bottom)}
+.sk-next button{font:700 var(--size-text)/1.3 var(--font);min-height:52px;background:none;color:var(--ink);border:0;border-left:var(--heavy) solid var(--ink);border-radius:0;cursor:pointer}
+.sk-next button:first-child{border-left:0}
+.sk-next button[aria-pressed=true]{background:var(--ink);color:#fff}
+
+/* 8. Tables. Words left, numbers right, heavy line under the headings, no column lines. */
+.sk-table{width:100%;border-collapse:separate;border-spacing:0;font-size:var(--size-text);line-height:1.375}
+.sk-table caption{text-align:left;padding:9px var(--edge);border-bottom:1px solid var(--rule)}
+.sk-table th,.sk-table td{padding:9px 8px;vertical-align:top;border-bottom:1px solid var(--rule);text-align:right;font-weight:400;font-variant-numeric:tabular-nums}
+.sk-table th:first-child,.sk-table td:first-child{text-align:left;padding-left:var(--edge)}
+.sk-table th:last-child,.sk-table td:last-child{padding-right:var(--edge)}
+.sk-table thead th{vertical-align:bottom;font-weight:700;border-bottom:var(--heavy) solid var(--ink)}
+.sk-table tbody tr:nth-child(even)>*{background:var(--zebra)}
+.sk-table tr.sk-this>*{background:var(--river)!important;font-weight:700}
+.sk-table .sk-diff{font-weight:700;display:block}
+.sk-table .sk-same{color:var(--quiet)}
+.sk-table .sk-words{text-align:left}
+.sk-scroll{overflow-x:auto}
+
+/* 9. Maps look like a parcel map */
+.sk-map{display:block;width:100%;height:auto;background:var(--paper);font-family:var(--font);border-bottom:var(--heavy) solid var(--ink)}
+
+/* 10. Footer. Every screen ends the way every page of the sheet does. */
+.sk-foot{margin:0 var(--edge) 16px;border:1.5px solid var(--ink);display:grid;grid-template-columns:1.2fr 1fr;font-size:var(--size-foot);line-height:1.36}
+.sk-foot>div{padding:8px 10px}
+.sk-foot>div+div{border-left:1px solid var(--ink);text-align:right}
+.sk-foot b{display:block}
+
+/* Computer width */
+@media (min-width:900px){
+  :root{--edge:24px}
+  .sk-only-phone{display:none!important}
+  .sk-head-bar{min-height:60px}
+  .sk-head-bar h1,.sk-head-bar p{font-size:1.25rem}
+  .sk-head-bar button{min-height:60px;font-size:var(--size-small);padding:0 14px}
+  .sk-head-bar button:last-child{margin-right:10px}
+  .sk-seal{width:96px;height:96px;margin-left:-48px;padding:4px;top:8px}
+  .sk-head-room{height:14px}
+  .sk-head-open .sk-seal{width:120px;height:120px;margin-left:-60px;top:10px}
+  .sk-head-open .sk-head-room{height:80px}
+  .sk-head-title h1{font-size:1.75rem}
+  .sk-head-title p{font-size:var(--size-text)}
+  .sk-next{display:none}
+  .sk-foot{margin:0 var(--edge) 24px}
+  .sk-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 24px;align-items:start;padding:0 var(--edge)}
+  .sk-cols>*{--edge:16px}   /* sections side by side */
+}
+@media (max-width:899px){.sk-only-wide{display:none!important}}
+@media (max-width:22.4em){.sk-table{font-size:var(--size-small)}.sk-table th,.sk-table td{padding-left:4px;padding-right:4px}}
+
+/* Paper. Bars turn white with black lines so nothing depends on ink. */
+@media print{
+  @page{margin:.6in}
+  :root{--edge:8px}
+  .sk{font-size:10.5pt}
+  .sk-next,.sk-stick,.sk-menu,.sk-btns,.sk-row-body>a,.sk-choice button:not([aria-pressed=true]),.sk-head-bar button,.sk-plus,.sk-noprint{display:none!important}
+  .sk-bar,.sk-head-bar{background:#fff;color:#000;border:1.5px solid #000}
+  .sk-key,.sk-row-this,.sk-table tr.sk-this>*{background:#fff!important;font-weight:700}
+  .sk-choice{border:0}.sk-choice button{background:#fff!important;color:#000!important;border:0;padding:0;min-height:0}   /* prints only the choice that was made */
+  .sk-bar{break-after:avoid}
+  .sk-row,.sk-msg,.sk-table tr,.sk-foot,.sk-section>svg{break-inside:avoid}
+  .sk-table{font-size:9.5pt}
+  .sk-table thead{display:table-header-group}
+  .sk a{color:#000;text-decoration:none}
+  .sk-good,.sk-look,.sk-msg b{color:#000}
+}
+
+/* ===== Shared by the Skagit pages in this folder ===== */
+.sk .sk-head-bar a{color:#fff;font-weight:700;font-size:var(--size-small);line-height:1.3;display:inline-flex;align-items:center;min-height:50px;padding:0 var(--edge);text-decoration:none}
+.sk .sk-head-bar a:hover{text-decoration:underline}.sk .sk-head-bar>*{max-width:calc(50% - 46px)}.sk .sk-head-bar>div{text-align:right}
+.sk header.sk-head{margin:0;padding:0;border:0;color:var(--ink);background:#fff}.sk .sk-head-title h1{font:700 var(--size-title)/1.2 var(--font);letter-spacing:0;color:var(--ink);background:none;border:0;padding:0;margin:0;text-align:center;text-shadow:none}.sk .sk-head-title p{color:var(--ink);opacity:1;text-shadow:none;margin:0 auto;max-width:none}
+.sk .sk-head-title .sk-lead{font-size:var(--size-text);line-height:1.45;max-width:64ch;padding-top:8px}
+.sk .sk-foot{margin-top:18px}.sk .sk-foot *{font-size:inherit;color:inherit}
+.sk button,.sk select,.sk input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=color]),.sk textarea{border-radius:0}
+.sk input[type=checkbox],.sk input[type=radio]{accent-color:#111}
+@media(min-width:900px){.sk .sk-head-title h1{font-size:1.75rem}.sk .sk-head-bar a{min-height:60px}}
+@media print{.sk .sk-head-bar{display:none}.sk .sk-seal{position:static;display:block;margin:0 auto;width:64px;height:64px}.sk .sk-head-room{display:none}.sk .sk-head-title{border-bottom:2px solid #000}}
+.sk .sk-head-title .sk-lead{text-wrap:balance}
+/* ===== How this tool's screens wear the Skagit style. The rate sheet and the recording copy it makes are not touched by any of this ===== */
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light;--bg:#fff;--panel:#fff;--mute:#111;--rule:#C4C8CC;--blue:#1D4F7A;--blueink:#1D4F7A;--warn:#7A5200;--warnbg:#fff;--ok:#23603F;--zebra:#F3F4F5}
+.sk main{max-width:1000px;padding:0}.sk section.step{border:0;padding:0 0 10px}
+/* the seal gets smaller once the first step is done */
+.sk:has(#s1[hidden]) .sk-head .sk-seal{width:70px;height:70px;margin-left:-35px;padding:3px}.sk:has(#s1[hidden]) .sk-head .sk-head-room{height:32px}.sk:has(#s1[hidden]) .sk-head-title{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0}.sk .in2{display:none}.sk:has(#s1[hidden]) .in2{display:inline}.sk:has(#s1[hidden]) .in1{display:none}
+.sk nav[aria-label=Steps]{max-width:1000px;margin:0 auto;padding:0 var(--edge) 14px}
+.sk ol.steps{border:2px solid var(--ink);background:#fff;position:relative;counter-reset:st;margin-bottom:40px}.sk ol.steps li{counter-increment:st}.sk ol.steps li+li{border-left:2px solid var(--ink)}
+.sk ol.steps button{border:0;min-height:48px;padding:6px 8px;justify-content:center;color:var(--ink);font-weight:700;gap:6px;text-align:center}.sk ol.steps button b{width:auto;height:auto;border-radius:0;background:none!important;color:inherit!important;font-size:1rem;display:inline-flex;align-items:center;gap:5px}
+.sk ol.steps button.done b::before{content:"";width:14px;height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M1.5 7.5l3.7 3.8L12.5 2.5' fill='none' stroke='%2323603F' stroke-width='2.6'/%3E%3C/svg%3E")}
+.sk ol.steps button[aria-current=step]{background:var(--ink);color:#fff}.sk ol.steps button[aria-current=step].done b::before{filter:brightness(0) invert(1)}.sk ol.steps button:disabled{opacity:1;color:var(--quiet)}.sk ol.steps button:focus-visible{outline-offset:-3px}
+@media(max-width:899px){.sk ol.steps button span{display:none}.sk ol.steps button[aria-current=step] span{display:block;position:absolute;left:0;top:calc(100% + 10px);color:var(--ink);font-size:var(--size-row);line-height:24px}.sk ol.steps button[aria-current=step] span::before{content:"Step " counter(st) " of 4: "}}
+@media(min-width:900px){.sk ol.steps{margin-bottom:8px}}
+.sk section.step>h2{background:var(--sheet-blue);color:#fff;font-size:1rem;line-height:1.375;text-transform:uppercase;padding:10px var(--edge);margin:0}
+.sk section.step>*:not(h2):not(fieldset){margin-left:var(--edge)!important;margin-right:var(--edge)!important}.sk .lead{color:var(--ink);max-width:80ch;padding:12px 0 4px;margin-bottom:8px}
+.sk .hint{font-size:var(--size-small);color:var(--ink)}.sk .hint.bad{color:var(--drygrass)}
+.sk .btn{border:2px solid var(--ink);background:#fff;color:var(--ink);font-weight:700;min-height:48px;font-size:1rem}.sk .btn.big{font-size:1rem;min-height:48px;padding:0 20px}.sk .btn.pri{background:var(--ink);color:#fff}.sk .btn:disabled{opacity:1;background:#fff;color:var(--quiet);border-style:dashed}.sk .btn:not(:disabled):hover{text-decoration:underline;text-underline-offset:3px}
+.sk .link{font-weight:700;font-size:inherit}
+.sk .drops{gap:0;border:2px solid var(--ink)}.sk .drop{border:0;border-top:2px solid var(--ink);padding:12px 12px;grid-template-columns:26px minmax(0,1fr);gap:0 8px}.sk .drop:first-child{border-top:0}.sk .drop:hover{background:var(--zebra)}.sk .drop .ic,.sk .drop.got .ic{width:auto;height:auto;border-radius:0;background:none;color:var(--ink);font-size:var(--size-price);display:block;align-self:start;line-height:1.35}.sk .drop b{font-size:var(--size-row)}.sk .drop small,.sk .drop .opt,.sk .drop .st{font-size:var(--size-small);color:var(--ink)}.sk .drop .st{font-weight:700}
+.sk .drop.got .st{color:var(--evergreen);padding-left:20px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M1.5 7.5l3.7 3.8L12.5 2.5' fill='none' stroke='%2323603F' stroke-width='2.6'/%3E%3C/svg%3E") no-repeat 0 4px/14px}
+.sk .drop .st.bad{color:var(--drygrass);padding-left:22px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 16'%3E%3Cpath d='M8.5 0L17 16H0z' fill='%237A5200'/%3E%3Cpath d='M7.5 5.5h2v5h-2zM7.5 12h2v2h-2z' fill='%23fff'/%3E%3C/svg%3E") no-repeat 0 3px/16px}
+.sk .drop:focus-within{outline:3px solid var(--ink);outline-offset:0;box-shadow:0 0 0 7px var(--focus);z-index:2}
+.sk .path{border:0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 10.5l4.8 5L17.5 4.5' fill='none' stroke='%2323603F' stroke-width='3.2'/%3E%3C/svg%3E") no-repeat 0 14px/20px;padding:12px 0 14px 34px}.sk .path h3{font-size:var(--size-row)}.sk .path p,.sk .path label small{font-size:var(--size-small);color:var(--ink)}
+.sk .guide{border:0;border-top:1px solid var(--rule);background:#fff;padding:11px 0;font-size:1rem}.sk .guide:empty{display:none}
+.sk .qs{gap:0;margin:0!important}.sk fieldset{border:0;padding:0 var(--edge) 18px}.sk .qs>fieldset>legend{float:left;width:calc(100% + 2*var(--edge));margin:0 calc(-1*var(--edge)) 12px;background:var(--sheet-blue);color:#fff;font-size:1rem;text-transform:uppercase;padding:10px var(--edge);line-height:1.375}.sk .qs>fieldset{display:block}.sk .qs>fieldset>*:not(legend){clear:both;margin-top:10px}.sk .path fieldset{padding:0}
+.sk label.f{font-size:var(--size-small);font-weight:700}.sk label.f input,.sk #editor input:not([type=checkbox]){border:2px solid var(--ink);min-height:48px;font-size:var(--size-row)}.sk #editor input:not([type=checkbox]){min-height:44px;font-size:1rem}
+.sk details.more{border-top:1px solid var(--rule);margin-left:var(--edge);margin-right:var(--edge)}.sk details.more summary{color:var(--ink);font-weight:700;font-size:var(--size-row);min-height:44px;padding:8px 0}
+.sk #attn{gap:0}.sk #attn li,.sk #attn li.okk{border:0;border-bottom:1px solid var(--rule);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1L20 19H0z' fill='%237A5200'/%3E%3Cpath d='M8.9 7h2.2v6H8.9zM8.9 14.5h2.2v2.2H8.9z' fill='%23fff'/%3E%3C/svg%3E") no-repeat 0 12px/20px;padding:11px 0 11px 34px}.sk #attn li.okk{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 10.5l4.8 5L17.5 4.5' fill='none' stroke='%2323603F' stroke-width='3.2'/%3E%3C/svg%3E")}.sk #attn li span{font-size:1rem}
+.sk .pv canvas,.sk .thumbs canvas{border:1px solid var(--ink)}
+.sk .sec{border:0;margin:0}.sk .sec>summary{background:var(--sheet-blue);color:#fff;border-bottom:4px solid #fff;text-transform:uppercase;list-style:none;padding:10px 42px 10px 16px;position:relative;font-size:1rem}.sk .sec>summary::-webkit-details-marker{display:none}.sk .sec>summary small{color:#fff;text-transform:none;font-size:var(--size-small)}.sk .sec[open]>summary{background:var(--sheet-blue);border-bottom:0}.sk .sec>summary::after{content:"";position:absolute;right:14px;top:50%;width:16px;height:16px;margin-top:-8px;background:linear-gradient(#fff,#fff) center/14px 2.4px no-repeat,linear-gradient(#fff,#fff) center/2.4px 14px no-repeat}.sk .sec[open]>summary::after{background-size:14px 2.4px,0 0}
+.sk .out{border:0;border-top:2px solid var(--ink);padding:14px 0}.sk .nav{border-top:1px solid var(--rule)}
+.sk footer.about{max-width:1000px;margin:0 auto;padding:14px var(--edge) 0;border-top:1px solid var(--rule);font-size:var(--size-small);color:var(--ink)}.sk .end{max-width:1000px;margin:0 auto}
+.sk section.step>h2:focus,.sk section.step>h2:focus-visible,.sk main:focus,.sk main:focus-visible{outline:0;box-shadow:none}
+.sk section.step>.qs:not(h2):not(fieldset){margin-left:0!important;margin-right:0!important}
+.sk section.step .path{margin-top:14px}.sk .nav{padding-bottom:12px}.sk footer.about{margin-top:0}
+.sk .tools input[type=checkbox],.sk #editor input[type=checkbox]{width:20px;height:20px}.sk .tools label{min-height:44px;display:inline-flex;align-items:center;gap:8px;font-size:var(--size-small);color:var(--ink)}
+.sk details.more summary{list-style:none;position:relative;padding-right:28px}.sk details.more summary::-webkit-details-marker{display:none}.sk details.more summary::after{content:"";position:absolute;right:0;top:14px;width:16px;height:16px;color:var(--sheet-blue);background:linear-gradient(currentColor,currentColor) center/14px 2.4px no-repeat,linear-gradient(currentColor,currentColor) center/2.4px 14px no-repeat}.sk details.more[open]>summary::after{background-size:14px 2.4px,0 0}
+.sk .sec:first-of-type{margin-top:10px}
+</style>
 <footer class="about">
 <h2>About this tool</h2>
-<p>Version 1.5.0, December 2026. Built for the Skagit County Assessor's Office. AI helped build this tool, but it does not generate any figures: they come from the PACS reports and what you enter, and totals are plain addition. The results are not an official determination; the documents become official only when the Assessor certifies and signs them, so check the draft against the PACS reports before signing.</p>
+<p>Version 1.6.0, December 2026. Built for the Skagit County Assessor's Office. AI helped build this tool, but it does not generate any figures: they come from the PACS reports and what you enter, and totals are plain addition. The results are not an official determination; the documents become official only when the Assessor certifies and signs them, so check the draft against the PACS reports before signing.</p>
 <p>The recording copy's first page is the delivery of the tax rolls under <a href="https://app.leg.wa.gov/RCW/default.aspx?cite=84.52.080">RCW 84.52.080</a>. Its layout follows the Skagit County Auditor's <a href="https://www.skagitcountywa.gov/government/auditor-s-office/recording-department/document-standards-guide/">Document Standards Guide</a>: 3 inch top margin on page 1, 1 inch margins elsewhere, nothing smaller than 8 point type. "Voted (RCW 84.36.381)" lines are the levies PACS reports for property in the senior and disabled exemption program under <a href="https://app.leg.wa.gov/RCW/default.aspx?cite=84.36.381">RCW 84.36.381</a>.</p>
 <p>Nothing leaves this browser: the PDFs are read and built on this computer, and settings are saved only in this browser. Documentation: <a href="https://github.com/Mav2clu50/WSACA/blob/main/docs/tools/levy-rate-sheet.md">docs/tools/levy-rate-sheet.md</a>.</p>
 </footer>
+<div class="end"><div class="sk-foot"><div><b>Skagit County Assessor</b>(360) 416-1780</div><div><b>Levy Rate Sheet Builder</b>Version 1.6.0</div></div></div>
 
 <!-- pdf.js 3.11.174 (Apache 2.0, Mozilla) and pdfmake 0.2.7 (MIT) are embedded so the page makes no outside requests. -->
 <script>/**
