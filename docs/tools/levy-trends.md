@@ -3,7 +3,7 @@
 **Live:** [/skagit/levytrends/](https://mav2clu50.github.io/WSACA/skagit/levytrends/)
 **Audience:** the public, front counter staff, commissioners, city councils
 **Coverage:** all 63 Skagit County taxing districts, tax years 2010 to 2026
-**Status:** version 1.1, last updated December 18, 2026. First published September 2026.
+**Status:** version 1.2, data last updated December 18, 2026. First published September 2026.
 
 ## What it is
 
@@ -57,6 +57,10 @@ What the La Conner correction changed on the page (version 1.1): La Conner SD 31
 ## Adapting it for another county
 
 Fork the repository, replace the district data with your own rate sheets, and follow the runbook below. Most year-dependent values derive from two constants (`YEARS` and `CPI_LAST`), so the structure carries over. The district summaries and a few sentences are written by hand and are listed in the runbook. Swap the seal, masthead colors, contact line, and the Property Search link (`ONESTOP_URL`). Keep the AI and "not an official determination" sentences.
+
+## Validation (version 1.2, December 24, 2026)
+
+Version 1.2 changed the look of the page and no data. All 10 starting questions and all 107 levy codes were opened in version 1.1 and version 1.2 in Chrome, and the words and numbers on the page were the same. Not tested: a real screen reader, printing on paper, and browsers other than Chrome.
 
 ## Validation (version 1.1, December 18 and 19, 2026)
 

@@ -2,7 +2,7 @@
 
 **Live:** [/skagit/AllStaffAgendaBuilder/](https://mav2clu50.github.io/WSACA/skagit/AllStaffAgendaBuilder/)
 **Audience:** office staff preparing the monthly all staff meeting
-**Status:** in use, version 1.2
+**Status:** in use, version 1.3
 
 This tool was built with substantial help from AI. The page says so in its footer. The sentence is not printed on the agenda itself, because an agenda is not a determination of anything.
 
@@ -116,6 +116,10 @@ Keep the AI sentence in the footer, the license notices at the top of the file a
 ## Leftover code for running inside Claude
 
 A few lines mention `window.claude`. They only run when this same file is opened inside Claude as an artifact, where saving a file works differently. On the published page they do nothing and make no request.
+
+## Validation, version 1.3 (December 24, 2026)
+
+Version 1.3 changed the look of the page. The sample agenda was downloaded from version 1.2 and version 1.3 in Chrome. The PDF and the speaker copy are the same picture for picture, and the Word file is the same.
 
 ## Validation, version 1.2 (December 23, 2026)
 

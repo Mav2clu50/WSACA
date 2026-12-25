@@ -30,9 +30,8 @@ All fonts are embedded as files from the Fontsource npm packages, Latin subset. 
 |---|---|---|---|---|
 | Public Sans | `@fontsource/public-sans` | SIL OFL 1.1 | Copyright 2015 The Public Sans Project Authors (https://github.com/uswds/public-sans) | `skagit/index.html`, `skagit/build-your-own/index.html`, `skagit/levytrends/index.html`, `skagit/remodel/index.html`, `skagit/AllStaffAgendaBuilder/index.html`, `skagit/LevyRateSheetBuilder/index.html` (on the page, and as font files for the PDFs it makes) |
 | Inter | `@fontsource/inter` 5.3.2 | SIL OFL 1.1 | Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter) | `index.html` |
-| Source Serif 4 | `@fontsource/source-serif-4` | SIL OFL 1.1 | Package file says "Google Inc."; the typeface is published by Adobe (see the note below) | `index.html`, `v3/index.html`, `sales-ratio/index.html`, `sales-ratio/manual.html`, `skagit/levytrends/index.html`, `skagit/remodel/index.html`, `legislative-modeling/vibrant-cities-act/index.html` |
+| Source Serif 4 | `@fontsource/source-serif-4` | SIL OFL 1.1 | Package file says "Google Inc."; the typeface is published by Adobe (see the note below) | `index.html`, `v3/index.html`, `sales-ratio/index.html`, `sales-ratio/manual.html`, `legislative-modeling/vibrant-cities-act/index.html` |
 | Source Sans 3 | `@fontsource/source-sans-3` | SIL OFL 1.1 | Package file says "Google Inc."; the typeface is published by Adobe (see the note below) | `v3/index.html`, `sales-ratio/index.html`, `sales-ratio/manual.html`, `legislative-modeling/vibrant-cities-act/index.html` |
-| IBM Plex Mono | `@fontsource/ibm-plex-mono` | SIL OFL 1.1 | Copyright 2017 IBM Corp. All rights reserved. | `skagit/remodel/index.html` |
 
 Note on Source Serif 4 and Source Sans 3: the license file in the Fontsource packages gives only "Google Inc." as the copyright line. These typefaces are generally credited to Adobe. The copyright holder was not confirmed from an official Adobe source in this review, so the package's line is reported as found. The license (SIL OFL 1.1) is not in doubt.
 
@@ -301,7 +300,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ```
 
-### SIL Open Font License 1.1 (Public Sans, Inter, Source Serif 4, Source Sans 3, IBM Plex Mono)
+### SIL Open Font License 1.1 (Public Sans, Inter, Source Serif 4, Source Sans 3)
 
 ```
 -----------------------------------------------------------

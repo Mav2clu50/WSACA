@@ -2,7 +2,7 @@
 
 **Live:** [/skagit/remodel/](https://mav2clu50.github.io/WSACA/skagit/remodel/)
 **Audience:** residential appraisers
-**Status:** internal tool, version 1.4.1, model in calibration
+**Status:** internal tool, version 1.4.2, model in calibration
 
 ## What it does
 
@@ -38,7 +38,7 @@ This fits the office's working rule that effective age owns documented, permit b
 
 ## Known behaviors still under review (calibration questions)
 
-These are how the model works today. None was changed in version 1.4.1.
+These are how the model works today. None was changed in version 1.4.1 or 1.4.2.
 
 - **Suggested effective year earlier than year built.** On a new or nearly new house, the condition weight can push the suggested effective year built earlier than the year built (for example built 2000, cosmetic update of the whole house in 2026: suggestion 1999 with condition G). Version 1.4.1 shows a plain warning when this happens. It does not change the suggestion.
 - **A small job gives a full condition step.** The condition step depends on the extent chosen, not on how much area was touched. A 10 square foot cosmetic update on an average condition house suggests condition G and an effective year four years older. Net depreciation is unchanged only if both are entered.
@@ -58,13 +58,17 @@ When calibration is finished:
 2. Bake the final values into `DEFAULTS`.
 3. Bump `TOOL_VERSION`. Appraisers then see a locked model with the version stamp.
 
+## Validation, version 1.4.2
+
+Version 1.4.2 changed the look of the page and no calculation. 400 made up cases were run through version 1.4.1 and version 1.4.2 in Chrome, and the results text was the same for every one. Not tested: a real screen reader, printing on paper, and browsers other than Chrome.
+
 ## Validation, version 1.4.1
 
 Version 1.4.1 changed no calculation. 27 fictional cases were run through version 1.4.0 and version 1.4.1 in a browser and through an independent calculator. All 27 gave the same suggested effective year built, range, condition, and quality in all three. Not tested: whether the settings are right for Skagit (that needs sales and field review), and a real screen reader.
 
 ## Self contained
 
-The page makes no outside requests. Its three fonts (Public Sans, Source Serif 4, IBM Plex Mono, all under the SIL Open Font License 1.1) are embedded in the file; the notice is at the top of the file. Nothing is stored and nothing leaves the browser.
+The page makes no outside requests. Its font (Public Sans, under the SIL Open Font License 1.1) is embedded in the file; the notice is at the top of the file. Nothing is stored and nothing leaves the browser.
 
 ## Adapting it
 
