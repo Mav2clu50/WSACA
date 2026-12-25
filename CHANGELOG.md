@@ -7,6 +7,7 @@ Changes to the tools in this repository, newest first. Each entry says what chan
 Requested by Danny Hagen, so the Skagit tools look like they came from one office. The style grows out of the printed levy rate sheet: the county seal, sheet blue section bars, ruled lines, and black type.
 
 - **Pages changed.** The Skagit tools page, Make your own version, Tax District Levy Trends v1.2, Remodel and Addition Worksheet v1.4.2, All Staff Agenda Builder v1.3, and the screens of the Levy Rate Sheet Builder v1.6.0.
+- **Comparable Sales Finder v0.17** has the same look, in its own repository. Its card now says so.
 - **Not changed.** The levy rate sheet and the recording copy, the printed agenda, and everything with the association's branding, including Sales Ratio Analysis and the exemption screener.
 - **What is different.** The seal hangs from the top bar. Rounded cards, colored stripes, pills, and gradients are gone. A chosen button is black, and every warning has a sign and words, not color alone. Text is larger and buttons are at least 44 pixels tall.
 - **Light screens only.** The Agenda Builder and the Levy Rate Sheet Builder no longer switch to a dark version.
