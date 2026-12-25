@@ -2,6 +2,19 @@
 
 Changes to the tools in this repository, newest first. Each entry says what changed, whether results change, and where the evidence is.
 
+## Documentation refresh (December 24, 2026)
+
+Requested by Danny Hagen, so other offices can use the readmes as they are.
+
+- **Version numbers** in the main README now match the tools: Levy Trends v1.2, Remodel and Addition Worksheet v1.4.2, All Staff Agenda Builder v1.3, and Levy Rate Sheet Builder v1.6.0.
+- **Comparable Sales Finder** is now in the documentation catalog, with [its own page](docs/tools/comparable-sales.md). Its repository has a new [guide for other counties](https://github.com/Mav2clu50/skagit-comparable-sales/blob/main/ADOPTING.md), which the adoption guide and Make Your Own Version now point to.
+- **Using it in your county** was added to the pages for the exemption screener, Sales Ratio Analysis, and the Vibrant Cities Act calculator. The other tool pages already had one.
+- **Corrections.** The principles page said nothing is kept after a tab closes. Some staff tools keep a draft in the browser, and it now says so. The Sales Ratio Analysis page pointed to an old heading in its guide.
+
+**No tool changed and no results change.**
+
+**Learned.** Version numbers sit in several places, and the main README was missed when the Skagit look was released. The pre release checklist in [building-tools.md](docs/building-tools.md) already lists all of them.
+
 ## The Skagit look: one style for the Skagit pages (December 24, 2026)
 
 Requested by Danny Hagen, so the Skagit tools look like they came from one office. The style grows out of the printed levy rate sheet: the county seal, sheet blue section bars, ruled lines, and black type.

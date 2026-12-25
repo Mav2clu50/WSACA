@@ -20,6 +20,17 @@ Runs a complete ratio study from one validated sales file, in the browser, durin
 
 Pass or fail results are marked **not conclusive** when the 90 percent interval crosses the IAAO boundary. Groups are never dropped without a word: sales with no neighborhood appear as one flagged row, neighborhoods too small to draw or judge are listed and marked, and a file with fewer than 5 sales gets numbers but no pass or fail.
 
+## Using it in your county
+
+Nothing in the tool is tied to one county, so most offices can use the live page as it is.
+
+1. Open the tool and press one of the two **made up** sales files to see a full study.
+2. Export your validated sales as CSV or Excel. Four columns are needed: parcel number, sale price, sale date, and total assessed value. Neighborhood, land and improvement value, year built, size, quality, and condition add more analysis.
+3. Load the file and confirm the columns. It is read in your browser and is not uploaded.
+4. Review the rules before you use a modifier. The starting rules are Skagit County's (see Defaults below). Save yours with **Save configuration** and load them next time.
+
+To host your own copy, see [Using and adapting a tool](../adopting.md).
+
 ## Which IAAO standard it follows
 
 The **IAAO Standard on Ratio Studies approved in September 2026**, since v1.5. The published tables were read by eye before the code changed.
@@ -49,8 +60,9 @@ The shipped defaults are Skagit County's working theory, not an IAAO or DOR rule
 
 **v1.4:** reviewed against simulated files with planted answers, cross checked against independent Python, and audited for accessibility. The full record, including what was not tested and what we learned, is in [sales-ratio-v1.4-validation.md](sales-ratio-v1.4-validation.md). The generator for the test files is in `sales-ratio/validation/`. Every change is listed in the repository [CHANGELOG](../../CHANGELOG.md).
 
-**v1.4 pre-release check (December 5, 2026):** run side by side with v1.3 on a fictional 2,300 sale file shaped like a Skagit residential study, with a land table and a plat planted low and ordinary export errors. v1.4 removed all 35 duplicate rows, found the land table (+14.5 percent against a true +13.6 percent, inside its 90 percent interval), drew no false lever flags where v1.3 drew seven, and matched v1.3's default neighborhood modifiers exactly on the clean file. Core statistics agreed with independent Python to 14 digits. Known limits found in that run are listed in the guide under "Known limits of version 1.4.1".
+**v1.4 pre-release check (December 5, 2026):** run side by side with v1.3 on a fictional 2,300 sale file shaped like a Skagit residential study, with a land table and a plat planted low and ordinary export errors. v1.4 removed all 35 duplicate rows, found the land table (+14.5 percent against a true +13.6 percent, inside its 90 percent interval), drew no false lever flags where v1.3 drew seven, and matched v1.3's default neighborhood modifiers exactly on the clean file. Core statistics agreed with independent Python to 14 digits. Known limits found in that run are listed in the guide under "Known limits of version 1.5".
 
+**Use and outside review:**
 
 - Modifier suggestions compared against Skagit County appraisal staff's independent proposals on real Skagit data.
 - Reviewed by Yakima, Clark, and Whatcom counties.

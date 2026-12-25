@@ -12,7 +12,7 @@ These commitments shape every decision about the library. They are written down 
 
 **Honest about how it was made.** These tools were built with substantial help from AI. That is stated on the site and on each tool. The domain judgment, the validation, and the responsibility for every number stay with the assessor who publishes it.
 
-**Private by design.** Tools run in the browser. Sales files, income figures, and parcel data are read on the user's machine and discarded when the tab closes. That is what lets an office use live, unredacted data without a data sharing agreement.
+**Private by design.** Tools run in the browser. Sales files, income figures, and parcel data are read on the user's machine and discarded when the tab closes. A few tools for office staff keep a draft in the same browser, such as this month's agenda or an appeal packet, and say so. None of it is sent anywhere. That is what lets an office use live, unredacted data without a data sharing agreement.
 
 ## What the library is not
 
