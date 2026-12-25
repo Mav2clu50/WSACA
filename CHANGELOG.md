@@ -2,6 +2,12 @@
 
 Changes to the tools in this repository, newest first. Each entry says what changed, whether results change, and where the evidence is.
 
+## Skagit page: Comparable Sales v0.24 (December 25, 2026)
+
+- **Version number only** on this page and in the docs. In the tool's own repository, v0.24 corrects the ratings in appeal packets, sets new standard settings for three inspection cycles, and finds more sales for farm homes. It changes some picks on both the office and public pages. The [tool's change log](https://github.com/Mav2clu50/skagit-comparable-sales/blob/main/CHANGELOG.md) has the details.
+
+**No results change** in any tool in this library.
+
 ## Skagit page: Comparable Sales v0.23 (December 25, 2026)
 
 - **Version number only** on this page and in the docs. In the tool's own repository, v0.23 keeps the public page with the most similar sales, and no longer swaps one in just because it is more or less desirable. The [tool's change log](https://github.com/Mav2clu50/skagit-comparable-sales/blob/main/CHANGELOG.md) has the details.
