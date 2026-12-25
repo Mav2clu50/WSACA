@@ -15,6 +15,15 @@ It is a screening tool, not an official determination. Only the county assessor 
 
 This tool was built with substantial help from AI. Its results are not an official determination; the county assessor makes the official determination. The same sentence appears in the tool's footer and on the printed result.
 
+## Using it in your county
+
+The tool already covers all 39 Washington counties: the income limits, the assessor's page, and the phone number for each. Most counties only need to [link to it or embed it](../adopting.md), and corrections then reach your visitors with no work from you.
+
+- **Check your county first.** Pick it from the list, and confirm the limits, the link, and the phone number.
+- **Level names.** Results show levels as A, B, and C. A county that uses 1, 2, and 3 can ask for that.
+- **Something wrong or out of date?** Open an [issue on GitHub](https://github.com/Mav2clu50/WSACA/issues) or contact the Skagit County Assessor's Office.
+- **Outside Washington** the rules do not apply. The page would need your state's law, limits, and forms.
+
 ## Legal basis
 
 | Provision | Source |

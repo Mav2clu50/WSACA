@@ -12,6 +12,7 @@ This folder is the reference shelf for the WSACA tool library. Each tool lives a
 | Remodel and Addition Worksheet (Skagit) | Appraisers | Internal, v1.4.2, in calibration | [/skagit/remodel/](https://mav2clu50.github.io/WSACA/skagit/remodel/) | [remodel-worksheet.md](tools/remodel-worksheet.md) |
 | All Staff Agenda Builder (Skagit) | Office staff | Internal, v1.3 | [/skagit/AllStaffAgendaBuilder/](https://mav2clu50.github.io/WSACA/skagit/AllStaffAgendaBuilder/) | [all-staff-agenda-builder.md](tools/all-staff-agenda-builder.md) |
 | Levy Rate Sheet Builder (Skagit) | Levy staff | Internal, v1.6.0 | [/skagit/LevyRateSheetBuilder/](https://mav2clu50.github.io/WSACA/skagit/LevyRateSheetBuilder/) | [levy-rate-sheet.md](tools/levy-rate-sheet.md) |
+| Comparable Sales Finder (Skagit) | Appraisers, appeal staff | Internal, v0.17, staff testing | [its own site](https://mav2clu50.github.io/skagit-comparable-sales/) | [comparable-sales.md](tools/comparable-sales.md), with the full documentation in [its own repository](https://github.com/Mav2clu50/skagit-comparable-sales) |
 | Vibrant Cities Act Impact Calculator | Legislators, cities, assessors | Independent analysis, v2.0, not a WSACA position | [/legislative-modeling/vibrant-cities-act/](https://mav2clu50.github.io/WSACA/legislative-modeling/vibrant-cities-act/) | [vibrant-cities-act.md](tools/vibrant-cities-act.md) |
 
 Pages under `/legislative-modeling/` model the effects of proposed legislation. They are independent analysis by their authors, not WSACA positions.
@@ -32,7 +33,7 @@ Tools under `/skagit/` were built for the Skagit County Assessor's Office first.
 
 ## Conventions
 
-- One tool, one self-contained HTML file. No build step, no backend, no outside requests, no data leaves the browser. Embedded fonts and libraries are listed in [THIRD-PARTY-NOTICES.md](../THIRD-PARTY-NOTICES.md).
+- One tool, one self-contained HTML file. (The Comparable Sales Finder is the exception. It is built from several files in its own repository, and it shows house photos from the county's website.) No build step, no backend, no outside requests, no data leaves the browser. Embedded fonts and libraries are listed in [THIRD-PARTY-NOTICES.md](../THIRD-PARTY-NOTICES.md).
 - The address of a superseded version keeps working so counties that linked to it are not broken. `/v1/` and `/v2/` of the exemption screener now show an out of date notice that links to the current version, because they could give a different answer than `/v3/`.
 - Every tool says plainly, on the page and on every printed or downloaded report, that it was built with substantial help from AI and that its results are not an official determination.
 - Statutes are cited to the RCW or WAC section, and IAAO methods to the standard and section, so a reader can check the source.

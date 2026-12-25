@@ -46,6 +46,10 @@ Every "change", "pays more", and "pays less" figure is step 2 only: the levy wit
 
 The example home ($200,000 land, $300,000 building) and vacant lot ($200,000) use the rates on screen. In the Mount Vernon section those are the published rates rounded to the cent, so the examples are within about $3 for the $4.0 million levy.
 
+## Using it for your city
+
+The Mount Vernon section is Skagit data. The calculator works for any Washington city: save one file from your property system with the columns below, load it in the calculator, and enter the levy and the current rates. The file is read in your browser and is not uploaded. Compare the total taxable value it shows with your certified total for the city before you use any result.
+
 ## The data a county pulls
 
 One row per account, every account inside the city limits, saved as CSV.

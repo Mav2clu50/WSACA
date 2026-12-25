@@ -37,6 +37,7 @@ A downloaded copy never updates itself. Recheck the library for updates each yea
 
 To make a county version (your seal, your contact information, your data), fork the repository on GitHub, edit the file, and publish from your fork. Tools under `/skagit/` are the most likely candidates. Levy Trends in particular is built so another county can replace the Skagit district data and follow the same annual runbook.
 
+- **The Comparable Sales Finder is different.** It has its own repository, is built from several files, and holds Skagit homes that you would replace with yours. Its own guide, [ADOPTING.md](https://github.com/Mav2clu50/skagit-comparable-sales/blob/main/ADOPTING.md), covers trying it with your data and publishing your version.
 - **Accounts.** Each person uses their own GitHub account. GitHub's terms do not allow a shared login. Create a free GitHub organization for the office with at least two owners, and fork into the organization, so the copy does not depend on one person.
 - **Where the fork ends up.** At `github.com/your-organization-name/WSACA`, published at `https://your-organization-name.github.io/WSACA/` once Pages is turned on. The address is case sensitive.
 - **Replace Skagit data and branding.** The seal, photographs, county name, officials' names, contact details, data, and every link that points to `mav2clu50.github.io` or `github.com/Mav2clu50`.

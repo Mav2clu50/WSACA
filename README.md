@@ -72,11 +72,11 @@ Tools built for the Skagit County Assessor's Office and published so other count
 
 **Make your own version:** the Skagit page links a plain guide, [/skagit/build-your-own/](https://mav2clu50.github.io/WSACA/skagit/build-your-own/), for offices that want to copy a tool, make their own copy of the library, or build a new tool with AI. Questions go to Danny Hagen, Skagit County Assessor, at dhagen@skagitcountywa.gov.
 
-- **[Tax District Levy Trends](https://mav2clu50.github.io/WSACA/skagit/levytrends/).** Every Skagit taxing district, every year since 2010, from the certified levy sheets, with the reason behind each notable change. Includes an annual update runbook another county can follow. Live, v1.1. [Docs](docs/tools/levy-trends.md)
-- **[Remodel and Addition Worksheet](https://mav2clu50.github.io/WSACA/skagit/remodel/).** Suggested effective age, condition, and quality after a remodel or addition, using IAAO weighted effective age. Internal, v1.4.1, in calibration. [Docs](docs/tools/remodel-worksheet.md)
-- **[Comparable Sales Finder](https://mav2clu50.github.io/skagit-comparable-sales/).** Finds recent sales like a Skagit County property, on a map, side by side, and in a report. Also builds appeal packets, stipulations, and appeal letters. It holds real Skagit parcel data from the county's public download, so it lives in its own repository and not in this one. Internal, v0.17, staff testing. [Docs](https://github.com/Mav2clu50/skagit-comparable-sales#readme)
-- **[All Staff Agenda Builder](https://mav2clu50.github.io/WSACA/skagit/AllStaffAgendaBuilder/).** A one page printable monthly staff meeting agenda, shared as an example of what a small office tool can do. Internal, v1.2. [Docs](docs/tools/all-staff-agenda-builder.md)
-- **[Levy Rate Sheet Builder](https://mav2clu50.github.io/WSACA/skagit/LevyRateSheetBuilder/).** Reads four PACS reports and builds the 11x17 levy rate sheet and the letter size copy recorded with the Auditor, which carries the RCW 84.52.080 certificate, from the same data, with an editable draft and checks. Internal, v1.5.0. [Docs](docs/tools/levy-rate-sheet.md)
+- **[Tax District Levy Trends](https://mav2clu50.github.io/WSACA/skagit/levytrends/).** Every Skagit taxing district, every year since 2010, from the certified levy sheets, with the reason behind each notable change. Includes an annual update runbook another county can follow. Live, v1.2. [Docs](docs/tools/levy-trends.md)
+- **[Remodel and Addition Worksheet](https://mav2clu50.github.io/WSACA/skagit/remodel/).** Suggested effective age, condition, and quality after a remodel or addition, using IAAO weighted effective age. Internal, v1.4.2, in calibration. [Docs](docs/tools/remodel-worksheet.md)
+- **[Comparable Sales Finder](https://mav2clu50.github.io/skagit-comparable-sales/).** Finds recent sales like a Skagit County property, on a map, side by side, and in a report. Also builds appeal packets, stipulations, and appeal letters. It holds real Skagit parcel data from the county's public download, so it lives in its own repository and not in this one. Another office can try it with its own homes from one spreadsheet, on its own computer. Internal, v0.17, staff testing. [Docs](docs/tools/comparable-sales.md) and [guide for other counties](https://github.com/Mav2clu50/skagit-comparable-sales/blob/main/ADOPTING.md)
+- **[All Staff Agenda Builder](https://mav2clu50.github.io/WSACA/skagit/AllStaffAgendaBuilder/).** A one page printable monthly staff meeting agenda, shared as an example of what a small office tool can do. Internal, v1.3. [Docs](docs/tools/all-staff-agenda-builder.md)
+- **[Levy Rate Sheet Builder](https://mav2clu50.github.io/WSACA/skagit/LevyRateSheetBuilder/).** Reads four PACS reports and builds the 11x17 levy rate sheet and the letter size copy recorded with the Auditor, which carries the RCW 84.52.080 certificate, from the same data, with an editable draft and checks. Internal, v1.6.0. [Docs](docs/tools/levy-rate-sheet.md)
 
 ### Legislative modeling
 
@@ -88,7 +88,7 @@ Pages under `/legislative-modeling/` model what a proposed law would do. They ar
 
 ## How these tools are built
 
-Each tool is plain HTML, CSS, and JavaScript: no build step, no framework, and no external dependencies at all. Fonts and libraries are built into each file, so a page makes no outside requests when it loads or runs. Each is a single self-contained file that runs entirely in the browser, with no backend and no data transmission. The embedded fonts and libraries and their licenses are listed in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). The repository is structured to hold multiple tools side by side as the collection grows.
+Each tool is plain HTML, CSS, and JavaScript: no build step, no framework, and no external dependencies at all. Fonts and libraries are built into each file, so a page makes no outside requests when it loads or runs. Each is a single self-contained file that runs entirely in the browser, with no backend and no data transmission. The one exception is the Comparable Sales Finder, which is kept in its own repository: its page is built from several files, and it shows house photos from the county's website. The embedded fonts and libraries and their licenses are listed in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). The repository is structured to hold multiple tools side by side as the collection grows.
 
 The tools were built with substantial help from AI and refined through feedback from WSACA member counties. No tool here makes an official determination.
 
@@ -100,6 +100,7 @@ Every tool here is open source and free to use. Any assessor's office, in Washin
 - Embed it via iframe
 - Fork the repository and host a county-branded version
 - Download one tool and post it on a county website
+- Try a tool with its own data before deciding anything, since files are read in the browser and never uploaded
 - Suggest improvements via issue or pull request
 
 Nothing about the approach is specific to Washington. If the model is useful, use it.
