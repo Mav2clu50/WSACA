@@ -2,6 +2,12 @@
 
 Changes to the tools in this repository, newest first. Each entry says what changed, whether results change, and where the evidence is.
 
+## Skagit page: Comparable Sales Finder v0.20 (December 24, 2026)
+
+- **Version number only** on this page and in the docs. In the tool's own repository, v0.20 uses PACS sale types, starts with sales within 9 months of January 1, adds a street map, and lets people choose their own sales in the public view. The [tool's change log](https://github.com/Mav2clu50/skagit-comparable-sales/blob/main/CHANGELOG.md) has the details.
+
+**No results change** in any tool in this library.
+
 ## Skagit page: Comparable Sales Finder v0.19 (December 24, 2026)
 
 - **Version number only** on this page and in the docs. In the tool's own repository, v0.18.1 corrects the office email on the appeal letters, and v0.19 corrects the unit counts for 2 to 4 unit homes, which changes some of their picks. The [tool's change log](https://github.com/Mav2clu50/skagit-comparable-sales/blob/main/CHANGELOG.md) has the details.
