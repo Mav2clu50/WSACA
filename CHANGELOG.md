@@ -2,6 +2,15 @@
 
 Changes to the tools in this repository, newest first. Each entry says what changed, whether results change, and where the evidence is.
 
+## Skagit page: Comparable Sales, public and office pages, v0.21 (December 25, 2026)
+
+Requested by Danny Hagen.
+
+- **Two cards.** The Skagit tools page now lists the new public page under For the public, marked as an early version in testing, and the office page under For office staff. The [tool's change log](https://github.com/Mav2clu50/skagit-comparable-sales/blob/main/CHANGELOG.md) has the details.
+- **Correction.** The office card said the sales are not confirmed by the office. Since v0.20 the tool uses the office's PACS sale types, so that sentence is gone.
+
+**No results change** in any tool in this library.
+
 ## Skagit page: Comparable Sales Finder v0.20 (December 24, 2026)
 
 - **Version number only** on this page and in the docs. In the tool's own repository, v0.20 uses PACS sale types, starts with sales within 9 months of January 1, adds a street map, and lets people choose their own sales in the public view. The [tool's change log](https://github.com/Mav2clu50/skagit-comparable-sales/blob/main/CHANGELOG.md) has the details.
