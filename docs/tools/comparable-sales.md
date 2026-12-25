@@ -2,7 +2,7 @@
 
 **Office page:** [mav2clu50.github.io/skagit-comparable-sales](https://mav2clu50.github.io/skagit-comparable-sales/), for appraisers, appeal staff, and front counter staff
 **Public page:** [public.html](https://mav2clu50.github.io/skagit-comparable-sales/public.html), for homeowners. It is a separate file without the appeal packets, settings, or other office tools
-**Status:** version 0.22, in testing
+**Status:** version 0.23, in testing
 **Full documentation:** [README](https://github.com/Mav2clu50/skagit-comparable-sales#readme) and [guide for other counties](https://github.com/Mav2clu50/skagit-comparable-sales/blob/main/ADOPTING.md)
 
 This page is a short catalog entry. The tool holds real parcel data from Skagit County's public download, and this library does not take parcel data, so the tool and its documentation live in [their own repository](https://github.com/Mav2clu50/skagit-comparable-sales).
