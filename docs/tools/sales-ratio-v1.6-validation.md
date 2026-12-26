@@ -6,8 +6,10 @@ December 25, 2026. Built and tested with substantial help from AI. The real sale
 
 The same file was run through both versions.
 
-- **Run manifests.** Every result, interval, and modifier was identical on eleven files: eight real (35 to 1,693 sales, including vacant land, open space, commercial, and manufactured homes on leased land), one altered, and both built in samples.
-- **Excel workbooks.** On three files, 92,937 cells were compared outside the manifest sheet. The only differences were the version number and the time.
+- **Study statistics.** Identical on twelve files: nine real (35 to 2,560 sales, including vacant land, open space, commercial, and manufactured homes on leased land), one altered, and both built in samples.
+- **Modifiers.** Identical on all twelve with the new smallest move rule turned off. With it on, which is the default, the only change was moves under 1 percent going to zero: 0 to 11 neighborhoods a file. Simulated COD moved by about 0.01 at most.
+- **Excel workbooks.** On one file, 35,363 cells were compared outside the modifier, manifest, and new Group Scan sheets, with the rule off. The only differences were the version number and the time. The modifier sheet gained two rows for the new rules and lost none. Before the four additions, 92,937 cells on three files matched the same way.
+- **Old settings.** A configuration saved in v1.5 loads with both new modifier rules off and gives the v1.5 COD.
 
 ## New calculations, checked in separate Python
 
@@ -21,6 +23,38 @@ The same file was run through both versions.
 | Real unscreened file | 85 of 96 matching sets picked |
 | Share within 2 percent and the pile up figure | Matched on every file |
 | Interval on the gap between halves | Checked with a simplified version of the interval on each half. Within 0.3 cents of a 4,000 draw bootstrap on files over 1,300 sales, within about 2 cents on files of 269 to 374, and wider on 77 sales (2 to 19 cents against 3 to 15) |
+
+## The group scan
+
+`sales-ratio/validation/check_scan.py` repeats the scan from the sales file. The count of groups compared, every group listed, and every pattern matched the tool on ten real files.
+
+**False alarms.** Ratios were shuffled 500 times on each of five real files, so nothing real was left to find.
+
+| File | A group listed | A pattern listed |
+|---|---|---|
+| Residential, 1,349 sales | 1.4% | 0.6% |
+| One city, two years, 596 sales | 2.4% | 2.6% |
+| Commercial, 374 sales | 2.2% | 3.4% |
+| Manufactured homes on leased land, 278 sales | 3.2% | 0.0% |
+| Vacant land, 269 sales | 3.6% | 5.2% |
+
+When ratios were shuffled only inside neighborhoods, so real neighborhood differences stayed, the scan called a group "still there inside neighborhoods" 1 to 3 times per hundred runs.
+
+**What it finds**, on the 1,349 sale file, 150 runs each:
+
+| Group running low by | 30 sales | 60 sales | 150 sales |
+|---|---|---|---|
+| 4 percent | 5% | 25% | 61% |
+| 6 percent | 33% | 73% | 99% |
+| 10 percent | 79% | 98% | 100% |
+
+A climb across living area was found 49 percent of the time at 5 percent, 93 percent at 8, and always at 12. On 596 sales the figures were 27, 76, and 99 percent.
+
+**On made up data with a known answer.** In the mid size sample the scan listed split entry homes, tri level homes, and waterfront land, which are the planted problems. In the small sample it listed nothing, because few groups there reach 30 sales.
+
+## Smaller moves when sales are few
+
+The tool's moves matched n / (n + 5) times the full move to four decimals on every neighborhood, in the normal mode and in land and improvement split mode. The case for the switch comes from setting modifiers on half of the 2025 sales and checking the other half: see Guide, Section 8.
 
 ## The sales chasing screen
 
@@ -37,7 +71,7 @@ False flags: none in 32,000 random draws of 100 to 260 sales from four real file
 
 ## Page checks
 
-- 40,000 sales in 300 neighborhoods: the study ran in 6 seconds and the workbook downloaded in 3.
+- 40,000 sales in 300 neighborhoods: the study ran in 6 to 7 seconds and the workbook downloaded in 3.
 - The one page summary stayed on one page on six files.
 - No script errors on any file. An automated accessibility check (WCAG 2.2 A and AA) found nothing on the tool or its three reports.
 - At 390 pixels wide the page did not scroll sideways and the score bar was 44 pixels tall.
@@ -47,6 +81,7 @@ False flags: none in 32,000 random draws of 100 to 260 sales from four real file
 - Edge, Firefox, Safari, a real phone, and paper. Print was checked as PDF from Chrome.
 - Screen readers with a person listening.
 - Files from other counties' own systems. Column names were tested with real sales under renamed headers.
+- The group scan and the new modifier switch on another county's sales.
 - A file where sales chasing is known to have happened.
 
 ## What we learned
@@ -54,4 +89,5 @@ False flags: none in 32,000 random draws of 100 to 260 sales from four real file
 - A sentence can be wrong when every number is right. "Effectively the same rate" was printed over a 10 cent gap.
 - Two intervals that overlap do not show that two things are equal. The interval has to be on the difference.
 - A report must not say a person did something unless a person said so.
+- A rule that looks for a perfect staircase misses real ones, because one thin group is always out of line. The first version of the scan missed the living area pattern in the two year file for that reason. A fitted line that may only climb or only fall handles it.
 - Try a new screen on the messiest honest file first. The chasing screen looked perfect until it met vacant land.

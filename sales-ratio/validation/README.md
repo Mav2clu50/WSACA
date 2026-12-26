@@ -33,6 +33,12 @@ The results of running these against v1.3 and v1.4 are in [../../docs/tools/sale
 python check_screens.py my_sales.csv --parcel "Parcel" --price "Sale Price" --date "Sale Date" --value "Total AV"
 ```
 
+`check_scan.py` recomputes the group scan ("What stands out" in Step 7) from the sales file and the run manifest, with SciPy and a different formula for the isotonic fit, and says whether the two match:
+
+```
+python check_scan.py my_sales.csv my_run_manifest.json
+```
+
 Before any release, also run a file with at least 300 neighborhoods and download the Excel workbook. v1.5 passed every other test and failed that one.
 
 ## v1.5 checks

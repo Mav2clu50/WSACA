@@ -57,7 +57,7 @@ Upload a validated sales file and the tool produces ratio statistics, vertical e
 
 - Accepts CSV or Excel (.xlsx) sales files with automatic column mapping
 - Level, uniformity, and vertical equity: median, COD, PRD, and PRB with HC3 standard errors, with 90 percent intervals so borderline results are marked not conclusive. Small and blank groups are flagged, not dropped
-- Time adjustment with a slope significance test, and stratified analysis by neighborhood, characteristic, or custom column
+- Time adjustment with a slope significance test, and stratified analysis by neighborhood, characteristic, or custom column, with a scan that lists what stands out
 - Modifier recommendations with editable, bounded decision rules
 - Printed study, Excel workbook, Board of Equalization packet, presentation view, and a reproducible run manifest
 - Runs entirely in the browser; no data leaves the analyst's machine

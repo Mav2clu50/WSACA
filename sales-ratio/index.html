@@ -2842,6 +2842,18 @@
   .rp-stage legend { float: left; width: 100%; font-weight: 600; padding: 0; margin-bottom: 4px; }
   .rp-stage label { display: inline-flex; gap: 6px; align-items: center; margin-right: 20px; cursor: pointer; clear: left; }
   .rp-stage p { margin: 4px 0 0; font-size: 13px; color: var(--ink-mute); }
+  .scan-panel { margin: 4px 0 30px; padding-bottom: 22px; border-bottom: 1px solid var(--rule, #d4d2c8); }
+  .scan-lead { margin: 4px 0 14px; }
+  .scan-panel th.num { text-align: right; }
+  .scan-trend { margin: 0 0 20px; }
+  .scan-trend h4, .scan-sub { font-size: 15px; font-weight: 600; margin: 14px 0 4px; }
+  .scan-trend p { margin: 0 0 8px; }
+  .scan-more { margin: 10px 0 0; }
+  .scan-more summary { cursor: pointer; font-size: 13.5px; font-weight: 600; color: var(--wsaca-green-deep); }
+  #strat-tables > * { scroll-margin-top: 90px; }
+  .scan-settings { display: flex; flex-wrap: wrap; gap: 10px 26px; margin: 10px 0; }
+  .scan-settings label { font-size: 13.5px; }
+  .scan-settings input { width: 84px; margin-left: 6px; padding: 6px 8px; font: inherit; border: 1px solid #8a8e85; }
   .rp-next { font-family: var(--serif); font-size: 18px; color: var(--wsaca-green-deep); margin: 18px 0 2px; }
   .rp-sub { font-size: 13px; color: var(--ink-mute); margin: 0 0 6px; }
   .rp-action { border-top: 1px solid var(--rule-soft); }
@@ -3714,7 +3726,7 @@
         <span class="btn-demo-label">Try it with made up sales:</span>
         <button type="button" class="btn-demo-data" id="btn-demo-data" data-sample="medium">Mid size county, 1,511 sales</button>
         <button type="button" class="btn-demo-data" id="btn-demo-small" data-sample="small">Small county, 247 sales</button>
-        <span class="btn-demo-hint">No real parcel, sale, or place. Most of each roll is fine and a few things are off, the way they are in real offices. See if you can find them. For the samples, Step 7 opens on neighborhood, house style, and year built. We picked those ahead of time; the tool did not find them. With your own file it opens on neighborhood and you choose the rest.</span>
+        <span class="btn-demo-hint">No real parcel, sale, or place. Most of each roll is fine and a few things are off, the way they are in real offices. See if you can find them. For the samples, Step 7 opens on neighborhood, house style, and year built. We picked those ahead of time. "What stands out" above them is the tool's own search. With your own file it opens on neighborhood and you choose the rest.</span>
       </div>
       <div id="upload-status"></div>
     </section>
@@ -3860,6 +3872,9 @@
         The same IAAO measures, run separately for each group: each neighborhood, each decade built, each quality grade. The IAAO standard calls these groups strata. Choose up to three groupings. Available groupings depend on which optional columns you mapped: neighborhood, DOR primary use, land table, year built (decade bins), gross living area (data-driven quartile/decile or fixed 400-sq-ft bins), acreage (standard fixed bands or data-driven quartile/decile), quality, condition, and effective age. Grouping surfaces uniformity problems that the overall diagnostics smooth over: for example, drift across quality grades or condition codes often indicates a cost-table miscalibration. Groups with fewer than 10 sales are flagged as low-n so you check their confidence intervals before acting on them. IAAO sets no minimum group size; it directs that conclusions not be drawn from groups whose margins of error are too wide, and its first remedy for a thin group is to combine it with a similar one rather than to drop it or pad it with older sales.
       </p>
 
+      <div id="scan-panel" class="scan-panel"></div>
+
+      <h3 class="ve-chart-title">Look at a grouping</h3>
       <div class="strat-picker-row" id="strat-picker-row"></div>
       <div id="strat-tables"></div>
     </section>
@@ -4089,6 +4104,17 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
         'valuation_neighborhood', 'val_nbhd', 'val_neigh',
         'nbhd_id', 'neighborhood_id',
         'hood_cd', 'hood_code', 'nbhd_cd', 'neighborhood_cd',  // PACS
+      ],
+    },
+    {
+      key: 'neighborhood_name', label: 'Neighborhood Name',
+      desc: 'Plain name for the code, shown on the public summary',
+      required: false, group: 'Optional: grouping',
+      aliases: [
+        'neighborhood_name', 'neighborhood_desc', 'neighborhood_description',
+        'nbhd_name', 'nbhd_desc', 'nbhd_description', 'nbrhd_name', 'nbrhd_desc', 'nbr_name', 'nbr_desc', 'neigh_name', 'neigh_desc',
+        'hood_name', 'hood_desc', 'hood_description',  // PACS
+        'market_area_name', 'area_name', 'subdivision_name',
       ],
     },
     {
@@ -4415,6 +4441,8 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     outlierTrimRule: 'keep',         // 'keep' | 'tukey3' | 'tukey15' (global outlier trim)
     outlierTrimScope: 'study',       // 'study' | 'neighborhood' (where the trim fences are set)
     sharedSaleRule: 'keep',          // 'keep' | 'combine' | 'drop': one sale listed as a row per parcel
+    scanMinN: 30,                    // group scan: fewest sales in a group
+    scanMinGap: 3,                   // group scan: smallest gap from the overall level, percent
     boeShowRecs: false,              // print recommended modifiers in the Board packet
     outliersReviewed: '',            // the flagged set someone said they reviewed (see outlierKey)
     slashMeansMultiParcel: true,     // a '/' in neighborhood or use code marks a multi-parcel row to drop
@@ -4488,6 +4516,16 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     // stays here as the value shown when the switch is turned on.
     limitCovNotices:   false,
     minChangePct:      3,
+    // A move smaller than this percent is held, because it is smaller than the
+    // sales can usually measure. Separate from the notice switch above. 0 turns it off.
+    // New in v1.6; settings saved before then load with it off.
+    smallMovePct:      1,
+    // Optional, off by default (v1.6). When on, each move is multiplied by
+    // n / (n + fewSalesHalf), so a neighborhood with fewSalesHalf sales gets
+    // half its move and one with many sales gets nearly all of it. This is the
+    // usual way to pull a noisy estimate toward no change by how much supports it.
+    scaleFewSales:     false,
+    fewSalesHalf:      5,
     // Optional stricter test, off by default. When on, a neighborhood is held
     // at no change while the 90% confidence interval on its median still
     // contains its target: the sales have not shown the level differs from
@@ -8323,6 +8361,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     const capped  = counts['Capped'] || 0;
     const floored = counts['Floored'] || 0;
     const belowCov = counts['Below COV threshold'] || 0;
+    const tooSmall = result.recs.filter(r => r.heldWouldBePct != null && r.decision !== 'Below COV threshold').length;
     const lowN    = counts['Low-n conservative'] || 0;
     const adjusted = result.recs.filter(r => r.suggestedPct != null && Math.abs(r.suggestedPct) > 0.005);
     let biggestUp = null, biggestDown = null;
@@ -8352,6 +8391,10 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     // a problem to fix.
     if (belowCov > 0) {
       paragraphs.push(`<strong>${belowCov} held below the change-of-value threshold.</strong> The curve suggested a move smaller than the ${result.recs[0] && state.modifierRules ? state.modifierRules.minChangePct : 3}% minimum, so these are left unchanged rather than mailing a notice for a move too small to justify the cost and the appeals it can draw. Each held row shows the move it would have taken; if one matters for your county, uncheck its skip box to force the adjustment.`);
+    }
+
+    if (tooSmall > 0) {
+      paragraphs.push(`<strong>${tooSmall} held because the move was under ${smallMoveFloor(state.modifierRules)}%.</strong> That is smaller than the sales can usually measure. The Notes column shows the move each would have made. Click <strong>Too small</strong> in a row to lift every rule for that neighborhood, or change Smallest move under Constraints.`);
     }
 
     // Flagged rows
@@ -10012,6 +10055,284 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     return base.concat(custom);
   }
 
+  // ============================================================
+  // GROUP SCAN (v1.6)
+  // ============================================================
+  // Looks through every grouping in the file at once, so nobody has to open
+  // them three at a time. Two questions, each with its own test:
+  //   1. Is a group's level different from everyone else's? Median test
+  //      (Mood): count the group's sales above the overall median and compare
+  //      with the count expected if the group were like the rest. It uses no
+  //      assumption about the shape of the ratios, and it allows for a large
+  //      group making up much of the overall median.
+  //   2. Do levels climb or fall steadily across ordered groups (size, age,
+  //      quality)? Spearman rank correlation between the group's position and
+  //      the ratio. Then a line that may only climb (or only fall) is fitted to
+  //      the group medians, weighted by sales (isotonic regression, pool
+  //      adjacent violators). It has to explain at least SCAN_FIT of the
+  //      differences among the medians, and its ends must be SCAN_SPREAD
+  //      percent apart. One thin group out of line does not hide a pattern,
+  //      and a U shape does not pass as one.
+  // Each family of tests is held to a 5 percent false discovery rate
+  // (Benjamini and Hochberg). A group must also have at least scanMinN sales
+  // and sit at least scanMinGap percent from the overall level.
+  // Groups below the minimum are counted and named as not scanned. They stay
+  // in the group tables, where nothing is hidden.
+  const SCAN_FDR = 0.05, SCAN_SPREAD = 5, SCAN_MIN_BINS = 4, SCAN_FIT = 0.8, SCAN_SAME = 0.8;
+  const SCAN_DEFAULT_N = 30, SCAN_DEFAULT_GAP = 3;
+  let scanCache = { key: null, out: null };
+
+  function benjaminiHochberg(ps, q) {
+    const order = ps.map((p, i) => [p, i]).sort((a, b) => a[0] - b[0]);
+    let cut = -1;
+    order.forEach(([p], k) => { if (p <= q * (k + 1) / ps.length) cut = k; });
+    const out = ps.map(() => false);
+    for (let k = 0; k <= cut; k++) out[order[k][1]] = true;
+    return out;
+  }
+  // Best fitting line that never turns, weighted by sales. dir is 1 or -1.
+  function isotonicFit(vals, weights, dir) {
+    const blocks = [];
+    vals.forEach((v, i) => {
+      blocks.push({ v: v * dir, w: weights[i], k: 1 });
+      while (blocks.length > 1 && blocks[blocks.length - 2].v > blocks[blocks.length - 1].v) {
+        const b = blocks.pop(), a = blocks.pop();
+        blocks.push({ v: (a.v * a.w + b.v * b.w) / (a.w + b.w), w: a.w + b.w, k: a.k + b.k });
+      }
+    });
+    return blocks.flatMap(b => Array(b.k).fill(b.v * dir));
+  }
+  const twoSidedP = (z) => z <= 0 ? 1 : Math.min(1, 2 * (1 - normalCdf(z)));
+
+  function scanGroups() {
+    const eff = effectiveRows();
+    const N = eff.length, minN = Math.max(5, state.scanMinN || SCAN_DEFAULT_N), gap = state.scanMinGap ?? SCAN_DEFAULT_GAP;
+    let h = 0;
+    eff.forEach((r, i) => { h += r.effective_ratio * (i + 1); });
+    const key = JSON.stringify([N, h, minN, gap, mapping, state.customMeta, state.sharedSaleRule]);
+    if (scanCache.key === key) return scanCache.out;
+
+    const all = medianCI90(eff.map(r => r.effective_ratio)), M = all.median;
+    const out = { minN, gap, n: N, overall: all, fields: [], tested: [], groups: [], trends: [], trendTests: [], nBelow: 0 };
+    const done = () => { scanCache = { key, out }; return out; };
+    if (!(M > 0) || N < 2 * minN) return done();
+    const B = eff.reduce((s, r) => s + (r.effective_ratio > M ? 1 : 0), 0);
+
+    // Level of each sale against its own neighborhood, to tell a difference
+    // that belongs to a table from one that only follows where the homes are.
+    const byNbr = new Map();
+    if (mapping.neighborhood) for (const r of eff) {
+      const k = String(r.neighborhood ?? '').trim();
+      if (!k) continue;
+      if (!byNbr.has(k)) byNbr.set(k, []);
+      byNbr.get(k).push(r.effective_ratio);
+    }
+    const nbrMed = new Map([...byNbr].filter(([, a]) => a.length >= 5).map(([k, a]) => [k, median(a)]));
+    const inner = (r) => { const m = nbrMed.get(String(r.neighborhood ?? '').trim()); return m > 0 ? r.effective_ratio / m : null; };
+    const innerAll = nbrMed.size > 1 ? median(eff.map(inner).filter(v => v != null)) : null;
+    const innerDiff = (items) => {
+      if (innerAll == null) return null;
+      const v = items.map(inner).filter(x => x != null);
+      return v.length >= Math.max(10, items.length / 2) ? 100 * (median(v) / innerAll - 1) : null;
+    };
+
+    // Ranks of every ratio, ties averaged, for the trend test.
+    const rank = new Map();
+    const srt = eff.slice().sort((a, b) => a.effective_ratio - b.effective_ratio);
+    for (let i = 0; i < N;) {
+      let j = i;
+      while (j + 1 < N && srt[j + 1].effective_ratio === srt[i].effective_ratio) j++;
+      for (let k = i; k <= j; k++) rank.set(srt[k], (i + j) / 2);
+      i = j + 1;
+    }
+
+    const trends = [];
+    for (const { key: sKey } of availableStratifiers()) {
+      const binner = buildStratBinner(sKey, eff, { glaBin: 'fixed400', acreageBin: 'standard' });
+      if (!binner) continue;
+      const groups = new Map(), pos = new Map();
+      for (const r of eff) {
+        const b = binner.binOf(r);
+        if (!b) continue;
+        if (!groups.has(b.label)) { groups.set(b.label, []); pos.set(b.label, b.sortIdx); }
+        groups.get(b.label).push(r);
+      }
+      if (groups.size < 2) continue;
+      const label = STRATIFIER_LABELS[sKey] || sKey;
+      // Quality and condition codes that are all numbers have an order too.
+      const labels = [...groups.keys()];
+      let ordered = isContinuousStratifier(sKey, eff) || ((sKey === 'quality' || sKey === 'condition') && labels.every(l => pos.get(l) != null));
+      if (!ordered && (sKey === 'quality' || sKey === 'condition') && labels.every(l => /^-?\d+(\.\d+)?[+-]?$/.test(l))) {
+        labels.forEach(l => pos.set(l, parseFloat(l) + (/\+$/.test(l) ? 0.1 : /\d-$/.test(l) ? -0.1 : 0)));
+        ordered = true;
+      }
+      const field = { key: sKey, label, groups: groups.size, used: 0, below: 0, belowSales: 0 };
+      const used = [];
+      for (const [name, items] of groups) {
+        const n = items.length;
+        if (n < minN || N - n < minN) { if (n < minN) { field.below++; field.belowSales += n; } continue; }
+        const ci = medianCI90(items.map(r => r.effective_ratio));
+        const a = items.reduce((s, r) => s + (r.effective_ratio > M ? 1 : 0), 0);
+        const v = n * (N - n) * B * (N - B) / (N * N * (N - 1));
+        const p = v > 0 ? twoSidedP((Math.abs(a - n * B / N) - 0.5) / Math.sqrt(v)) : 1;
+        used.push({ sKey, field: label, name, n, items, median: ci.median, ciLo: ci.lower, ciHi: ci.upper, pos: pos.get(name), p,
+          diff: 100 * (ci.median / M - 1), dLo: 100 * (ci.lower / M - 1), dHi: 100 * (ci.upper / M - 1), inner: sKey === 'neighborhood' ? null : innerDiff(items),
+          beyond5: levelVsOverall({ median: ci.median, ciLo: ci.lower, ciHi: ci.upper }, all)?.state === 'outside' });
+      }
+      field.used = used.length;
+      out.fields.push(field);
+      out.nBelow += field.below;
+      out.tested.push(...used);
+      if (ordered && used.length >= SCAN_MIN_BINS) {
+        used.sort((a, b) => a.pos - b.pos);
+        // Spearman correlation of group position with ratio, over the sales in
+        // the groups large enough to show.
+        const xs = [], ys = [];
+        let at = 0;
+        for (const g of used) { const x = at + (g.n - 1) / 2; for (const r of g.items) { xs.push(x); ys.push(rank.get(r)); } at += g.n; }
+        const mx = mean(xs), my = mean(ys);
+        let sxy = 0, sxx = 0, syy = 0;
+        for (let i = 0; i < xs.length; i++) { const dx = xs[i] - mx, dy = ys[i] - my; sxy += dx * dy; sxx += dx * dx; syy += dy * dy; }
+        const rho = sxx > 0 && syy > 0 ? sxy / Math.sqrt(sxx * syy) : 0;
+        const meds = used.map(g => g.median), ws = used.map(g => g.n), W = ws.reduce((s, w) => s + w, 0);
+        const fit = isotonicFit(meds, ws, rho < 0 ? -1 : 1), avg = meds.reduce((s, m, i) => s + m * ws[i], 0) / W;
+        const sst = meds.reduce((s, m, i) => s + ws[i] * (m - avg) ** 2, 0), sse = meds.reduce((s, m, i) => s + ws[i] * (m - fit[i]) ** 2, 0);
+        const r2 = sst > 0 ? 1 - sse / sst : 0, from = fit[0], to = fit[fit.length - 1];
+        // The same line fitted to the medians inside neighborhoods.
+        const inRows = used.filter(g => g.inner != null);
+        const inFit = inRows.length >= SCAN_MIN_BINS ? isotonicFit(inRows.map(g => g.inner), inRows.map(g => g.n), rho < 0 ? -1 : 1) : null;
+        trends.push({ sKey, field: label, rows: used, rho, p: twoSidedP(Math.abs(rho) * Math.sqrt(xs.length - 1)), from, to, spread: 100 * (to - from) / M, fit: r2,
+          steady: r2 >= SCAN_FIT, inner: inFit ? inFit[inFit.length - 1] - inFit[0] : null });
+      }
+    }
+
+    const hit = benjaminiHochberg(out.tested.map(g => g.p), SCAN_FDR);
+    const found = out.tested.filter((g, i) => (g.flagged = hit[i] && Math.abs(g.diff) >= gap));
+    // Two groupings can hold nearly the same sales, such as a land table used
+    // in one neighborhood. Say so once instead of listing it twice.
+    for (const g of found.sort((a, b) => Math.abs(b.diff) - Math.abs(a.diff))) {
+      const twin = out.groups.find(o => {
+        if (o.sKey === g.sKey || Math.min(o.n, g.n) / Math.max(o.n, g.n) < SCAN_SAME) return false;
+        if (!o.set) o.set = new Set(o.items);
+        const both = g.items.reduce((s, r) => s + (o.set.has(r) ? 1 : 0), 0);
+        return both / (o.n + g.n - both) >= SCAN_SAME;
+      });
+      if (twin) { (twin.same = twin.same || []).push(`${g.field} ${g.name}`); g.sameAs = `${twin.field} ${twin.name}`; }
+      else out.groups.push(g);
+    }
+    const hitT = benjaminiHochberg(trends.map(t => t.p), SCAN_FDR);
+    out.trendTests = trends;
+    out.trends = trends.filter((t, i) => hitT[i] && t.steady && Math.abs(t.spread) >= SCAN_SPREAD).sort((a, b) => Math.abs(b.spread) - Math.abs(a.spread));
+    // The chart of a pattern already shows its groups, so they are not listed
+    // a second time. The workbook keeps every one.
+    out.groups = out.groups.filter(g => !out.trends.some(t => t.sKey === g.sKey));
+    return done();
+  }
+
+  // Where a difference seems to come from. "Inside neighborhoods" means each
+  // sale was compared with its own neighborhood's median.
+  const SCAN_WHERE = { table: 'Still there inside neighborhoods', part: 'Partly inside neighborhoods', nbr: 'Mostly a neighborhood difference' };
+  function scanWhere(diff, inner) {
+    if (inner == null) return '';
+    const share = inner / diff;
+    return share >= 2 / 3 ? 'table' : share >= 1 / 3 ? 'part' : 'nbr';
+  }
+  const scanOff = (d) => `${Math.abs(d).toFixed(1)}% ${d < 0 ? 'lower' : 'higher'}`;
+  function scanHeadline(s) {
+    if (!s.tested.length) return s.n < 2 * s.minN
+      ? `This study has ${s.n.toLocaleString()} sale${s.n === 1 ? '' : 's'}. The scan needs at least ${(2 * s.minN).toLocaleString()}, because each group must have ${s.minN.toLocaleString()} or more.`
+      : `No group has ${s.minN} or more sales with another ${s.minN} to compare it with, so nothing was scanned.`;
+    const looked = `The tool compared ${s.tested.length} group${s.tested.length === 1 ? '' : 's'} in ${s.fields.filter(f => f.used).length} grouping${s.fields.filter(f => f.used).length === 1 ? '' : 's'}, each with ${s.minN} or more sales.`;
+    const parts = [];
+    if (s.trends.length) parts.push(`${s.trends.length} steady pattern${s.trends.length === 1 ? '' : 's'}`);
+    if (s.groups.length) parts.push(`${s.groups.length} ${s.trends.length ? 'other ' : ''}group${s.groups.length === 1 ? '' : 's'} clearly off the overall level`);
+    return `${looked} ${parts.length ? `It found ${parts.join(' and ')}.` : `None is clearly ${s.gap}% or more off the overall level, and no grouping shows a steady pattern.`}`;
+  }
+  function scanTrendText(t) {
+    const a = t.rows[0], b = t.rows[t.rows.length - 1];
+    const w = scanWhere(t.spread, t.inner);
+    return `Medians ${t.spread > 0 ? 'climb' : 'fall'} from about ${pct(t.from, 1)} (${a.name}) to about ${pct(t.to, 1)} (${b.name}).`
+      + (w === 'table' ? ' It is still there inside neighborhoods, which points at a cost or adjustment table.'
+        : w === 'part' ? ' Part of it is still there inside neighborhoods.'
+        : w === 'nbr' ? ' Most of it goes away inside neighborhoods, so start with the neighborhoods.' : '');
+  }
+  function scanBelowText(s) {
+    const f = s.fields.filter(x => x.below);
+    return f.length ? `Not scanned, fewer than ${s.minN} sales: ${f.map(x => `${x.label} ${x.below} of ${x.groups}`).join(', ')}. They are all in the group tables.` : '';
+  }
+  const SCAN_LIMITS = 'These are leads, not proof. Groupings overlap, since size, age, and quality often go together, so one cause can show up in several places.';
+  const SCAN_METHOD = `Groups are compared with the median test and patterns with Spearman rank correlation, each held to a ${SCAN_FDR * 100}% false discovery rate. A pattern needs ${SCAN_MIN_BINS} or more groups with the ends at least ${SCAN_SPREAD}% apart, and a line that never turns must explain at least ${SCAN_FIT * 100}% of the differences.`;
+  const scanGroupCells = (g) => [`${g.field} ${g.name}` + (g.same ? ` (nearly the same sales as ${g.same.join(', ')})` : ''), scanOff(g.diff),
+    g.ciLo == null ? 'n/a' : `${g.dLo >= 0 ? '+' : ''}${g.dLo.toFixed(1)}% to ${g.dHi >= 0 ? '+' : ''}${g.dHi.toFixed(1)}%`,
+    g.n.toLocaleString(), pct(g.median, 1), g.sKey === 'neighborhood' ? 'This is a neighborhood' : SCAN_WHERE[scanWhere(g.diff, g.inner)] || 'Cannot tell'];
+  const SCAN_COLS = ['Group', 'Against overall', '90% interval', 'Sales', 'Median', 'Where it comes from'];
+
+  function renderScan() {
+    const wrap = document.getElementById('scan-panel');
+    if (!wrap) return;
+    const focus = document.activeElement && wrap.contains(document.activeElement) ? document.activeElement.id : '';
+    const s = scanGroups();
+    const row = (g) => `<tr>${scanGroupCells(g).map((c, i) => `<td class="${i >= 1 && i <= 4 ? 'num' : ''}">${escapeHtml(c)}</td>`).join('')}</tr>`;
+    const table = (gs) => `<div class="strat-table-wrap"><table class="strat-table"><thead><tr>${SCAN_COLS.map((c, i) => `<th${i >= 1 && i <= 4 ? ' class="num"' : ''}>${c}</th>`).join('')}</tr></thead><tbody>${gs.map(row).join('')}</tbody></table></div>`;
+    const TOP = 10;
+    wrap.innerHTML = `
+      <h3 class="ve-chart-title">What stands out</h3>
+      <p class="scan-lead">${escapeHtml(scanHeadline(s))}</p>
+      ${s.trends.map((t, i) => `<div class="scan-trend">
+        <h4>${escapeHtml(t.field)}: a steady ${t.spread > 0 ? 'climb' : 'fall'} of ${Math.abs(t.spread).toFixed(1)}%</h4>
+        <p>${escapeHtml(scanTrendText(t))}</p>
+        ${chartMount('scan-' + i, w => { const rows = t.rows.map(g => ({ name: g.name, n: g.n, med: g.median, lo: g.ciLo, hi: g.ciHi })); return chartLevel(rows, rows, w); })}
+        <button type="button" class="rp-link" data-scan-open="${escapeAttr(t.sKey)}">See the full ${escapeHtml(t.field)} table</button>
+      </div>`).join('')}
+      ${s.groups.length ? `<h4 class="scan-sub">${s.trends.length ? 'Other groups' : 'Groups'} clearly off the overall level</h4>${table(s.groups.slice(0, TOP))}
+        ${s.groups.length > TOP ? `<details class="scan-more"><summary>Show the other ${s.groups.length - TOP}</summary>${table(s.groups.slice(TOP))}</details>` : ''}` : ''}
+      ${s.tested.length ? `<p class="strat-footnote">${s.groups.length || s.trends.length ? SCAN_LIMITS + ' ' : ''}${escapeHtml(scanBelowText(s))}</p>` : ''}
+      <details class="scan-more"><summary>Scan settings and method</summary>
+        <div class="scan-settings">
+          <label for="scan-min-n">Fewest sales in a group <input type="number" id="scan-min-n" min="5" step="5" value="${s.minN}"></label>
+          <label for="scan-min-gap">Smallest gap to report, % <input type="number" id="scan-min-gap" min="0" step="0.5" value="${s.gap}"></label>
+        </div>
+        <p class="strat-footnote">${SCAN_METHOD} "Inside neighborhoods" compares each sale with the median of its own neighborhood, using neighborhoods with 5 or more sales.</p>
+      </details>`;
+    mountCharts(wrap);
+    const wire = (id, set) => document.getElementById(id).addEventListener('change', e => {
+      const v = parseFloat(e.target.value);
+      if (isFinite(v)) set(v);
+      renderScan();
+      wrap.querySelectorAll('.scan-more').forEach(d => { if (d.contains(document.getElementById(id))) d.open = true; });
+      document.getElementById(id).focus();
+      renderResultsPanel();
+    });
+    wire('scan-min-n', v => { state.scanMinN = Math.max(5, Math.round(v)); });
+    wire('scan-min-gap', v => { state.scanMinGap = Math.max(0, v); });
+    wrap.querySelectorAll('[data-scan-open]').forEach(b => b.addEventListener('click', () => {
+      const k = b.dataset.scanOpen;
+      if (!state.stratifiers.includes(k)) state.stratifiers[state.stratifiers[1] ? 2 : 1] = k;
+      if (k === 'gla') state.glaBinChoice = 'fixed400';
+      if (k === 'acreage') state.acreageBinChoice = 'standard';
+      renderStratificationControls();
+      renderStratificationTables();
+      const i = state.stratifiers.filter(Boolean).indexOf(k);
+      const block = document.getElementById('strat-tables').children[i];
+      if (block) { block.setAttribute('tabindex', '-1'); block.scrollIntoView({ block: 'start' }); block.focus({ preventScroll: true }); }
+    }));
+    if (focus) document.getElementById(focus)?.focus();
+  }
+
+  function printScan(d) {
+    const s = d.scan;
+    if (!s || !s.fields.length) return '';
+    return `<div class="section-start"></div>
+      <h2>What Stands Out in the Groups</h2>
+      <p>${escapeHtml(scanHeadline(s))}</p>
+      ${s.trends.map(t => { const rows = t.rows.map(g => ({ name: g.name, n: g.n, med: g.median, lo: g.ciLo, hi: g.ciHi }));
+        return printBlocks(rows, (r, all) => chartLevel(r, all, PRINT_W), `<h4>${escapeHtml(t.field)}: a steady ${t.spread > 0 ? 'climb' : 'fall'} of ${Math.abs(t.spread).toFixed(1)}%</h4><p>${escapeHtml(scanTrendText(t))}</p>`); }).join('')}
+      ${s.groups.length ? `<h4>${s.trends.length ? 'Other groups' : 'Groups'} clearly off the overall level</h4>
+      <table class="strat-print"><thead><tr>${SCAN_COLS.map((c, i) => `<th${i >= 1 && i <= 4 ? ' class="num"' : ''}>${c}</th>`).join('')}</tr></thead>
+      <tbody>${s.groups.map(g => `<tr>${scanGroupCells(g).map((c, i) => `<td${i >= 1 && i <= 4 ? ' class="num"' : ''}>${escapeHtml(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>` : ''}
+      ${s.tested.length ? `<p style="font-size: 10pt;">${s.groups.length || s.trends.length ? SCAN_LIMITS + ' ' : ''}${escapeHtml(scanBelowText(s))} ${SCAN_METHOD}</p>` : ''}`;
+  }
+
   function renderStratificationControls() {
     const row = document.getElementById('strat-picker-row');
     const opts = availableStratifiers();
@@ -10328,6 +10649,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
   function renderStratificationTables() {
     const wrap = document.getElementById('strat-tables');
     if (!wrap) return;
+    renderScan();
     const eff = effectiveRows();
     const overallLevel = medianCI90(eff.map(r => r.effective_ratio));
 
@@ -10833,9 +11155,15 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
   // setting. The minimum change was always in force then, so a saved value
   // above zero turns the switch on and the old study still reproduces.
   function withCovSwitch(saved) {
-    return ('limitCovNotices' in saved) ? saved
-      : { ...saved, limitCovNotices: ('minChangePct' in saved) ? saved.minChangePct > 0 : false };
+    // Settings from before v1.6 had no small move rule and no sale count
+    // scaling, so they load with both off and the old study still reproduces.
+    const s = { smallMovePct: 0, scaleFewSales: false, ...saved };
+    return ('limitCovNotices' in s) ? s
+      : { ...s, limitCovNotices: ('minChangePct' in s) ? s.minChangePct > 0 : false };
   }
+  const smallMoveFloor = (rules) => rules.smallMovePct > 0 ? rules.smallMovePct : 0;
+  // Share of a move to make, given the number of sales behind it.
+  const fewSalesShare = (n, rules) => rules.scaleFewSales && rules.fewSalesHalf > 0 ? n / (n + rules.fewSalesHalf) : 1;
   function recommendFor(stratum, rules, codRange, userOverride, railsReleased) {
     const minMove = covMinimum(rules);
     const cur = stratum.median;
@@ -11016,6 +11344,16 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       }
     }
 
+    // Sale count scaling (optional, v1.6). Applied to the sized move, after the
+    // floor and the cap, which is the version tested on held out sales.
+    const share = fewSalesShare(stratum.n, rules);
+    if (share < 1 && suggestedPct !== 0) {
+      suggestedPct *= share;
+      if (preFloorPct != null) preFloorPct *= share;
+      railClipped = true;
+      notes.push(`${(share * 100).toFixed(0)}% of the full move, for ${stratum.n} sale${stratum.n === 1 ? '' : 's'}`);
+    }
+
     // Rule 5: Minimum change to justify a change-of-value notice. A move smaller
     // than minChangePct is not worth the COV mailing or the appeals it can
     // generate, so the neighborhood is held at no change even though the curve
@@ -11043,6 +11381,22 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       }
       // Record the suppressed move so the table/deep dive can show it.
       var _heldWouldBePct = wouldBe;
+    }
+
+    // Rule 6: Too small to matter (v1.6). Judged on the move that would really
+    // be made, whatever rule left it that small, so there is no exception for
+    // the floor. Bypassed with the notice rule when that one is marked soft.
+    const smallMin = smallMoveFloor(rules);
+    if (!skipMinChange && !isNoChange && !bypassNoChangeZone && smallMin > 0
+        && suggestedPct !== 0 && Math.abs(suggestedPct) < smallMin) {
+      _heldWouldBePct = suggestedPct;
+      notes.push(`Held: ${suggestedPct >= 0 ? '+' : ''}${suggestedPct.toFixed(2)}% is under the ${smallMin}% smallest move`);
+      suggestedPct = 0;
+      railClipped = true;
+      if (decision !== 'Low-n conservative') {
+        decision = 'Too small';
+        decisionClass = 'below-cov';
+      }
     }
 
     if (bypassNoChangeZone) {
@@ -11079,10 +11433,11 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       decisionClass = 'adjusted';
       releasedApplied = true;
       for (let i = notes.length - 1; i >= 0; i--) {
-        if (/^(Capped|Floored|Held:|No-crossing:)/.test(notes[i])) notes.splice(i, 1);
+        if (/^(Capped|Floored|Held:|No-crossing:|\d+% of the full move)/.test(notes[i])) notes.splice(i, 1);
       }
       const was = heldDecisionLabel === 'No change' ? 'held at no change'
                 : heldDecisionLabel === 'Below COV threshold' ? 'held below the COV threshold'
+                : heldDecisionLabel === 'Too small' ? 'held as too small a move'
                 : heldDecisionLabel === 'Low-n conservative' ? 'low-n conservative'
                 : heldDecisionLabel.toLowerCase();
       notes.push(`Released to full target ${suggestedPct >= 0 ? '+' : ''}${suggestedPct.toFixed(1)}% (was ${was})`);
@@ -11108,11 +11463,14 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       decisionClass,
       suggestedPct,
       simulated,
-      skip:        isNoChange,  // checkbox should be checked for natural no-change rows
+      // Checked for every row the rules leave alone, held moves included, so
+      // clearing the box releases a held row (before v1.6 its box was already clear).
+      skip:        isNoChange || (typeof _heldWouldBePct !== 'undefined' && suggestedPct === 0),
       heldWouldBePct: releasedApplied ? null : ((typeof _heldWouldBePct !== 'undefined') ? _heldWouldBePct : null),
       releasable,
       released:    releasedApplied,
       wouldBeNoChange,
+      heldByMinimum: typeof _heldWouldBePct !== 'undefined',
       userOverride,
       conf,
       grade:       conf.grade,
@@ -11345,6 +11703,12 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
         baseRec.decisionClass = 'floored';
       }
 
+      // Sale count scaling, the same share of the move on both sides. The note
+      // is already on the row from recommendFor.
+      const splitShare = fewSalesShare(s.n, rules);
+      landPct *= splitShare;
+      impsPct *= splitShare;
+
       // Recompute simulated median with final modifiers
       const finalSimMed = median(applySplitMods(items, landPct, impsPct));
 
@@ -11361,7 +11725,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       // the level re-centering still lands the median exactly on target.
       // Those rows did their job and stay "Adjusted"; the notes keep the cap
       // detail for the analyst.
-      const missedTarget = Math.abs(finalSimMed - target) > 0.001;
+      const missedTarget = splitShare === 1 ? Math.abs(finalSimMed - target) > 0.001 : splitNotes.some(n => n.includes('limits target recovery'));
       if (missedTarget && splitNotes.some(n => n.includes('capped')) && baseRec.decision !== 'Floored' && baseRec.decision !== 'Low-n conservative') {
         baseRec.decision = 'Capped';
         baseRec.decisionClass = 'capped';
@@ -11525,6 +11889,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
             let acceptedCod = bestCod;
             let acceptedMed = bestMedian;
             for (const alpha of ALPHAS) {
+              if (alpha > 0 && Math.abs(origSugg * alpha) < (rules.minChangeSoft ? 0 : smallMoveFloor(rules))) continue;
               rec.suggestedPct = origSugg * alpha;
               rec.simulated = rec.median * (1 + (rec.suggestedPct || 0) / 100);
               const stats = computeOverallStats(recs);
@@ -11593,7 +11958,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     const pre = statsOn(preRatios);
     const post = statsOn(postRatios);
 
-    const counts = { 'No change': 0, 'Adjusted': 0, 'Capped': 0, 'Floored': 0, 'Below COV threshold': 0, 'Released': 0, 'Low-n conservative': 0, 'Skipped': 0 };
+    const counts = { 'No change': 0, 'Adjusted': 0, 'Capped': 0, 'Floored': 0, 'Below COV threshold': 0, 'Too small': 0, 'Released': 0, 'Low-n conservative': 0, 'Skipped': 0 };
     for (const r of recs) counts[r.decision] = (counts[r.decision] ?? 0) + 1;
 
     const unassignedStats = statsOn(blankNbrRatios);
@@ -12764,7 +13129,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
         </div>
         <div class="table-filter-bar" id="mod-filter-bar">
           <input type="search" id="mod-filter-q" placeholder="Filter neighborhoods" aria-label="Filter neighborhoods by name" />
-          <label title="Rows with a proposed adjustment (not No change, Skipped, or Below COV threshold)"><input type="checkbox" id="mod-filter-change" /> Only proposed changes</label>
+          <label title="Rows with a proposed adjustment (not No change, Skipped, Below COV threshold, or Too small)"><input type="checkbox" id="mod-filter-change" /> Only proposed changes</label>
           <label title="Rows whose median or COD is outside the IAAO range"><input type="checkbox" id="mod-filter-fail" /> Only failing IAAO</label>
           <label id="mod-filter-edited-wrap" title="Rows whose decision or suggested percent moved on the last recompute" hidden><input type="checkbox" id="mod-filter-edited" /> Only changed by last edit</label>
           <span class="filter-count" id="mod-filter-count"></span>
@@ -12844,6 +13209,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     }
   }
 
+  const fewSalesExample = (r) => [2, 5, 20, 50].map(n => `${n} sales: ${(100 * n / (n + r.fewSalesHalf)).toFixed(0)}%`).join(', ') + ' of the full move';
   function renderRulesPanel() {
     const wrap = document.getElementById('rules-panel-wrap');
     if (!wrap) return;
@@ -12854,6 +13220,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     const NULLABLE_RULES = new Set([
       'maxChangePct',
       'minChangePct',
+      'smallMovePct',
       'maxLandChangePct',
       'maxImpsChangePct',
       'maxLandImpsSpreadPct',
@@ -12862,7 +13229,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     const input = (key, step = 0.01) => {
       const val = r[key];
       const isBlank = val == null;
-      const placeholder = key === 'minChangePct' ? ' placeholder="off"' : (NULLABLE_RULES.has(key) ? ' placeholder="no cap"' : '');
+      const placeholder = key === 'minChangePct' || key === 'smallMovePct' ? ' placeholder="off"' : (NULLABLE_RULES.has(key) ? ' placeholder="no cap"' : '');
       return `<input type="number" class="rule-input" data-rule="${key}" value="${isBlank ? '' : val}" step="${step}"${placeholder} />`;
     };
 
@@ -12998,6 +13365,19 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
               ${input('minChangePct', 0.5).replace('<input ', '<input id="cov-min-input" ')}
             </div>` : ''}
         </div>
+        <div class="split-toggle-bar${r.scaleFewSales ? ' active' : ''}">
+          <label class="split-toggle-label">
+            <input type="checkbox" id="few-sales-toggle" ${r.scaleFewSales ? 'checked' : ''} aria-controls="few-sales-settings" aria-expanded="${r.scaleFewSales ? 'true' : 'false'}" />
+            <span class="split-toggle-text">
+              <strong>Smaller moves when sales are few</strong>
+              <span class="split-toggle-sub">Off by default. Every neighborhood still gets a modifier, but one with few sales moves only part of the way.</span>
+            </span>
+          </label>
+          ${r.scaleFewSales ? `<div class="rule-row cov-limit-settings" id="few-sales-settings">
+              <label for="few-sales-input">Sales for half the full move<span class="rule-sub" id="few-sales-example">${fewSalesExample(r)}</span></label>
+              ${input('fewSalesHalf', 1).replace('<input ', '<input id="few-sales-input" min="1" ')}
+            </div>` : ''}
+        </div>
         <div class="rules-grid">
           <div class="rules-group">
             <div class="rules-group-title">Targets</div>
@@ -13029,6 +13409,10 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
               ${input('downwardFloor')}
             </div>
             ${capRowsHtml}
+            <div class="rule-row">
+              <label>Smallest move %<span class="rule-sub">a move under this is held at no change; blank or 0 turns it off</span></label>
+              ${input('smallMovePct', 0.25).replace('<input ', '<input min="0" ')}
+            </div>
             <div class="rule-row">
               <label for="ci-gate-toggle">Require interval to exclude target<span class="rule-sub">stricter test, off by default: hold a neighborhood while the 90% interval on its median still contains its target. Off, such rows move and carry a note.</span></label>
               <input type="checkbox" id="ci-gate-toggle" ${r.requireCiExcludesTarget ? 'checked' : ''} style="width: 18px; height: 18px; justify-self: start;" />
@@ -13090,8 +13474,10 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
           return;
         }
         const v = parseFloat(raw);
-        if (isFinite(v)) {
+        if (isFinite(v) && !(key === 'fewSalesHalf' && v <= 0)) {
           state.modifierRules[key] = v;
+          const ex = document.getElementById('few-sales-example');
+          if (ex) ex.textContent = fewSalesExample(state.modifierRules);
           refreshModifierResults();
         }
       });
@@ -13122,6 +13508,16 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
         refreshModifierResults();
         const again = document.getElementById('cov-limit-toggle');
         if (again) again.focus();
+      });
+    }
+
+    const fewToggle = document.getElementById('few-sales-toggle');
+    if (fewToggle) {
+      fewToggle.addEventListener('change', e => {
+        state.modifierRules.scaleFewSales = e.target.checked;
+        renderRulesPanel();
+        refreshModifierResults();
+        document.getElementById('few-sales-toggle')?.focus();
       });
     }
 
@@ -13902,7 +14298,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     const body = rows.map(r => {
       const rowCls = r.released ? 'flagged-released'
                    : r.decision === 'No change' || r.decision === 'Skipped' ? 'no-change'
-                   : (r.decision === 'Capped' || r.decision === 'Floored' || r.decision === 'Below COV threshold') ? 'flagged-cap'
+                   : (r.decision === 'Capped' || r.decision === 'Floored' || r.decision === 'Below COV threshold' || r.decision === 'Too small') ? 'flagged-cap'
                    : r.n < state.modifierRules.lowNThreshold ? 'low-n' : '';
       const confTitle = r.conf.factors.map(f => `${f.key}: ${f.label}`).join('\n') + `\nDriver: ${r.conf.driver?.key} ${r.conf.driver?.label}`;
       // Checkbox is checked when the neighborhood is held at no change this cycle:
@@ -13915,7 +14311,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       // one click drops every rule and sends the neighborhood to its full target,
       // one click restores the rules result. Everything else is a static pill.
       const pillTitle = r.released
-        ? 'Released to its full target, every rule lifted (no-change band, floor, cap, COV-minimum). Click to restore the rules result for this neighborhood.'
+        ? 'Released to its full target, every rule lifted (no-change band, floor, cap, minimums). Click to restore the rules result for this neighborhood.'
         : 'Held or limited by the rules. Click to release it to its full target with every rule lifted (reval workflow).';
       const pillCell = r.releasable
         ? `<button type="button" class="decision-pill ${r.decisionClass} pill-toggle" data-stratum="${escapeAttr(r.stratum)}" title="${escapeAttr(pillTitle)}">${escapeHtml(r.decision)}</button>`
@@ -13931,7 +14327,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       const failsM = ((r.median != null && (r.median < 0.90 || r.median > 1.10)) ? 1 : 0)
                    + ((r.cod != null && (r.cod < codRangeM.min || r.cod > codRangeM.max)) ? 1 : 0);
       const nz = (v) => v != null && Math.abs(v) >= 0.005;
-      const isChange = !(r.decision === 'No change' || r.decision === 'Skipped' || r.decision === 'Below COV threshold') && (nz(r.suggestedPct) || nz(r.landPct) || nz(r.impsPct));
+      const isChange = !(r.decision === 'No change' || r.decision === 'Skipped' || r.decision === 'Below COV threshold' || r.decision === 'Too small') && (nz(r.suggestedPct) || nz(r.landPct) || nz(r.impsPct));
       const wasEdited = state.modifierChangedSet && state.modifierChangedSet.has(r.stratum);
       const changedCls = wasEdited ? (' rec-changed' + (flashNow ? ' rec-flash' : '')) : '';
       return `
@@ -14008,8 +14404,8 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
         if (e.target.checked) {
           // Hold at no change.
           delete state.modifierRailReleases[stratum];
-          if (row.wouldBeNoChange) {
-            delete state.modifierUserSkips[stratum];   // natural no-change band hold
+          if (row.wouldBeNoChange || row.heldByMinimum) {
+            delete state.modifierUserSkips[stratum];   // the rules already hold it
           } else {
             state.modifierUserSkips[stratum] = true;   // force-hold a row the rules would move
           }
@@ -14206,6 +14602,8 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       outlierTrimScope: state.outlierTrimScope === 'neighborhood' ? 'neighborhood' : 'study',
       slashMeansMultiParcel: state.slashMeansMultiParcel !== false,
       sharedSaleRule: state.sharedSaleRule || 'keep',
+      scanMinN: state.scanMinN,
+      scanMinGap: state.scanMinGap,
       boeShowRecs: !!state.boeShowRecs,
       propertyClass: state.propertyClass,
       stratifiers: state.stratifiers.slice(),
@@ -14352,6 +14750,11 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
         prb: data.prb ? { beta: round(data.prb.beta), se: round(data.prb.se), p: round(data.prb.pValue) } : null,
         spearman: data.spearman ? { basis: 'value proxy', rho: round(data.spearman.rho), p: round(data.spearman.pValue), salePriceRho: data.spearman.price ? round(data.spearman.price.rho) : null, salePriceP: data.spearman.price ? round(data.spearman.price.pValue) : null } : null,
         ratioPileUp: (() => { const c = chasingScreen(eff.map(r => r.effective_ratio)); return c ? { shareWithin2PercentOfMedian: round(c.share, 4), spike: c.spike == null ? null : round(c.spike, 3), flagged: c.flagged } : null; })(),
+        groupScan: data.scan ? {
+          method: SCAN_METHOD, minSales: data.scan.minN, minGapPct: data.scan.gap, groupsCompared: data.scan.tested.length,
+          patterns: data.scan.trends.map(t => ({ grouping: t.field, from: t.rows[0].name, to: t.rows[t.rows.length - 1].name, spreadPct: round(t.spread, 4), insideNeighborhoodsPct: round(t.inner, 4), rho: round(t.rho), p: round(t.p, 8) })),
+          groups: data.scan.groups.map(g => ({ grouping: g.field, group: g.name, n: g.n, median: round(g.median), diffPct: round(g.diff, 4), insideNeighborhoodsPct: round(g.inner, 4), p: round(g.p, 8), sameSalesAs: g.same })),
+        } : null,
         modifier: data.modifier ? {
           neighborhoods: data.modifier.recs.length,
           wouldChange: modMoves(data.modifier.recs).length,
@@ -14517,6 +14920,8 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       state.sharedSaleRule = cfg.sharedSaleRule;
       if (cleanRows.length) { cleanRows = applySharedSales(state.sharedSaleRule); renderSummary(); }
     }
+    if (cfg.scanMinN >= 5) state.scanMinN = cfg.scanMinN;
+    if (cfg.scanMinGap >= 0) state.scanMinGap = cfg.scanMinGap;
     if (typeof cfg.boeShowRecs === 'boolean') state.boeShowRecs = cfg.boeShowRecs;
     if (typeof cfg.preparedBy === 'string') state.preparedBy = cfg.preparedBy;
     if (Array.isArray(cfg.stratifiers)) state.stratifiers = cfg.stratifiers.slice(0, 3);
@@ -14763,6 +15168,20 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
         title: `Vertical equity: ${reg ? 'lower' : 'higher'} value ${classWords().many} carry the higher rates (${reg ? 'regressive' : 'progressive'}). Find the part of the model behind it`,
         body: `Start with the shape in Step 6. A bend at one end points at the ${classWords().many} in that end; a steady slope across every group points at the model as a whole. Then compare levels in Step 7 by style, decade built, quality, condition, and size. A group that sits off the overall level shows which table to open: depreciation for age, grade multipliers for quality, the style or size adjustment for those. A neighborhood modifier moves a level. It cannot flatten a tilt.`,
         cites: ['MA', 'FMA', 'RS'],
+      });
+    }
+
+    // --- Group scan ---
+    const scan = scanGroups();
+    if (scan.trends.length || scan.groups.length) {
+      const names = [...new Set([...scan.trends.map(t => t.field), ...scan.groups.map(g => g.field)])];
+      const lead = scan.trends.length ? `${scan.trends[0].field}: medians ${scan.trends[0].spread > 0 ? 'climb' : 'fall'} steadily by ${Math.abs(scan.trends[0].spread).toFixed(1)}%`
+        : `${scan.groups[0].field} ${scan.groups[0].name} sits ${scanOff(scan.groups[0].diff)} than the overall level`;
+      const more = scan.trends.length + scan.groups.length - 1;
+      analyst.push({
+        title: escapeHtml(`${lead}${more ? `, and ${more} more finding${more === 1 ? '' : 's'} from the group scan` : ''}`),
+        body: `${scan.trends.length ? escapeHtml(scanTrendText(scan.trends[0])) + ' ' : ''}Step 7 lists what stands out by ${escapeHtml(names.slice(0, 5).join(', ').toLowerCase())}. ${SCAN_LIMITS}`,
+        cites: ['RS', 'MA'],
       });
     }
 
@@ -15300,6 +15719,22 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
   // Target zone drawn on the public page. One place to change it.
   const PUBLIC_BAND_LO = 0.90;
   const PUBLIC_BAND_HI = 1.00;
+  // Plain names for neighborhood codes, from the optional name column. When a
+  // code carries more than one name, the most common one is used.
+  function neighborhoodNames(rows) {
+    const out = new Map();
+    if (!mapping.neighborhood_name) return out;
+    const seen = new Map();
+    for (const r of rows) {
+      const k = String(r.neighborhood ?? '').trim(), v = String(r.neighborhood_name ?? '').replace(/\s+/g, ' ').trim();
+      if (!k || !v || v === k) continue;
+      if (!seen.has(k)) seen.set(k, new Map());
+      seen.get(k).set(v, (seen.get(k).get(v) || 0) + 1);
+    }
+    for (const [k, m] of seen) out.set(k, [...m.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0][0]);
+    return out;
+  }
+
   function presBandLabel(v) {
     return v < 1 ? Math.round(v * 100) + '\u00A2' : '$' + v.toFixed(2);
   }
@@ -15372,12 +15807,14 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
         if (rec.simulated != null) simByStratum.set(rec.stratum, rec.simulated);
       }
       ladder = [];
-      for (const [name, arr] of groups.entries()) {
+      const plain = neighborhoodNames(eff);
+      for (const [code, arr] of groups.entries()) {
+        const name = plain.has(code) ? `${plain.get(code)}, ${code}` : code;
         if (arr.length < 5) { ladderSmall.push({ name, n: arr.length }); continue; }   // too small to plot honestly, listed in a note instead
         const ci = medianCI90(arr);
-        const sim = simByStratum.get(name);
+        const sim = simByStratum.get(code);
         ladder.push({
-          name, n: arr.length,
+          name, code, plain: plain.get(code) || '', n: arr.length,
           median: ci.median, lo: ci.lower, hi: ci.upper,
           after: (sim != null && Math.abs(sim - ci.median) > 0.001) ? sim : null,
         });
@@ -15473,7 +15910,18 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
 
   function buildPresentationSvgLadder(d) {
     const L = d.ladder;
-    const nameW = 130, plotW = 560, padR = 20;
+    // Names need more room than codes. The code follows in gray when it fits.
+    const named = L.some(l => l.plain);
+    const nameW = named ? 240 : 130, plotW = named ? 450 : 560, padR = 20;
+    const nameMax = nameW - 14, nameSize = Math.max(11, Math.min(18, Math.floor(640 / L.length))) < 13 ? 8.5 : 10;
+    const wide = (s) => chTextWidth(s) * nameSize / 12;
+    const label = (l) => {
+      if (!l.plain) return escapeHtml(l.name.length > 16 ? l.name.slice(0, 15) + '\u2026' : l.name);
+      // Always keep the code: several codes can share one name.
+      let t = l.plain, cut = '';
+      while (wide(`${t}${cut} ${l.code}`) > nameMax && t.length > 8) { t = t.slice(0, -1).trimEnd(); cut = '\u2026'; }
+      return `${escapeHtml(t + cut)} <tspan fill="#6b6f67">${escapeHtml(l.code)}</tspan>`;
+    };
     const W = nameW + plotW + padR;
     const rowH = Math.max(11, Math.min(18, Math.floor(640 / L.length)));
     const topPad = 26, botPad = 30;
@@ -15510,8 +15958,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     // Rows.
     L.forEach((l, i) => {
       const cy = topPad + i * rowH + rowH / 2;
-      const name = l.name.length > 16 ? l.name.slice(0, 15) + '\u2026' : l.name;
-      svg += `<text x="${nameW - 8}" y="${cy + 3.5}" text-anchor="end" font-size="${rowH < 13 ? 8.5 : 10}" fill="#4a4e48">${escapeHtml(name)}</text>`;
+      svg += `<text x="${nameW - 8}" y="${cy + 3.5}" text-anchor="end" font-size="${nameSize}" fill="#4a4e48">${label(l)}</text>`;
       if (l.lo != null && l.hi != null) {
         svg += `<line x1="${X(l.lo).toFixed(1)}" y1="${cy}" x2="${X(l.hi).toFixed(1)}" y2="${cy}" stroke="#d4d2c8" stroke-width="2" stroke-linecap="round"/>` + arrow(l.lo, cy) + arrow(l.hi, cy);
       }
@@ -16825,7 +17272,7 @@ ${stratumSection}
       droppedDuplicate, duplicateConflicts,
       shared: { groups: sharedGroups.length, rows: sharedRowCount(), rule: state.sharedSaleRule,
         text: `${sharedRowCount().toLocaleString()} rows look like ${sharedGroups.length.toLocaleString()} sale${sharedGroups.length === 1 ? '' : 's'} of several parcels, each row at the full price. ${{ keep: 'They were left as separate rows, so their ratios are too low.', combine: 'Each was combined into one sale.', drop: 'They were left out of the study.' }[state.sharedSaleRule]}` },
-      vei, prb, spearman, modifier, stratResults,
+      vei, prb, spearman, modifier, stratResults, scan: scanGroups(),
       rules: state.modifierRules || DEFAULT_MODIFIER_RULES,
       stratLimit: state.stratLimit || 0,
       sortStrat: state.printSortStrat || 'review',
@@ -16914,6 +17361,7 @@ ${stratumSection}
       'Capped': 1,
       'Floored': 2,
       'Below COV threshold': 3,
+      'Too small': 3,
       'Low-n conservative': 4,
       'No change': 5,
       'Skipped': 6,
@@ -17417,7 +17865,7 @@ ${stratumSection}
     `;
   }
 
-  function printStratification(d) { return printGroupResults(d, false); }
+  function printStratification(d) { return printScan(d) + printGroupResults(d, false); }
 
   // Two passes over the same groups: the body shows the charts and only the
   // groups that need review; the appendix carries every row. Ten groups or
@@ -17534,13 +17982,14 @@ ${stratumSection}
           <tr><td>Low-n target (n &lt; ${r.lowNThreshold})</td><td class="num">${pct(r.lowNTarget)}</td><td>No-change zone</td><td class="num">${pct(r.noChangeMin)} to ${pct(r.noChangeMax)} (COD ≤ ${r.noChangeMaxCod})</td></tr>
           ${capRow}
           <tr><td>Min change for COV</td><td class="num">${covMinimum(r) ? '±' + covMinimum(r).toFixed(1) + '%' : 'off'}</td><td>Overall median ceiling</td><td class="num">${r.overallMedianCeiling == null ? 'no ceiling' : pct(r.overallMedianCeiling)}</td></tr>
+          <tr><td>Smallest move made</td><td class="num">${smallMoveFloor(r) ? '±' + smallMoveFloor(r) + '%' : 'off'}</td><td>Smaller moves when sales are few</td><td class="num">${r.scaleFewSales ? `on, half the move at ${r.fewSalesHalf} sales` : 'off'}</td></tr>
         </tbody>
       </table>
       <h4>Pre vs Simulated Overall</h4>
       <div class="summary-box">
         <strong>Overall median:</strong> ${pct(m.pre.median)} → ${pct(m.post.median)} (Δ ${medDeltaTxt})<br>
         <strong>Overall COD:</strong> ${m.pre.cod.toFixed(2)} → ${m.post.cod.toFixed(2)} (Δ ${codDeltaTxt}). ${codOutlook(m)}<br>
-        <strong>Counts:</strong> ${modMoves(m.recs).length} of ${m.recs.length} neighborhoods would change · ${(m.counts['No change'] || 0) + (m.counts['Skipped'] || 0)} no change · ${(m.counts['Adjusted'] || 0)} adjusted · ${m.counts['Capped'] || 0} capped · ${m.counts['Floored'] || 0} floored · ${m.counts['Low-n conservative'] || 0} low-n${m.counts['Skipped'] ? ` · ${m.counts['Skipped']} user-skipped` : ''}
+        <strong>Counts:</strong> ${modMoves(m.recs).length} of ${m.recs.length} neighborhoods would change · ${(m.counts['No change'] || 0) + (m.counts['Skipped'] || 0)} no change · ${(m.counts['Adjusted'] || 0)} adjusted · ${m.counts['Capped'] || 0} capped · ${m.counts['Floored'] || 0} floored · ${m.counts['Low-n conservative'] || 0} low-n${m.counts['Too small'] ? ` · ${m.counts['Too small']} too small to move` : ''}${m.counts['Skipped'] ? ` · ${m.counts['Skipped']} user-skipped` : ''}
         ${m.overallCeilingExceeded ? `<div style="color: var(--alert-red); margin-top: 6px;"><strong>Warning:</strong> Simulated overall median exceeds set ceiling of ${pct(r.overallMedianCeiling)}.</div>` : ''}
         ${m.unassigned ? `<div style="margin-top: 6px;"><strong>Sales with no neighborhood:</strong> ${escapeHtml(unassignedNbrSentence(m.unassigned, m.nAssigned))} Their median ratio is ${pct(m.unassigned.median)} and their COD is ${m.unassigned.cod.toFixed(2)}.</div>` : ''}
       </div>
@@ -17939,6 +18388,8 @@ ${stratumSection}
         mod.push([lbl('Max change ± %'),          capCell(r.maxChangePct)]);
       }
       mod.push([lbl('Min change for COV ± %'),    covMinimum(r) ? pctC(covMinimum(r) / 100) : txt('off')]);
+      mod.push([lbl('Smallest move made ± %'), smallMoveFloor(r) ? pctC(smallMoveFloor(r) / 100) : txt('off')]);
+      mod.push([lbl('Smaller moves when sales are few'), txt(r.scaleFewSales ? `On, half the move at ${r.fewSalesHalf} sales` : 'Off')]);
       mod.push([lbl('Overall median ceiling'),    r.overallMedianCeiling == null ? txt('no ceiling') : pctC(r.overallMedianCeiling)]);
       mod.push([]);
       mod.push([sect('OVERALL: PRE vs SIMULATED')]);
@@ -18123,6 +18574,29 @@ ${stratumSection}
         { s: { r: 0, c: 0 }, e: { r: 0, c: 6 } },
       ];
       XLSX.utils.book_append_sheet(wb, ws3, 'Vertical Equity');
+    }
+
+    // ===== GROUP SCAN: every group compared, not only the ones that stand out =====
+    if (d.scan && d.scan.tested.length) {
+      const s = d.scan, aoa = [];
+      aoa.push([ttl('What Stands Out in the Groups')]);
+      aoa.push([txt(scanHeadline(s))]);
+      aoa.push([txt(SCAN_METHOD + ' ' + SCAN_LIMITS)]);
+      aoa.push([txt(scanBelowText(s))]);
+      aoa.push([]);
+      if (s.trends.length) {
+        aoa.push([sect('STEADY PATTERNS')]);
+        aoa.push([hdr('Grouping'), hdr('From'), hdr('To'), hdr('Change', true), hdr('Inside neighborhoods', true), hdr('Rank correlation', true), hdr('p value', true)]);
+        s.trends.forEach(t => aoa.push([lbl(t.field), txt(t.rows[0].name), txt(t.rows[t.rows.length - 1].name), pctC(t.spread / 100), t.inner == null ? txt('n/a') : pctC(t.inner / 100), decC(t.rho, 3), decC(t.p, 6)]));
+        aoa.push([]);
+      }
+      aoa.push([sect('EVERY GROUP COMPARED')]);
+      aoa.push([hdr('Grouping'), hdr('Group'), hdr('n', true), hdr('Median Ratio', true), hdr('Against overall', true), hdr('90% low', true), hdr('90% high', true), hdr('Inside neighborhoods', true), hdr('p value', true), hdr('Stands out')]);
+      s.tested.slice().sort((a, b) => (b.flagged ? 1 : 0) - (a.flagged ? 1 : 0) || Math.abs(b.diff) - Math.abs(a.diff)).forEach(g => aoa.push([lbl(g.field), txt(g.name), num(g.n), pctC(g.median), pctC(g.diff / 100), pctC(g.dLo / 100), pctC(g.dHi / 100),
+        g.inner == null ? txt('n/a') : pctC(g.inner / 100), decC(g.p, 6), txt(!g.flagged ? 'No' : g.sameAs ? `Yes, nearly the same sales as ${g.sameAs}` : 'Yes')]));
+      const ws = XLSX.utils.aoa_to_sheet(aoa);
+      ws['!cols'] = [{ wch: 22 }, { wch: 26 }, { wch: 24 }, { wch: 14 }, { wch: 20 }, { wch: 16 }, { wch: 12 }, { wch: 20 }, { wch: 12 }, { wch: 40 }];
+      XLSX.utils.book_append_sheet(wb, ws, 'Group Scan');
     }
 
     // ===== SHEETS 4+: STRATIFICATION (one per active stratifier) =====
@@ -18359,6 +18833,7 @@ ${stratumSection}
     'step-strat': {
       body: `
         <p>Same diagnostics, run within sub-groups instead of across the whole sample. Overall numbers can pass while a specific neighborhood, decade of construction, or quality grade fails badly: grouping surfaces that.</p>
+        <p><strong>What stands out</strong> is the tool's own search through every grouping with 30 or more sales in a group. Start there. The tables below show every group, however small.</p>
         <p>Add up to three groupings. <strong>Neighborhood</strong> is the most actionable (drives Step 8 recommendations). <strong>Quality / condition / DOR primary use</strong> catch cost-table miscalibration. <strong>GLA / Year Built / Effective Age / Acreage</strong> get a trend chart underneath: a clear slope there is a vertical-equity signal along that structural dimension, often a sign the underlying valuation model needs work.</p>
         <p>Italicized rows have fewer than 10 sales. The IAAO standard sets no fixed minimum group size (Section 9.2); read the confidence intervals rather than discounting these rows.</p>
       `,
@@ -18750,7 +19225,7 @@ ${stratumSection}
     lowCodThreshold: 'Low COD threshold', highCodThreshold: 'High COD threshold',
     lowNTarget: 'Low n target ratio', lowNThreshold: 'Low n threshold',
     noChangeMin: 'No change zone minimum', noChangeMax: 'No change zone maximum', noChangeMaxCod: 'No change zone maximum COD',
-    downwardFloor: 'Downward floor', limitCovNotices: 'Limit change of value notices', maxChangePct: 'Maximum change percent', minChangePct: 'Minimum change percent for a value notice',
+    downwardFloor: 'Downward floor', limitCovNotices: 'Limit change of value notices', maxChangePct: 'Maximum change percent', minChangePct: 'Minimum change percent for a value notice', smallMovePct: 'Smallest move percent', fewSalesHalf: 'Sales for half the full move',
     overallMedianCeiling: 'Overall median ceiling', maxLandChangePct: 'Maximum land change percent',
     maxImpsChangePct: 'Maximum improvement change percent', maxLandImpsSpreadPct: 'Maximum land and improvement spread percent',
   };

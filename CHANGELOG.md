@@ -4,10 +4,15 @@ Changes to the tools in this repository, newest first. Each entry says what chan
 
 ## Sales Ratio Analysis v1.6 (December 2026)
 
-Fixes the 12 problems found in an audit of v1.5 by ten fictional users, run on real public sales and made up files.
+Fixes the 12 problems found in an audit of v1.5 by ten fictional users, run on real public sales and made up files, and builds the four other ideas the audit raised.
 
-**Do results change?** Not on a file v1.5 could read. Every statistic, interval, and modifier matched v1.5 on every file compared. The numbers move only when someone chooses to combine or leave out sales of several parcels, or when a file has dates like 20250103, which v1.5 rejected. Some verdicts and sentences change, listed below.
+**Do results change?** No study statistic changes on a file v1.5 could read. **One default modifier rule is new:** moves under 1 percent are held. With that rule set to 0, every statistic, interval, and modifier matched v1.5 on every file compared. Settings saved before v1.6 load with it off. Beyond that, the numbers move only when someone chooses to combine or leave out sales of several parcels, or when a file has dates like 20250103, which v1.5 rejected. Some verdicts and sentences change, listed below.
 
+- **What stands out.** Step 7 opens with a scan of every grouping. It lists groups of 30 or more sales clearly off the overall level (median test) and steady patterns across size, age, or quality (Spearman and isotonic regression), with false discoveries held to 5 percent. It says whether each is still there inside neighborhoods. Also in the results panel, the printed study, the workbook, and the manifest (Guide, Section 4.7).
+- **Smallest move.** Moves under 1 percent are held and labeled Too small. The row shows the move it would have made. Editable, and 0 turns it off.
+- **Smaller moves when sales are few.** A switch, off by default. Each move is multiplied by n / (n + 5), so every neighborhood still gets one.
+- **Neighborhood names.** An optional name column puts plain names beside the codes on the public summary.
+- **Skip box.** It is now checked on a row held by a minimum. Before, those boxes were already clear, so the advice to clear them did nothing.
 - **Public summary.** It no longer says two halves are treated "at effectively the same rate" when there are too few sales to tell. The sentence now comes from a 90 percent interval on the gap (MOVER method), and it follows the VEI and PRB when either confirms a problem.
 - **Board of Equalization packet.** It said extreme ratios "were reviewed" on every packet. It now says they are flagged unless the office checks a box saying it reviewed them. COD for a neighborhood under 10 sales reads "too few sales to judge"; before, a single sale printed COD 0.0, "Outside IAAO range". Extreme sales are marked in the sales list. Recommended modifiers are left out unless asked for.
 - **Excel.** The workbook failed on studies with more than about 250 neighborhoods, because the run manifest passed Excel's limit for one cell. It is now split across rows.
