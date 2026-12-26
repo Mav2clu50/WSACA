@@ -1,7 +1,7 @@
 # Sales Ratio Analysis
 
 **Live:** [/sales-ratio/](https://mav2clu50.github.io/WSACA/sales-ratio/)
-**Full documentation:** [User and Methodology Guide](https://mav2clu50.github.io/WSACA/sales-ratio/manual.html) (guide v1.5, matches tool v1.5, updated December 2026)
+**Full documentation:** [User and Methodology Guide](https://mav2clu50.github.io/WSACA/sales-ratio/manual.html) (guide v1.6, matches tool v1.6, updated December 2026)
 **Audience:** county analysts, appraisal managers, assessors
 
 The User and Methodology Guide is the authoritative documentation for this tool. It walks every step, statistic, setting, and decision rule, with "For managers" boxes for the person who has to defend the output. This page is a short catalog entry and a record of how the tool was validated.
@@ -11,10 +11,10 @@ The User and Methodology Guide is the authoritative documentation for this tool.
 Runs a complete ratio study from one validated sales file, in the browser, during the assessment cycle and before values are certified:
 
 - **Level:** median ratio with a rank based 90 percent confidence interval. Since v1.5 it follows Appendix D of the 2026 IAAO standard, interpolated for 5 to 30 sales. No interval is given under 5 sales.
-- **Uniformity:** COD with a bootstrap 90 percent interval, against the IAAO range for residential improved property. The tool has no on-screen control for property class; another class takes effect only through a saved configuration file.
+- **Uniformity:** COD with a bootstrap 90 percent interval, against the IAAO range for the property class chosen in Step 2.
 - **Vertical equity:** PRD, PRB with HC3 heteroscedasticity consistent standard errors (Gloudemans 2011), Spearman rho, and VEI on the full sample.
 - **Time adjustment:** log linear trend with a significance test on the slope and a confidence band.
-- **Stratification:** by neighborhood, characteristic, or up to three custom columns.
+- **Stratification:** by neighborhood, characteristic, or up to three custom columns. Since v1.6 a scan of every grouping lists what stands out, with false discoveries held to 5 percent.
 - **Modifier engine:** bounded, editable neighborhood recommendations with a COD aware target curve, caps and floors, and calibration to a target overall ratio, landing within a tenth of a point of the target.
 - **Outputs:** printed study, Excel workbook, Board of Equalization evidence packet, a plain language presentation view, and a run manifest (input file hash, every setting, bootstrap seed, headline results) so a study can be reproduced.
 
@@ -40,7 +40,7 @@ The **IAAO Standard on Ratio Studies approved in September 2026**, since v1.5. T
 - **Median interval:** Appendix D. **COD interval:** the bootstrap, which Appendix D allows.
 - **Level among neighborhoods:** within 5 percent of the overall level, judged with intervals (Section 11.2.1).
 
-Not in the tool: the ranges for blighted, distressed, and emerging markets (Table 11.2) and the sales chasing tests (Appendix B).
+Not in the tool: the ranges for blighted, distressed, and emerging markets (Table 11.2) and the sales chasing tests (Appendix B). Since v1.6 the tool has a screen of its own for sales chasing, which is not one of those tests.
 
 ## What it is not
 
@@ -50,9 +50,11 @@ These results are not an official determination. The Department of Revenue's rat
 
 ## Defaults
 
-The shipped defaults are Skagit County's working theory, not an IAAO or DOR rule (Guide, Section 8). They aim between 90 and 100 percent of market value, the working goal among Washington assessors. Examples: low COD target 0.97 at COD 5 or below, high COD target 0.90 at COD 20 or above, target final overall ratio 0.93. Holding small moves to limit change of value notices is off by default and is one switch away. A built-in preset, "Full market value (100% target)", aims every neighborhood at 100 percent in one click. Each county should review the rules and save its own configuration.
+The shipped defaults are Skagit County's working theory, not an IAAO or DOR rule (Guide, Section 8). They aim between 90 and 100 percent of market value, the working goal among Washington assessors. Examples: low COD target 0.97 at COD 5 or below, high COD target 0.90 at COD 20 or above, target final overall ratio 0.93. Holding small moves to limit change of value notices is off by default and is one switch away. Moves under 1 percent are held, since v1.6, because sales can rarely measure a difference that small. A built-in preset, "Full market value (100% target)", aims every neighborhood at 100 percent in one click. Each county should review the rules and save its own configuration.
 
 ## Validation history
+
+**v1.6 (December 25, 2026):** every study statistic matched v1.5 on twelve files, and so did every modifier with the new 1 percent rule turned off. The new calculations were checked in separate Python. First release tested on real public sales. The record, including what was not tested, is in [sales-ratio-v1.6-validation.md](sales-ratio-v1.6-validation.md).
 
 **v1.5 (December 21, 2026):** reproduces the standard's worked example, matches an independent Python calculation on nine fictional files from 3 to 9,001 sales, and was compared with v1.4.1 on the same file. The record, including what was not tested, is in [sales-ratio-v1.5-validation.md](sales-ratio-v1.5-validation.md).
 
@@ -70,6 +72,8 @@ The shipped defaults are Skagit County's working theory, not an IAAO or DOR rule
 - Shown at the IAAO Annual Conference in Calgary, October 2026.
 
 ## Release notes
+
+**v1.6 (December 2026).** Fixes and ideas from an audit by ten fictional users. No study statistic changes on a file v1.5 could read. Default modifiers do: moves under 1 percent are now held, and older configurations keep that off. Step 7 opens with a scan that lists what stands out in every grouping. Adds an optional switch for smaller moves when sales are few, and neighborhood names on the public summary. The public summary no longer says two groups are treated the same when there are too few sales to tell. The Board packet no longer says sales were reviewed unless the office says so, and leaves recommended modifiers out by default. Adds a property class menu, a check for sales of several parcels, and a screen for sales chasing. The Excel workbook works for studies with more than 250 neighborhoods. Reads PACS column names and dates like 20250103.
 
 **v1.5 (December 2026).** Opens on a results panel, adds a one page summary and an appendix to the printed study, and asks once whether values are working or final (wording only). Moves to the IAAO standard approved in September 2026. Some results change: VEI values on files that do not divide evenly into groups, some VEI verdicts, median intervals at 30 or fewer sales, and COD ranges for classes other than residential improved. Holding moves under 3 percent to limit change of value notices is now off by default, so default modifiers include more small moves; older configurations keep it on. Corrects the presentation view's gap chart, the missing line in the printed value group chart, unreadable chart text on phones, and reversed sentences in the Step 5 synopsis and a Step 6 note on PRB. Adds charts of modifiers, every sale, value group spread, and neighborhood level, and carries charts into the printed study and the BOE packet.
 

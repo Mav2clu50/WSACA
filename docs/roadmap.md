@@ -24,6 +24,7 @@ Finished items are recorded in [CHANGELOG.md](../CHANGELOG.md). Recent ones that
 
 - LICENSE added (MIT).
 - Sales ratio tool moved to the IAAO standard approved in September 2026, with new and corrected charts (v1.5).
+- Sales ratio tool: the 12 fixes from the December 2026 ten user audit, plus an automatic scan of every grouping, smaller moves when sales are few, a smallest move, and neighborhood names (v1.6).
 - Exemption screener v1 and v2 replaced by out of date notices that link to v3.
 - Fonts and libraries embedded in every page, with a list of their licenses in [THIRD-PARTY-NOTICES.md](../THIRD-PARTY-NOTICES.md).
 
