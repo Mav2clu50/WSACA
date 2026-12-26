@@ -2,6 +2,12 @@
 
 Changes to the tools in this repository, newest first. Each entry says what changed, whether results change, and where the evidence is.
 
+## Skagit page: Comparable Sales, public v0.25 and office v0.25 (December 25, 2026)
+
+- **Version numbers only** on this page and in the docs. In the tool's own repository, the map's Color by ranges now fit the homes on the screen, and staff can edit the ranges, colors, and facts on the office page. The change logs for the [public page](https://github.com/Mav2clu50/skagit-comparable-sales/blob/main/changes/public.md) and the [office page](https://github.com/Mav2clu50/skagit-comparable-sales/blob/main/changes/office.md) have the details.
+
+**No results change** in any tool in this library.
+
 ## Docs: Comparable Sales, a version number for each page (December 25, 2026)
 
 - The public page and the office page now have their own version numbers and change logs. Both are at 0.24 today and will move apart from here.
