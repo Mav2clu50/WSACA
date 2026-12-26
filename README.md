@@ -62,7 +62,7 @@ Upload a validated sales file and the tool produces ratio statistics, vertical e
 - Printed study, Excel workbook, Board of Equalization packet, presentation view, and a reproducible run manifest
 - Runs entirely in the browser; no data leaves the analyst's machine
 
-**Current version:** v1.5 · **Tool:** [/sales-ratio/](https://mav2clu50.github.io/WSACA/sales-ratio/) · **User and Methodology Guide:** [/sales-ratio/manual.html](https://mav2clu50.github.io/WSACA/sales-ratio/manual.html)
+**Current version:** v1.6 · **Tool:** [/sales-ratio/](https://mav2clu50.github.io/WSACA/sales-ratio/) · **User and Methodology Guide:** [/sales-ratio/manual.html](https://mav2clu50.github.io/WSACA/sales-ratio/manual.html)
 
 ### County built tools (Skagit)
 

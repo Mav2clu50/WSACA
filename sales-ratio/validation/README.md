@@ -25,6 +25,16 @@ The results of running these against v1.3 and v1.4 are in [../../docs/tools/sale
 
 `generate_samples.py` builds the two made up counties behind the sample buttons. Its opening note lists what is off in them and why. Run `python generate_samples.py OUTPUT_FOLDER` to get the CSV files. The tool carries the same text, base64 encoded, in `SAMPLES`. The random draw was chosen so the planted story shows clearly at these sample sizes.
 
+## v1.6 checks
+
+`check_screens.py` recomputes, without using any of the tool's code, the rows that look like sales of several parcels, the study with them combined or left out, the pile up screen for sales chasing, and the gap between the lower and higher value halves with its interval.
+
+```
+python check_screens.py my_sales.csv --parcel "Parcel" --price "Sale Price" --date "Sale Date" --value "Total AV"
+```
+
+Before any release, also run a file with at least 300 neighborhoods and download the Excel workbook. v1.5 passed every other test and failed that one.
+
 ## v1.5 checks
 
 `check_standard.py` recomputes, without using any of the tool's code, the statistics v1.5 took from the IAAO Standard on Ratio Studies approved in September 2026: the median interval (Appendix D) and the VEI with its interval (Appendix E). Run it on any file you also ran through the tool and compare:

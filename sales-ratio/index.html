@@ -75,6 +75,9 @@
     box-shadow: var(--shadow-panel);
   }
   .scoreboard.hidden { display: none; }
+  .aud-check { display: flex; gap: 8px; align-items: flex-start; font-size: 13.5px; margin: 2px 0 8px; cursor: pointer; width: 100%; }
+  .aud-check input { margin-top: 3px; }
+  .property-class-menu { max-width: 100%; margin-top: 4px; padding: 7px 9px; font-size: 14px; font-family: var(--sans); border: 1px solid var(--rule); border-radius: 3px; background: white; color: var(--ink); }
   .scoreboard .sb-cell {
     background: var(--paper);
     padding: 8px 14px;
@@ -105,7 +108,13 @@
   .scoreboard .sb-cell.sb-pass .sb-status { color: var(--success); }
   .scoreboard .sb-cell.sb-warn .sb-status { color: var(--wsaca-cedar-deep); }
   @media (max-width: 640px) {
-    .scoreboard { grid-template-columns: repeat(2, 1fr); }
+    /* One short row on a phone: label, number, and a mark. The words stay
+       for screen readers, and the results panel below spells them out. */
+    .scoreboard .sb-cell { position: relative; min-height: 0; padding: 4px 6px 5px; }
+    .scoreboard .sb-label { font-size: 10px; letter-spacing: 0; text-transform: none; padding-right: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .scoreboard .sb-value { font-size: 12px; letter-spacing: -0.02em; }
+    .scoreboard .sb-status { position: absolute; top: 3px; right: 5px; font-size: 12px; line-height: 1.2; }
+    .scoreboard .sb-words, .scoreboard .sb-unit { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   }
 
   *, *::before, *::after { box-sizing: border-box; }
@@ -3385,6 +3394,15 @@
     display: none;
   }
 
+  /* Phones: the neighborhood stays put while the numbers scroll, and the deep
+     dive boxes wait behind "show all columns" so the median is on screen. */
+  @media (max-width: 640px) {
+    .mod-table.mod-cols-collapsed .dd-checkbox-cell { display: none; }
+    .mod-table th, .mod-table td { padding: 7px 7px; }
+    .mod-table tbody td:nth-child(3) { position: sticky; left: 0; background: var(--paper); box-shadow: 1px 0 0 var(--rule); z-index: 1; }
+    .mod-table thead th:nth-child(3) { left: 0; z-index: 2; }
+  }
+
   .export-panel {
     background: var(--paper);
     border: 1px solid var(--rule);
@@ -3643,7 +3661,7 @@
     <div id="scoreboard" class="scoreboard hidden" role="group" aria-label="Headline results"></div>
 
     <p class="phase-note" id="phase-note">
-      <strong>Free, open-source, and private by design.</strong> Distributed by the Washington State Association of County Assessors for all 39 counties. One self-contained HTML file: no installation, no backend, and your sales data never leaves your browser. Methods follow the IAAO Standard on Ratio Studies approved in September 2026; every decision rule is editable, every number is exportable, and a run manifest lets a second analyst reproduce the study to the digit. The code was written with substantial help from AI. <strong>Version <span class="phase-note-version"></span></strong> opens with the results and what to do next, adds a one page summary to the printed study, follows the approved 2026 standard, and lists neighborhoods by how far they sit from the overall level, however few sales they have. <a href="manual.html" class="phase-note-link">Read the user and methodology guide</a> for a walkthrough of every step and the reasoning behind each statistic; every step also links to its own section.
+      <strong>Free, open-source, and private by design.</strong> Distributed by the Washington State Association of County Assessors for all 39 counties. One self-contained HTML file: no installation, no backend, and your sales data never leaves your browser. Methods follow the IAAO Standard on Ratio Studies approved in September 2026; every decision rule is editable, every number is exportable, and a run manifest lets a second analyst reproduce the study to the digit. The code was written with substantial help from AI. <strong>Version <span class="phase-note-version"></span></strong> lets you choose the property class, spots sales of several parcels listed one row at a time, warns when ratios pile up the way sales chasing makes them, reads PACS column names, and says plainly when there are too few sales to tell. <a href="manual.html" class="phase-note-link">Read the user and methodology guide</a> for a walkthrough of every step and the reasoning behind each statistic; every step also links to its own section.
       <button type="button" id="help-restore-btn" class="help-restore-link" onclick="window.restoreAllHelp && window.restoreAllHelp()" style="display: none; margin-left: 8px;">Restore help tips</button>
       <button type="button" id="phase-note-dismiss" class="phase-note-dismiss" title="Hide this banner: you can restore it from the footer">×</button>
     </p>
@@ -3711,6 +3729,11 @@
 
       <div class="mapping-grid" id="mapping-grid"></div>
 
+      <p style="margin: 0 0 14px; font-size: 14px;">
+        <label for="property-class-2" style="font-weight: 600;">What kind of property is in this file?</label><br />
+        <select id="property-class-2" class="property-class-menu"></select>
+        <span style="display: block; color: var(--ink-mute); margin-top: 4px;">This sets the IAAO range for COD (Table 11.1) and the wording in your reports. It changes no statistic.</span>
+      </p>
       <p style="margin: 0 0 14px; font-size: 14px;">
         <label for="slash-multi-check" style="display: inline-flex; gap: 8px; align-items: flex-start; cursor: pointer;">
           <input type="checkbox" id="slash-multi-check" checked style="margin-top: 3px;" />
@@ -3792,13 +3815,14 @@
 
       <div id="diag-synopsis"></div>
 
+      <p style="margin: 14px 0; font-size: 14px;"><label for="property-class-5" style="font-weight: 600;">Property class for the COD range</label><br /><select id="property-class-5" class="property-class-menu"></select></p>
       <details class="iaao-reference">
         <summary>IAAO COD reference ranges by property class (Table 11.1, 2026 standard)</summary>
         <table class="iaao-ref-table">
           <thead><tr><th>Property class</th><th>Acceptable COD range</th></tr></thead>
           <tbody id="iaao-ref-body"></tbody>
         </table>
-        <p class="iaao-ref-note">Result evaluations above use the <strong>Residential improved</strong> range (5.0 to 15.0), the most common class. Compare your COD against the appropriate row above if your sample is dominated by a different class. These ranges come from Table 11.1 of the IAAO Standard on Ratio Studies approved in September 2026. The standard describes them as guidance. A COD below the lower bound is a warning sign to look into (possible sales chasing, a sample that does not represent the county, or an overfitted model), not proof of a problem.</p>
+        <p class="iaao-ref-note">Results above are judged against the highlighted row. If your file mixes classes, split it and run each one. These ranges come from Table 11.1 of the IAAO Standard on Ratio Studies approved in September 2026. The standard describes them as guidance. A COD below the lower bound is a warning sign to look into (possible sales chasing, a sample that does not represent the county, or an overfitted model), not proof of a problem.</p>
       </details>
 
       <div style="margin-top: 28px;">
@@ -3977,6 +4001,8 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
         'transfer_price', 'conveyance_price',
         'recorded_price', 'consideration',
         'sale_value', 'sales_value',
+        'sl_price', 'adjusted_sl_price', 'adj_sl_price',   // PACS
+        'adj_sale_price', 'adjusted_sale_price',
       ],
     },
     {
@@ -3992,7 +4018,9 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
         'transfer_date', 'xfer_date', 'transferdate',
         'conveyance_date',
         'deed_date',
-        'excise_date',  // WA-specific (excise affidavit date)
+        'excise_date', 'excise_dt',  // WA-specific (excise affidavit date)
+        'sale_dt', 'sales_dt',
+        'sl_dt', 'deed_dt',          // PACS: the sale date is used before the deed date
       ],
     },
     {
@@ -4008,7 +4036,8 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
         'market_value', 'total_market', 'tot_mkt', 'market_total', 'total_mkt',
         'current_av', 'prior_av',
         'initial_av',  // Skagit-style
-        'value_total', 'tot_value', 'totval',
+        'value_total', 'tot_value', 'totval', 'total_value',
+        'appraised_val', 'market_val', 'mkt_val', 'mkt_value', 'assessed_val', 'market',  // PACS
       ],
     },
 
@@ -4024,6 +4053,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
         'land_market', 'land_mkt',
         'lav',
         'initial_land_av', 'initial_land_value', 'prior_land_av',  // Skagit-style
+        'land_val', 'lnd_mkt', 'lnd_val',
       ],
     },
     {
@@ -4040,6 +4070,8 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
         'improvement_appraised', 'improvements_appraised', 'imp_appraised', 'imps_appraised', 'imp_appr',
         'iav',
         'initial_imps_av', 'initial_imps_value', 'prior_imps_av',  // Skagit-style
+        'imprv_market', 'imprv_mkt', 'imprv_val', 'imprv_value', 'impr_value', 'impr_val', 'imp_val',  // PACS and others
+        'building_mkt', 'bldg_mkt', 'building_market',
       ],
     },
 
@@ -4056,6 +4088,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
         'market_area', 'ma_code', 'market_area_code',
         'valuation_neighborhood', 'val_nbhd', 'val_neigh',
         'nbhd_id', 'neighborhood_id',
+        'hood_cd', 'hood_code', 'nbhd_cd', 'neighborhood_cd',  // PACS
       ],
     },
     {
@@ -4070,6 +4103,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
         'pcode', 'pclass',
         'dor_code', 'dor_cd',
         'primary_use', 'primary_use_code',
+        'property_use_cd', 'primary_use_cd', 'prop_use_cd', 'property_type',  // PACS and others
       ],
     },
     {
@@ -4103,6 +4137,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
         'abs_subdv_cd', 'abs_subdiv_cd', 'abssubdvcd',
         'abstract_subdivision', 'abstract_subdivision_code', 'abstract_subdiv',
         'subdivision_cd', 'subdivision_code', 'subdivision', 'subdiv_cd', 'subdiv',
+        'plat_number', 'plat_no',
       ],
     },
 
@@ -4132,6 +4167,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
         'heated_area', 'heated_sf', 'heated_sqft',
         'above_grade_sf', 'ag_sf', 'abovegradesf',
         'building_sf', 'bldg_sf', 'bldg_sqft',
+        'total_sqft', 'total_sq_ft', 'fin_area',
       ],
     },
     {
@@ -4142,6 +4178,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
         'acreage', 'acres', 'acre',
         'land_acres', 'lot_acres', 'parcel_acres',
         'land_size', 'land_area',
+        'legal_acreage', 'lot_size_acres', 'land_acreage',
       ],
     },
     {
@@ -4157,6 +4194,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
         'building_quality', 'bldg_qual', 'bldg_quality', 'bldg_qual_cd',
         'marshall_quality', 'ms_quality', 'mq',
         'cdu_quality',
+        'building_grade', 'bldg_grade', 'grade', 'class_cd', 'imprv_class', 'imprv_det_class',
       ],
     },
     {
@@ -4170,6 +4208,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
         'effective_condition', 'eff_cond', 'eff_cond_cd',
         'building_cond', 'bldg_cond', 'bldg_cond_cd',
         'physical_condition', 'phys_cond',
+        'building_condition', 'imprv_det_cond', 'imprv_condition',
       ],
     },
     {
@@ -4295,7 +4334,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
   // Tool version: stamped on the page footer, the printable report cover,
   // and the Excel export so any archived output can be traced to the build
   // that produced it. Bump on every meaningful release.
-  const TOOL_VERSION = 'v1.5';
+  const TOOL_VERSION = 'v1.6';
   // Standard disclosure. Shown on the page at all times and written into every report.
   // Two separate statements: where the math and the code came from, and what the
   // results are not. Joined, they read as if AI had invented the ratio study.
@@ -4311,6 +4350,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     const vEl = document.getElementById('tool-version');
     if (vEl) vEl.textContent = TOOL_VERSION;
   }
+  let keptMapping = null;   // column choices carried over to a corrected file
   let rawHeaders = [];      // detected column names from upload
   let rawRows = [];         // array of objects keyed by raw header
   let mapping = {};         // field key -> raw header name
@@ -4374,6 +4414,9 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     secondaryExpandAll: false,       // expand-all detail toggle in the lever table, off by default
     outlierTrimRule: 'keep',         // 'keep' | 'tukey3' | 'tukey15' (global outlier trim)
     outlierTrimScope: 'study',       // 'study' | 'neighborhood' (where the trim fences are set)
+    sharedSaleRule: 'keep',          // 'keep' | 'combine' | 'drop': one sale listed as a row per parcel
+    boeShowRecs: false,              // print recommended modifiers in the Board packet
+    outliersReviewed: '',            // the flagged set someone said they reviewed (see outlierKey)
     slashMeansMultiParcel: true,     // a '/' in neighborhood or use code marks a multi-parcel row to drop
     preparedBy: '',
     currentPreset: '__default__',
@@ -4642,6 +4685,26 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     { key: 'vacant-rural',         label: 'Vacant land: rural jurisdictions', min: 10, max: 30 },
     { key: 'agricultural',         label: 'Agricultural land', min: 10, max: 25 },
   ];
+  const PROPERTY_CLASS_OPTIONS = () => IAAO_COD_CLASSES.map(c =>
+    `<option value="${c.key}"${c.key === getCodRange().key ? ' selected' : ''}>${escapeHtml(c.label)}: ${c.min} to ${c.max}</option>`).join('');
+  // Words for the property studied, so a land or commercial study never talks
+  // about homes.
+  function classWords() {
+    const res = getCodRange().key.startsWith('residential');
+    return res ? { one: 'home', many: 'homes', Many: 'Homes' } : { one: 'property', many: 'properties', Many: 'Properties' };
+  }
+  // The menu is in Step 2 and again in Step 5. Both set the same thing.
+  function setPropertyClass(key) {
+    if (!IAAO_COD_CLASSES.some(c => c.key === key)) return;
+    state.propertyClass = key;
+    syncPropertyClassMenus();
+    if (!cleanRows.length) return;
+    renderIaaoReference();
+    window.rerunAllAnalysis();
+  }
+  function syncPropertyClassMenus() {
+    document.querySelectorAll('.property-class-menu').forEach(s => { s.innerHTML = PROPERTY_CLASS_OPTIONS(); });
+  }
   function getCodRange() {
     return IAAO_COD_CLASSES.find(c => c.key === state.propertyClass) || IAAO_COD_CLASSES[0];
   }
@@ -4670,6 +4733,22 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
   fileInput.addEventListener('change', e => {
     if (e.target.files.length) handleFile(e.target.files[0]);
   });
+  // A browser fires no change event when the same file name is picked twice,
+  // so a file that was fixed and saved under its old name would never load.
+  fileInput.addEventListener('click', () => { fileInput.value = ''; });
+
+  // Results on screen always belong to the file on screen.
+  function hideResults() {
+    cleanRows = [];
+    ['results-panel', 'step-summary', 'step-time', 'step-diagnostics', 'step-vequity', 'step-strat', 'step-modifier', 'step-export', 'step-nav', 'scoreboard'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.classList.add('hidden');
+    });
+    ['results-panel', 'scoreboard'].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = ''; });
+    if (stepNavObserver) { stepNavObserver.disconnect(); stepNavObserver = null; }
+    state.boeFocus = '';
+    state.outliersReviewed = '';
+  }
 
   // Sample buttons: decode the embedded CSV and run it through the same path as
   // an upload. House style has no preset field, so the sample fills the first
@@ -4678,6 +4757,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     try {
       const s = SAMPLES[btn.dataset.sample];
       const csvText = atob(s.data);
+      hideResults();
       setInputFingerprint(new TextEncoder().encode(csvText), { fileName: s.file, source: 'built-in made up sample' });
       parseCSV(csvText);
       onParseSuccess(s.file);
@@ -4748,6 +4828,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
   // Replaces a blocking alert() so the message stays on screen next to the
   // controls the analyst needs to fix, rather than vanishing on dismiss.
   function showMappingError(msg) {
+    hideResults();
     const el = document.getElementById('mapping-error');
     if (!el) return;
     el.innerHTML = escapeHtml(msg);
@@ -4771,9 +4852,13 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
           ${parseNotes.map(n => `<div class="file-loaded-note" style="font-size: 13px; color: var(--ink-soft); margin-top: 4px;">${escapeHtml(n)}</div>`).join('')}
           ${(xlsxState && xlsxState.wb.SheetNames.length > 1) ? `<div style="margin-top: 8px; font-size: 13px;"><label for="sheet-picker" style="color: var(--ink-soft); margin-right: 6px;">Worksheet</label><select id="sheet-picker" style="display: inline-block; width: auto; min-width: 180px; padding: 6px 8px; font: inherit; border: 1px solid var(--line, #c9c9c2); border-radius: 4px; background: #fff;">${xlsxState.wb.SheetNames.map(s => `<option value="${escapeAttr(s)}" ${s === xlsxState.sheet ? 'selected' : ''}>${escapeHtml(s)}</option>`).join('')}</select></div>` : ''}
         </div>
-        <button class="btn-reset" type="button" id="btn-clear">Clear</button>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button class="btn-reset" type="button" id="btn-replace" title="Load a corrected copy of this file. Your rules, column choices, and report settings stay.">Load a corrected file</button>
+          <button class="btn-reset" type="button" id="btn-clear" title="Remove this file and every setting">Clear</button>
+        </div>
       </div>
     `;
+    document.getElementById('btn-replace').addEventListener('click', () => fileInput.click());
     document.getElementById('btn-clear').addEventListener('click', resetAll);
     const picker = document.getElementById('sheet-picker');
     if (picker) {
@@ -4786,13 +4871,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
           showUploadError('Could not read that sheet: ' + err.message);
           return;
         }
-        cleanRows = [];
-        ['step-summary', 'step-time', 'step-diagnostics', 'step-vequity', 'step-strat', 'step-modifier', 'step-export'].forEach(id => {
-          const el = document.getElementById(id);
-          if (el) el.classList.add('hidden');
-        });
-        const sb = document.getElementById('scoreboard');
-        if (sb) { sb.classList.add('hidden'); sb.innerHTML = ''; }
+        hideResults();
         const sec = document.getElementById('step-mapping');
         if (sec) sec.classList.remove('is-collapsed');
         onParseSuccess(name);
@@ -4849,6 +4928,18 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
 
   function handleFile(file) {
     uploadStatus.innerHTML = '';
+    // A second file, usually a corrected copy: keep the settings, drop the
+    // old results, and keep each column choice that still exists.
+    keptMapping = cleanRows.length ? { ...mapping } : null;
+    if (cleanRows.length) {
+      state.pendingConfig = {
+        applyTimeAdjustment: state.applyTimeAdjustment,
+        referenceDate: !state.referenceDateAssumed && state.referenceDate ? state.referenceDate.toISOString().slice(0, 10) : null,
+        propertyClass: state.propertyClass,
+        stratifiers: state.stratifiers.slice(),
+      };
+    }
+    hideResults();
     // Hash the raw bytes in parallel with parsing; the manifest waits for it.
     file.arrayBuffer().then(buf => setInputFingerprint(new Uint8Array(buf), { fileName: file.name, lastModified: file.lastModified, source: 'upload' })).catch(() => {});
     const name = file.name.toLowerCase();
@@ -4929,6 +5020,10 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       if (mh) mh.setAttribute('aria-expanded', 'true');
     }
     autoMapFields();
+    if (keptMapping) {
+      for (const [k, h] of Object.entries(keptMapping)) if (h && rawHeaders.includes(h)) mapping[k] = h;
+      keptMapping = null;
+    }
     renderMappingUI();
     document.getElementById('step-mapping').classList.remove('hidden');
     // Surface the header-level "Start over" once we have data to start over from.
@@ -5153,15 +5248,14 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       // explicitly listed, plus the field key (with and without underscores)
       // and the display label, so labels like "Sale Date" auto-match a
       // column literally named "Sale Date" even if no alias was added.
-      const candidates = new Set();
-      for (const a of f.aliases) candidates.add(normalizeHeader(a));
-      candidates.add(normalizeHeader(f.key));
-      candidates.add(normalizeHeader(f.key.replace(/_/g, ' ')));
-      candidates.add(normalizeHeader(f.label));
-
-      for (const h of headersNorm) {
-        if (claimed.has(h.idx)) continue;
-        if (candidates.has(h.norm)) {
+      // The order of the list is the order of preference: the plain name
+      // first, then each alias in turn. Through v1.5 the first matching column
+      // in the file won, so a file with both a deed date and a sale date took
+      // whichever came first.
+      const candidates = [f.key, f.label, ...f.aliases].map(normalizeHeader);
+      for (const c of candidates) {
+        const h = headersNorm.find(x => x.norm === c && !claimed.has(x.idx));
+        if (h) {
           mapping[f.key] = h.orig;
           claimed.add(h.idx);
           break;
@@ -5265,7 +5359,11 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       return candidates.has(headerNorm);
     }).length;
     const intro = document.getElementById('mapping-intro');
-    if (knownFields >= 6) {
+    // Never say the file was recognized while a required column is still blank.
+    const missing = FIELDS.filter(f => f.required && !mapping[f.key]).map(f => f.label);
+    if (missing.length) {
+      intro.innerHTML = `<strong>Choose ${missing.length === 1 ? 'a column' : 'columns'} for ${escapeHtml(missing.length < 3 ? missing.join(' and ') : missing.slice(0, -1).join(', ') + ', and ' + missing[missing.length - 1])}.</strong> The tool did not recognize ${missing.length === 1 ? 'that name' : 'those names'} in your file. ${knownFields ? `It matched ${knownFields} other column${knownFields === 1 ? '' : 's'}; check those too.` : ''}`;
+    } else if (knownFields >= 6) {
       intro.innerHTML = '<strong style="color: var(--success);">Common assessor schema detected.</strong> Most columns auto-mapped. Review and adjust if needed, then run analysis.';
     } else if (knownFields >= 4) {
       intro.innerHTML = '<strong style="color: var(--success);">Required fields auto-mapped.</strong> Optional fields may need manual selection: review and adjust if needed, then run analysis.';
@@ -5306,6 +5404,8 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       }
     });
   }
+  syncPropertyClassMenus();
+  document.querySelectorAll('.property-class-menu').forEach(s => s.addEventListener('change', e => setPropertyClass(e.target.value)));
   // Study-configuration load on the mapping step (function is hoisted; the
   // shared hidden file input handles both this and the Step 9 load button).
   wireConfigLoad('btn-load-config-mapping', 'config-feedback-mapping');
@@ -5341,6 +5441,9 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     state.applyTimeAdjustment = false;
     state.referenceDate = null;
     state.propertyClass = 'residential-improved';
+    state.sharedSaleRule = 'keep';
+    state.boeShowRecs = false;
+    syncPropertyClassMenus();
     state.stratifiers = [null, null, null];
     state.customMeta = {
       custom_1: { label: '', lever: false, bin: 'quartile' },
@@ -5530,9 +5633,17 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     }
 
     if (!cleanRows.length) {
-      showMappingError('No usable rows after filtering. Check that Sale Price, Sale Date, and Total AV columns are mapped correctly and contain valid data.');
+      const why = [];
+      if (droppedInvalidDate) why.push(`${droppedInvalidDate.toLocaleString()} had a sale date the tool could not read, such as "${invalidDateExample}". Dates like 1/3/2025, 2025-01-03, and 20250103 all work.`);
+      if (droppedMissingRequired > droppedInvalidDate) why.push(`${(droppedMissingRequired - droppedInvalidDate).toLocaleString()} had no readable sale price, sale date, or assessed value.`);
+      if (droppedBadValues) why.push(`${droppedBadValues.toLocaleString()} had a price or value of zero or less.`);
+      if (droppedMultiParcel) why.push(`${droppedMultiParcel.toLocaleString()} had a slash in the neighborhood or use code, which marks a sale of several parcels. If your codes contain slashes, turn that rule off above.`);
+      showMappingError(`None of the ${rawRows.length.toLocaleString()} rows could be used. ${why.join(' ')} Check the columns chosen above.`);
       return;
     }
+
+    findSharedSales(cleanRows);
+    cleanRows = applySharedSales(state.sharedSaleRule);
 
     // Phase 2: set defaults, reapply any configuration staged before the run,
     // then compute the time trend. The reference date is settled BEFORE the
@@ -5541,7 +5652,6 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     state.referenceDate = defaultReferenceDate(cleanRows);
     state.referenceDateAssumed = true;
     state.applyTimeAdjustment = false;
-    state.propertyClass = 'residential-improved';
     state.stratifiers = [null, null, null];
     state.sortConfig = {};
     if (state.pendingConfig) {
@@ -5561,6 +5671,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     state.timeTrend = computeTimeTrend(cleanRows);
 
     await phase('building data summary');
+    syncPropertyClassMenus();
     renderSummary();
     renderTimeAdjustment();
     renderIaaoReference();
@@ -6584,6 +6695,14 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     const s = String(v).trim();
     if (!s) return null;
 
+    // Year, month, day with nothing between them, such as 20250103. Common in
+    // mainframe and SQL exports. Eight digits is far past any Excel serial.
+    if (/^(19|20)\d{6}$/.test(s)) {
+      const y = +s.slice(0, 4), mo = +s.slice(4, 6), da = +s.slice(6, 8);
+      const d = new Date(Date.UTC(y, mo - 1, da));
+      return d.getUTCMonth() === mo - 1 && d.getUTCDate() === da ? d : null;
+    }
+
     // Numeric Excel serial in string form → UTC midnight.
     if (/^\d+(\.\d+)?$/.test(s)) {
       const n = Number(s);
@@ -6658,8 +6777,8 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       </div>
       <div class="summary-stat">
         <div class="summary-stat-label">Multi-Parcel Included</div>
-        <div class="summary-stat-value">${flaggedMultiParcel.toLocaleString()}</div>
-        <div class="summary-stat-sub">slash in parcel ID only: flagged in tables, analyzed normally</div>
+        <div class="summary-stat-value">${cleanRows.filter(r => r.multi_parcel).length.toLocaleString()}</div>
+        <div class="summary-stat-sub">marked MP in tables, analyzed normally</div>
       </div>
       <div class="summary-stat">
         <div class="summary-stat-label">Missing or Invalid</div>
@@ -6751,7 +6870,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
         const topShare = sorted[0][1] / total;
         if (topShare < 0.90) {
           const breakdown = sorted.slice(0, 4).map(([f, c]) => `${f}x: ${(100 * c / total).toFixed(0)}%`).join(', ');
-          warnHtml += `<div class="summary-warning"><strong>Mixed property classes detected.</strong> DOR use codes span multiple families (${breakdown}). IAAO COD ranges apply per class, and this version judges every study against the residential improved range, so a study mixing residential with commercial or land produces diagnostics that fit neither. Consider splitting the file by class and running each separately, or use the DOR Primary Use grouping to see how the classes differ before relying on the overall numbers.</div>`;
+          warnHtml += `<div class="summary-warning"><strong>Mixed property classes detected.</strong> DOR use codes span multiple families (${breakdown}). IAAO COD ranges apply per class, and the whole file is judged against the one class chosen in Step 2, so a study mixing residential with commercial or land produces diagnostics that fit neither. Consider splitting the file by class and running each separately, or use the DOR Primary Use grouping to see how the classes differ before relying on the overall numbers.</div>`;
         }
       }
     }
@@ -6782,7 +6901,12 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
               : `Too few sales to judge: under ${MIN_N_FOR_INTERVAL} sales there is no confidence interval on the median, so the statistics are shown for reference and no pass or fail reading is given.`;
       dsSynopsis = `<div class="diag-synopsis"><div class="diag-synopsis-title">Synopsis</div><p>${cleanRows.length.toLocaleString()} usable sale${cleanRows.length === 1 ? '' : 's'}${dsNbrs.size ? ` across ${dsNbrs.size} neighborhood${dsNbrs.size === 1 ? '' : 's'}` : ''}${dLo && dHi ? `, spanning ${dsFmt(dLo)} through ${dsFmt(dHi)}` : ''}. ${sizeRead}${warnHtml ? ' Review the notices below before relying on the results.' : ''}</p></div>`;
     }
-    warns.innerHTML = dsSynopsis + warnHtml;
+    warns.innerHTML = dsSynopsis + sharedSaleNotice() + warnHtml;
+    warns.querySelectorAll('input[name="shared-sale-rule"]').forEach(r => r.addEventListener('change', e => {
+      const v = e.target.value;
+      setSharedSaleRule(v);
+      document.querySelector(`input[name="shared-sale-rule"][value="${v}"]`)?.focus();
+    }));
 
     // Outlier detection (IQR fences, Appendix C of the 2026 standard: extreme outliers >3*IQR from quartiles)
     renderOutlierPanel();
@@ -6796,6 +6920,105 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
   // outliers (>3×IQR). We flag extreme outliers: the most common interpretation
   // for "potentially bad sales worth re-examining." Sales aren't removed
   // automatically; the analyst reviews and decides.
+  // ONE SALE, SEVERAL ROWS. Many CAMA exports list a sale of several parcels as
+  // one row per parcel, each carrying the full price. Each row then compares
+  // part of the value with all of the price, so every one of those ratios is
+  // too low. Rows that share a sale date and price on different parcels are
+  // suspects, but two unrelated sales can also match by chance. The ratios tell
+  // them apart: when the parcels belong together, adding their values lands
+  // closer to the study's median ratio than the rows do on their own, and when
+  // two unrelated sales match, adding them lands near twice it. On a file of
+  // 40,000 made up sales, 243 pairs matched by chance and none was picked.
+  let sharedBase = [];     // rows as read, before the choice below is applied
+  let sharedGroups = [];   // each entry: the rows that look like one sale
+  function findSharedSales(rows) {
+    sharedBase = rows;
+    sharedGroups = [];
+    if (!mapping.parcel_id || rows.length < MIN_N_FOR_INTERVAL) return;
+    const med = median(rows.map(r => r.ratio));
+    const by = new Map();
+    for (const r of rows) {
+      const k = r.sale_date.getTime() + '|' + r.sale_price;
+      if (!by.has(k)) by.set(k, []);
+      by.get(k).push(r);
+    }
+    const off = (x) => Math.abs(Math.log(x / med));
+    for (const g of by.values()) {
+      if (g.length < 2) continue;
+      if (off(g.reduce((s, r) => s + r.ratio, 0)) < mean(g.map(r => off(r.ratio)))) sharedGroups.push(g);
+    }
+  }
+  const sharedRowCount = () => sharedGroups.reduce((s, g) => s + g.length, 0);
+  // The parcel with the most value lends its neighborhood, age, quality, and
+  // the rest. Values and acres are added together.
+  function applySharedSales(rule) {
+    if (!sharedGroups.length || rule === 'keep') return sharedBase;
+    const inGroup = new Map();
+    sharedGroups.forEach(g => g.forEach(r => inGroup.set(r, g)));
+    if (rule === 'drop') return sharedBase.filter(r => !inGroup.has(r));
+    const out = [];
+    for (const r of sharedBase) {
+      const g = inGroup.get(r);
+      if (!g) { out.push(r); continue; }
+      if (g[0] !== r) continue;
+      const main = g.reduce((a, b) => b.total_av > a.total_av ? b : a);
+      const sum = (k) => g.some(x => x[k] != null) ? g.reduce((s, x) => s + (x[k] || 0), 0) : null;
+      const total = sum('total_av');
+      out.push({ ...main, parcel_id: g.map(x => String(x.parcel_id).trim()).join(' / '), total_av: total,
+                 land_av: sum('land_av'), imps_av: sum('imps_av'), acreage: sum('acreage'),
+                 ratio: total / main.sale_price, multi_parcel: true });
+    }
+    return out;
+  }
+  function setSharedSaleRule(rule) {
+    state.sharedSaleRule = rule;
+    cleanRows = applySharedSales(rule);
+    state.timeTrend = computeTimeTrend(cleanRows);
+    renderSummary();
+    renderTimeAdjustment();
+    renderStratificationControls();
+    window.rerunAllAnalysis();
+    announce(`Sales of several parcels: ${rule === 'keep' ? 'left as separate rows' : rule === 'combine' ? 'combined into one sale each' : 'left out'}. ${cleanRows.length.toLocaleString()} sales in the study.`);
+  }
+  function sharedSaleNotice() {
+    const g = sharedGroups.length, rows = sharedRowCount();
+    if (!g) return '';
+    const ex = sharedGroups[0];
+    const opt = (v, t, d) => `<label style="display: flex; gap: 8px; align-items: flex-start; margin-top: 6px; cursor: pointer;"><input type="radio" name="shared-sale-rule" value="${v}" ${state.sharedSaleRule === v ? 'checked' : ''} style="margin-top: 3px;" /><span><strong>${t}</strong> ${d}</span></label>`;
+    return `<div class="summary-warning" id="shared-sale-notice"><strong>${rows.toLocaleString()} rows look like ${g.toLocaleString()} sale${g === 1 ? '' : 's'} of several parcels.</strong> They share a sale date and price on different parcels, and their values only make sense added together. For example, parcels ${escapeHtml(ex.slice(0, 3).map(r => String(r.parcel_id).trim()).join(', '))}${ex.length > 3 ? ` and ${ex.length - 3} more` : ''} each list ${'$' + ex[0].sale_price.toLocaleString()} on ${formatDate(ex[0].sale_date)}. Left as they are, each row compares part of the value with the whole price, so the ratios come out too low.
+      <div role="radiogroup" aria-label="What to do with sales of several parcels">
+        ${opt('keep', 'Leave them as separate rows.', 'Nothing changes until you choose.')}
+        ${opt('combine', 'Combine each one into a single sale.', 'Values and acres are added. The parcel with the most value supplies the neighborhood and the other details.')}
+        ${opt('drop', 'Leave them out of the study.', 'Use this when you do not include sales of several parcels.')}
+      </div></div>`;
+  }
+
+  // SALES CHASING SCREEN. When sold homes are revalued to their sale prices,
+  // their ratios pile up at one number. This compares the busiest 2 point wide
+  // slice of ratios with the slices on either side of it. In honest files the
+  // busiest slice held 1.1 to 1.5 times its neighbors in studies of 370 or more
+  // sales. It is this tool's own screen, not one of the tests in Appendix B of
+  // the standard, and it needs no unsold parcels, which the tool never sees.
+  // It catches values set within about 1 percent of a common level for three
+  // sold homes in ten or more. Looser or lighter chasing gets through. A flag
+  // also needs a fifth of all sales in that slice, because scattered files,
+  // vacant land above all, have a busy slice by luck.
+  const CHASE_MIN_N = 100, CHASE_SPIKE = 3.5, CHASE_SPIKE_THIN = 4.5, CHASE_THIN_N = 300, CHASE_SHARE = 0.20;
+  function chasingScreen(ratios) {
+    const med = median(ratios);
+    if (!(med > 0)) return null;
+    const x = ratios.map(r => r / med).sort((a, b) => a - b), n = x.length;
+    const below = (v) => { let lo = 0, hi = n; while (lo < hi) { const m = (lo + hi) >> 1; if (x[m] < v) lo = m + 1; else hi = m; } return lo; };
+    const between = (a, b) => below(b) - below(a);
+    const share = between(0.98, 1.02 + 1e-12) / n;
+    if (n < CHASE_MIN_N) return { share, n, spike: null, flagged: false };
+    let top = 0, at = 1;
+    for (let i = 0; i <= 120; i++) { const c = 0.85 + i * 0.0025, k = between(c - 0.01, c + 0.01); if (k > top) { top = k; at = c; } }
+    const side = (between(at - 0.07, at - 0.02) + between(at + 0.02, at + 0.07)) / 5;
+    const spike = side > 0 ? top / side : (top > 0 ? 99 : 0);
+    return { share, n, spike, at: at * med, topShare: top / n, flagged: top / n >= CHASE_SHARE && spike >= (n < CHASE_THIN_N ? CHASE_SPIKE_THIN : CHASE_SPIKE) };
+  }
+
   function computeExtremeOutliers(rows) {
     if (rows.length < 4) return { fence: null, sales: [] };
     const ratios = rows.map(r => r.ratio).slice().sort((a, b) => a - b);
@@ -6914,6 +7137,8 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       wireTrimControl();
       return;
     }
+    const chase = chasingScreen(cleanRows.map(r => r.ratio));
+    const chaseNote = chase && chase.flagged ? `<div class="summary-warning"><strong>Do not trim yet.</strong> ${(chase.share * 100).toFixed(0)}% of the ratios sit within 2% of the median, which makes ordinary sales look extreme. These may be the honest sales. See the first item under What to do next.</div>` : '';
     const totalFlagged = result.sales.length;
     const lowCount = result.sales.filter(s => s.side === 'low').length;
     const highCount = totalFlagged - lowCount;
@@ -6941,6 +7166,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       : '';
 
     panel.innerHTML = `
+      ${chaseNote}
       ${trimControl}
       <details class="outlier-panel" id="outlier-panel-details">
         <summary>
@@ -7560,23 +7786,18 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     return { txt: 'Sample too small for an interval', cls: 'iaao-na' };
   }
 
-  // Headline scoreboard. Pure renderer: it receives already-decided pass/warn
-  // states so the four cells always agree with the diagnostics table they
-  // summarize. Pinned to the top of the page once shown.
-  function renderScoreboard(d) {
+  // Headline scoreboard, pinned to the top of the page once shown. Each cell is
+  // { label, value, pass, txt }. On a phone the words are hidden from view, not
+  // from screen readers, so the bar stays one line tall.
+  function renderScoreboard(cells) {
     const el = document.getElementById('scoreboard');
     if (!el) return;
-    const cell = (label, value, pass, passTxt, warnTxt) => `
-      <div class="sb-cell ${pass ? 'sb-pass' : 'sb-warn'}">
-        <div class="sb-label">${label}</div>
-        <div class="sb-value">${escapeHtml(value)}</div>
-        <div class="sb-status">${pass ? '✓ ' + passTxt : '⚠ ' + warnTxt}</div>
-      </div>`;
-    el.innerHTML =
-      cell('Level', d.levelValue, d.levelPass, 'in IAAO range', d.tooFew ? 'too few sales to judge' : 'outside range') +
-      cell('Uniformity', 'COD ' + d.codValue, d.codPass, 'in IAAO range', d.tooFew ? 'too few sales to judge' : 'outside range') +
-      cell('Vertical equity', d.veLabel + ' ' + d.veValue, d.vePass, d.vePassTxt || 'acceptable', d.tooFew ? 'too few sales to judge' : 'review') +
-      cell('Sample', d.n.toLocaleString() + (d.n === 1 ? ' sale' : ' sales'), d.samplePass, d.sampleTxt || 'see median interval', d.sampleTxt || 'check CI width');
+    el.innerHTML = cells.map(c => `
+      <div class="sb-cell ${c.pass ? 'sb-pass' : 'sb-warn'}">
+        <div class="sb-label">${c.label}</div>
+        <div class="sb-value">${escapeHtml(c.value)}${c.unit ? `<span class="sb-unit"> ${c.unit}</span>` : ''}</div>
+        <div class="sb-status"><span aria-hidden="true">${c.pass ? '✓' : '⚠'}</span> <span class="sb-words">${escapeHtml(c.txt)}</span></div>
+      </div>`).join('');
     el.classList.remove('hidden');
   }
 
@@ -7733,6 +7954,16 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       });
     }
 
+    const chase = chasingScreen(ratios);
+    if (chase) rows.push({
+      name: 'Ratios within 2% of the median',
+      value: `${(chase.share * 100).toFixed(0)}%`,
+      iaao: "This tool's own screen",
+      check: chase.flagged
+        ? { txt: 'Unusually many at one level: rule out sales chasing', cls: 'iaao-fail' }
+        : { txt: chase.spike == null ? `Shown only: the screen needs ${CHASE_MIN_N} sales` : 'No unusual pile up at one level', cls: 'iaao-na' },
+    });
+
     rows.push({
       name: 'Ratio quartiles',
       value: `${pct(q1)} / ${pct(med)} / ${pct(q3)}`,
@@ -7753,33 +7984,26 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     renderDiagnosticsSynopsis({ n, med, cod, prd, codRange, vei: veiResult });
     renderHistogram(ratios, med);
 
-    // Headline scoreboard. Pass/warn states mirror the diagnostics table: level
-    // uses the IAAO 0.90 to 1.10 band, uniformity uses the property-class COD
-    // range, vertical equity uses VEI (with its significance escape hatches)
-    // and falls back to PRD when VEI can't be computed, and sample uses n ≥ 30.
-    const vePass = veiResult ? veiVerdictPass(veiResult) : (prd >= 0.98 && prd <= 1.03);
-    // A VEI outside ±10% that is not statistically confirmed passes, but the
-    // scoreboard says so plainly instead of calling it acceptable.
-    const vePassTxt = (veiResult && !veiResult.withinRange) ? 'outside ±10%, not significant' : 'acceptable';
-    renderScoreboard({
-      n,
-      tooFew,
-      levelValue: pct(med),
-      levelPass: !tooFew && (med >= 0.90 && med <= 1.10),
-      codValue: cod.toFixed(2),
-      codPass: !tooFew && codInRange,
-      veLabel: veiResult ? 'VEI' : 'PRD',
-      veValue: veiResult ? ((veiResult.vei >= 0 ? '+' : '') + veiResult.vei.toFixed(2) + '%') : prd.toFixed(3),
-      vePass: !tooFew && vePass,
-      vePassTxt,
-      // Sample adequacy is the width of the interval on the median, shown as
-      // measured, not a guess from the sale count. It passes when the median
-      // is pinned down to within two points either way.
-      samplePass: (medCI.lower != null && medCI.upper != null) ? ((medCI.upper - medCI.lower) / 2 <= 0.02) : false,
-      sampleTxt: (medCI.lower != null && medCI.upper != null)
-        ? `median known to \u00b1${(((medCI.upper - medCI.lower) / 2) * 100).toFixed(1)} pts (90%)`
-        : 'too few sales for an interval',
+    // Headline scoreboard. It reads the same findings as the results panel, so
+    // the two can never disagree. Through v1.5 it kept its own rules and put a
+    // check mark on a VEI outside the range.
+    const found = studyFindings({
+      n, med, medCI, cod, codLo: boot.cod.lo, codHi: boot.cod.hi, prd, prdLo: boot.prd.lo, prdHi: boot.prd.hi,
+      codRange, vei: veiResult, prb: computePRB(eff), nbrRows: [],
     });
+    const cell = (key, value) => {
+      const s = found.find(x => x.key === key).state;
+      return { value, pass: s === 'pass', txt: { pass: 'in range', soft: 'watch, not confirmed', fail: 'outside range', na: 'too few sales to judge' }[s] };
+    };
+    const half = medCI.lower != null ? (medCI.upper - medCI.lower) / 2 : null;
+    renderScoreboard([
+      { label: 'Level', ...cell('level', pct(med)) },
+      { label: 'Uniformity', ...cell('cod', 'COD ' + cod.toFixed(2)) },
+      { label: 'Vertical equity', ...cell('ve', veiResult ? `VEI ${veiResult.vei >= 0 ? '+' : ''}${veiResult.vei.toFixed(2)}%` : 'PRD ' + prd.toFixed(3)) },
+      // The sample passes when the median is known to within two points.
+      { label: 'Sample', value: n.toLocaleString(), unit: n === 1 ? 'sale' : 'sales', pass: half != null && half <= 0.02,
+        txt: half != null ? `median known to \u00b1${(half * 100).toFixed(1)} pts (90%)` : 'too few sales for an interval' },
+    ]);
   }
 
   // Plain-English narrative synthesis of the ratio study. Deliberately *not* a
@@ -7826,26 +8050,32 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     // the same edge.
     const veiPass = vei ? veiVerdictPass(vei) : null;
     const veiGroupWord = vei ? (vei.k === 10 ? 'deciles' : vei.k === 4 ? 'quartiles' : 'halves') : 'groups';
-    const failures = [!medPass, !codPass, !prdPass, vei && !veiPass].filter(Boolean).length;
+    // A miss counts as confirmed only when its whole interval is outside, the
+    // reading the results panel gives. When there is a VEI it decides vertical
+    // equity, as the standard prefers, so a PRD miss on its own is a watch item.
+    const iv0 = state.lastOverallIntervals;
+    const sure = (lo, hi, a, b) => ciVerdict(lo, hi, a, b) === 'outside';
+    const watch = [], confirmed = [];
+    if (!medPass) (iv0 && sure(iv0.medCI.lower, iv0.medCI.upper, 0.90, 1.10) ? confirmed : watch).push('level');
+    if (!codPass) (iv0 && sure(iv0.boot.cod.lo, iv0.boot.cod.hi, codRange.min, codRange.max) ? confirmed : watch).push('uniformity');
+    if (vei && !veiPass) confirmed.push('vertical equity (VEI)');
+    else if (vei && !vei.withinRange) watch.push('vertical equity (VEI)');
+    else if (!prdPass) (!vei && iv0 && sure(iv0.boot.prd.lo, iv0.boot.prd.hi, 0.98, 1.03) ? confirmed : watch).push('vertical equity (PRD)');
+    const failures = confirmed.length;
+    const listed = (a) => a.length < 3 ? a.join(' and ') : a.slice(0, -1).join(', ') + ', and ' + a[a.length - 1];
     const paragraphs = [];
 
     // ── 1. Lead paragraph: overall character of the study ───────────────────
-    if (failures === 0) {
+    if (failures === 0 && watch.length) {
+      paragraphs.push(`<strong>Nothing is confirmed outside the IAAO ranges.</strong> Worth watching: ${listed(watch)}. ${watch.length === 1 ? 'It is' : 'They are'} outside ${watch.length === 1 ? 'its range' : 'their ranges'} on the point estimate, but the sales do not settle the question.`);
+    } else if (failures === 0) {
       paragraphs.push(`This study comes in <strong>clean across the board</strong>. Level, uniformity, and both vertical-equity measures all sit inside IAAO acceptable ranges. No corrective action is indicated from the overall view: any work needed this cycle will surface in the neighborhood-level breakdown rather than here.`);
     } else if (failures === 1) {
       // Single-issue lead: name the issue
-      const issue = !medPass ? (med < 0.90 ? 'appraisal level' : 'appraisal level')
-                  : !codPass ? 'uniformity'
-                  : !prdPass ? 'vertical equity (PRD)'
-                  : 'vertical equity (VEI)';
-      paragraphs.push(`The headline story here is <strong>${issue}</strong>. The other core IAAO measures land in acceptable territory; one is enough to warrant a focused look, but the rest of the study is otherwise in order.`);
+      paragraphs.push(`The headline here is <strong>${confirmed[0]}</strong>, which the sales confirm is outside its range. ${watch.length ? `Also worth watching, though not confirmed: ${listed(watch)}.` : 'The other core measures are in range.'}`);
     } else {
       // Multi-issue lead: set expectation that substantive work is needed
-      const flags = [];
-      if (!medPass) flags.push('level');
-      if (!codPass) flags.push('uniformity');
-      if (!prdPass || (vei && !veiPass)) flags.push('vertical equity');
-      paragraphs.push(`Several core measures fall outside IAAO ranges (${flags.join(', ')}). This is the kind of pattern that usually calls for substantive adjustment work this cycle, not a tweak around the edges.`);
+      paragraphs.push(`Several core measures are confirmed outside IAAO ranges (${listed(confirmed)}).${watch.length ? ` Also worth watching: ${listed(watch)}.` : ''} This is the kind of pattern that usually calls for substantive adjustment work this cycle, not a tweak around the edges.`);
     }
 
     // ── 2. Interpretive paragraphs ──────────────────────────────────────────
@@ -7919,7 +8149,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     let nextStep;
     if (failures === 0) {
       nextStep = `<strong>Next step:</strong> read the results by group in Step 7 to verify that the overall picture holds across individual neighborhoods. Group-level issues can hide inside a clean overall study.`;
-    } else if (!codPass && cod > codRange.max) {
+    } else if (confirmed.includes('uniformity') && cod > codRange.max) {
       nextStep = `<strong>Next step:</strong> the results by group in Step 7. High COD almost always points to neighborhood-level inconsistency, so finding which groups are dispersed is the prerequisite to any modifier work.`;
     } else if (vei && !veiPass) {
       nextStep = `<strong>Next step:</strong> the vertical-equity chart on the next step. If the disparity is concentrated in a specific decile, that's actionable; if it's spread, it's a model question, not a modifier question.`;
@@ -8063,13 +8293,33 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
 
   // Step 8: Modifier recommendations: count what changed, name the biggest
   // movers, flag rows that hit caps or floors.
+  // Neighborhoods whose value would actually change. One count, used on every
+  // screen and in every report. A row can be floored or few in sales and still
+  // move by nothing, so the decision label is not the thing to count.
+  function modMoves(recs) {
+    const nz = (v) => v != null && Math.abs(v) >= 0.005;
+    return recs.filter(r => nz(r.suggestedPct) || nz(r.landPct) || nz(r.impsPct));
+  }
+  // What to expect from COD. The figure on the same sales that set the
+  // modifiers always flatters them, so the sentence comes from the leave one
+  // out figure whenever there is one.
+  function codOutlook(result) {
+    const a = result.pre.cod, b = result.post.cod;
+    const loo = computeLooPostStats(effectiveRows(), state.modifierRules || DEFAULT_MODIFIER_RULES, result);
+    if (!loo || !loo.available) return `COD goes from ${a.toFixed(1)} to ${b.toFixed(1)} on these same sales, which reads better than new sales would.`;
+    const c = loo.cod;
+    if (c < a - 0.05) return `Values should come out more even: COD is ${a.toFixed(1)} now and about ${c.toFixed(1)} is expected on other sales.`;
+    if (c > a + 0.05) return `Do not expect values to come out more even. COD is ${a.toFixed(1)} now, and about ${c.toFixed(1)} is expected on other sales, even though these same sales show ${b.toFixed(1)}. The moves can still be right for level.`;
+    return `COD should stay about where it is, ${a.toFixed(1)}.`;
+  }
+
   function buildModifierSynopsis(result) {
     if (!result || !result.recs.length) return null;
     const paragraphs = [];
     let hasFailures = false;
     const counts = result.counts || {};
-    const noChange = (counts['No change'] || 0) + (counts['Skipped'] || 0) + (counts['Below COV threshold'] || 0);
-    const changed = (counts['Adjusted'] || 0) + (counts['Capped'] || 0) + (counts['Floored'] || 0) + (counts['Low-n conservative'] || 0);
+    const changed = modMoves(result.recs).length;
+    const noChange = result.recs.length - changed;
     const capped  = counts['Capped'] || 0;
     const floored = counts['Floored'] || 0;
     const belowCov = counts['Below COV threshold'] || 0;
@@ -8084,7 +8334,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     const overallShiftSign = overallShift >= 0 ? '+' : '';
 
     // Lead: overall effect
-    paragraphs.push(`<strong>${changed} of ${result.recs.length}</strong> neighborhoods have proposed adjustments; ${noChange} are left unchanged this cycle. Overall sample median shifts <strong>${overallShiftSign}${overallShift.toFixed(2)} points</strong> (${(result.pre.median * 100).toFixed(2)}% → ${(result.post.median * 100).toFixed(2)}%) after applying these modifiers, with overall COD ${result.post.cod < result.pre.cod ? 'improving' : 'rising'} from ${result.pre.cod.toFixed(2)} to ${result.post.cod.toFixed(2)}.`);
+    paragraphs.push(`<strong>${changed} of ${result.recs.length}</strong> neighborhoods would change; ${noChange} would stay as they are. Overall sample median shifts <strong>${overallShiftSign}${overallShift.toFixed(2)} points</strong> (${(result.pre.median * 100).toFixed(2)}% → ${(result.post.median * 100).toFixed(2)}%) after applying these modifiers. ${codOutlook(result)}`);
 
     // Biggest movers: name the neighborhoods at the extremes so the reader
     // can spot-check them against local knowledge.
@@ -8211,10 +8461,14 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
   const chPct = (v, digits = 0) => (v * 100).toFixed(digits) + '%';
   const chMoney = (v) => v >= 1000 && v < 20000 && Math.round(v / 100) % 10 ? '$' + (v / 1000).toFixed(1) + 'K' : v >= 999500 ? '$' + (v / 1e6).toFixed(1) + 'M' : v >= 1000 ? '$' + Math.round(v / 1000) + 'K' : '$' + Math.round(v);
   // Room for row names, and names cut to fit it (the full name is in the hover text).
+  // Capitals are wider than small letters. Counting every letter the same cut
+  // the first character off codes like 20MVRIVSID in the printed reports.
+  const chTextWidth = (s) => { let t = 0; for (const c of String(s)) t += /[MW@%]/.test(c) ? 11 : /[A-Z]/.test(c) ? 8.6 : /[0-9_]/.test(c) ? 7.4 : /[iljtfrI .,'\/-]/.test(c) ? 4.6 : 6.8; return t; };
   function chNames(rows, w) {
     const longest = rows.reduce((m, r) => Math.max(m, String(r.name).length), 0);
-    const width = Math.min(w < 520 ? 96 : 170, longest * 6.8 + 14);
-    const max = Math.floor((width - 14) / 6.6);
+    const need = rows.reduce((m, r) => Math.max(m, chTextWidth(r.name)), 0);
+    const width = Math.min(w < 520 ? 104 : 170, need + 14);
+    const max = need + 14 <= width ? longest : Math.max(4, Math.floor(longest * (width - 20) / need));
     // When names must be cut, drop whole words every name shares first, so
     // "Residential Area N101" and "Residential Area N102" stay tellable apart.
     const names = rows.map(r => String(r.name));
@@ -8678,7 +8932,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
           <div class="ve-card-title">${tip('PRB', 'prb')}</div>
           <div class="ve-card-headline${negCls}">${sign}${prb.beta.toFixed(4)}</div>
           <div class="ve-card-sub">IAAO acceptable range: −0.05 to +0.05</div>
-          <div class="${inRange ? 've-result-pass' : 've-result-fail'}">${inRange ? `Within IAAO range: no significant ${dir} bias` : `Outside IAAO range: ${dir} bias indicated`}</div>
+          <div class="${inRange ? 've-result-pass' : 've-result-fail'}">${inRange ? `Within IAAO range: no significant ${dir} bias` : ciVerdict(prb.ciLo, prb.ciHi, -0.05, 0.05) === 'outside' ? `Outside IAAO range: ${dir} bias indicated` : 'Outside IAAO range, but the interval reaches back inside: not confirmed'}</div>
           <div class="ve-card-details">
             <strong>90% CI:</strong> (${prb.ciLo.toFixed(4)}, ${prb.ciHi.toFixed(4)})<br>
             <strong>HC3 SE:</strong> ${prb.se.toFixed(4)} · <strong>t:</strong> ${prb.tStat.toFixed(3)} · <strong>p:</strong> ${pTxt}
@@ -8726,7 +8980,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       chartHtml = `
         <div class="ve-chart-wrap">
           <h3 class="ve-chart-title">Median ratio by ${groupLabel.toLowerCase()} group, with 90% confidence intervals</h3>
-          <p class="ve-chart-intro">Sales sorted by the IAAO market value proxy (0.5·SP + 0.5·AV/median) and split into ${vei.k} groups. A flat line means homes are assessed at the same rate at every value. A line that falls means high-value parcels are under-assessed (regressive); one that rises means they are over-assessed (progressive).</p>
+          <p class="ve-chart-intro">Sales sorted by the IAAO market value proxy (0.5·SP + 0.5·AV/median) and split into ${vei.k} groups. A flat line means ${classWords().many} are assessed at the same rate at every value. A line that falls means high-value parcels are under-assessed (regressive); one that rises means they are over-assessed (progressive).</p>
           ${groupMediansKey(vei)}
           ${chartMount('ve-groups', w => chartGroupMedians(vei, w).svg)}
           <p class="trend-legend">${chartGroupMedians(vei, 900).note}</p>
@@ -8776,18 +9030,24 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     }
 
     // Plain-language synopsis pulling the three tests into one verdict.
-    const sigPrb = !!(prb && (prb.beta < -0.05 || prb.beta > 0.05) && prb.pValue < 0.05);
+    // The same test the results panel uses: the whole 90% interval outside.
+    const sigPrb = !!(prb && ciVerdict(prb.ciLo, prb.ciHi, -0.05, 0.05) === 'outside');
     const sigSp  = !!(sp && !sp.acceptable && sp.pValue < 0.05);
     const sigVei = !!(vei && !vei.acceptable);
     const veFlagCount = [sigPrb, sigSp, sigVei].filter(Boolean).length;
     const veTestCount = [prb, sp, vei].filter(Boolean).length;
     const veBeta = prb ? prb.beta : (sp ? sp.rho : 0);
     const veDirPlain = veBeta < 0
-      ? 'lower-priced homes carrying relatively <strong>higher</strong> assessment levels than higher-priced homes (regressive)'
-      : 'higher-priced homes carrying relatively <strong>higher</strong> assessment levels than lower-priced homes (progressive)';
+      ? `lower value ${classWords().many} carrying relatively <strong>higher</strong> assessment levels than higher value ${classWords().many} (regressive)`
+      : `higher value ${classWords().many} carrying relatively <strong>higher</strong> assessment levels than lower value ${classWords().many} (progressive)`;
     let veVerdict;
     if (veFlagCount === 0) {
-      veVerdict = `None of the ${veTestCount} tests finds statistically significant vertical inequity: homes across the price spectrum are being assessed at consistent rates. Values outside the IAAO ranges without statistical significance can appear below; treat those as noise, not findings.`;
+      const soft = [];
+      if (vei && !vei.withinRange) soft.push(`the VEI (${vei.vei >= 0 ? '+' : ''}${vei.vei.toFixed(1)}%)`);
+      if (prb && Math.abs(prb.beta) > 0.05) soft.push(`PRB (${prb.beta >= 0 ? '+' : ''}${prb.beta.toFixed(3)})`);
+      veVerdict = `None of the ${veTestCount} tests confirms a problem.`
+        + (soft.length ? ` ${soft.join(' and ')} ${soft.length === 1 ? 'is' : 'are'} outside ${soft.length === 1 ? 'its' : 'their'} range, but the interval reaches back inside, so more sales are needed to say.`.replace(/^ t/, ' T') : ' Each one is inside its accepted range.')
+        + (sp && sp.acceptable && sp.pValue < 0.05 ? ` Spearman's correlation is real but very weak (${sp.rho >= 0 ? '+' : ''}${sp.rho.toFixed(3)}). With enough sales even a tiny tilt shows up, so its size matters more than its p value.` : '');
     } else if (veFlagCount === veTestCount) {
       veVerdict = veTestCount === 1
         ? `The one test that could be run on this sample finds statistically significant vertical inequity, with ${veDirPlain}. One test on a small sample is a lead to check, not a firm finding.`
@@ -8797,7 +9057,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     }
     const veMore = buildVerticalEquitySynopsis(prb, sp, vei);
     const veSynopsisHtml = synopsisHtml(
-      [`${veTestCount === 3 ? 'These tests ask one question three ways' : veTestCount === 2 ? 'These tests ask one question two ways' : 'This test asks one question'}: are homes assessed at the same rate regardless of what they are worth? ${veVerdict}`, ...(veMore ? veMore.paragraphs : [])],
+      [`${veTestCount === 3 ? 'These tests ask one question three ways' : veTestCount === 2 ? 'These tests ask one question two ways' : 'This test asks one question'}: are ${classWords().many} assessed at the same rate regardless of what they are worth? ${veVerdict}`, ...(veMore ? veMore.paragraphs : [])],
       veFlagCount > 0);
 
     container.innerHTML = `
@@ -9724,7 +9984,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     const tbody = document.getElementById('iaao-ref-body');
     if (!tbody) return;
     tbody.innerHTML = IAAO_COD_CLASSES.map(c => {
-      const isDefault = c.key === 'residential-improved';
+      const isDefault = c.key === getCodRange().key;
       return `<tr${isDefault ? ' style="background: var(--wsaca-green-soft);"' : ''}>
         <td>${escapeHtml(c.label)}${isDefault ? ' <span style="font-size: 11px; color: var(--wsaca-green-deep); font-weight: 600;">(used for evaluation)</span>' : ''}</td>
         <td>${c.min.toFixed(1)} to ${c.max.toFixed(1)}</td>
@@ -9875,7 +10135,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     const natural = isContinuousStratifier(sKey) && sortIdxMap;
     const pos = (r) => sortIdxMap.get(r.name) ?? Infinity;
     const level = levelRowsOf(rows);
-    const cod = rows.filter(r => r.cod != null && isFinite(r.cod)).map(r => ({ name: r.stratum, n: r.n, cod: r.cod, codLo: r.codLo, codHi: r.codHi })).sort((a, b) => b.cod - a.cod);
+    const cod = rows.filter(r => r.n > 1 && r.cod != null && isFinite(r.cod)).map(r => ({ name: r.stratum, n: r.n, cod: r.cod, codLo: r.codLo, codHi: r.codHi })).sort((a, b) => b.cod - a.cod);
     if (natural) { level.sort((a, b) => pos(a) - pos(b)); cod.sort((a, b) => pos(a) - pos(b)); }
     return { level, cod, natural };
   }
@@ -10325,6 +10585,8 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
   }
 
   // Interval text for a stratum row: "12.1 to 18.4" or an em dash.
+  // COD measures spread, and one sale has none.
+  const codText = (r, decimals) => r.n < 2 ? 'n/a' : dec(r.cod, decimals);
   function ciText(lo, hi, decimals) {
     if (lo == null || hi == null) return 'n/a';
     return `${lo.toFixed(decimals)} to ${hi.toFixed(decimals)}`;
@@ -10335,20 +10597,22 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     const vsCls = !vs ? '' : vs.state === 'within' ? 'flag-pass' : vs.state === 'outside' ? 'flag-fail' : 'flag-soft';
     const lowN = r.n < 10;
     const medFail = r.median != null && (r.median < 0.90 || r.median > 1.10);
-    const codFail = r.cod != null && (r.cod < codRange.min || r.cod > codRange.max);
-    const prdFail = r.prd != null && (r.prd < 0.98 || r.prd > 1.03);
+    // One sale has no spread, so it has no COD or PRD to judge.
+    const codFail = r.n > 1 && r.cod != null && (r.cod < codRange.min || r.cod > codRange.max);
+    const prdFail = r.n > 1 && r.prd != null && (r.prd < 0.98 || r.prd > 1.03);
     const failures = [medFail, codFail, prdFail].filter(Boolean).length;
     // A failing point estimate whose bootstrap interval crosses back into the
     // range is shown as soft (amber, "?") rather than a hard fail.
-    const codSoft = codFail && ciVerdict(r.codLo, r.codHi, codRange.min, codRange.max) === 'straddles';
-    const prdSoft = prdFail && ciVerdict(r.prdLo, r.prdHi, 0.98, 1.03) === 'straddles';
-    const codClass = (r.cod != null && !codFail) ? 'flag-pass' : (r.cod != null) ? (codSoft ? 'flag-soft' : 'flag-fail') : '';
-    const prdClass = (r.prd != null && !prdFail) ? 'flag-pass' : (r.prd != null) ? (prdSoft ? 'flag-soft' : 'flag-fail') : '';
+    // Under 10 sales there is no interval, so a miss is never confirmed either.
+    const codSoft = codFail && ciVerdict(r.codLo, r.codHi, codRange.min, codRange.max) !== 'outside';
+    const prdSoft = prdFail && ciVerdict(r.prdLo, r.prdHi, 0.98, 1.03) !== 'outside';
+    const codClass = r.n < 2 ? '' : (r.cod != null && !codFail) ? 'flag-pass' : (r.cod != null) ? (codSoft ? 'flag-soft' : 'flag-fail') : '';
+    const prdClass = r.n < 2 ? '' : (r.prd != null && !prdFail) ? 'flag-pass' : (r.prd != null) ? (prdSoft ? 'flag-soft' : 'flag-fail') : '';
     const medClass = (r.median != null && !medFail) ? 'flag-pass' : (r.median != null) ? 'flag-fail' : '';
     const rowClasses = [];
     if (lowN) rowClasses.push('low-n');
     if (failures >= 1) rowClasses.push(`strat-fail-${Math.min(failures, 3)}`);
-    const softNote = (codSoft || prdSoft) ? ' (bootstrap interval crosses the boundary, not conclusive)' : '';
+    const softNote = (codSoft || prdSoft) ? ' (not confirmed: the interval crosses the boundary, or there are too few sales for one)' : '';
     const titleAttr = failures > 0
       ? ` title="Fails ${failures} IAAO metric${failures > 1 ? 's' : ''}: ${[medFail && 'level', codFail && 'uniformity (COD)', prdFail && 'PRD'].filter(Boolean).join(', ')}${softNote}"`
       : '';
@@ -10358,9 +10622,9 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
         <td class="num">${r.n}</td>
         <td class="num ${medClass}">${pct(r.median)}</td>
         <td class="num ${vsCls}"${vs ? ` title="${LEVEL_VS_TEXT[vs.state]}"` : ''}>${vs ? (vs.diff >= 0 ? '+' : '') + vs.diff.toFixed(1).replace('-0.0', '0.0') + '%' : 'n/a'}</td>
-        <td class="num ${codClass}">${dec(r.cod, 2)}</td>
+        <td class="num ${codClass}">${codText(r, 2)}</td>
         <td class="num ci-cell">${ciText(r.codLo, r.codHi, 2)}</td>
-        <td class="num ${prdClass}">${dec(r.prd)}</td>
+        <td class="num ${prdClass}">${r.n < 2 ? 'n/a' : dec(r.prd)}</td>
         <td class="num ci-cell">${ciText(r.prdLo, r.prdHi, 4)}</td>
         <td class="num">${pct(r.meanR)}</td>
         <td class="num">${pct(r.wmean)}</td>
@@ -13454,16 +13718,9 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     // Plain-language reading of the whole table, appended after the stat row
     // renders (setTimeout lets the innerHTML assignment below land first).
     {
-      const c = result.counts || {};
-      const moving = (c['Adjusted'] || 0) + (c['Capped'] || 0) + (c['Floored'] || 0);
-      const stay = c['No change'] || 0;
-      const lowN = c['Low-n conservative'] || 0;
-      const codWord = codDelta < -0.005
-        ? `tightening consistency (COD ${preCod.toFixed(1)} to ${postCod.toFixed(1)})`
-        : codDelta > 0.005
-          ? `loosening consistency slightly (COD ${preCod.toFixed(1)} to ${postCod.toFixed(1)})`
-          : `leaving consistency essentially unchanged`;
-      const plainLine = `<p class="mod-summary-plain">In plain terms: ${moving} neighborhood${moving === 1 ? '' : 's'} carry an adjustment recommendation, ${stay} ${stay === 1 ? 'is' : 'are'} already where the rules want ${stay === 1 ? 'it' : 'them'}${lowN ? `, and ${lowN} ${lowN === 1 ? 'has' : 'have'} too few sales to act on confidently` : ''}. Applying everything shown moves the overall median from ${(preMed * 100).toFixed(1)}% to ${(postMed * 100).toFixed(1)}% while ${codWord}.</p>`;
+      const movers = modMoves(result.recs), moving = movers.length, stay = result.recs.length - moving;
+      const lowN = movers.filter(x => x.n < r.lowNThreshold).length;
+      const plainLine = `<p class="mod-summary-plain">In plain terms: ${moving} neighborhood${moving === 1 ? '' : 's'} would change and ${stay} would not.${lowN ? ` Of the ${moving}, ${lowN} ${lowN === 1 ? 'has' : 'have'} fewer than ${r.lowNThreshold} sales, so check ${lowN === 1 ? 'it' : 'those'} against what you know.` : ''} The overall median goes from ${(preMed * 100).toFixed(1)}% to ${(postMed * 100).toFixed(1)}%.</p>`;
       setTimeout(() => {
         const el = document.getElementById('mod-summary-wrap');
         if (el && !el.querySelector('.mod-summary-plain')) el.insertAdjacentHTML('beforeend', plainLine);
@@ -13544,7 +13801,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
         <div class="mod-summary-stat">
           <div class="mod-summary-label">Neighborhoods</div>
           <div class="mod-summary-value">${result.recs.length}</div>
-          <div class="mod-summary-sub">${(result.counts['No change'] || 0) + (result.counts['Skipped'] || 0)} no change · ${(result.counts['Adjusted'] || 0) + (result.counts['Capped'] || 0) + (result.counts['Floored'] || 0) + (result.counts['Released'] || 0) + (result.counts['Low-n conservative'] || 0)} changed</div>
+          <div class="mod-summary-sub">${modMoves(result.recs).length} would change · ${result.recs.length - modMoves(result.recs).length} would not</div>
         </div>
         <div class="mod-summary-stat">
           <div class="mod-summary-label">Flagged</div>
@@ -13688,7 +13945,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
           <td>${escapeHtml(r.stratum)}</td>
           <td class="num">${r.n}</td>
           <td class="num">${pct(r.median)}</td>
-          <td class="num col-secondary col-cod">${dec(r.cod, 2)}</td>
+          <td class="num col-secondary col-cod">${codText(r, 2)}</td>
           <td class="num">${pct(r.target)}</td>
           <td>${pillCell}${r.n < state.modifierRules.lowNThreshold ? `<span class="low-n-flag">Fewer than ${state.modifierRules.lowNThreshold} sales: review before applying</span>` : ''}</td>
           ${adjustmentCells(r)}
@@ -13948,6 +14205,8 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       outlierTrimRule: state.outlierTrimRule || 'keep',
       outlierTrimScope: state.outlierTrimScope === 'neighborhood' ? 'neighborhood' : 'study',
       slashMeansMultiParcel: state.slashMeansMultiParcel !== false,
+      sharedSaleRule: state.sharedSaleRule || 'keep',
+      boeShowRecs: !!state.boeShowRecs,
       propertyClass: state.propertyClass,
       stratifiers: state.stratifiers.slice(),
       stratLimit: state.stratLimit,
@@ -14058,6 +14317,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
           duplicateRowsWithDifferentValue: duplicateConflicts,
           multiParcelDropped: droppedMultiParcel,
           multiParcelFlaggedKept: flaggedMultiParcel,
+          sharedSales: { rows: sharedRowCount(), sales: sharedGroups.length, treatment: state.sharedSaleRule },
           outlierTrimmed: data.outlierTrimmedCount || 0,
         },
       },
@@ -14091,8 +14351,10 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
         veiAcceptable: data.vei ? data.vei.acceptable : null,
         prb: data.prb ? { beta: round(data.prb.beta), se: round(data.prb.se), p: round(data.prb.pValue) } : null,
         spearman: data.spearman ? { basis: 'value proxy', rho: round(data.spearman.rho), p: round(data.spearman.pValue), salePriceRho: data.spearman.price ? round(data.spearman.price.rho) : null, salePriceP: data.spearman.price ? round(data.spearman.price.pValue) : null } : null,
+        ratioPileUp: (() => { const c = chasingScreen(eff.map(r => r.effective_ratio)); return c ? { shareWithin2PercentOfMedian: round(c.share, 4), spike: c.spike == null ? null : round(c.spike, 3), flagged: c.flagged } : null; })(),
         modifier: data.modifier ? {
           neighborhoods: data.modifier.recs.length,
+          wouldChange: modMoves(data.modifier.recs).length,
           salesWithNeighborhood: data.modifier.nAssigned,
           salesWithNoNeighborhood: data.modifier.unassigned
             ? { n: data.modifier.unassigned.n, median: round(data.modifier.unassigned.median), cod: round(data.modifier.unassigned.cod, 4), treatment: 'counted in the overall statistics; no modifier; left out of preMedian, postMedian, preCod, postCod' }
@@ -14243,6 +14505,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       if (y && m && d) { state.referenceDate = new Date(Date.UTC(y, m - 1, d)); state.referenceDateAssumed = false; }
     }
     if (cfg.propertyClass) state.propertyClass = cfg.propertyClass;
+    syncPropertyClassMenus();
     if (cfg.outlierTrimRule && ['keep', 'tukey3', 'tukey15'].includes(cfg.outlierTrimRule)) state.outlierTrimRule = cfg.outlierTrimRule;
     if (cfg.outlierTrimScope === 'neighborhood' || cfg.outlierTrimScope === 'study') state.outlierTrimScope = cfg.outlierTrimScope;
     if (typeof cfg.slashMeansMultiParcel === 'boolean') {
@@ -14250,6 +14513,11 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       const sc = document.getElementById('slash-multi-check');
       if (sc) sc.checked = cfg.slashMeansMultiParcel;
     }
+    if (['keep', 'combine', 'drop'].includes(cfg.sharedSaleRule) && cfg.sharedSaleRule !== state.sharedSaleRule) {
+      state.sharedSaleRule = cfg.sharedSaleRule;
+      if (cleanRows.length) { cleanRows = applySharedSales(state.sharedSaleRule); renderSummary(); }
+    }
+    if (typeof cfg.boeShowRecs === 'boolean') state.boeShowRecs = cfg.boeShowRecs;
     if (typeof cfg.preparedBy === 'string') state.preparedBy = cfg.preparedBy;
     if (Array.isArray(cfg.stratifiers)) state.stratifiers = cfg.stratifiers.slice(0, 3);
     if (cfg.stratLimit != null) state.stratLimit = cfg.stratLimit;
@@ -14392,7 +14660,22 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
 
     // --- Data hygiene first: extreme outliers ---
     const outliers = computeExtremeOutliers(eff.map(r => ({ ...r, ratio: r.effective_ratio })));
-    if (outliers.sales.length > 0) {
+    const chase = chasingScreen(ratios);
+    if (chase && chase.flagged) {
+      analyst.push({
+        title: `Rule out sales chasing: ${(chase.share * 100).toFixed(0)}% of ratios sit within 2% of the median`,
+        body: `That is far more than sales usually do. It can mean sold ${classWords().many} were revalued to match their own sale prices, which makes every measure in this study look better than the roll really is. It can also come from very similar ${classWords().many}, or from values set after the sales were known. To find out, compare how much values changed on sold and unsold parcels over the same period. If sold parcels moved differently, this study is measuring the chasing. Until then, do not rely on the results above, and do not trim outliers, because the sales that look extreme may be the honest ones. This is the tool's own screen. Appendix B of the 2026 standard describes the formal tests.`,
+        cites: ['RS'],
+      });
+    }
+    if (sharedGroups.length && state.sharedSaleRule === 'keep') {
+      analyst.push({
+        title: `Decide what to do with ${sharedRowCount().toLocaleString()} rows that look like ${sharedGroups.length.toLocaleString()} sale${sharedGroups.length === 1 ? '' : 's'} of several parcels`,
+        body: `Each row compares part of the value with the whole price, so the ratios come out too low, COD comes out too high, and vertical equity can look wrong in either direction. Step 3 lets you combine them, leave them out, or keep them as they are.`,
+        cites: ['VA'],
+      });
+    }
+    if (outliers.sales.length > 0 && !(chase && chase.flagged)) {
       analyst.push({
         title: `Re-verify the ${outliers.sales.length} extreme outlier sale${outliers.sales.length === 1 ? '' : 's'} before acting on anything else`,
         body: `Ratios beyond the 3×IQR fences usually trace to data problems: unverified sales, partial-interest transfers, data-entry slips, or multi-parcel sales that weren't combined. They inflate COD and can tilt the vertical-equity statistics. The outlier panel in Step 3 lists them with an export.`,
@@ -14402,7 +14685,8 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
 
     // --- Time trend not applied when material ---
     const trend = state.timeTrend;
-    if (trend && trend.annualRate != null && Math.abs(trend.annualRate) >= T.materialAnnualTrend && !state.applyTimeAdjustment) {
+    if (trend && trend.annualRate != null && Math.abs(trend.annualRate) >= T.materialAnnualTrend && !state.applyTimeAdjustment
+        && (!trend.slopeTest || trend.slopeTest.significant)) {   // the test Step 4 uses, so the two never disagree
       analyst.push({
         title: `Consider applying the time adjustment (market moved ${(trend.annualRate * 100).toFixed(1)}% annualized) before reading neighborhood medians`,
         body: `An unadjusted trend of this size leaks into per-neighborhood medians unevenly: neighborhoods whose sales cluster early in the study window will look different from ones that sold late, for reasons that have nothing to do with assessment quality. Apply the adjustment in Step 4, then re-read the grouping and modifier tables.`,
@@ -14476,8 +14760,8 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     if ((veAll && !veAll.acceptable) || prbMiss) {
       const reg = (veAll && !veAll.acceptable) ? veAll.vei < 0 : prbAll.beta < 0;
       manager.push({
-        title: `Vertical equity: ${reg ? 'lower' : 'higher'} value homes carry the higher rates (${reg ? 'regressive' : 'progressive'}). Find the part of the model behind it`,
-        body: `Start with the shape in Step 6. A bend at one end points at the homes in that end; a steady slope across every group points at the model as a whole. Then compare levels in Step 7 by style, decade built, quality, condition, and size. A group that sits off the overall level shows which table to open: depreciation for age, grade multipliers for quality, the style or size adjustment for those. A neighborhood modifier moves a level. It cannot flatten a tilt.`,
+        title: `Vertical equity: ${reg ? 'lower' : 'higher'} value ${classWords().many} carry the higher rates (${reg ? 'regressive' : 'progressive'}). Find the part of the model behind it`,
+        body: `Start with the shape in Step 6. A bend at one end points at the ${classWords().many} in that end; a steady slope across every group points at the model as a whole. Then compare levels in Step 7 by style, decade built, quality, condition, and size. A group that sits off the overall level shows which table to open: depreciation for age, grade multipliers for quality, the style or size adjustment for those. A neighborhood modifier moves a level. It cannot flatten a tilt.`,
         cites: ['MA', 'FMA', 'RS'],
       });
     }
@@ -14486,11 +14770,11 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     const modResult = state.lastModifierResult;
     if (modResult && modResult.counts) {
       const c = modResult.counts;
-      const moving = (c['Adjusted'] || 0) + (c['Capped'] || 0) + (c['Floored'] || 0);
+      const moving = modMoves(modResult.recs).length;
       const lowN = c['Low-n conservative'] || 0;
       if (moving > 0) {
         analyst.push({
-          title: `${moving} neighborhood${moving === 1 ? ' carries' : 's carry'} an adjustment recommendation: review flagged and low-confidence rows before applying`,
+          title: `${moving} neighborhood${moving === 1 ? ' has' : 's have'} a suggested change: review flagged and low confidence rows before applying`,
           body: `Capped, floored, and L/X-confidence rows deserve a manual look. A capped recommendation means the data wanted a bigger move than the cap allows. The cap is a sample-confidence limit, not a comfort limit: a single year of sales may not represent the whole neighborhood, since the sold homes can skew small, old, or otherwise unlike the unsold ones, so a large move on one year risks mis-valuing the buckets the sample under-represents. If a wider sales window, two or more years with time adjustment, shows the same direction, you have both a more representative sample and the volume to defend the appeals a big increase will draw. That is the time to raise the cap and let the move through. The target-calibration workflow keeps the overall median on target while the per-row skip boxes let you hold out anything you are not ready to move.`,
           cites: ['RS'],
         });
@@ -14557,7 +14841,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
   }
   function supportCounts(rvs) {
     const c = (s) => rvs.filter(r => r.support === s).length;
-    return { need: rvs.filter(r => r.need).length, confirmed: c('confirmed'), unconfirmed: c('unconfirmed'), few: c('few') };
+    return { need: rvs.filter(r => r.need).length, level: rvs.filter(r => r.reasons.some(x => x.sure && /^M/.test(x.t))).length, confirmed: c('confirmed'), unconfirmed: c('unconfirmed'), few: c('few') };
   }
   function supportSentence(c) {
     const parts = [];
@@ -14590,9 +14874,18 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     return nbrRowCache.rows;
   }
 
+  // A modifier can fix a level. It cannot fix a COD or PRD, so say which it is.
+  function confirmedWhy(c) {
+    const rest = c.confirmed - c.level;
+    if (!rest) return '';
+    if (c.level) return ` Of the ${c.confirmed} confirmed, ${c.level} miss${c.level === 1 ? 'es' : ''} on level and ${rest} on COD or PRD, which a modifier cannot fix.`;
+    return ` ${rest === 1 ? 'The confirmed one misses' : `All ${rest} confirmed miss`} on COD or PRD, not level, and a modifier cannot fix that.`;
+  }
+
   // state: pass | soft (a miss the sample cannot confirm, or mixed) | fail | na
   function studyFindings(x) {
     const out = [];
+    const W = classWords();
     const tooFew = x.n < MIN_N_FOR_INTERVAL;
     const na = 'Too few sales to judge.';
     const read = (v, lo, hi, a, b) => (v >= a && v <= b) ? 'pass' : ciVerdict(lo, hi, a, b) === 'outside' ? 'fail' : 'soft';
@@ -14609,22 +14902,27 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       text: tooFew ? na : (lv === 'pass' ? 'Assessments sit inside the IAAO range.' + edge(x.medCI.lower, x.medCI.upper, 0.90, 1.10) : lv === 'soft' ? softTxt : `Assessments run ${x.med < 0.90 ? 'below' : 'above'} the IAAO range.`)
         + (working && lv !== 'pass' ? ' These are working values, so this is where the cycle stands today, not the level of the final roll.' : '') });
 
-    const cd = tooFew ? 'na' : read(x.cod, x.codLo, x.codHi, cr.min, cr.max);
+    // A COD that sales chasing may have made should not read as a clean pass.
+    const chase = chasingScreen(effectiveRows().map(r => r.effective_ratio));
+    const piled = !!(chase && chase.flagged);
+    let cd = tooFew ? 'na' : read(x.cod, x.codLo, x.codHi, cr.min, cr.max);
+    const cdPiled = piled && cd === 'pass';
+    if (cdPiled) cd = 'soft';
     out.push({ key: 'cod', name: 'Uniformity', value: `COD ${x.cod.toFixed(2)}`, state: cd, step: 'step-diagnostics', stepNo: 5, range: `${cr.min.toFixed(1)} to ${cr.max.toFixed(1)}`,
       ci: ciText(x.codLo, x.codHi, 2),
-      text: tooFew ? na : cd === 'pass' ? 'Similar homes are assessed at similar rates.' + edge(x.codLo, x.codHi, cr.min, cr.max) : cd === 'soft' ? softTxt
-        : x.cod > cr.max ? 'Similar homes are assessed at uneven rates.' : 'Unusually tight. Rule out sales chasing before relying on it.' });
+      text: tooFew ? na : cdPiled ? `Inside the range, but ${(chase.share * 100).toFixed(0)}% of ratios sit within 2% of the median. Rule out sales chasing before relying on this.` : cd === 'pass' ? `Similar ${W.many} are assessed at similar rates.` + edge(x.codLo, x.codHi, cr.min, cr.max) : cd === 'soft' ? softTxt
+        : x.cod > cr.max ? `Similar ${W.many} are assessed at uneven rates.` : 'Unusually tight. Rule out sales chasing before relying on it.' });
 
     // Vertical equity: the VEI decides, as the standard prefers. When it
     // passes but PRB is conclusively out, say so instead of showing a clean pass.
     const v = x.vei, p = x.prb;
     const prbOut = !!(p && ciVerdict(p.ciLo, p.ciHi, -0.05, 0.05) === 'outside');
-    const lean = (neg) => neg ? 'Lower value homes carry the higher rates (regressive).' : 'Higher value homes carry the higher rates (progressive).';
+    const lean = (neg) => `${neg ? 'Lower' : 'Higher'} value ${W.many} carry the higher rates (${neg ? 'regressive' : 'progressive'}).`;
     let vs, vt;
     if (tooFew) { vs = 'na'; vt = na; }
     else if (v) {
       vs = !v.acceptable ? 'fail' : (!v.withinRange || prbOut) ? 'soft' : 'pass';
-      vt = vs === 'fail' ? lean(v.vei < 0) : vs === 'pass' ? 'Lower and higher value homes are assessed at similar rates.'
+      vt = vs === 'fail' ? lean(v.vei < 0) : vs === 'pass' ? `Lower and higher value ${W.many} are assessed at similar rates.`
         : prbOut ? `The VEI is acceptable, but PRB (${p.beta >= 0 ? '+' : ''}${p.beta.toFixed(3)}) is outside its range. ${lean(p.beta < 0)}` : softTxt;
     } else {
       vs = read(x.prd, x.prdLo, x.prdHi, 0.98, 1.03);
@@ -14638,7 +14936,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       const rv = rows.map(r => groupReview(r, x.medCI, cr));
       const c = supportCounts(rv);
       out.push({ key: 'nbr', name: 'Neighborhoods', value: `${c.need} of ${rows.length}`, state: c.confirmed ? 'fail' : c.need ? 'soft' : 'pass', step: 'step-strat', stepNo: 7, range: '', ci: '', bad: c.need, total: rows.length,
-        text: c.need ? `Median outside 90% to 110%, more than 5% off the overall level, or a confirmed COD or PRD miss. ${supportSentence(c)}` : 'Every neighborhood is close to the overall level.' });
+        text: c.need ? `Median outside 90% to 110%, more than 5% off the overall level, or a confirmed COD or PRD miss. ${supportSentence(c)}${confirmedWhy(c)}` : 'Every neighborhood is close to the overall level.' });
     }
     return out;
   }
@@ -14795,6 +15093,8 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
             <option value="">Countywide, no one neighborhood</option>
             ${[...new Set(effectiveRows().map(r => String(r.neighborhood ?? '').trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b, undefined, { numeric: true })).map(nm => `<option value="${escapeAttr(nm)}"${state.boeFocus === nm ? ' selected' : ''}>${escapeHtml(nm)}</option>`).join('')}
           </select>` : ''}
+              ${outlierSet().sales.length ? `<label class="aud-check"><input type="checkbox" id="boe-reviewed" ${outliersReviewed() ? 'checked' : ''} /> <span>We reviewed the ${outlierSet().sales.length.toLocaleString()} extreme sale${outlierSet().sales.length === 1 ? '' : 's'} listed in Step 3</span></label>` : ''}
+              ${mapping.neighborhood ? `<label class="aud-check"><input type="checkbox" id="boe-show-recs" ${state.boeShowRecs ? 'checked' : ''} /> <span>Include recommended modifiers</span></label>` : ''}
               <button class="btn-export btn-export-secondary" id="btn-boe-view" title="A formal evidence packet for the Board of Equalization: IAAO compliance, methodology, provenance, and equalization summary. Opens in its own window and prints cleanly.">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 21h18"/><path d="M5 21V8l7-4 7 4v13"/><path d="M9 21v-6h6v6"/></svg>
             Open the evidence packet
@@ -14804,6 +15104,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
           <div class="aud-card">
             <h3>For the public</h3>
             <p>Plain language and pictures for commissioners, the press, and taxpayers. No statistics background needed.</p>
+            ${(chasingScreen(eff.map(r => r.effective_ratio)) || {}).flagged ? '<p><strong>Hold this one for now.</strong> Rule out sales chasing first, because it would make this page look better than the roll is.</p>' : ''}
             <div class="aud-act">
               <button class="btn-export btn-export-secondary" id="btn-presentation-view" title="A one-page, plain-language summary with visuals built for commissioners, boards, and the public: no jargon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
@@ -14950,6 +15251,8 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     });
     document.getElementById('btn-presentation-view').addEventListener('click', generatePresentationView);
     document.getElementById('btn-boe-view').addEventListener('click', generateBOEView);
+    document.getElementById('boe-reviewed')?.addEventListener('change', e => { state.outliersReviewed = e.target.checked ? outlierKey() : ''; });
+    document.getElementById('boe-show-recs')?.addEventListener('change', e => { state.boeShowRecs = e.target.checked; });
     const boeFocusSel = document.getElementById('boe-focus');
     if (boeFocusSel) boeFocusSel.addEventListener('change', e => { state.boeFocus = e.target.value || ''; });
     document.getElementById('btn-save-config').addEventListener('click', downloadStudyConfig);
@@ -14974,12 +15277,24 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
   // only when VEI fails its verdict, or PRB sits outside +/-0.05 with its
   // whole interval outside. The public page uses this so it never reports a
   // fairness gap that the technical reports call acceptable.
+  // '' when neither test confirms a problem, otherwise which half carries the
+  // higher rates: 'low' (regressive) or 'high' (progressive).
   function formalVerticalInequity(rows) {
     const vei = computeVEI(rows.map(r => ({ ratio: r.effective_ratio, sale_price: r.effective_price, total_av: r.total_av })));
     const prb = computePRB(rows);
-    const veiFail = !!(vei && !veiVerdictPass(vei));
-    const prbFail = !!(prb && Math.abs(prb.beta) > 0.05 && ciVerdict(prb.ciLo, prb.ciHi, -0.05, 0.05) === 'outside');
-    return veiFail || prbFail;
+    if (vei && !veiVerdictPass(vei)) return vei.vei < 0 ? 'low' : 'high';
+    if (prb && ciVerdict(prb.ciLo, prb.ciHi, -0.05, 0.05) === 'outside') return prb.beta < 0 ? 'low' : 'high';
+    return '';
+  }
+  // The gap between the two halves with a 90 percent interval, built from the
+  // interval on each half's median by the MOVER method (Zou and Donner 2008).
+  // Through v1.5 the page asked whether the two intervals overlapped. They can
+  // overlap when the gap is real, so that check called real gaps "the same".
+  function halfGap(low, high) {
+    if (low.lower == null || high.lower == null) return null;
+    const gap = high.median - low.median;
+    return { gap, lo: gap - Math.hypot(high.median - high.lower, low.upper - low.median),
+                  hi: gap + Math.hypot(high.upper - high.median, low.median - low.lower) };
   }
 
   // Target zone drawn on the public page. One place to change it.
@@ -15027,9 +15342,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     const highHalf = sortedByPrice.slice(sortedByPrice.length - half).map(r => r.effective_ratio);
     const lowCI = medianCI90(lowHalf);
     const highCI = medianCI90(highHalf);
-    const ciOverlap = (lowCI.lower != null && highCI.lower != null)
-      ? !(lowCI.lower > highCI.upper || highCI.lower > lowCI.upper)
-      : null;
+    const halves = halfGap(lowCI, highCI);
     // Dollar translation per half: a typical (median-priced) home in each
     // group and what it carries in assessed value at that group's rate.
     const lowPrices = sortedByPrice.slice(0, half).map(r => r.effective_price);
@@ -15118,9 +15431,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
         typicalAssessed: Math.round((typicalPrice * aMed) / 1000) * 1000,
         lowMed: aLowCI.median,
         highMed: aHighCI.median,
-        ciOverlap: (aLowCI.lower != null && aHighCI.lower != null)
-          ? !(aLowCI.lower > aHighCI.upper || aHighCI.lower > aLowCI.upper)
-          : null,
+        halves: halfGap(aLowCI, aHighCI),
         formalInequity: formalVerticalInequity(adjRows.map(r => ({ ...r, total_av: r.effective_ratio * r.effective_price }))),
         lowTypAssessed: Math.round((lowTypPrice * aLowCI.median) / 1000) * 1000,
         highTypAssessed: Math.round((highTypPrice * aHighCI.median) / 1000) * 1000,
@@ -15130,7 +15441,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     return {
       n, med, cod, dateLo, dateHi,
       typicalPrice, typicalAssessed,
-      lowMed: lowCI.median, highMed: highCI.median, ciOverlap,
+      lowMed: lowCI.median, highMed: highCI.median, halves,
       formalInequity: formalVerticalInequity(eff),
       trendNotApplied: !!trendUnappliedNote({ trend: state.timeTrend, timeAdjusted: state.applyTimeAdjustment }),
       trendRate: state.timeTrend ? state.timeTrend.annualRate : null,
@@ -15175,17 +15486,23 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       if (l.hi != null) xVals.push(l.hi);
       if (l.after != null) xVals.push(l.after);
     }
-    const xMin = Math.min(d.bandLo, ...xVals) - 0.015;
-    const xMax = Math.max(d.bandHi, ...xVals) + 0.015;
-    const X = (v) => nameW + ((v - xMin) / (xMax - xMin)) * plotW;
+    // One neighborhood with a few odd sales can have a margin of error that
+    // runs past 200 cents and squeeze everyone else into a stripe. The scale
+    // stops at 60 cents and $1.40, and a line that runs past it ends in an arrow.
+    const xMin = Math.max(0.60, Math.min(d.bandLo, ...xVals) - 0.015);
+    const xMax = Math.min(1.40, Math.max(d.bandHi, ...xVals) + 0.015);
+    const clip = (v) => Math.max(xMin, Math.min(xMax, v));
+    const X = (v) => nameW + ((clip(v) - xMin) / (xMax - xMin)) * plotW;
+    const arrow = (v, y) => v > xMax ? `<path d="M${X(xMax)} ${y}l-7 -3.5v7z" fill="#8a8e85"/>` : v < xMin ? `<path d="M${X(xMin)} ${y}l7 -3.5v7z" fill="#8a8e85"/>` : '';
+    const step = xMax - xMin > 0.45 ? 0.10 : 0.05;
 
     let svg = '';
     // Target zone band.
     svg += `<rect x="${X(d.bandLo).toFixed(1)}" y="${topPad - 14}" width="${(X(d.bandHi) - X(d.bandLo)).toFixed(1)}" height="${L.length * rowH + 18}" fill="#e6efe8"/>`;
     svg += `<text x="${((X(d.bandLo) + X(d.bandHi)) / 2).toFixed(1)}" y="${topPad - 4}" text-anchor="middle" font-size="10.5" fill="#2d6b43" font-weight="700">Office's working target</text>`;
     // Axis ticks every 5 cents within range.
-    const tickLo = Math.ceil(xMin * 20) / 20, tickHi = Math.floor(xMax * 20) / 20;
-    for (let t = tickLo; t <= tickHi + 1e-9; t += 0.05) {
+    const tickLo = Math.ceil(xMin / step - 1e-9) * step, tickHi = Math.floor(xMax / step + 1e-9) * step;
+    for (let t = tickLo; t <= tickHi + 1e-9; t += step) {
       const x = X(t).toFixed(1);
       svg += `<line x1="${x}" y1="${topPad - 10}" x2="${x}" y2="${topPad + L.length * rowH}" stroke="#e6e4d9" stroke-width="1"/>`;
       svg += `<text x="${x}" y="${topPad + L.length * rowH + 16}" text-anchor="middle" font-size="10.5" fill="#6b6f67">${presCents(t)}</text>`;
@@ -15196,7 +15513,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       const name = l.name.length > 16 ? l.name.slice(0, 15) + '\u2026' : l.name;
       svg += `<text x="${nameW - 8}" y="${cy + 3.5}" text-anchor="end" font-size="${rowH < 13 ? 8.5 : 10}" fill="#4a4e48">${escapeHtml(name)}</text>`;
       if (l.lo != null && l.hi != null) {
-        svg += `<line x1="${X(l.lo).toFixed(1)}" y1="${cy}" x2="${X(l.hi).toFixed(1)}" y2="${cy}" stroke="#d4d2c8" stroke-width="2" stroke-linecap="round"/>`;
+        svg += `<line x1="${X(l.lo).toFixed(1)}" y1="${cy}" x2="${X(l.hi).toFixed(1)}" y2="${cy}" stroke="#d4d2c8" stroke-width="2" stroke-linecap="round"/>` + arrow(l.lo, cy) + arrow(l.hi, cy);
       }
       const r = rowH < 13 ? 3 : 4;
       // Color language: GREEN = inside the target zone, CEDAR = outside it.
@@ -15244,26 +15561,25 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     const dateFmt = (dt) => dt ? dt.toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' }) : '';
     const studyWindow = d.dateLo && d.dateHi ? `${dateFmt(d.dateLo)} through ${dateFmt(d.dateHi)}` : '';
 
-    // Tiered fairness verdict, used for both the today and projected states.
-    const verdictFor = (lowMed, highMed, ciOverlap, formalInequity) => {
-      const gapCents = Math.abs(Math.round(lowMed * 100) - Math.round(highMed * 100));
-      if (ciOverlap == null) {
-        return `The sample is too small to test the difference formally; the two values are shown as measured.`;
+    const W = classWords();
+    // What the sales can and cannot say about the two halves. The page never
+    // says the halves are treated the same unless the sales rule out a gap of
+    // 5 cents, the distance the standard allows between groups (Section
+    // 11.2.1), and never when the VEI or PRB confirms a problem.
+    const NEAR = 0.05;
+    const verdictFor = (s) => {
+      const cents = Math.abs(Math.round(s.lowMed * 100) - Math.round(s.highMed * 100));
+      const apart = cents === 0 ? 'at the same rate, to the cent' : `${cents} cent${cents === 1 ? '' : 's'} apart`;
+      if (s.formalInequity) {
+        const [a, b] = s.formalInequity === 'low' ? ['lower', 'higher'] : ['higher', 'lower'];
+        return `The national standard's tests show that ${a} value ${W.many} are assessed at higher rates than ${b} value ${W.many}. The two halves above sit ${apart}. The office's technical study reports the tests in full.`;
       }
-      if (gapCents <= 2) {
-        const closeness = gapCents === 0 ? 'at the same rate, to the cent' : `within ${gapCents} cent${gapCents === 1 ? '' : 's'} on the dollar of each other`;
-        return `This is the result you want to see. Whether a family owns one of the county's more modest homes or one of its more expensive ones, both are being assessed ${closeness}. Equal treatment across price ranges is one of the hardest things for an assessment system to achieve, and these numbers show it is being achieved here.${ciOverlap === false ? ' (In a sample this large even a tiny difference is statistically detectable, but at this size it is practically negligible.)' : ''}`;
-      }
-      if (ciOverlap === true) {
-        return `The two groups sit within ${gapCents} cents of each other, a difference small enough to be explained by normal sampling variation. Homes across the price spectrum are being assessed at effectively the same rate.`;
-      }
-      const who = lowMed > highMed ? 'Lower-valued homes are carrying a somewhat higher assessment rate than higher-valued homes' : 'Higher-valued homes are carrying a somewhat higher assessment rate than lower-valued homes';
-      // The halves differ by more than chance, but the national standard's
-      // own tests do not confirm a vertical-equity problem. Say both things.
-      if (formalInequity === false) {
-        return `The two groups sit ${gapCents} cents apart. With this many sales a difference that size can be measured, but it falls within what the national standard for assessment fairness treats as acceptable. The office's technical study reports those tests in full.`;
-      }
-      return `${who}, and the gap is larger than sampling variation alone would explain. The office's detailed analysis identifies where this concentrates and what is being done about it.`;
+      if (!s.halves) return `The two halves sit ${apart}. There are too few sales to test the difference.`;
+      const { lo, hi } = s.halves;
+      if (lo >= -NEAR && hi <= NEAR) return `The two halves sit ${apart}. There are enough sales to say that any real gap between them is under 5 cents.`;
+      const big = Math.ceil(Math.max(Math.abs(lo), Math.abs(hi)) * 100 - 1e-9);
+      if (lo > 0 || hi < 0) return `The two halves sit ${apart}. The gap is larger than chance alone would explain, and it could be as wide as ${big} cents. The national standard's own tests do not confirm a problem with this many sales.`;
+      return `The two halves sit ${apart}, but there are too few sales to tell whether they are treated the same. The real gap could be nothing, or it could be as wide as ${big} cents.`;
     };
 
     const A = d.after;
@@ -15281,8 +15597,8 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     const barW = Math.max(20, Math.min(100, d.med * 100));
     const aBarW = A ? Math.max(20, Math.min(100, A.med * 100)) : barW;
 
-    const fairnessVerdict = verdictFor(d.lowMed, d.highMed, d.ciOverlap, d.formalInequity);
-    const fairnessVerdictAfter = hasProposal ? verdictFor(A.lowMed, A.highMed, A.ciOverlap, A.formalInequity) : '';
+    const fairnessVerdict = verdictFor(d);
+    const fairnessVerdictAfter = hasProposal ? verdictFor(A) : '';
 
     let zoneBoard = '';
     if (d.ladder) {
@@ -15339,6 +15655,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
           <span class="pv-leg-item"><svg width="18" height="14" viewBox="0 0 18 14"><rect x="1" y="1" width="16" height="12" fill="#e6efe8"/></svg> Office's working target (${presBandLabel(d.bandLo)} to ${presBandLabel(d.bandHi)})</span>
         </div>
         <div class="ladder-svg-wrap">${buildPresentationSvgLadder(d)}</div>
+        ${d.ladder.some(l => [l.median, l.lo, l.hi].some(v => v != null && (v < 0.60 || v > 1.40))) ? '<p class="caption">The chart stops at 60\u00A2 and $1.40. A margin of error that runs past either end is drawn with an arrow.</p>' : ''}
       </div>` : (pvLeftOutNote ? `
       <div class="sect sect-ladder">
         <h2>Where each neighborhood stands</h2>
@@ -15372,7 +15689,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
   .sect { margin-bottom: 22px; page-break-inside: avoid; }
   .sect h2 { font-size: 16px; color: #1e4530; margin-bottom: 5px; }
   .caption { font-size: 12.5px; color: #4a4e48; margin-bottom: 10px; max-width: 88ch; }
-  .verdict { font-size: 12.5px; color: #1b1d1b; background: #e6efe8; border-left: 3px solid #2d5e40; padding: 8px 12px; margin-top: 8px; border-radius: 2px; }
+  .verdict { font-size: 12.5px; color: #1b1d1b; background: #f1f1ea; border-left: 3px solid #6b6f67; padding: 8px 12px; margin-top: 8px; border-radius: 2px; }
   .house-bars { max-width: 560px; font-family: 'Helvetica Neue', Arial, sans-serif; }
   .hb-row { margin-bottom: 10px; }
   .hb-lbl { font-size: 11.5px; color: #4a4e48; margin-bottom: 3px; }
@@ -15456,7 +15773,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
 <div class="page">
   <div class="head">
     <h1>${d.reportTitle ? escapeHtml(d.reportTitle) + ' \u00B7 ' : ''}How Our Assessments Compare to the Market</h1>
-    <div class="opener">${d.countyName ? `Every year the ${escapeHtml(d.countyName)} Assessor's Office compares the values it sets against what homes actually sold for. This page shows the results.` : 'Every year we compare our assessed values against what homes actually sold for. This page shows the results.'}</div>
+    <div class="opener">${d.countyName ? `Every year the ${escapeHtml(d.countyName)} Assessor's Office compares the values it sets against what ${W.many} actually sold for. This page shows the results.` : `Every year we compare our assessed values against what ${W.many} actually sold for. This page shows the results.`}</div>
     <div class="sub">${d.n.toLocaleString()} sales${studyWindow ? ', ' + studyWindow : ''} \u00B7 Prepared ${localLongDate(d.generatedAt)}</div>
   </div>
   ${state.studyStage === 'initial' ? `<div class="pv-banner"><strong>Work in progress.</strong> These are working values from partway through this year's review. They are not the final assessed values and will change before the work is done.</div>` : ''}
@@ -15468,7 +15785,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     <div class="headline">
       <div class="lbl">Assessment level</div>
       <div class="big">${dual(presCents(d.med), A ? presCents(A.med) : '')}</div>
-      <div class="note">For every dollar a home actually sells for, the county's value carries about ${dual(assessedPct, aPct)} cents. (Median assessment ratio: ${dual((d.med * 100).toFixed(1), A ? (A.med * 100).toFixed(1) : '')}%.)</div>
+      <div class="note">For every dollar a ${W.one} actually sells for, the county's value carries about ${dual(assessedPct, aPct)} cents. (Median assessment ratio: ${dual((d.med * 100).toFixed(1), A ? (A.med * 100).toFixed(1) : '')}%.)</div>
     </div>
     <div class="headline">
       <div class="lbl">Consistency</div>
@@ -15488,8 +15805,8 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
   </div>
 
   <div class="sect">
-    <h2>What this means for a typical home</h2>
-    <p class="caption">Take a home like the median one in this study. Here is what it sold for, next to what the county valued it at.</p>
+    <h2>What this means for a typical ${W.one}</h2>
+    <p class="caption">Take a ${W.one} like the median one in this study. Here is what it sold for, next to what the county valued it at.</p>
     <div class="house-bars">
       <div class="hb-row hb-sale">
         <div class="hb-lbl">What it sold for</div>
@@ -15513,8 +15830,8 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
   </div>
 
   <div class="sect">
-    <h2>Are modest homes and expensive homes treated the same?</h2>
-    <p class="caption">We split every sale into two groups by value: the lower-valued half and the higher-valued half. If the system is fair across price ranges, both groups should be assessed at about the same rate. (Homes are ranked on a blend of sale price and assessed value, the method the national standard uses, so that ordinary ups and downs in individual sale prices do not show up as a gap that is not there.)</p>
+    <h2>Are lower value and higher value ${W.many} treated the same?</h2>
+    <p class="caption">We split every sale into two groups by value: the lower-valued half and the higher-valued half. If the system is fair across price ranges, both groups should be assessed at about the same rate. (${W.Many} are ranked on a blend of sale price and assessed value, the method the national standard uses, so that ordinary ups and downs in individual sale prices do not show up as a gap that is not there.)</p>
     ${hasProposal ? `
     <div class="pv-off-b">${buildPresentationSvgDumbbell(d.lowMed, d.highMed)}</div>
     <div class="pv-on-b">${buildPresentationSvgDumbbell(A.lowMed, A.highMed)}</div>` : buildPresentationSvgDumbbell(d.lowMed, d.highMed)}
@@ -15522,12 +15839,12 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       <div class="half-block">
         <div class="half-head"><span class="swatch" style="background:${CH.low};"></span>Lower-valued half</div>
         <div class="half-rate">Assessed at ${dual(presCents(d.lowMed), A ? presCents(A.lowMed) : '')} on the dollar</div>
-        <div class="half-dollars">A typical home in this group sold for about ${presFmtMoney(d.lowTypPrice)} and ${dual(`carries an assessed value of about ${presFmtMoney(d.lowTypAssessed)}`, A ? `would carry an assessed value of about ${presFmtMoney(A.lowTypAssessed)}` : '')}.</div>
+        <div class="half-dollars">A typical ${W.one} in this group sold for about ${presFmtMoney(d.lowTypPrice)} and ${dual(`carries an assessed value of about ${presFmtMoney(d.lowTypAssessed)}`, A ? `would carry an assessed value of about ${presFmtMoney(A.lowTypAssessed)}` : '')}.</div>
       </div>
       <div class="half-block">
         <div class="half-head"><span class="swatch" style="background:${CH.high};"></span>Higher-valued half</div>
         <div class="half-rate">Assessed at ${dual(presCents(d.highMed), A ? presCents(A.highMed) : '')} on the dollar</div>
-        <div class="half-dollars">A typical home in this group sold for about ${presFmtMoney(d.highTypPrice)} and ${dual(`carries an assessed value of about ${presFmtMoney(d.highTypAssessed)}`, A ? `would carry an assessed value of about ${presFmtMoney(A.highTypAssessed)}` : '')}.</div>
+        <div class="half-dollars">A typical ${W.one} in this group sold for about ${presFmtMoney(d.highTypPrice)} and ${dual(`carries an assessed value of about ${presFmtMoney(d.highTypAssessed)}`, A ? `would carry an assessed value of about ${presFmtMoney(A.highTypAssessed)}` : '')}.</div>
       </div>
     </div>
     ${hasProposal ? `
@@ -15559,7 +15876,7 @@ ${hasProposal ? `<scr` + `ipt>
   function generatePresentationView() {
     const data = buildPresentationData();
     if (!data) {
-      alert('Not enough data for the presentation view. Run the analysis first.');
+      alert(`The public summary needs at least 10 sales. This study has ${effectiveRows().length}.`);
       return;
     }
     const html = buildPresentationHtml(data);
@@ -15635,6 +15952,17 @@ ${hasProposal ? `<scr` + `ipt>
     return { d, neighborhoods, saleWindow, focus };
   }
 
+  // The flagged sales on the ratios in use now, each with the row it came from.
+  function outlierSet() {
+    return computeExtremeOutliers(effectiveRows().map(r => ({ row: r, ratio: r.effective_ratio })));
+  }
+  // A review covers the exact list that was on screen. Change the file, the
+  // time adjustment, or the trim rule and it has to be confirmed again.
+  function outlierKey() {
+    return outlierSet().sales.map(s => `${s.row.parcel_id ?? ''}|${s.row.sale_date.getTime()}|${s.ratio.toFixed(5)}`).sort().join(';');
+  }
+  const outliersReviewed = () => !!state.outliersReviewed && state.outliersReviewed === outlierKey();
+
   function boePassFail(ok) {
     return ok
       ? `<span class="boe-pass">Within IAAO range</span>`
@@ -15656,6 +15984,7 @@ ${hasProposal ? `<scr` + `ipt>
     // the same reading the tool gives on screen.
     const boeFinding = (pass, lo, hi, min, max) => {
       if (pass == null) return 'n/a';
+      if (lo == null || hi == null) return '<span class="boe-soft">Too few sales to judge</span>';
       if (pass) return boePassFail(true);
       if (ciVerdict(lo, hi, min, max) === 'straddles') return '<span class="boe-soft">Outside range, not conclusive</span>';
       return boePassFail(false);
@@ -15679,6 +16008,9 @@ ${hasProposal ? `<scr` + `ipt>
     if (trendUnapplied) cautions.push(`The sales show a statistically significant market trend of about ${(d.trend.annualRate * 100).toFixed(1)}% per year that was not applied. Levels in this packet mix sales from different points in that market.`);
 
     const droppedTotal = (d.droppedMultiParcel || 0) + (d.droppedMissingRequired || 0) + (d.droppedBadValues || 0) + (d.droppedDuplicate || 0);
+    if (d.shared.groups && d.shared.rule === 'keep') cautions.push(d.shared.text);
+    const pile = chasingScreen(effectiveRows().map(r => r.effective_ratio));
+    if (pile && pile.flagged) cautions.push(`${(pile.share * 100).toFixed(0)}% of the ratios sit within 2% of the median, which is unusual. Rule out sales chasing before presenting this packet.`);
 
     // Equalization (per-neighborhood level) rows. Each row carries both its
     // current median/status and the projected median/status after the
@@ -15721,11 +16053,11 @@ ${hasProposal ? `<scr` + `ipt>
               ? '<span class="boe-soft-sm">too few sales to judge</span>'
               : '<span class="boe-pass-sm">in range</span>';
         const lowNBoe = r.n < d.rules.lowNThreshold ? `<br><span class="boe-soft-sm">Fewer than ${d.rules.lowNThreshold} sales: review before applying</span>` : '';
-        return `<tr class="boe-eq-row" data-cur-median="${curText}" data-proj-median="${projText}" data-cur-review="${curReview}" data-proj-review="${projReview}">
-          <td>${escapeHtml(r.stratum)}${r.n < MIN_N_FOR_INTERVAL ? ' <span class="boe-soft-sm" title="Fewer than 5 sales">*</span>' : ''}${lowNBoe}</td>
+        return `<tr class="boe-eq-row" data-cur-median="${curText}" data-cur-review="${curReview}"${state.boeShowRecs ? ` data-proj-median="${projText}" data-proj-review="${projReview}"` : ''}>
+          <td>${escapeHtml(r.stratum)}${r.n < MIN_N_FOR_INTERVAL ? ' <span class="boe-soft-sm" title="Fewer than 5 sales">*</span>' : ''}${state.boeShowRecs ? lowNBoe : ''}</td>
           <td class="num">${r.n}</td>
           <td class="num boe-eq-median">${curText}</td>
-          <td class="num">${dec(r.cod, 1)}</td>
+          <td class="num">${codText(r, 1)}</td>
           <td class="boe-eq-status">${statusHtml(curReview)}</td>
         </tr>`;
       }).join('');
@@ -15737,6 +16069,7 @@ ${hasProposal ? `<scr` + `ipt>
 
     // Sections number themselves in the order they print. A chosen
     // neighborhood comes first, because that is what an appeal is about.
+    const flaggedSet = outlierSet(), reviewed = outliersReviewed();
     let secNo = 0;
     const sec = () => ++secNo;
     let focusSection = '';
@@ -15745,9 +16078,12 @@ ${hasProposal ? `<scr` + `ipt>
       const money = (v) => v == null ? 'n/a' : '$' + Math.round(v).toLocaleString();
       const cInt = (lo, hi, fmt) => (lo == null || hi == null) ? 'n/a' : `${fmt(lo)} to ${fmt(hi)}`;
       const lvlPass = f.median >= 0.90 && f.median <= 1.10;
-      const saleRows = f.sales.map(r => `<tr><td>${escapeHtml(r.parcel_id ?? '')}</td><td>${r.sale_date instanceof Date ? formatDate(r.sale_date) : 'n/a'}</td><td class="num">${money(r.effective_price)}</td><td class="num">${money(r.total_av)}</td><td class="num">${pct(r.effective_ratio)}</td></tr>`).join('');
-      const recLine = f.rec
-        ? (f.rec.suggestedPct ? `The study's recommended adjustment for this neighborhood is ${f.rec.suggestedPct > 0 ? '+' : ''}${f.rec.suggestedPct.toFixed(2)}%, which would bring its median ratio to ${pct(f.rec.simulated)}. This is a recommendation, not an adopted value.` : `The study recommends no adjustment for this neighborhood (${escapeHtml(f.rec.decision || 'no change')}).`)
+      const saleId = (r) => `${r.parcel_id ?? ''}|${r.sale_date.getTime()}|${r.effective_price}`;
+      const extremes = new Set(outlierSet().sales.map(s => saleId(s.row)));
+      const saleRows = f.sales.map(r => `<tr><td>${escapeHtml(r.parcel_id ?? '')}</td><td>${r.sale_date instanceof Date ? formatDate(r.sale_date) : 'n/a'}</td><td class="num">${money(r.effective_price)}</td><td class="num">${money(r.total_av)}</td><td class="num">${pct(r.effective_ratio)}${extremes.has(saleId(r)) ? ' \u2020' : ''}</td></tr>`).join('');
+      const marked = f.sales.filter(r => extremes.has(saleId(r))).length;
+      const recLine = f.rec && state.boeShowRecs
+        ? (f.rec.suggestedPct ? `The study's recommended adjustment for this neighborhood is ${f.rec.suggestedPct > 0 ? '+' : ''}${f.rec.suggestedPct.toFixed(2)}%, which would bring its median ratio to ${pct(f.rec.simulated)}. This is a recommendation, not an adopted value.` : 'The study recommends no adjustment for this neighborhood.')
         : '';
       focusSection = `
     <div class="sect sect-long">
@@ -15757,7 +16093,7 @@ ${hasProposal ? `<scr` + `ipt>
         <tbody>
           <tr><td>Sales in the study</td><td class="num">${f.n.toLocaleString()}</td><td class="num">n/a</td><td>n/a</td><td>n/a</td></tr>
           <tr><td>Appraisal level (median ratio)</td><td class="num">${pct(f.median)}</td><td class="num">${cInt(f.medCI.lower, f.medCI.upper, v => pct(v))}</td><td>90% to 110%</td><td>${f.medCI.lower == null ? '<span class="boe-soft">Too few sales to judge (fewer than 5)</span>' : boeFinding(lvlPass, f.medCI.lower, f.medCI.upper, 0.90, 1.10)}</td></tr>
-          <tr><td>Uniformity (COD)</td><td class="num">${f.cod == null ? 'n/a' : f.cod.toFixed(1)}</td><td class="num">${cInt(f.codLo, f.codHi, v => v.toFixed(1))}</td><td>${cr ? cr.min.toFixed(1) + ' to ' + cr.max.toFixed(1) : 'n/a'}</td><td>${(f.cod == null || !cr) ? 'n/a' : boeFinding(f.cod >= cr.min && f.cod <= cr.max, f.codLo, f.codHi, cr.min, cr.max)}</td></tr>
+          <tr><td>Uniformity (COD)</td><td class="num">${codText(f, 1)}</td><td class="num">${cInt(f.codLo, f.codHi, v => v.toFixed(1))}</td><td>${cr ? cr.min.toFixed(1) + ' to ' + cr.max.toFixed(1) : 'n/a'}</td><td>${(f.cod == null || !cr) ? 'n/a' : boeFinding(f.cod >= cr.min && f.cod <= cr.max, f.codLo, f.codHi, cr.min, cr.max)}</td></tr>
         </tbody>
       </table>
       <div class="plain">In plain terms: these are the same measures as the countywide results in the next section, computed only from the ${f.n.toLocaleString()} sale${f.n === 1 ? '' : 's'} in this neighborhood. ${f.n < 30 ? 'With this few sales the intervals are wide, and the figures should be read as approximate. ' : ''}${recLine}</div>
@@ -15766,6 +16102,7 @@ ${hasProposal ? `<scr` + `ipt>
         <thead><tr><th>Parcel</th><th>Sale date</th><th class="num">${d.timeAdjusted ? 'Adjusted sale price' : 'Sale price'}</th><th class="num">Assessed value</th><th class="num">Ratio</th></tr></thead>
         <tbody>${saleRows}</tbody>
       </table>
+      ${marked ? `<p class="note" style="margin-top: 8px;">\u2020 ${marked === 1 ? 'This ratio is' : 'These ratios are'} far from the rest of the study. ${reviewed ? 'The office reviewed the sale' + (marked === 1 ? '' : 's') + ' and kept ' + (marked === 1 ? 'it' : 'them') + '.' : 'The study flags ' + (marked === 1 ? 'it' : 'them') + ' and counts ' + (marked === 1 ? 'it' : 'them') + '.'}</p>` : ''}
     </div>`;
     }
 
@@ -15870,7 +16207,7 @@ ${focusSection}
           <tr><td>Vertical equity</td><td>Spearman rho (value proxy)</td><td class="num">${d.spearman ? dec(d.spearman.rho, 3) : 'n/a'}</td><td class="num">n/a</td><td>None set by IAAO</td><td>${rhoNote}</td></tr>
         </tbody>
       </table>
-      <div class="plain">In plain terms: the median shows whether assessments sit at the right overall level, the COD shows how consistent they are property to property, and the vertical equity measures show whether modest and expensive homes are treated the same. Each result is compared against the range the IAAO standard treats as acceptable. Where a result falls outside its range but its interval reaches back inside, the sales have not shown a failure and the finding reads not conclusive. Spearman's correlation is reported for context; the standard sets no range for it.</div>
+      <div class="plain">In plain terms: the median shows whether assessments sit at the right overall level, the COD shows how consistent they are property to property, and the vertical equity measures show whether lower value and higher value ${classWords().many} are treated the same. Each result is compared against the range the IAAO standard treats as acceptable. Where a result falls outside its range but its interval reaches back inside, the sales have not shown a failure and the finding reads not conclusive. Spearman's correlation is reported for context; the standard sets no range for it.</div>
     </div>
 
     <div class="sect method">
@@ -15881,7 +16218,11 @@ ${focusSection}
         const rule = d.outlierTrimRule;
         if (rule === 'tukey3') return `Ratios beyond three times the interquartile range past the quartiles (the Tukey extreme fence) were removed from the analysis as data anomalies; ${(d.outlierTrimmedCount || 0).toLocaleString()} sale${d.outlierTrimmedCount === 1 ? ' was' : 's were'} excluded on this basis, applied uniformly to every sale.`;
         if (rule === 'tukey15') return `Ratios beyond one and a half times the interquartile range past the quartiles (the Tukey fence) were removed from the analysis as data anomalies; ${(d.outlierTrimmedCount || 0).toLocaleString()} sale${d.outlierTrimmedCount === 1 ? ' was' : 's were'} excluded on this basis, applied uniformly to every sale.`;
-        return 'Ratios beyond three times the interquartile range were reviewed as potential data anomalies, consistent with standard outlier screening; no sales were removed on this basis.';
+        // Say only what happened. Through v1.5 this read "were reviewed" on
+        // every packet, whether or not anyone had looked.
+        const k = flaggedSet.sales.length, one = k === 1;
+        if (!k) return 'No sale had a ratio beyond three times the interquartile range past the quartiles, the common line for an extreme ratio (Appendix C).';
+        return `${k.toLocaleString()} sale${one ? ' has a ratio' : 's have ratios'} beyond three times the interquartile range past the quartiles, the common line for an extreme ratio (Appendix C). ${reviewed ? `The office reviewed ${one ? 'it' : 'them'} and kept ${one ? 'it' : 'them'} in the study.` : `The study flags ${one ? 'it' : 'them'} and counts ${one ? 'it' : 'them'} in every figure here.`}`;
       })()} Vertical equity is measured on the full sample, not neighborhood by neighborhood.</p>
     </div>
 
@@ -15890,16 +16231,16 @@ ${focusSection}
       <h2>${sec()}. Equalization summary by neighborhood</h2>
       <div class="plain" style="margin-bottom:10px;">Equalization asks whether assessment levels are consistent across the roll. The table lists each neighborhood's level (median ratio) and uniformity (COD), sorted from lowest level to highest, so the board can see at a glance whether any area sits outside the acceptable level band.</div>
       <div class="boe-eq-controls">
-        <span class="boe-eq-controls-label">Level shown</span>
+        ${state.boeShowRecs ? `<span class="boe-eq-controls-label">Level shown</span>
         <label><input type="radio" name="boe-eq-mode" value="current" checked /> Current values</label>
-        <label><input type="radio" name="boe-eq-mode" value="applied" /> After recommended modifiers</label>
+        <label><input type="radio" name="boe-eq-mode" value="applied" /> After recommended modifiers</label>` : ''}
         <label class="boe-eq-reviewonly"><input type="checkbox" id="boe-review-only" /> Show only neighborhoods needing review</label>
       </div>
       <div class="plain boe-eq-summary" id="boe-eq-summary">Current values: ${boeEqCurOut} of ${boeEqTotal} neighborhoods outside the IAAO level range (90% to 110%)${boeEqCurSoft ? `, plus ${boeEqCurSoft} not conclusive at 90% confidence` : ''}${boeEqCurThin ? `, plus ${boeEqCurThin} with too few sales to judge` : ''}.</div>
       ${(() => {
         const cur = levelRowsOf(data.neighborhoods);
         const proj = data.neighborhoods.filter(r => r.median > 0).map(r => { const k = (r.simulated ?? r.median) / r.median; return { name: r.stratum, n: r.n, med: r.median * k, lo: r.ciLo != null ? r.ciLo * k : null, hi: r.ciHi != null ? r.ciHi * k : null }; }).sort((a, b) => a.med - b.med);
-        return `<div id="boe-chart-current">${printBlocks(cur, (r, all) => chartLevel(r, all, 700), levelKey())}</div><div id="boe-chart-applied" hidden>${printBlocks(proj, (r, all) => chartLevel(r, all, 700), levelKey())}</div>`;
+        return `<div id="boe-chart-current">${printBlocks(cur, (r, all) => chartLevel(r, all, 700), levelKey())}</div>${state.boeShowRecs ? `<div id="boe-chart-applied" hidden>${printBlocks(proj, (r, all) => chartLevel(r, all, 700), levelKey())}</div>` : ''}`;
       })()}
       <table>
         <thead><tr><th>Neighborhood</th><th class="num">Sales</th><th class="num">Median ratio</th><th class="num">COD</th><th>Level</th></tr></thead>
@@ -15910,7 +16251,7 @@ ${focusSection}
 
     <div class="sect">
       <h2>${sec()}. Data integrity</h2>
-      <p class="note">Of the sales considered, ${droppedTotal.toLocaleString()} were excluded before analysis: ${(d.droppedMissingRequired || 0).toLocaleString()} for missing required fields, ${(d.droppedBadValues || 0).toLocaleString()} for invalid values, ${(d.droppedDuplicate || 0).toLocaleString()} as duplicate rows repeating a sale already counted, and ${(d.droppedMultiParcel || 0).toLocaleString()} multi-parcel sales that could not be cleanly attributed to a single property. Exclusions were applied by rule to every sale alike, not selectively, so the study is not built on a hand-picked subset of transactions.</p>
+      <p class="note">Of the sales considered, ${droppedTotal.toLocaleString()} were excluded before analysis: ${(d.droppedMissingRequired || 0).toLocaleString()} for missing required fields, ${(d.droppedBadValues || 0).toLocaleString()} for invalid values, ${(d.droppedDuplicate || 0).toLocaleString()} as duplicate rows repeating a sale already counted, and ${(d.droppedMultiParcel || 0).toLocaleString()} multi-parcel sales that could not be cleanly attributed to a single property. ${d.shared.groups ? d.shared.text + ' ' : ''}Exclusions were applied by rule to every sale alike, not selectively, so the study is not built on a hand-picked subset of transactions.</p>
     </div>
 
     <div class="foot">
@@ -15975,7 +16316,7 @@ ${focusSection}
     const focusSel = document.getElementById('boe-focus');
     const data = buildBOEData(focusSel && focusSel.value ? focusSel.value : null);
     if (!data) {
-      alert('Not enough data for the BOE evidence packet. Run the analysis first.');
+      alert(`The Board packet needs at least 10 sales. This study has ${effectiveRows().length}.`);
       return;
     }
     const html = buildBOEHtml(data);
@@ -16482,6 +16823,8 @@ ${stratumSection}
       referenceDate: state.referenceDate,
       droppedMultiParcel, flaggedMultiParcel, droppedMissingRequired, droppedBadValues,
       droppedDuplicate, duplicateConflicts,
+      shared: { groups: sharedGroups.length, rows: sharedRowCount(), rule: state.sharedSaleRule,
+        text: `${sharedRowCount().toLocaleString()} rows look like ${sharedGroups.length.toLocaleString()} sale${sharedGroups.length === 1 ? '' : 's'} of several parcels, each row at the full price. ${{ keep: 'They were left as separate rows, so their ratios are too low.', combine: 'Each was combined into one sale.', drop: 'They were left out of the study.' }[state.sharedSaleRule]}` },
       vei, prb, spearman, modifier, stratResults,
       rules: state.modifierRules || DEFAULT_MODIFIER_RULES,
       stratLimit: state.stratLimit || 0,
@@ -16844,13 +17187,13 @@ ${stratumSection}
       prd: d.prd, prdLo: d.boot.prd.lo, prdHi: d.boot.prd.hi, codRange: d.codRange, vei: d.vei, prb: d.prb, nbrRows,
     });
     const m = d.modifier;
-    const moved = m ? m.recs.filter(r => Math.abs(r.suggestedPct || 0) > 0 || Math.abs(r.landPct || 0) > 0 || Math.abs(r.impsPct || 0) > 0).length : 0;
+    const moved = m ? modMoves(m.recs).length : 0;
     const inRange = (v) => v >= 0.90 && v <= 1.10;
     const before = state.printSections.modifier && m && moved ? `
       <h2>If the Recommended Modifiers Were Applied</h2>
       <table><thead><tr><th>Measure</th><th>Now</th><th>After (simulated)</th></tr></thead><tbody>
         <tr><td>Median ratio</td><td class="num">${pct(m.pre.median)}</td><td class="num">${pct(m.post.median)}</td></tr>
-        <tr><td>COD</td><td class="num">${m.pre.cod.toFixed(2)}</td><td class="num">${m.post.cod.toFixed(2)}</td></tr>
+        <tr><td>COD</td><td class="num">${m.pre.cod.toFixed(2)}</td><td class="num">${m.post.cod.toFixed(2)}${m.loo && m.loo.available ? ` on these sales, about ${m.loo.cod.toFixed(2)} on others` : ''}</td></tr>
         <tr><td>Neighborhoods with a median from 90% to 110%</td><td class="num">${m.recs.filter(r => inRange(r.median)).length} of ${m.recs.length}</td><td class="num">${m.recs.filter(r => inRange(r.simulated ?? r.median)).length} of ${m.recs.length}</td></tr>
       </tbody></table>
       <p class="sum-line">${moved} of ${m.recs.length} neighborhoods would move. These are recommendations, not adopted values.</p>` : '';
@@ -16928,6 +17271,7 @@ ${stratumSection}
             return `${label}${state.outlierTrimScope === 'neighborhood' ? ', fences set within each neighborhood' : ''} · ${d.outlierTrimmedCount} sale${d.outlierTrimmedCount === 1 ? '' : 's'} removed from all statistics`;
           })()}</div></div>
           <div class="cover-meta-row"><div class="cover-meta-label">Filters dropped</div><div class="cover-meta-value">${d.droppedMultiParcel} multi-parcel (slash in grouping) · ${d.droppedMissingRequired} missing required · ${d.droppedBadValues} invalid · ${d.droppedDuplicate || 0} duplicate</div></div>
+          ${d.shared.groups ? `<div class="cover-meta-row"><div class="cover-meta-label">Several parcels</div><div class="cover-meta-value">${d.shared.text}</div></div>` : ''}
           ${d.flaggedMultiParcel > 0 ? `<div class="cover-meta-row"><div class="cover-meta-label">Multi-parcel included</div><div class="cover-meta-value">${d.flaggedMultiParcel} sales with combined AV / sale price across parcels: flagged in tables, analyzed normally</div></div>` : ''}
         </div>
         ${afterSummary ? '' : printCaution(d)}
@@ -17103,15 +17447,15 @@ ${stratumSection}
       }[sortKey] || 'Sorted by sample size (largest first)';
       const tableRows = displayedRows.map(r => {
         const medFail = r.median != null && (r.median < 0.90 || r.median > 1.10);
-        const codFail = r.cod != null && (r.cod < codRange.min || r.cod > codRange.max);
-        const prdFail = r.prd != null && (r.prd < 0.98 || r.prd > 1.03);
+        const codFail = r.n > 1 && r.cod != null && (r.cod < codRange.min || r.cod > codRange.max);
+        const prdFail = r.n > 1 && r.prd != null && (r.prd < 0.98 || r.prd > 1.03);
         const failures = [medFail, codFail, prdFail].filter(Boolean).length;
-        const codCls = (r.cod != null && !codFail) ? 'iaao-pass' : (r.cod != null) ? 'iaao-fail' : '';
+        const codCls = r.n < 2 ? '' : (r.cod != null && !codFail) ? 'iaao-pass' : (r.cod != null) ? 'iaao-fail' : '';
         const medCls = (r.median != null && !medFail) ? 'iaao-pass' : (r.median != null) ? 'iaao-fail' : '';
-        const prdCls = (r.prd != null && !prdFail) ? 'iaao-pass' : (r.prd != null) ? 'iaao-fail' : '';
+        const prdCls = r.n < 2 ? '' : (r.prd != null && !prdFail) ? 'iaao-pass' : (r.prd != null) ? 'iaao-fail' : '';
         const lowNCls = r.n < 10 ? ' style="font-style: italic; color: var(--ink-mute);"' : '';
         const rowStyle = failures > 0 ? ` style="background: rgba(185, 74, 61, ${0.04 + failures * 0.04});"` : '';
-        return `<tr${rowStyle}><td${lowNCls}>${escapeHtml(r.stratum)}</td><td class="num">${r.n}</td><td class="num ${medCls}">${pct(r.median)}</td><td class="num ${codCls}">${r.cod != null ? r.cod.toFixed(2) : 'n/a'}</td><td class="num ci">${ciText(r.codLo, r.codHi, 2)}</td><td class="num ${prdCls}">${r.prd != null ? r.prd.toFixed(4) : 'n/a'}</td><td class="num ci">${ciText(r.prdLo, r.prdHi, 4)}</td><td class="num">${pct(r.meanR)}</td><td class="num">${pct(r.wmean)}</td><td class="num ci">${(r.ciLo != null && r.ciHi != null) ? pct(r.ciLo) + ' to ' + pct(r.ciHi) : 'n/a'}</td></tr>`;
+        return `<tr${rowStyle}><td${lowNCls}>${escapeHtml(r.stratum)}</td><td class="num">${r.n}</td><td class="num ${medCls}">${pct(r.median)}</td><td class="num ${codCls}">${codText(r, 2)}</td><td class="num ci">${ciText(r.codLo, r.codHi, 2)}</td><td class="num ${prdCls}">${r.prd != null ? r.prd.toFixed(4) : 'n/a'}</td><td class="num ci">${ciText(r.prdLo, r.prdHi, 4)}</td><td class="num">${pct(r.meanR)}</td><td class="num">${pct(r.wmean)}</td><td class="num ci">${(r.ciLo != null && r.ciHi != null) ? pct(r.ciLo) + ' to ' + pct(r.ciHi) : 'n/a'}</td></tr>`;
       }).join('');
       const name = escapeHtml(strat.labelWithDesc || strat.label);
       const note = `<p style="font-size: 10pt; color: var(--ink-mute);">${totalCount} groups${lowN ? ` · ${lowN} with fewer than 10 sales` : ''}.${limitNote} ${sortLabel}. Italicized rows have fewer than 10 sales; the IAAO standard sets no fixed minimum group size (Section 9.2), so read their confidence intervals rather than discounting them. Rows shaded red fail one or more IAAO ranges (median, COD, or PRD).</p>`;
@@ -17195,8 +17539,8 @@ ${stratumSection}
       <h4>Pre vs Simulated Overall</h4>
       <div class="summary-box">
         <strong>Overall median:</strong> ${pct(m.pre.median)} → ${pct(m.post.median)} (Δ ${medDeltaTxt})<br>
-        <strong>Overall COD:</strong> ${m.pre.cod.toFixed(2)} → ${m.post.cod.toFixed(2)} (Δ ${codDeltaTxt})<br>
-        <strong>Counts:</strong> ${m.recs.length} neighborhoods · ${(m.counts['No change'] || 0) + (m.counts['Skipped'] || 0)} no change · ${(m.counts['Adjusted'] || 0)} adjusted · ${m.counts['Capped'] || 0} capped · ${m.counts['Floored'] || 0} floored · ${m.counts['Low-n conservative'] || 0} low-n${m.counts['Skipped'] ? ` · ${m.counts['Skipped']} user-skipped` : ''}
+        <strong>Overall COD:</strong> ${m.pre.cod.toFixed(2)} → ${m.post.cod.toFixed(2)} (Δ ${codDeltaTxt}). ${codOutlook(m)}<br>
+        <strong>Counts:</strong> ${modMoves(m.recs).length} of ${m.recs.length} neighborhoods would change · ${(m.counts['No change'] || 0) + (m.counts['Skipped'] || 0)} no change · ${(m.counts['Adjusted'] || 0)} adjusted · ${m.counts['Capped'] || 0} capped · ${m.counts['Floored'] || 0} floored · ${m.counts['Low-n conservative'] || 0} low-n${m.counts['Skipped'] ? ` · ${m.counts['Skipped']} user-skipped` : ''}
         ${m.overallCeilingExceeded ? `<div style="color: var(--alert-red); margin-top: 6px;"><strong>Warning:</strong> Simulated overall median exceeds set ceiling of ${pct(r.overallMedianCeiling)}.</div>` : ''}
         ${m.unassigned ? `<div style="margin-top: 6px;"><strong>Sales with no neighborhood:</strong> ${escapeHtml(unassignedNbrSentence(m.unassigned, m.nAssigned))} Their median ratio is ${pct(m.unassigned.median)} and their COD is ${m.unassigned.cod.toFixed(2)}.</div>` : ''}
       </div>
@@ -17227,7 +17571,7 @@ ${stratumSection}
         <td>${escapeHtml(rec.stratum)}</td>
         <td class="num">${rec.n}</td>
         <td class="num">${pct(rec.median)}</td>
-        <td class="num">${dec(rec.cod, 2)}</td>
+        <td class="num">${codText(rec, 2)}</td>
         <td class="num">${pct(rec.target)}</td>
         <td><span class="decision-pill ${rec.decisionClass}">${escapeHtml(rec.decision)}</span></td>
         ${adjCellsHtml}
@@ -17480,6 +17824,7 @@ ${stratumSection}
     summary.push([lbl('Missing required dropped'), num(d.droppedMissingRequired)]);
     summary.push([lbl('Invalid values dropped'), num(d.droppedBadValues)]);
     summary.push([lbl('Duplicate rows dropped'), num(d.droppedDuplicate || 0)]);
+    if (d.shared.groups) summary.push([lbl('Sales of several parcels'), txt(d.shared.text)]);
     summary.push([]);
     summary.push([sect('SETTINGS')]);
     summary.push([lbl('Values studied'), txt(STAGE_LABEL[state.studyStage || ''])]);
@@ -17924,8 +18269,12 @@ ${stratumSection}
       mf.push([hdr('Item'), hdr('Value')]);
       for (const [k, v] of manifestSummaryRows(m)) mf.push([lbl(k), txt(String(v))]);
       mf.push([]);
-      mf.push([sect('FULL MANIFEST (JSON)')]);
-      mf.push([txt(JSON.stringify(m))]);
+      // Excel holds at most 32,767 characters in a cell. A county with about 250
+      // neighborhoods passes that, and through v1.5 the whole download failed.
+      const json = JSON.stringify(m), PART = 30000;
+      const parts = Math.ceil(json.length / PART);
+      mf.push([sect(parts > 1 ? `FULL MANIFEST (JSON), IN ${parts} ROWS: JOIN THEM IN ORDER` : 'FULL MANIFEST (JSON)')]);
+      for (let i = 0; i < parts; i++) mf.push([txt(json.slice(i * PART, (i + 1) * PART))]);
       const wsM = XLSX.utils.aoa_to_sheet(mf);
       wsM['!cols'] = [{ wch: 26 }, { wch: 110 }];
       wsM['!merges'] = [{ s: { r: 0, c: 0 }, e: { r: 0, c: 1 } }, { s: { r: 1, c: 0 }, e: { r: 1, c: 1 } }];
@@ -18099,8 +18448,7 @@ ${stratumSection}
             const eff = effectiveRows();
             const result = computeModifierRecommendations(eff, state.modifierRules);
             if (!result) return '';
-            const changed = (result.counts['Adjusted'] || 0) + (result.counts['Capped'] || 0) + (result.counts['Floored'] || 0) + (result.counts['Low-n conservative'] || 0);
-            return `${result.recs.length} neighborhoods · ${changed} with proposed changes`;
+            return `${result.recs.length} neighborhoods · ${modMoves(result.recs).length} would change`;
           } catch { return ''; }
         }
         case 'step-export': return 'Reports for your office, the Board of Equalization, and the public';
