@@ -56,9 +56,9 @@ Pipe and tab files are read with no quote handling, because legal descriptions h
 - Rows that repeat an account with the same values are counted once.
 - The page lists each of these when it happens.
 
-**Levy rate sheet (PDF).** A levy line is used only if its value times its rate gives its tax. For Skagit, the levies in each code come from Tax District Levy Trends and the rates come from the sheet, and a levy code is used only if its levies add up to the rate printed for it. The 2026 sheet and the sheet made by the Levy Rate Sheet Builder both read in full: 58 levies, 107 of 107 codes. Other counties get one rate for each levy code, which gives the shift by levy code but not by levy. A scanned sheet cannot be read.
+**Levy rate sheet (PDF).** A levy line is used only if its value times its rate gives its tax. For Skagit, the levies in each code come from Tax District Levy Trends and the rates come from the sheet, and a levy code is used only if its levies add up to the rate printed for it. The 2026 sheet and the sheet made by the Levy Rate Sheet Builder both read in full: 66 levies, 107 of 107 codes. Other counties get one rate for each levy code, which gives the shift by levy code but not by levy. A scanned sheet cannot be read.
 
-**Levy rates file,** one row for each levy in each levy code: `levy_code`, `district`, `rate`, and an optional `rate_limit`. "Use Skagit County 2026 rates" loads 58 levies in 107 codes from Tax District Levy Trends. Every code adds to its certified rate within $0.0015. Only Upper Skagit Library has a limit entered, $0.50 (RCW 27.12.050), because its certified rate is already there. Update them each year with Levy Trends.
+**Levy rates file,** one row for each levy in each levy code: `levy_code`, `district`, `rate`, and an optional `rate_limit`. "Use Skagit County 2026 rates" loads 66 levies in 107 codes from Tax District Levy Trends. Every code adds to its certified rate within $0.002. School levies and Hospital District 2 are split into parts, because a cap applies to one part and not the other. Update them each year with Levy Trends.
 
 ## Typing the numbers in
 
@@ -68,7 +68,28 @@ The page turns the numbers into a stand in roll with the same counts and values,
 
 ## The report
 
-About two letter pages, or one from typed numbers. It shows the county, which is filled in from the roll or the levy sheet when either one names it, and has to be chosen before the report is made. "Print the report" and the browser's own print command both print the report, not the page. It lists 14 levies and 14 levy codes. The workbook has them all.
+About two letter pages, and one or two from typed numbers. It shows the county, which is filled in from the roll or the levy sheet when either one names it, and has to be chosen before the report is made. "Print the report" and the browser's own print command both print the report, not the page. It lists 14 levies and 14 levy codes. The workbook has them all.
+
+## Rate caps
+
+A levy at the highest rate the law allows cannot raise its rate, so it collects less instead of shifting the tax. The page and the report give these levies their own section.
+
+| Levy | Highest rate per $1,000 | Authority |
+|---|---|---|
+| School enrichment | $2.50, or a limit per student if that is lower | RCW 84.52.0531 |
+| Hospital district, regular levies | $0.75 | RCW 70.44.060 |
+| Library district | $0.50 | RCW 27.12.050 |
+| Emergency medical | $0.50 | RCW 84.52.069 |
+| Fire district | $1.50 | RCW 52.16.130 to 52.16.160 |
+| Cemetery district | $0.1125 | RCW 68.52.310 |
+| County, and county road | $1.80, and $2.25 | RCW 84.52.043 |
+| Conservation futures | $0.0625 | RCW 84.34.230 |
+
+In 2026 three Skagit levies are at their caps: Mount Vernon School District enrichment, Hospital District 2 general, and Upper Skagit Library.
+
+The school and hospital caps were read in the RCW. The rest come from the Department of Revenue's list of statutory maximum rates and general knowledge of the statute, and none of those levies is close to its cap. The levy officer should confirm the table each year.
+
+Not checked: city caps, which depend on whether the city annexed to a fire or library district; port and state levies; and the $5.90 and 1 percent limits. For Skagit in 2026 the highest levy code, 0910, has about $4.53 of levies under the $5.90 limit. Other counties enter caps in the `rate_limit` column of a rates file. A sheet with only a rate for each levy code, or typed numbers, cannot show caps, and the report says so.
 
 ## How the shift is calculated
 
