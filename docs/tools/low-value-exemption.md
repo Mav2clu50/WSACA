@@ -2,7 +2,7 @@
 
 **Live:** [/legislative-modeling/low-value-exemption/](https://mav2clu50.github.io/WSACA/legislative-modeling/low-value-exemption/)
 **Audience:** legislators, assessors, treasurers, and special assessment districts
-**Status:** v1.3, live but not yet listed on the home page or the Skagit page, analysis by the proposal's author, December 2026
+**Status:** v1.4, live but not yet listed on the home page or the Skagit page, analysis by the proposal's author, December 2026
 
 > The proposal is a 2027 priority of county assessors, treasurers, and WACO. Danny Hagen, Skagit County Assessor, proposed it and made this calculator. WSACA has not reviewed or endorsed the calculator.
 
@@ -82,6 +82,24 @@ Assessors would still value these accounts, so some staff time stays. This assum
 - Businesses that would owe less, but not zero, still file a listing, so no time is counted for them.
 - Tennessee's experience is a caution on staff time. After it let small businesses certify instead of itemize, owners reported saving time, but most assessors there told the state's advisory commission that their own costs did not change ([June 2026 memo](https://www.tn.gov/content/dam/tn/tacir/commission-meetings/2026june/2026June_Tab9PersonalPropertyTax_Memo.pdf)).
 
+## Special assessments by charge
+
+When the file is the whole county, the page and report show the share of all special assessments that would no longer be billed. For the December 2026 Skagit download at $11,000, that is $69,954 of $12,428,278, or 0.563 percent.
+
+A file with a column for each charge (names beginning `sa_`) gives an exact breakdown. The Skagit download has only one total for each account, so for Skagit the page matches flat charges by amount:
+
+| Charge | 2026 amount | Source |
+|---|---|---|
+| County drainage utility | $123.60 for a home, $20.60 for undeveloped land | Skagit County Code 12.19: $120 plus 3 percent for 2026. The $20 for undeveloped land is worked out from news reports that a $10 charge was doubled |
+| Clean water | $53 for a home | Skagit Valley Herald, June 2024 |
+| Skagit Conservation District | $5 a parcel | Skagit Valley Herald, October 2024 |
+| State forest fire protection | $17.50 a parcel | RCW 76.04.610 |
+| Landowner contingency fund | $6 a parcel | Worked out from the billed amounts. RCW 76.04.630 allows up to $7.50 |
+
+A total is split only if exactly one combination of these makes it, and no total has two. At $11,000, 1,728 of 2,195 accounts match, holding 82 percent of the dollars. The other $12,862 is in the last row. It holds every dike, drainage, and lake district charge, and may hold some of the charges above where one was billed by acre or with a district charge. So the named rows can run slightly low, and the last row slightly high. Shares are of each charge's total on the 2026 levy rate sheet. That sheet's special assessments add to $11,528,548, less than the $12,428,278 in the download, and the difference has not been explained.
+
+Update the amounts and totals in `SKAGIT_SA` each year.
+
 ## Typing the numbers in
 
 For a county that cannot get a file, "Type in the numbers" in step 2 asks for the total taxable value, the total property tax, and the median, then the count, value, and special assessments of taxed accounts at or under the threshold that median gives. It covers that one threshold. Types of property are optional and show who pays.
@@ -90,7 +108,7 @@ The page turns the numbers into a stand in roll with the same counts and values,
 
 ## The report
 
-About two letter pages, and one or two from typed numbers. It shows the county, which is filled in from the roll or the levy sheet when either one names it, and has to be chosen before the report is made. "Print the report" and the browser's own print command both print the report, not the page. It lists 10 levies and 10 levy codes. The workbook has them all.
+About two letter pages, and one or two from typed numbers. It shows the county, which is filled in from the roll or the levy sheet when either one names it, and has to be chosen before the report is made. "Print the report" and the browser's own print command both print the report, not the page. It lists up to 10 levies and 10 levy codes, or 4 of each when it also lists special assessments by charge. The workbook has them all.
 
 ## Rate caps
 
@@ -138,6 +156,8 @@ Checked again for v1.1 on the real Skagit download of December 2026 and the 2026
 Checked for v1.2: 58 figures from typed numbers recomputed by hand arithmetic in a separate script, no mismatches, and every earlier check run again. The report from the real Skagit files went from 6 pages to 2.
 
 Checked for v1.3: the hours, their value, and the count of accounts billed less than that time is worth were recomputed from the real files in a separate script, for all three amounts in both calculators. With the earlier figures that is 108, with no mismatches. Every earlier check was run again, and tax figures did not change. Also tried: each time box cleared, and minutes after larger than minutes now (refused). Both reports from the real files print on 2 pages.
+
+Checked for v1.4: the new figures below were recomputed from the real files in a separate script, for every amount and threshold. With the earlier ones that is 159, with no mismatches. Every earlier check was run again, and no tax figure changed. Both reports from the real files print on 2 pages.
 
 **Not tested:** the minutes themselves, another county's real roll or levy sheet, Microsoft Excel, and browsers other than Chrome.
 

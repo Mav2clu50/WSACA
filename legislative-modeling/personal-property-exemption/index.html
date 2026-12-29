@@ -737,9 +737,9 @@ details.more{margin:14px 0}details.more summary{cursor:pointer;font-weight:600;c
 
 <header class="hero"><div class="wrap hero-wrap">
   <div class="hero-content">
-    <div class="agency-line">Independent analysis · Personal property exemption · v1.3</div>
-    <h1 class="hero-title">Who pays if the personal property exemption rises to $50,000</h1>
-    <p class="hero-lede">County assessors are asking the Legislature to raise the personal property exemption from $15,000 to $50,000. Small businesses would pay less, and everyone else would pay a little more. This page shows how much more, and who pays it, using a county's own roll.</p>
+    <div class="agency-line">Independent analysis · Personal property exemption · v1.4</div>
+    <h1 class="hero-title">Who pays if every business gets a $50,000 personal property exemption</h1>
+    <p class="hero-lede">Today only a head of family gets an exemption, and it is $15,000. Every other small business files a listing and pays tax from the first dollar. County assessors are asking the Legislature to exempt $50,000 for every business. Those businesses would pay less, and everyone else would pay a little more. This page shows how much more, and who pays it, using a county's own roll.</p>
   </div>
   <div class="hero-actions"><a href="#calc" class="btn-manual">Run the calculator</a></div>
 </div></header>
@@ -753,10 +753,10 @@ details.more{margin:14px 0}details.more summary{cursor:pointer;font-weight:600;c
       <h2 class="step-title" id="b-h">What would change</h2>
       <p class="step-intro">Washington levies are set in dollars. When value leaves the roll, the rate rises and <a href="https://www.dor.wa.gov/sites/default/files/2024-01/17%20Property%20Tax%20Section_2024.pdf" target="_blank" rel="noopener">other owners pay the difference</a>. That difference is the shift, and this calculator measures it.</p>
       <div class="scroll"><table class="doc-table facts"><thead><tr><th></th><th>Today (<a href="https://app.leg.wa.gov/rcw/default.aspx?cite=84.36.110" target="_blank" rel="noopener">RCW 84.36.110</a>)</th><th>What this calculator tests</th></tr></thead><tbody>
-        <tr><td>Amount</td><td>$15,000</td><td>$50,000, or any amount you enter</td></tr>
-        <tr><td>Who gets it</td><td>A head of family. The Department of Revenue reads this to leave out <a href="https://propertytax.dor.wa.gov/programs/personal-property-tax/head-family-exemption" target="_blank" rel="noopener">LLCs</a>.</td><td>Every business with personal property</td></tr>
+        <tr><td>Amount</td><td>$15,000 for a head of family, and nothing for any other business</td><td>$50,000, or any amount you enter</td></tr>
+        <tr><td>Who gets it</td><td>Only a head of family. The Department of Revenue says <a href="https://propertytax.dor.wa.gov/programs/personal-property-tax/head-family-exemption" target="_blank" rel="noopener">LLCs, corporations, and partnerships</a> cannot use it.</td><td>Every business with personal property</td></tr>
         <tr><td>How many</td><td>Not stated</td><td>One for each owner, or one for each account</td></tr>
-        <tr><td>What an exempt owner files</td><td>No listing, if the assessor is satisfied that everything is exempt</td><td>A signed affidavit that their business personal property is under the limit, and no listing</td></tr>
+        <tr><td>What an exempt owner files</td><td>A head of family files no listing if the assessor is satisfied that everything is exempt. Every other business files a full listing, even for a small amount.</td><td>A signed affidavit that their business personal property is under the limit, and no listing</td></tr>
       </tbody></table></div>
       <p class="note">This tests what county assessors are asking for, not the wording of any one bill. Bill language can change during the session. The change also needs a constitutional amendment and a public vote, because $15,000 is written into Article VII, section 1.</p>
     </section>
@@ -852,6 +852,7 @@ details.more{margin:14px 0}details.more summary{cursor:pointer;font-weight:600;c
       <div class="card" style="margin-top:16px" id="distCard" hidden><h3>By levy</h3><p class="note">Each levy collects the same dollars from the value that is left. One at its rate limit cannot, so it collects less.</p><div class="scroll tall"><table class="doc-table" id="distTbl"></table></div></div>
       <div class="card" style="margin-top:16px" id="codeCard"><h3>By levy code</h3><p class="note" id="codeNote"></p><div class="scroll"><table class="doc-table" id="codeTbl"></table></div></div>
       <div style="display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:16px">
+        <div class="card"><h3>Small businesses that pay today</h3><p class="finding" id="small"></p></div>
         <div class="card"><h3>What a different amount would do</h3><div class="scroll"><table class="doc-table" id="ladTbl"></table></div></div>
         <div class="card"><h3>Most accounts are small, most value is not</h3><p class="finding" id="bandFind"></p><p class="key"><span class="sw" style="background:#2d5e40"></span>share of taxed business accounts<span class="sw" style="background:#a3b1bb"></span>share of their value</p><div class="fig" id="figBand"></div><div class="scroll"><table class="doc-table" id="bandTbl"></table></div></div>
       </div>
@@ -871,7 +872,8 @@ details.more{margin:14px 0}details.more summary{cursor:pointer;font-weight:600;c
       <h2 class="step-title" id="m-h">How the numbers are calculated</h2>
       <ol class="method">
         <li><strong>Who gets it.</strong> Every business personal property account. Accounts with the same owner share one exemption when the box is checked. When the file has names and no owner number, the names are matched, so two spellings count as two owners.</li>
-        <li><strong>Today's exemption is replaced, not added to.</strong> An assessed value $15,000 or less above the taxable value is read as the head of family exemption. It is put back before the new amount comes off. A larger gap is another exemption and is left alone.</li>
+        <li><strong>Most businesses have no exemption today.</strong> The $15,000 is only for a head of family. Every other account is taxed from the first dollar, even under $15,000, and is counted that way here.</li>
+        <li><strong>Where there is an exemption today, it is replaced, not added to.</strong> An assessed value $15,000 or less above the taxable value is read as the head of family exemption. It is put back before the new amount comes off. A larger gap is another exemption and is left alone.</li>
         <li><strong>Every levy collects the same dollars.</strong> The new rate is the old rate times taxable value, divided by the taxable value left after the exemption.</li>
         <li><strong>Levy by levy.</strong> With rates loaded, this is done for each levy across every levy code it covers. The new rates are added back up for each account. With a rate for each code but not the levies in it, or with only the bills, each levy code uses that rate, and the shift is spread across the county in proportion to tax.</li>
         <li><strong>With part of a county.</strong> When the file lists only some accounts, the rest of the county is the county total, from a levy sheet or typed in, less the value in the file, taxed at the average rate. The shift is spread over all of it evenly.</li>
@@ -891,13 +893,13 @@ details.more{margin:14px 0}details.more summary{cursor:pointer;font-weight:600;c
 <script>
 {
 const $ = id => document.getElementById(id);
-const VERSION = 'v1.3'; // shown on every export; also update the line above the page title
+const VERSION = 'v1.4'; // shown on every export; also update the line above the page title
 const PAGE = {
   only: 'P', // with no account_type column, every row is a business account
   least: 'The smallest version is one column: the taxable value of every business personal property account, plus two county totals, the total taxable value and the average levy rate.',
   file: 'Personal property exemption', tool: 'personal property exemption calculator', report: 'Personal property exemption shift',
   url: 'https://mav2clu50.github.io/WSACA/legislative-modeling/personal-property-exemption/',
-  disc: 'Estimates of how property tax would shift in one county if the $15,000 personal property exemption were raised. Raising it to $50,000 is a 2027 priority of county assessors and WACO. This tests what county assessors are asking for, not the wording of any one bill. WSACA has not reviewed or endorsed this calculator or its results. This tool was built with substantial help from AI. Its results are not an official determination; the county assessor makes the official determination of any value, exemption, or tax.',
+  disc: 'Estimates of how property tax would shift in one county if every business got a personal property exemption of $50,000, or another amount. Today\'s $15,000 exemption is only for a head of family. The $50,000 exemption is a 2027 priority of county assessors and WACO. This tests what county assessors are asking for, not the wording of any one bill. WSACA has not reviewed or endorsed this calculator or its results. This tool was built with substantial help from AI. Its results are not an official determination; the county assessor makes the official determination of any value, exemption, or tax.',
   by: 'Independent analysis by Danny Hagen, Skagit County Assessor.',
   foot: 'Independent analysis by Danny Hagen, Skagit County Assessor. Not reviewed or endorsed by WSACA. This tool was built with substantial help from AI. Its results are not an official determination; the county assessor makes the official determination. Final responsibility for any published figure rests with the assessor who publishes it.'
 };
@@ -1679,16 +1681,16 @@ const REPORT_ROWS = 10;
 // Who pays, with the bar in the row. Small types are added together so the table stays short.
 function whoReport(r, b, home, label) {
   const w = whoPays(r, b, label); let l = w.rest.filter(g => g.ch >= .5 || g.n === null);
-  if (l.length > 9) { const t = l.slice(8), o = {k: 'All other types', n: 0, tv: 0, before: 0, ch: 0}; t.forEach(g => { o.n += g.n; o.tv += g.tv; o.before += g.before; o.ch += g.ch; }); l = [...l.slice(0, 8), o]; }
+  if (l.length > 8) { const t = l.slice(7), o = {k: 'All other types', n: 0, tv: 0, before: 0, ch: 0}; t.forEach(g => { o.n += g.n; o.tv += g.tv; o.before += g.before; o.ch += g.ch; }); l = [...l.slice(0, 7), o]; }
   const max = Math.max(...l.map(g => g.ch), 1), bar = v => `<svg viewBox="0 0 100 11" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="1" width="${Math.max(.6, v / max * 100).toFixed(2)}" height="9" fill="#2d5e40"/></svg>`, f = w.first;
   return `${capReport(r, b)}<h2>Who pays the shift</h2><p>${esc(homeLine(r, home))}</p><div class="tw"><table><thead><tr><th>Type of property</th><th class="n">Accounts</th><th class="n">Change in tax</th><th class="n">Average each</th><th class="n">Share</th><th></th></tr></thead><tbody><tr class="mark"><td>${esc(f.k)}</td><td class="n">${fmt0(f.n)}</td><td class="n">${plus(f.ch)}</td><td class="n">${f.n ? signed2(f.ch / f.n) : ''}</td><td></td><td></td></tr>` +
     l.map(g => `<tr><td>${esc(g.k)}</td><td class="n">${g.n === null ? '' : fmt0(g.n)}</td><td class="n">${plus(g.ch)}</td><td class="n">${g.n ? signed2(g.ch / g.n) : ''}</td><td class="n">${pct(g.ch, r.up, 1)}</td><td class="bar">${bar(g.ch)}</td></tr>`).join('') + '</tbody></table></div>';
 }
-function levyReport(r, home) {
+function levyReport(r, home, rowsMax = REPORT_ROWS) {
   const d = r.dist ? r.dist.filter(x => x.V > 0 && x.moved - x.lost >= .5).sort((a, z) => z.moved - a.moved) : [], c = r.codes.filter(x => x.homes > 0).sort((a, z) => z.homes - a.homes);
-  const more = (l, s) => l.length > REPORT_ROWS ? `<p class="note">${s} ${fmt0(REPORT_ROWS)} of ${fmt0(l.length)}. The workbook has them all.</p>` : '';
-  return cols2(d.length ? `<h2>By levy</h2>${rTable([['Levy', 0], ['Tax that shifts', 1], ['Rate now', 1], ['Rate after', 1]], d.slice(0, REPORT_ROWS).map(x => [x.name, money(x.moved - x.lost), rate4(x.rate), rate4(x.r1)]))}${more(d, 'The largest')}` : '',
-    c.length ? `<h2>By levy code</h2>${rTable([['Levy code', 0], ['Homes', 1], ['Rate now', 1], ['Added to a ' + money(home) + ' home', 1]], c.slice(0, REPORT_ROWS).map(x => [x.k, fmt0(x.homes), rate4(x.r0), cents(x.add)]))}${more(c, 'The codes with the most homes,')}` : '', true);
+  const more = (l, s) => l.length > rowsMax ? `<p class="note">${s} ${fmt0(rowsMax)} of ${fmt0(l.length)}. The workbook has them all.</p>` : '';
+  return cols2(d.length ? `<h2>By levy</h2>${rTable([['Levy', 0], ['Tax that shifts', 1], ['Rate now', 1], ['Rate after', 1]], d.slice(0, rowsMax).map(x => [x.name, money(x.moved - x.lost), rate4(x.rate), rate4(x.r1)]))}${more(d, 'The largest')}` : '',
+    c.length ? `<h2>By levy code</h2>${rTable([['Levy code', 0], ['Homes', 1], ['Rate now', 1], ['Added to a ' + money(home) + ' home', 1]], c.slice(0, rowsMax).map(x => [x.k, fmt0(x.homes), rate4(x.r0), cents(x.add)]))}${more(c, 'The codes with the most homes,')}` : '', true);
 }
 const HOW_SHORT = 'Every levy collects the same dollars from the value that is left, so its rate rises. One year, with values held as they are. Not modeled: the extra exemption seniors have from voted levies, value in other counties, and the $5.90 and 1 percent limits.';
 const scopeWords = (r, b) => capped(r).length && b.p.scope ? b.p.scope + ' ' : ''; // the cap section already says it when no levy is capped
@@ -1850,6 +1852,12 @@ const SKAGIT = {"d":[["State School - Total",2.2689],["Conservation Futures",0.0
 // ---------- raising the personal property exemption ----------
 const HOF = 15000;          // today's head of family exemption, RCW 84.36.110(2)
 const PROPOSAL = 50000, LOW = 500; // RCW 84.36.015
+// Accounts at $15,000 or less that get no exemption today, because the exemption is only for a head of family. They are taxed from the first dollar.
+function smallNow(r) { const z = {n: 0, tax: 0, free: 0, hof: 0, known: have.av && have.tv && !have.typed}; rows.forEach((x, i) => { if (x.type !== 'P') return; if (x.h > 0) z.hof++; if (!(x.tv > 0) || x.h > 0 || x.av > HOF) return; z.n++; z.tax += results.ctx.b.tax[i]; if (r.ex[i] >= x.tv) z.free++; }); return z; }
+const smallWords = (r, c) => { const z = smallNow(r), first = results.ladder.find(x => x.X === HOF), all = r.M - r.lost, open = first.M - first.lost, more = r.X > HOF && all > open;
+  return ["Today's $15,000 exemption is only for a head of family. LLCs, corporations, and partnerships cannot use it." + (z.known ? ` ${plural(z.hof, 'business account')} in this county ${z.hof === 1 ? 'has' : 'have'} it.` : ''),
+    z.n ? `${plural(z.n, 'taxed account')} ${z.n === 1 ? 'is' : 'are'} at $15,000 or less${z.known ? ' without it' : ''}. Their owners file listings now and pay ${money(z.tax)} a year. At ${money(r.X)}, ${z.free === z.n ? 'all' : fmt0(z.free)} would owe nothing.${z.free < z.n && c.perOwner ? ' The rest have owners whose accounts add up to more.' : ''}` : '',
+    more ? `Opening the $15,000 exemption to every business would shift ${money(open)}. Raising it to ${money(r.X)} would shift the other ${money(all - open)}.` : ''].filter(Boolean).join(' '); };
 const LADDER = [15000, 25000, 35000, 50000, 75000, 100000];
 const BANDS = [[5000, 'Under $5,000'], [15000, '$5,000 to $15,000'], [25000, '$15,000 to $25,000'], [50000, '$25,000 to $50,000'], [100000, '$50,000 to $100,000'], [250000, '$100,000 to $250,000'], [1000000, '$250,000 to $1 million'], [Infinity, 'Over $1 million']];
 const FIRST = 'Business accounts that get the exemption';
@@ -1860,18 +1868,18 @@ const TIME_BASIS = 'This assumes the wording county assessors want: an exempt ow
 // What already comes off each business account. A gap of $15,000 or less between assessed and taxable value is read as the
 // head of family exemption. An account under $500 with no taxable value is the low value exemption. A larger gap is some other exemption and stays.
 function inspect(out, msgs) {
-  let h = 0, other = 0, noOwn = 0, n = 0;
-  out.forEach(r => { r.h = 0; if (r.type !== 'P') return; n++; const gap = r.av - r.tv; if (gap > 0 && !(r.tv === 0 && r.av < LOW)) { if (gap <= HOF) { r.h = gap; h++; } else other++; } if (r.tv > 0 && !r.own) noOwn++; });
+  let h = 0, other = 0, noOwn = 0, n = 0; const hofCode = /\bHOF\b|HEAD OF/i, coded = out.some(r => r.type === 'P' && hofCode.test(r.ex)); // when the file marks these accounts, the mark is used
+  out.forEach(r => { r.h = 0; if (r.type !== 'P') return; n++; const gap = r.av - r.tv; if (gap > 0 && !(r.tv === 0 && r.av < LOW)) { if (gap <= HOF && (!coded || hofCode.test(r.ex))) { r.h = gap; h++; } else other++; } if (r.tv > 0 && !r.own) noOwn++; });
   if (!n) msgs.push('No business personal property accounts (type P) in this file, so there is nothing to exempt.');
   if (have.owner && noOwn) msgs.push(plural(noOwn, 'business account') + ' with no owner, each treated as a separate owner.');
-  if (h) msgs.push(plural(h, 'business account') + ' read as already having the $15,000 head of family exemption.');
-  if (other) msgs.push(plural(other, 'business account') + ' already exempt by more than $15,000. That exemption is left in place.');
+  if (h) msgs.push(plural(h, 'business account') + ' read as having today\'s $15,000 head of family exemption.');
+  if (other) msgs.push(plural(other, 'business account') + ' with another exemption. It is left in place.');
 }
 const pageCaps = p => [
   ['How much tax shifts, and what it adds to a home', !p.err, p.err && p.part && !(p.T > 0) ? 'a levy rate sheet, or the county totals, below' : 'a levy rate sheet, or the average rate, below'],
-  ["Today's $15,000 exemption counted first", have.av && have.tv, (have.av ? 'taxable_value' : 'assessed_value')],
+  ["Today's head of family exemption counted first", have.av && have.tv, (have.av ? 'taxable_value' : 'assessed_value')],
   ['One exemption for each owner', have.owner, 'owner_id']];
-const pageHigh = () => [...(have.av && have.tv ? [] : ["who already has today's $15,000 exemption"]), ...(have.owner || !$('perOwner').checked ? [] : ['which accounts share an owner'])];
+const pageHigh = () => [...(have.av && have.tv ? [] : ["who has today's head of family exemption"]), ...(have.owner || !$('perOwner').checked ? [] : ['which accounts share an owner'])];
 const stats = out => { const p = out.filter(r => r.type === 'P'), t = p.filter(r => r.tv > 0); return [[fmt0(p.length), 'business accounts'], [fmt0(t.length), 'of them owe tax today'], [short(t.reduce((a, r) => a + r.tv, 0)), 'their taxable value']]; };
 
 function owners(each) {
@@ -1912,33 +1920,33 @@ const bandsNow = () => have.typed ? TYPED_BANDS.map(([, hi, k]) => [hi + 1, k]) 
 function bandRows(r) { const B = bandsNow(), g = B.map(([, k]) => ({k, n: 0, tv: 0, free: 0, E: 0, M: 0})); rows.forEach((x, i) => { if (x.type !== 'P' || !(x.tv > 0)) return; const q = g[B.findIndex(([hi]) => x.tv < hi)]; q.n++; q.tv += x.tv; q.E += r.ex[i]; q.M += results.ctx.b.tax[i] * r.ex[i] / x.tv; if (r.ex[i] >= x.tv) q.free++; }); return g; }
 const bandBars = (g, c) => g.map(q => ({label: q.k, v: [q.n / c.taxed, q.tv / c.tv], txt: [pct(q.n, c.taxed) + ' of accounts', pct(q.tv, c.tv) + ' of value'], tip: [q.k, plural(q.n, 'account'), money(q.tv) + ' taxable']}));
 const bandHead = [['Taxable value today', 0], ['Accounts', 1], ['Taxable value', 1], ['Would owe nothing', 1], ['Value exempted', 1], ['Tax that shifts', 1]], bandBody = g => g.map(q => [q.k, fmt0(q.n), money(q.tv), fmt0(q.free), money(q.E), money(q.M)]);
-const ladHead = [['Exemption', 0], ['Tax that shifts', 1], ['Added to the home', 1], ['Would owe nothing', 1], ['Share of accounts', 1], ['Value exempted', 1]], ladBody = c => results.ladder.map(r => [amtName(r.X), money(r.M - r.lost), cents(r.homeAdd), fmt0(r.free), pct(r.free, c.taxed), money(r.E)]);
+const ladHead = [['Exemption', 0], ['Tax that shifts', 1], ['Added to the home', 1], ['Would owe nothing', 1], ['Share of accounts', 1], ['Value exempted', 1]], ladBody = c => results.ladder.map(r => [r.X === HOF ? '$15,000, for every business' : amtName(r.X), money(r.M - r.lost), cents(r.homeAdd), fmt0(r.free), pct(r.free, c.taxed), money(r.E)]);
 function render() {
   const r = results[active], c = results.ctx; $('lead').textContent = leadWords(r, c); $('kpis').innerHTML = kpis(kpiList(r, c));
   renderShift(r, c.b, c.home, FIRST);
   const g = bandRows(r), sm = g.slice(0, have.typed ? 3 : 4); $('bandFind').textContent = `Accounts ${have.typed ? 'of $50,000 or less' : 'under $50,000'} are ${pct(sm.reduce((a, q) => a + q.n, 0), c.taxed)} of taxed business accounts and ${pct(sm.reduce((a, q) => a + q.tv, 0), c.tv)} of their value.`;
   bars($('figBand'), bandBars(g, c), 'Share of business accounts and share of their value, by size'); table('bandTbl', bandHead, bandBody(g));
   table('ladTbl', ladHead, ladBody(c), {mark: results.ladder.findIndex(x => x.X === r.X)});
-  renderTime(timeSaved(r, c.time), c.time);
+  renderTime(timeSaved(r, c.time), c.time); $('small').textContent = smallWords(r, c);
 }
 const HOW = [
   ['Who gets it', 'Every business personal property account (type P). Today\'s exemption is limited to a head of family; this assumes the new one is open to every business. Mobile homes are not included.'],
   ['One for each owner', 'When the box is checked, accounts with the same owner share one exemption. If the file has owner names and no owner number, names are matched after ignoring capitals and extra spaces, so different spellings count as different owners.'],
   ['Exemption', 'The amount comes off the owner\'s total taxable value plus any head of family amount already taken off. It replaces today\'s exemption. What is left is spread across the owner\'s accounts by taxable value.'],
-  ['Head of family today', 'Read from an assessed value $15,000 or less above the taxable value.'], timeHow(), ...SHIFT_HOW];
+  ['Head of family today', 'Only an account with this exemption has anything taken off now. Every other account is taxed from the first dollar, even under $15,000. It is read from an assessed value $15,000 or less above the taxable value, and from the exemption code when the file has one.'], timeHow(), ...SHIFT_HOW];
 const optWords = c => (c.perOwner ? 'One exemption for each owner. ' : 'One exemption for each account. ') + rateWords(c.b) + highWords();
 function reportInner() {
   const r = results[active], c = results.ctx, g = bandRows(r);
   const amounts = `<h2>What a different amount would do</h2>${rTable([['Exemption', 0], ['Tax that shifts', 1], ['Added to a home', 1], ['Owe nothing', 1]], results.ladder.map(x => [money(x.X), money(x.M - x.lost), cents(x.homeAdd), `${fmt0(x.free)} (${pct(x.free, c.taxed)})`]), {mark: results.ladder.findIndex(x => x.X === r.X)})}`;
   const size = `<h2>Business accounts by size</h2>${rTable([['Taxable value', 0], ['Accounts', 1], ['Share of value', 1], ['Owe nothing', 1]], g.map(q => [q.k, fmt0(q.n), pct(q.tv, c.tv), fmt0(q.free)]))}`;
-  return reportBody(`Raising the personal property exemption from $15,000 to ${money(r.X)}`, `<p class="lead">${esc(leadWords(r, c))}</p><div class="kpis">${kpis(kpiList(r, c))}</div>${timeReport(timeSaved(r, c.time), c.time)}${whoReport(r, c.b, c.home, FIRST)}${cols2(amounts, size)}${levyReport(r, c.home)}`,
-    `The new amount goes to every business, replaces today's $15,000, and counts once for each ${c.perOwner ? 'owner' : 'account'}. ${HOW_SHORT} ${scopeWords(r, c.b)}${rateWords(c.b)}${highWords()}`);
+  return reportBody(r.X === HOF ? 'Opening the $15,000 personal property exemption to every business' : `Exempting ${money(r.X)} of personal property for every business`, `<p class="lead">${esc(leadWords(r, c))}</p><div class="kpis">${kpis(kpiList(r, c))}</div><h2>Small businesses that pay today</h2><p>${esc(smallWords(r, c))}</p>${timeReport(timeSaved(r, c.time), c.time)}${whoReport(r, c.b, c.home, FIRST)}${cols2(amounts, size)}${levyReport(r, c.home)}`,
+    `The new amount goes to every business, replaces today's head of family exemption, and counts once for each ${c.perOwner ? 'owner' : 'account'}. ${HOW_SHORT} ${scopeWords(r, c.b)}${rateWords(c.b)}${highWords()}`);
 }
 async function exportWorkbook() {
   const c = results.ctx, S = [], M = [], nm = r => amtName(r.X);
   S.push([X2.title(PAGE.report + ': ' + baseName())], [X2.note('Made ' + todayStr() + ' with the ' + PAGE.tool + ' ' + VERSION + ' from ' + (srcName || 'the loaded file') + '. ' + PAGE.disc)], [X2.note(optWords(c))], []); M.push('A2:D2', 'A3:D3');
   S.push([X2.sec('The county')], ...[['Accounts read', X2.i(rows.length)], ['Total taxable value', X2.d(c.b.V)], ['Property tax at these rates', X2.d(c.b.L)], ['Business accounts taxed today', X2.i(c.taxed)], ['Their taxable value', X2.d(c.tv)], ['Example home', X2.d(c.home)]].map(([a, b]) => [X2.t(a), b]), []);
-  S.push([X2.sec('Results')], [X2.hl('Measure'), ...results.map(r => X2.h(nm(r)))], ...[['Tax that shifts, per year', r => X2.c(r.M - r.lost)], ['Share of all property tax', r => ({v: (r.M - r.lost) / c.b.L, s: X.pct})], ['Not collected, levies at a rate limit', r => X2.c(r.lost)], ['Added to the example home, per year', r => X2.c(r.homeAdd)], ['Business accounts that would owe nothing', r => X2.i(r.free)], ['Share of taxed business accounts', r => X2.p(r.free / c.taxed)], ['Business accounts that would owe less', r => X2.i(r.less)], ['Value exempted', r => X2.d(r.E)], ['Check: tax collected before', () => X2.c(c.b.L)], ['Check: tax collected after, plus not collected', r => X2.c(r.collected + r.lost)]].map(([a, f]) => [X2.t(a), ...results.map(f)]), [], [X2.sec('Time saved')], ...timeSheet(results, c.time));
+  S.push([X2.sec('Results')], [X2.hl('Measure'), ...results.map(r => X2.h(nm(r)))], ...[['Tax that shifts, per year', r => X2.c(r.M - r.lost)], ['Share of all property tax', r => ({v: (r.M - r.lost) / c.b.L, s: X.pct})], ['Not collected, levies at a rate limit', r => X2.c(r.lost)], ['Added to the example home, per year', r => X2.c(r.homeAdd)], ['Business accounts that would owe nothing', r => X2.i(r.free)], ['Share of taxed business accounts', r => X2.p(r.free / c.taxed)], ['Business accounts that would owe less', r => X2.i(r.less)], ['Value exempted', r => X2.d(r.E)], ['Accounts at $15,000 or less with no exemption today', r => X2.i(smallNow(r).n)], ['  Tax they pay now, per year', r => X2.c(smallNow(r).tax)], ['  Of those, would owe nothing', r => X2.i(smallNow(r).free)], ['Check: tax collected before', () => X2.c(c.b.L)], ['Check: tax collected after, plus not collected', r => X2.c(r.collected + r.lost)]].map(([a, f]) => [X2.t(a), ...results.map(f)]), [], [X2.sec('Time saved')], ...timeSheet(results, c.time));
   const L = [[X2.title('What each amount would do')], [], ['Exemption', 'Tax that shifts', 'Added to the example home', 'Would owe nothing', 'Share of taxed business accounts', 'Would owe less', 'Value exempted'].map((s, i) => i ? X2.h(s) : X2.hl(s)), ...results.ladder.map(r => [X2.d(r.X), X2.c(r.M - r.lost), X2.c(r.homeAdd), X2.i(r.free), X2.p(r.free / c.taxed), X2.i(r.less), X2.d(r.E)])];
   const A = [[X2.title('Every business account')], [], [...['Account', 'Owner', 'Levy code'].map(X2.hl), ...['Assessed value', 'Taxable value', 'Tax today', ...results.flatMap(r => [money(r.X) + ': value exempted', money(r.X) + ': change in tax'])].map(X2.h)]];
   rows.forEach((x, i) => { if (x.type === 'P') A.push([X2.x(x.id), X2.x(x.own), X2.x(x.code), X2.d(x.av), X2.d(x.tv), X2.c(c.b.tax[i]), ...results.flatMap(r => [X2.d(r.ex[i]), X2.cs(r.after[i] - c.b.tax[i])])]); });
@@ -1952,7 +1960,7 @@ function exportAccounts() {
 $('btnExample').onclick = () => { useSample(); };
 $('btnSmall').onclick = () => { useSmall('taxable_value', x => x[1] === 'P'); };
 wire();
-window.__calc = {times: i => timeSaved(results[i], results.ctx.time), load: (t, n) => load(t, n || 'test'), text: (t, n) => loadText(t, n || 'test'), levy: (n, l) => setLevy(n, l), src: () => levy, readSheet, typed: () => { sampleTyped(); }, noLevy: () => { levy = null; levyCheck(); }, plan, small: () => $('btnSmall').click(), sample: sampleCounty, skagit: skagitRates, run: () => { run(); return results; }, rows: () => rows, base: () => results.ctx.b};
+window.__calc = {small0: i => smallNow(results[i]), times: i => timeSaved(results[i], results.ctx.time), load: (t, n) => load(t, n || 'test'), text: (t, n) => loadText(t, n || 'test'), levy: (n, l) => setLevy(n, l), src: () => levy, readSheet, typed: () => { sampleTyped(); }, noLevy: () => { levy = null; levyCheck(); }, plan, small: () => $('btnSmall').click(), sample: sampleCounty, skagit: skagitRates, run: () => { run(); return results; }, rows: () => rows, base: () => results.ctx.b};
 }
 </script>
 <script>/**
