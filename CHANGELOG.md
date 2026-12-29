@@ -2,6 +2,17 @@
 
 Changes to the tools in this repository, newest first. Each entry says what changed, whether results change, and where the evidence is.
 
+## Two exemption calculators, v1.4
+
+- **Correction: today's $15,000 exemption is only for a head of family.** The personal property page read as if every business had it. It now says that every other business files a listing and pays tax from the first dollar.
+- **Small businesses that pay today** have their own section: how many accounts at $15,000 or less get no exemption, what they pay, and how many would owe nothing. The shift is split into opening the exemption to every business and raising it.
+- **Special assessments: the share no longer billed, and which charges.** The low value page and report show the share of all special assessments in the county and a breakdown by charge. For Skagit, flat charges are matched by amount, because the download has one total for each account.
+- When a file has an exemption code, the code decides who has the head of family exemption.
+
+**What we learned.** The math taxed these small businesses correctly, but the words around it described the law wrong. Checking figures does not check the sentence that introduces them.
+
+**Results:** no tax figure changes. **Evidence:** the Validation section of each tool's page in `docs/tools/`.
+
 ## Two exemption calculators, v1.3
 
 - **Time saved** has its own section on the page, near the top of the report, and in the workbook: hours a year for owners and for county staff, and what those hours are worth. It used to show staff time only, and only when someone typed it in.
