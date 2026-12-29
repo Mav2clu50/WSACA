@@ -8,7 +8,7 @@
 
 ## What it answers
 
-If the personal property exemption in RCW 84.36.110(2) rises from $15,000 to $50,000, how much tax shifts, and who pays it? It tests the dollar amount, not the wording of any one bill. HB 1077 (prefiled December 14, 2026) uses the same amount.
+If the personal property exemption in RCW 84.36.110(2) rises from $15,000 to $50,000, how much tax shifts, and who pays it? It tests what county assessors are asking for, not the wording of any one bill.
 
 ## Who gets the exemption
 
@@ -70,7 +70,7 @@ The page and the report show the hours a year that owners and county staff would
 | Business owners | 120 | 10 | $47.39 |
 | County staff, Assessor and Treasurer | 30 | 5 | $67.79 |
 
-This assumes the wording county assessors want: an exempt owner signs an affidavit each year that their business personal property is under the limit, and files no listing. HB 1077, as prefiled, is close but not the same. It has the owner attest that the *replacement cost new* of the property is under $50,000, which is a stricter test than the property's value. It strikes the sentence in RCW 84.36.110(2) that says no listing is required, and does not say what replaces it. It also says the exemption must not shift tax to other taxpayers, without saying how.
+This assumes the wording county assessors want: an exempt owner signs an affidavit each year that their business personal property is under the limit, and files no listing. If a bill passes with a different filing rule, change the minutes to match.
 
 - **The minutes are starting estimates, not a study.** No Washington time study was found. The 2 hours for a business is the low end of what one tax preparer (Tax Shark Inc.) says the listing takes, and that page gives no source. The rest are placeholders. A county should put in its own.
 - **The hourly costs** are average pay and benefits from the Bureau of Labor Statistics, Employer Costs for Employee Compensation, September 2026: private industry for owners, state and local government for staff.

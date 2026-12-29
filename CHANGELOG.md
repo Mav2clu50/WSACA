@@ -5,7 +5,7 @@ Changes to the tools in this repository, newest first. Each entry says what chan
 ## Two exemption calculators, v1.3
 
 - **Time saved** has its own section on the page, near the top of the report, and in the workbook: hours a year for owners and for county staff, and what those hours are worth. It used to show staff time only, and only when someone typed it in.
-- **It assumes an affidavit.** An exempt owner signs a short affidavit that their business personal property is under the limit, and files no listing. That is the wording county assessors want. The page says how HB 1077, as prefiled, differs.
+- **It assumes an affidavit.** An exempt owner signs a short affidavit that their business personal property is under the limit, and files no listing. That is the wording county assessors want. The page now follows what assessors are asking for and no longer names a single bill.
 - **Starting numbers are filled in** and can be changed. The minutes are estimates, not a study. The hourly costs are from the Bureau of Labor Statistics.
 - The report lists 10 levies and 10 levy codes instead of 14, to stay on two pages. The workbook has them all.
 
