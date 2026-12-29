@@ -2,6 +2,17 @@
 
 Changes to the tools in this repository, newest first. Each entry says what changed, whether results change, and where the evidence is.
 
+## Two exemption calculators, v1.3
+
+- **Time saved** has its own section on the page, near the top of the report, and in the workbook: hours a year for owners and for county staff, and what those hours are worth. It used to show staff time only, and only when someone typed it in.
+- **It assumes an affidavit.** An exempt owner signs a short affidavit that their business personal property is under the limit, and files no listing. That is the wording county assessors want. The page says how HB 1077, as prefiled, differs.
+- **Starting numbers are filled in** and can be changed. The minutes are estimates, not a study. The hourly costs are from the Bureau of Labor Statistics.
+- The report lists 10 levies and 10 levy codes instead of 14, to stay on two pages. The workbook has them all.
+
+**What we learned.** The time inputs were optional and blank, so both reports left out a main reason for the proposals.
+
+**Results:** no tax figure changes. **Evidence:** the Validation section of each tool's page in `docs/tools/`.
+
 ## Two exemption calculators, v1.2
 
 - **The report fits on about two pages.** It ran to six from the real Skagit files, most of them half empty. Bars now sit inside the table, short tables sit side by side, and nothing forces a new page.

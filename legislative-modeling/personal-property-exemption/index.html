@@ -715,6 +715,7 @@ details.more{margin:14px 0}details.more summary{cursor:pointer;font-weight:600;c
 @media print{@page{size:letter;margin:.45in .5in}body.has-report{background:#fff}body.has-report>*{display:none!important}body.has-report>#printCopy{display:block!important}}
 #county{max-width:340px}
 @media(max-width:640px){table.typed,table.typed tbody{display:block}table.typed thead{display:none}table.typed tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 10px;padding:10px 0;border-bottom:1px solid var(--rule)}table.typed td{border:0;padding:0;text-align:left}table.typed td:first-child{grid-column:1/-1;font-weight:600}table.typed td[data-l]::before{content:attr(data-l);display:block;font-size:13px;color:var(--ink-mute);margin-bottom:2px}table.typed input{min-width:0}}
+.time-h{font-size:18px;margin:22px 0 2px}
 </style>
 </head>
 <body>
@@ -736,7 +737,7 @@ details.more{margin:14px 0}details.more summary{cursor:pointer;font-weight:600;c
 
 <header class="hero"><div class="wrap hero-wrap">
   <div class="hero-content">
-    <div class="agency-line">Independent analysis · Personal property exemption · v1.2</div>
+    <div class="agency-line">Independent analysis · Personal property exemption · v1.3</div>
     <h1 class="hero-title">Who pays if the personal property exemption rises to $50,000</h1>
     <p class="hero-lede">County assessors are asking the Legislature to raise the personal property exemption from $15,000 to $50,000. Small businesses would pay less, and everyone else would pay a little more. This page shows how much more, and who pays it, using a county's own roll.</p>
   </div>
@@ -755,8 +756,9 @@ details.more{margin:14px 0}details.more summary{cursor:pointer;font-weight:600;c
         <tr><td>Amount</td><td>$15,000</td><td>$50,000, or any amount you enter</td></tr>
         <tr><td>Who gets it</td><td>A head of family. The Department of Revenue reads this to leave out <a href="https://propertytax.dor.wa.gov/programs/personal-property-tax/head-family-exemption" target="_blank" rel="noopener">LLCs</a>.</td><td>Every business with personal property</td></tr>
         <tr><td>How many</td><td>Not stated</td><td>One for each owner, or one for each account</td></tr>
+        <tr><td>What an exempt owner files</td><td>No listing, if the assessor is satisfied that everything is exempt</td><td>A signed affidavit that their business personal property is under the limit, and no listing</td></tr>
       </tbody></table></div>
-      <p class="note">This tests the dollar amount, not the wording of any one bill. HB 1077, prefiled December 14, 2026, uses the same amount, and the final bill may differ. The change also needs a constitutional amendment and a public vote, because $15,000 is written into Article VII, section 1.</p>
+      <p class="note">This tests the dollar amount, not the wording of any one bill. HB 1077, prefiled December 14, 2026, uses the same amount, and the final bill may differ. <a href="https://lawfilesext.leg.wa.gov/biennium/2027-28/Pdf/Bills/House%20Bills/1077.pdf" target="_blank" rel="noopener">HB 1077</a> asks owners to attest that the replacement cost new of their property is under $50,000, strikes the sentence that says no listing is required, and says the exemption must not shift tax to others without saying how. The change also needs a constitutional amendment and a public vote, because $15,000 is written into Article VII, section 1.</p>
     </section>
 
     <section class="step" id="calc" aria-labelledby="s1-h">
@@ -831,8 +833,9 @@ details.more{margin:14px 0}details.more summary{cursor:pointer;font-weight:600;c
       <h2 class="step-title" id="s3-h">Choose the amounts</h2>
       <div class="fields"><div><label class="f" for="amt0">First amount</label><input type="text" inputmode="decimal" id="amt0" value="50,000" class="money" aria-describedby="amt0H"><p class="hint" id="amt0H">The proposal.</p></div><div><label class="f" for="amt1">Second amount</label><input type="text" inputmode="decimal" id="amt1" value="25,000" class="money" aria-describedby="amt1H"><p class="hint" id="amt1H">To compare.</p></div><div><label class="f" for="amt2">Third amount</label><input type="text" inputmode="decimal" id="amt2" value="100,000" class="money" aria-describedby="amt2H"><p class="hint" id="amt2H">To compare.</p></div><div><label class="f" for="homeValue">Example home value</label><input type="text" inputmode="decimal" id="homeValue" value="500,000" class="money" aria-describedby="homeValueH"><p class="hint" id="homeValueH">Taxable value of the home.</p></div></div>
       <label class="check file-only"><input type="checkbox" id="perOwner" checked><span><strong>One exemption for each owner.</strong> Uncheck this to give every account its own.</span></label>
-      <p class="step-intro">Staff time now, if you want it in the results. Use your own numbers.</p>
-      <div class="fields"><div><label class="f" for="minutes">Minutes per account each year</label><input type="text" inputmode="decimal" id="minutes" value="" aria-describedby="minutesH"><p class="hint" id="minutesH">Optional.</p></div><div><label class="f" for="hourly">Cost per staff hour</label><input type="text" inputmode="decimal" id="hourly" value="" aria-describedby="hourlyH"><p class="hint" id="hourlyH">Optional. Wages and benefits.</p></div></div>
+      <h3 class="time-h">Time that would be saved</h3>
+      <p class="step-intro">Minutes a year for each account that would owe nothing. It assumes an exempt owner signs a short affidavit and files no listing, the wording county assessors want. These are starting estimates, so use your own if you have them. Clear the minutes now to leave a line out.</p>
+      <div class="fields"><div><label class="f" for="bizMin">Owner minutes now</label><input type="text" inputmode="decimal" id="bizMin" value="120" aria-describedby="bizMinH"><p class="hint" id="bizMinH">Listing, records, calls, and emails.</p></div><div><label class="f" for="bizAfter">Owner minutes after</label><input type="text" inputmode="decimal" id="bizAfter" value="10" aria-describedby="bizAfterH"><p class="hint" id="bizAfterH">To sign and send the affidavit.</p></div><div><label class="f" for="ownHr">Owner cost per hour</label><input type="text" inputmode="decimal" id="ownHr" value="47.39" aria-describedby="ownHrH"><p class="hint" id="ownHrH">Average pay and benefits.</p></div><div><label class="f" for="minutes">Staff minutes now</label><input type="text" inputmode="decimal" id="minutes" value="30" aria-describedby="minutesH"><p class="hint" id="minutesH">Assessor and Treasurer together.</p></div><div><label class="f" for="minAfter">Staff minutes after</label><input type="text" inputmode="decimal" id="minAfter" value="5" aria-describedby="minAfterH"><p class="hint" id="minAfterH">To file the affidavit.</p></div><div><label class="f" for="hourly">Staff cost per hour</label><input type="text" inputmode="decimal" id="hourly" value="67.79" aria-describedby="hourlyH"><p class="hint" id="hourlyH">Average pay and benefits.</p></div></div>
       <div class="row"><button class="btn-primary" id="btnRun" type="button" disabled>Show the results</button><span class="warn" id="runMsg" role="alert"></span></div>
     </section>
 
@@ -852,7 +855,7 @@ details.more{margin:14px 0}details.more summary{cursor:pointer;font-weight:600;c
         <div class="card"><h3>What a different amount would do</h3><div class="scroll"><table class="doc-table" id="ladTbl"></table></div></div>
         <div class="card"><h3>Most accounts are small, most value is not</h3><p class="finding" id="bandFind"></p><p class="key"><span class="sw" style="background:#2d5e40"></span>share of taxed business accounts<span class="sw" style="background:#a3b1bb"></span>share of their value</p><div class="fig" id="figBand"></div><div class="scroll"><table class="doc-table" id="bandTbl"></table></div></div>
       </div>
-      <div class="card" style="margin-top:16px" id="workCard" hidden><h3>Staff time</h3><p class="finding" id="work"></p></div>
+      <div class="card" style="margin-top:16px" id="workCard" hidden><h3>Time saved each year</h3><div class="scroll"><table class="doc-table" id="timeTbl"></table></div><p class="note" id="work"></p></div>
       <p class="note" id="more"></p>
       <div class="row" style="margin-top:16px">
         <button class="btn-primary" id="btnPrint" type="button">Print the report</button>
@@ -875,6 +878,7 @@ details.more{margin:14px 0}details.more summary{cursor:pointer;font-weight:600;c
         <li><strong>Totals are worked out from the file.</strong> When there are no property tax amounts, property tax is total taxes less special assessments. An account with a bill and no value gets a value from its bill and its levy code's rate. Inactive accounts are left out and repeated rows are counted once. The page lists each of these when it happens.</li>
         <li><strong>Numbers typed in.</strong> Typed counts and values stand in for a file and use the same math. The shift is spread over the whole county at the average rate, so there are no results by levy code or levy.</li>
         <li><strong>A levy at its rate limit cannot raise its rate.</strong> It collects less, and the results say how much. Limits come from the rates file. In the 2026 Skagit rates, three levies are at theirs: Upper Skagit Library at $0.50 (RCW 27.12.050), Hospital District 2 general at $0.75 (RCW 70.44.060), and Mount Vernon School District enrichment at $2.50 (RCW 84.52.0531).</li>
+        <li><strong>Time saved</strong> is the accounts that would owe nothing, times the minutes now less the minutes still needed. The minutes are starting estimates, because no Washington study was found. Hourly costs are average pay and benefits from the <a href="https://www.bls.gov/news.release/ecec.nr0.htm">Bureau of Labor Statistics</a>, September 2026: private industry for owners, state and local government for staff. The 2 hours for a business is the low end of what <a href="https://taxsharkinc.com/how-to-fill-out-washington-personal-property-listing-faqs/">one tax preparer</a> says the listing takes.</li>
         <li><strong>The totals have to balance.</strong> The workbook shows tax collected before and after. They match, apart from any levy at a limit.</li>
       </ol>
       <p class="note"><strong>Limits.</strong> One year, with values held as they are. Seniors have an extra exemption from voted levies that is not separated here. A district or state levy that crosses the county line is treated as if its shift stayed in this county. The $5.90 and 1 percent limits are not tested. Rates and taxable values can be one tax year apart, because the roll moves ahead of the certified rates.</p>
@@ -887,7 +891,7 @@ details.more{margin:14px 0}details.more summary{cursor:pointer;font-weight:600;c
 <script>
 {
 const $ = id => document.getElementById(id);
-const VERSION = 'v1.2'; // shown on every export; also update the line above the page title
+const VERSION = 'v1.3'; // shown on every export; also update the line above the page title
 const PAGE = {
   only: 'P', // with no account_type column, every row is a business account
   least: 'The smallest version is one column: the taxable value of every business personal property account, plus two county totals, the total taxable value and the average levy rate.',
@@ -1626,7 +1630,33 @@ function renderTabs(labels) {
   });
 }
 const kpis = list => list.map(([v, l, s]) => `<div class="kpi"><div class="l">${esc(l)}</div><div class="v">${esc(v)}</div><div class="s">${esc(s)}</div></div>`).join('');
-const hours = n => { const m = val('minutes'), c = val('hourly'); return m > 0 ? {h: n * m / 60, cost: c > 0 ? n * m / 60 * c : null, m} : null; };
+
+// ---------- time saved ----------
+// Hours saved = accounts x (minutes now - minutes still needed) / 60, for owners and for county staff.
+// Each page says which accounts count (freeList) and which owners there are (OWNERS: key, name, input for minutes now, input for minutes still needed).
+// The starting minutes are estimates, not a study. The hourly costs are average pay and benefits, Bureau of Labor Statistics, September 2026.
+const STAFF = ['staff', 'County staff', 'minutes', 'minAfter'], timeRowsDef = () => [...OWNERS, STAFF];
+function readTimes() {
+  const num = i => i && val(i) > 0 ? val(i) : 0, same = l => l.filter(Boolean).every(i => $(i).value === $(i).defaultValue), d = timeRowsDef();
+  return {m: d.map(x => [num(x[2]), num(x[3])]), own: num('ownHr'), staff: num('hourly'), minsAsIs: same(d.flatMap(x => [x[2], x[3]])), costAsIs: same(['ownHr', 'hourly'])};
+}
+const badTimes = t => t.m.some(([now, after]) => now && after > now) ? 'The minutes still needed cannot be more than the minutes now.' : '';
+function timeSaved(r, t) {
+  const l = freeList(r), g = timeRowsDef().map(([key, k], i) => { const [now, after] = t.m[i], n = key === 'staff' ? l.length : l.filter(x => x[0] === key).length, c = key === 'staff' ? t.staff : t.own, h = n * (now - (now ? after : 0)) / 60; return {key, k: typeof k === 'function' ? k() : k, n, now, after, c, h, cost: h * c}; });
+  const own = g.slice(0, -1), staff = g[g.length - 1], sum = (a, k) => a.reduce((s, x) => s + x[k], 0), each = Object.fromEntries(g.map(x => [x.key, (x.now - x.after) / 60 * x.c]));
+  return {g, own, staff, h: sum(g, 'h'), ownH: sum(own, 'h'), cost: sum(g, 'cost'), all: l.length, worth: g.every(x => !x.h || x.c), less: g.every(x => !x.n || (x.now && x.c)) && !have.typed ? l.filter(([k, bill]) => bill < each[k] + each.staff).length : null};
+}
+const timeLead = z => !z.h ? '' : ` It would also save an estimated ${[z.ownH ? `${fmt0(z.ownH)} hours a year for owners` : '', z.staff.h ? `${fmt0(z.staff.h)} ${z.ownH ? '' : 'hours a year '}for county staff` : ''].filter(Boolean).join(' and ')}.`;
+const timeHead = [['Whose time', 0], ['Accounts', 1], ['Minutes now', 1], ['Minutes after', 1], ['Hours saved a year', 1], ['Value of that time', 1]];
+const timeBody = z => { const l = z.g.filter(x => x.h); return [...l.map(x => [x.k, fmt0(x.n), fmt0(x.now), fmt0(x.after), fmt0(x.h), x.c ? money(x.cost) : '']), ...(l.length > 1 ? [['Total', '', '', '', fmt0(z.h), z.worth ? money(z.cost) : '']] : [])]; };
+const timeWords = (z, t) => [TIME_BASIS, (t.minsAsIs ? 'The minutes are starting estimates, not a study.' : 'The minutes were entered by the person who ran this.') + ` If half as much time were saved, the total would be ${fmt0(z.h / 2)} hours.`,
+  t.costAsIs ? `Each hour is counted at average pay and benefits: ${usd2(t.own)} for owners and ${usd2(t.staff)} for staff (Bureau of Labor Statistics, September 2026).` : '',
+  z.less === null ? '' : `${fmt0(z.less)} of the ${fmt0(z.all)} accounts are billed less in a year than this time is worth.`,
+  'Saved staff time goes to other work. It is not a budget cut by itself.'].filter(Boolean).join(' ');
+const timeReport = (z, t) => z.h ? `<h2>Time saved each year</h2>${rTable(timeHead, timeBody(z))}<p class="note">${esc(timeWords(z, t))}</p>` : '';
+function renderTime(z, t) { $('workCard').hidden = !z.h; if (!z.h) return; table('timeTbl', timeHead, timeBody(z)); $('work').textContent = timeWords(z, t); }
+const timeSheet = (list, t) => { const zs = list.map(r => timeSaved(r, t)); return zs[0].g.flatMap((x, i) => x.now ? [[`${x.k}: hours saved a year, ${fmt0(x.now)} minutes now and ${fmt0(x.after)} after`, k => X2.i(zs[k].g[i].h)], ...(x.c ? [[`${x.k}: worth, at ${usd2(x.c)} an hour`, k => X2.d(zs[k].g[i].cost)]] : [])] : []).map(([a, f]) => [X2.t(a), ...list.map((r, k) => f(k))]); };
+const timeHow = () => ['Time saved', 'Accounts that would owe nothing, times the minutes now less the minutes still needed, divided by 60. ' + TIME_BASIS + ' The starting minutes are estimates, not a study. The starting hourly costs are average pay and benefits from the Bureau of Labor Statistics, September 2026.'];
 
 // ---------- exports ----------
 // The printed report. It is built to fill about two letter pages: short tables sit side by side, bars sit inside the table, and nothing forces a new page.
@@ -1645,11 +1675,11 @@ function reportBody(headline, body, how) {
 }
 const reportPage = inner => `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(PAGE.report)}: ${esc(countyName() || baseName())}</title><style>body{margin:0;background:#fbfaf5}@page{size:letter;margin:.45in .5in}.printbar{background:#2d5e40;color:#fff;padding:8px 16px;display:flex;gap:12px;align-items:center;justify-content:center;font:14px "Segoe UI",Roboto,Arial,sans-serif}.printbar button{font:inherit;font-weight:600;background:#fff;color:#2d5e40;border:0;border-radius:3px;padding:6px 14px;cursor:pointer}.printbar button:focus-visible{outline:3px solid #f2c94c;outline-offset:2px}@media print{.printbar{display:none}body{background:#fff}}${REPORT_CSS}</style></head><body><div class="printbar" role="region" aria-label="Print"><span>To save as PDF, print and choose "Save as PDF."</span><button type="button" onclick="window.print()">Print or save as PDF</button></div>${inner}</body></html>`;
 const rTable = (h, b, o) => '<div class="tw"><table>' + tableHtml(h, b, o) + '</table></div>', cols2 = (a, b, left) => a && b ? `<div class="cols${left ? ' left' : ''}"><div>${a}</div><div>${b}</div></div>` : a || b || '';
-const REPORT_ROWS = 14;
+const REPORT_ROWS = 10;
 // Who pays, with the bar in the row. Small types are added together so the table stays short.
 function whoReport(r, b, home, label) {
   const w = whoPays(r, b, label); let l = w.rest.filter(g => g.ch >= .5 || g.n === null);
-  if (l.length > 12) { const t = l.slice(11), o = {k: 'All other types', n: 0, tv: 0, before: 0, ch: 0}; t.forEach(g => { o.n += g.n; o.tv += g.tv; o.before += g.before; o.ch += g.ch; }); l = [...l.slice(0, 11), o]; }
+  if (l.length > 9) { const t = l.slice(8), o = {k: 'All other types', n: 0, tv: 0, before: 0, ch: 0}; t.forEach(g => { o.n += g.n; o.tv += g.tv; o.before += g.before; o.ch += g.ch; }); l = [...l.slice(0, 8), o]; }
   const max = Math.max(...l.map(g => g.ch), 1), bar = v => `<svg viewBox="0 0 100 11" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="1" width="${Math.max(.6, v / max * 100).toFixed(2)}" height="9" fill="#2d5e40"/></svg>`, f = w.first;
   return `${capReport(r, b)}<h2>Who pays the shift</h2><p>${esc(homeLine(r, home))}</p><div class="tw"><table><thead><tr><th>Type of property</th><th class="n">Accounts</th><th class="n">Change in tax</th><th class="n">Average each</th><th class="n">Share</th><th></th></tr></thead><tbody><tr class="mark"><td>${esc(f.k)}</td><td class="n">${fmt0(f.n)}</td><td class="n">${plus(f.ch)}</td><td class="n">${f.n ? signed2(f.ch / f.n) : ''}</td><td></td><td></td></tr>` +
     l.map(g => `<tr><td>${esc(g.k)}</td><td class="n">${g.n === null ? '' : fmt0(g.n)}</td><td class="n">${plus(g.ch)}</td><td class="n">${g.n ? signed2(g.ch / g.n) : ''}</td><td class="n">${pct(g.ch, r.up, 1)}</td><td class="bar">${bar(g.ch)}</td></tr>`).join('') + '</tbody></table></div>';
@@ -1823,6 +1853,9 @@ const PROPOSAL = 50000, LOW = 500; // RCW 84.36.015
 const LADDER = [15000, 25000, 35000, 50000, 75000, 100000];
 const BANDS = [[5000, 'Under $5,000'], [15000, '$5,000 to $15,000'], [25000, '$15,000 to $25,000'], [50000, '$25,000 to $50,000'], [100000, '$50,000 to $100,000'], [250000, '$100,000 to $250,000'], [1000000, '$250,000 to $1 million'], [Infinity, 'Over $1 million']];
 const FIRST = 'Business accounts that get the exemption';
+const OWNERS = [['P', 'Business owners', 'bizMin', 'bizAfter']]; // whose time, and the input that holds the minutes
+const freeList = r => { const l = []; rows.forEach((x, i) => { if (x.type === 'P' && x.tv > 0 && r.ex[i] >= x.tv) l.push(['P', results.ctx.b.tax[i]]); }); return l; };
+const TIME_BASIS = 'This assumes the wording county assessors want: an exempt owner signs a short affidavit each year that their business personal property is under the limit, and files no listing.';
 
 // What already comes off each business account. A gap of $15,000 or less between assessed and taxable value is read as the
 // head of family exemption. An account under $500 with no taxable value is the low value exemption. A larger gap is some other exemption and stays.
@@ -1859,16 +1892,17 @@ function run() {
   const p = plan(); if (p.err) return fail(p.err);
   const amts = [0, 1, 2].map(i => val('amt' + i)); if (amts.some(a => !(a > 0))) return fail('Each exemption amount has to be more than zero.');
   if (typing && amts.some(a => !TYPED_AMTS.includes(a))) return fail(`With typed numbers, each amount has to be ${TYPED_AMTS.slice(0, -1).map(money).join(', ')}, or ${money(TYPED_AMTS[TYPED_AMTS.length - 1])}, to match the rows in step 2.`);
+  const bad = badTimes(readTimes()); if (bad) return fail(bad);
   const home = val('homeValue') || 500000, own = owners(!$('perOwner').checked), b = base(p); if (!own.length) return fail('No business account in this file has any taxable value.');
   $('runMsg').textContent = '';
   results = amts.map(a => solve(a, b, own, home));
-  const cx = {b, home, taxed: rows.filter(r => r.type === 'P' && r.tv > 0).length, tv: rows.reduce((a, r) => a + (r.type === 'P' ? r.tv : 0), 0), perOwner: $('perOwner').checked && have.owner};
+  const cx = {b, home, taxed: rows.filter(r => r.type === 'P' && r.tv > 0).length, tv: rows.reduce((a, r) => a + (r.type === 'P' ? r.tv : 0), 0), perOwner: $('perOwner').checked && have.owner, time: readTimes()};
   results.rows = rows; results.ctx = cx;
   results.ladder = [...new Set([...(typing ? TYPED_AMTS : LADDER), ...amts])].sort((a, z) => a - z).map(a => { const s = results.find(r => r.X === a) || solve(a, b, own, home); return {X: a, free: s.free, less: s.less, E: s.E, M: s.M, homeAdd: s.homeAdd, lost: s.lost}; });
   $('results').hidden = false; $('staleNote').hidden = true; renderTabs(results.map(r => amtName(r.X))); render(); announce('Results ready. ' + $('lead').textContent);
 }
 const amtName = X => X === PROPOSAL ? '$50,000 (the proposal)' : money(X);
-const leadWords = (r, c) => `At ${money(r.X)}, ${money(r.M - r.lost)} a year would shift from business accounts to everyone else. That is ${share4(r.M - r.lost, c.b.L)} of all property tax in the county.${capLead(r)} ${fmt0(r.free)} of ${fmt0(c.taxed)} taxed business accounts (${pct(r.free, c.taxed)}) would owe nothing, and ${fmt0(r.less)} would owe less.`;
+const leadWords = (r, c) => `At ${money(r.X)}, ${money(r.M - r.lost)} a year would shift from business accounts to everyone else. That is ${share4(r.M - r.lost, c.b.L)} of all property tax in the county.${capLead(r)} ${fmt0(r.free)} of ${fmt0(c.taxed)} taxed business accounts (${pct(r.free, c.taxed)}) would owe nothing, and ${fmt0(r.less)} would owe less.${timeLead(timeSaved(r, c.time))}`;
 const kpiList = (r, c) => [[money(r.M - r.lost), 'Tax that shifts', share4(r.M - r.lost, c.b.L) + ' of all property tax'], [cents(r.homeAdd), `Added to a ${money(c.home)} home`, 'per year, on average'], [fmt0(r.free), 'Business accounts that would owe nothing', pct(r.free, c.taxed) + ' of those taxed today'], [short(r.E), 'Value exempted', share4(r.E, c.b.V) + ' of county taxable value']];
 // With typed numbers, the sizes are the rows that were typed in.
 const TYPED_BANDS = [[0, 15000, '$15,000 or less'], [15000, 25000, 'Over $15,000 to $25,000'], [25000, 50000, 'Over $25,000 to $50,000'], [50000, 100000, 'Over $50,000 to $100,000'], [100000, Infinity, 'Over $100,000']], TYPED_AMTS = [15000, 25000, 50000, 100000], typedAv = false;
@@ -1879,33 +1913,32 @@ function bandRows(r) { const B = bandsNow(), g = B.map(([, k]) => ({k, n: 0, tv:
 const bandBars = (g, c) => g.map(q => ({label: q.k, v: [q.n / c.taxed, q.tv / c.tv], txt: [pct(q.n, c.taxed) + ' of accounts', pct(q.tv, c.tv) + ' of value'], tip: [q.k, plural(q.n, 'account'), money(q.tv) + ' taxable']}));
 const bandHead = [['Taxable value today', 0], ['Accounts', 1], ['Taxable value', 1], ['Would owe nothing', 1], ['Value exempted', 1], ['Tax that shifts', 1]], bandBody = g => g.map(q => [q.k, fmt0(q.n), money(q.tv), fmt0(q.free), money(q.E), money(q.M)]);
 const ladHead = [['Exemption', 0], ['Tax that shifts', 1], ['Added to the home', 1], ['Would owe nothing', 1], ['Share of accounts', 1], ['Value exempted', 1]], ladBody = c => results.ladder.map(r => [amtName(r.X), money(r.M - r.lost), cents(r.homeAdd), fmt0(r.free), pct(r.free, c.taxed), money(r.E)]);
-const workWords = r => { const h = hours(r.free); return h ? `At ${fmt0(h.m)} minutes an account, the accounts that would owe nothing take about ${fmt0(h.h)} staff hours a year now` + (h.cost ? `, or ${money(h.cost)}` : '') + '.' : ''; };
 function render() {
   const r = results[active], c = results.ctx; $('lead').textContent = leadWords(r, c); $('kpis').innerHTML = kpis(kpiList(r, c));
   renderShift(r, c.b, c.home, FIRST);
   const g = bandRows(r), sm = g.slice(0, have.typed ? 3 : 4); $('bandFind').textContent = `Accounts ${have.typed ? 'of $50,000 or less' : 'under $50,000'} are ${pct(sm.reduce((a, q) => a + q.n, 0), c.taxed)} of taxed business accounts and ${pct(sm.reduce((a, q) => a + q.tv, 0), c.tv)} of their value.`;
   bars($('figBand'), bandBars(g, c), 'Share of business accounts and share of their value, by size'); table('bandTbl', bandHead, bandBody(g));
   table('ladTbl', ladHead, ladBody(c), {mark: results.ladder.findIndex(x => x.X === r.X)});
-  const w = workWords(r); $('workCard').hidden = !w; $('work').textContent = w;
+  renderTime(timeSaved(r, c.time), c.time);
 }
 const HOW = [
   ['Who gets it', 'Every business personal property account (type P). Today\'s exemption is limited to a head of family; this assumes the new one is open to every business. Mobile homes are not included.'],
   ['One for each owner', 'When the box is checked, accounts with the same owner share one exemption. If the file has owner names and no owner number, names are matched after ignoring capitals and extra spaces, so different spellings count as different owners.'],
   ['Exemption', 'The amount comes off the owner\'s total taxable value plus any head of family amount already taken off. It replaces today\'s exemption. What is left is spread across the owner\'s accounts by taxable value.'],
-  ['Head of family today', 'Read from an assessed value $15,000 or less above the taxable value.'], ...SHIFT_HOW];
+  ['Head of family today', 'Read from an assessed value $15,000 or less above the taxable value.'], timeHow(), ...SHIFT_HOW];
 const optWords = c => (c.perOwner ? 'One exemption for each owner. ' : 'One exemption for each account. ') + rateWords(c.b) + highWords();
 function reportInner() {
-  const r = results[active], c = results.ctx, g = bandRows(r), w = workWords(r);
+  const r = results[active], c = results.ctx, g = bandRows(r);
   const amounts = `<h2>What a different amount would do</h2>${rTable([['Exemption', 0], ['Tax that shifts', 1], ['Added to a home', 1], ['Owe nothing', 1]], results.ladder.map(x => [money(x.X), money(x.M - x.lost), cents(x.homeAdd), `${fmt0(x.free)} (${pct(x.free, c.taxed)})`]), {mark: results.ladder.findIndex(x => x.X === r.X)})}`;
   const size = `<h2>Business accounts by size</h2>${rTable([['Taxable value', 0], ['Accounts', 1], ['Share of value', 1], ['Owe nothing', 1]], g.map(q => [q.k, fmt0(q.n), pct(q.tv, c.tv), fmt0(q.free)]))}`;
-  return reportBody(`Raising the personal property exemption from $15,000 to ${money(r.X)}`, `<p class="lead">${esc(leadWords(r, c))}</p><div class="kpis">${kpis(kpiList(r, c))}</div>${whoReport(r, c.b, c.home, FIRST)}${cols2(amounts, size)}${w ? `<p>${esc(w)}</p>` : ''}${levyReport(r, c.home)}`,
+  return reportBody(`Raising the personal property exemption from $15,000 to ${money(r.X)}`, `<p class="lead">${esc(leadWords(r, c))}</p><div class="kpis">${kpis(kpiList(r, c))}</div>${timeReport(timeSaved(r, c.time), c.time)}${whoReport(r, c.b, c.home, FIRST)}${cols2(amounts, size)}${levyReport(r, c.home)}`,
     `The new amount goes to every business, replaces today's $15,000, and counts once for each ${c.perOwner ? 'owner' : 'account'}. ${HOW_SHORT} ${scopeWords(r, c.b)}${rateWords(c.b)}${highWords()}`);
 }
 async function exportWorkbook() {
   const c = results.ctx, S = [], M = [], nm = r => amtName(r.X);
   S.push([X2.title(PAGE.report + ': ' + baseName())], [X2.note('Made ' + todayStr() + ' with the ' + PAGE.tool + ' ' + VERSION + ' from ' + (srcName || 'the loaded file') + '. ' + PAGE.disc)], [X2.note(optWords(c))], []); M.push('A2:D2', 'A3:D3');
   S.push([X2.sec('The county')], ...[['Accounts read', X2.i(rows.length)], ['Total taxable value', X2.d(c.b.V)], ['Property tax at these rates', X2.d(c.b.L)], ['Business accounts taxed today', X2.i(c.taxed)], ['Their taxable value', X2.d(c.tv)], ['Example home', X2.d(c.home)]].map(([a, b]) => [X2.t(a), b]), []);
-  S.push([X2.sec('Results')], [X2.hl('Measure'), ...results.map(r => X2.h(nm(r)))], ...[['Tax that shifts, per year', r => X2.c(r.M - r.lost)], ['Share of all property tax', r => ({v: (r.M - r.lost) / c.b.L, s: X.pct})], ['Not collected, levies at a rate limit', r => X2.c(r.lost)], ['Added to the example home, per year', r => X2.c(r.homeAdd)], ['Business accounts that would owe nothing', r => X2.i(r.free)], ['Share of taxed business accounts', r => X2.p(r.free / c.taxed)], ['Business accounts that would owe less', r => X2.i(r.less)], ['Value exempted', r => X2.d(r.E)], ['Check: tax collected before', () => X2.c(c.b.L)], ['Check: tax collected after, plus not collected', r => X2.c(r.collected + r.lost)]].map(([a, f]) => [X2.t(a), ...results.map(f)]));
+  S.push([X2.sec('Results')], [X2.hl('Measure'), ...results.map(r => X2.h(nm(r)))], ...[['Tax that shifts, per year', r => X2.c(r.M - r.lost)], ['Share of all property tax', r => ({v: (r.M - r.lost) / c.b.L, s: X.pct})], ['Not collected, levies at a rate limit', r => X2.c(r.lost)], ['Added to the example home, per year', r => X2.c(r.homeAdd)], ['Business accounts that would owe nothing', r => X2.i(r.free)], ['Share of taxed business accounts', r => X2.p(r.free / c.taxed)], ['Business accounts that would owe less', r => X2.i(r.less)], ['Value exempted', r => X2.d(r.E)], ['Check: tax collected before', () => X2.c(c.b.L)], ['Check: tax collected after, plus not collected', r => X2.c(r.collected + r.lost)]].map(([a, f]) => [X2.t(a), ...results.map(f)]), [], [X2.sec('Time saved')], ...timeSheet(results, c.time));
   const L = [[X2.title('What each amount would do')], [], ['Exemption', 'Tax that shifts', 'Added to the example home', 'Would owe nothing', 'Share of taxed business accounts', 'Would owe less', 'Value exempted'].map((s, i) => i ? X2.h(s) : X2.hl(s)), ...results.ladder.map(r => [X2.d(r.X), X2.c(r.M - r.lost), X2.c(r.homeAdd), X2.i(r.free), X2.p(r.free / c.taxed), X2.i(r.less), X2.d(r.E)])];
   const A = [[X2.title('Every business account')], [], [...['Account', 'Owner', 'Levy code'].map(X2.hl), ...['Assessed value', 'Taxable value', 'Tax today', ...results.flatMap(r => [money(r.X) + ': value exempted', money(r.X) + ': change in tax'])].map(X2.h)]];
   rows.forEach((x, i) => { if (x.type === 'P') A.push([X2.x(x.id), X2.x(x.own), X2.x(x.code), X2.d(x.av), X2.d(x.tv), X2.c(c.b.tax[i]), ...results.flatMap(r => [X2.d(r.ex[i]), X2.cs(r.after[i] - c.b.tax[i])])]); });
@@ -1916,10 +1949,10 @@ function exportAccounts() {
   const b = results.ctx.b, t = r => Math.round(r.X);
   return [['account_id', 'account_type', 'property_type', 'levy_code', 'taxable_value', 'tax_today', ...results.flatMap(r => ['exempted_' + t(r), 'change_in_tax_' + t(r)])].join(','), ...rows.map((x, i) => [csvCell(x.id), x.type, csvCell(x.cls), csvCell(x.code), x.tv, b.tax[i].toFixed(2), ...results.flatMap(r => [r.ex[i].toFixed(2), (r.after[i] - b.tax[i]).toFixed(2)])].join(','))].join('\n') + '\n';
 }
-$('btnExample').onclick = () => { useSample(); $('minutes').value = '25'; $('hourly').value = '48'; };
-$('btnSmall').onclick = () => { useSmall('taxable_value', x => x[1] === 'P'); $('minutes').value = '25'; $('hourly').value = '48'; };
+$('btnExample').onclick = () => { useSample(); };
+$('btnSmall').onclick = () => { useSmall('taxable_value', x => x[1] === 'P'); };
 wire();
-window.__calc = {load: (t, n) => load(t, n || 'test'), text: (t, n) => loadText(t, n || 'test'), levy: (n, l) => setLevy(n, l), src: () => levy, readSheet, typed: () => { sampleTyped(); }, noLevy: () => { levy = null; levyCheck(); }, plan, small: () => $('btnSmall').click(), sample: sampleCounty, skagit: skagitRates, run: () => { run(); return results; }, rows: () => rows, base: () => results.ctx.b};
+window.__calc = {times: i => timeSaved(results[i], results.ctx.time), load: (t, n) => load(t, n || 'test'), text: (t, n) => loadText(t, n || 'test'), levy: (n, l) => setLevy(n, l), src: () => levy, readSheet, typed: () => { sampleTyped(); }, noLevy: () => { levy = null; levyCheck(); }, plan, small: () => $('btnSmall').click(), sample: sampleCounty, skagit: skagitRates, run: () => { run(); return results; }, rows: () => rows, base: () => results.ctx.b};
 }
 </script>
 <script>/**
