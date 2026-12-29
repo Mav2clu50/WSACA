@@ -2,6 +2,14 @@
 
 Changes to the tools in this repository, newest first. Each entry says what changed, whether results change, and where the evidence is.
 
+## Skagit page: Comparable Sales, how it works and how to make your own (December 29, 2026)
+
+- **New guide** at `skagit/comparable-sales/`. It explains how the page picks its sales, and how any office can make its own.
+- **It leads to a maker** in the tool's own repository. An office types its name, chooses a file, and downloads a finished page with its own homes in it. The maker's [change log](https://github.com/Mav2clu50/skagit-comparable-sales/blob/main/changes/maker.md) says what was tested and what was not.
+- **Links** to the guide from the Skagit page, the general make your own guide, and the docs. Version numbers brought up to date: public 0.29, office 0.32.
+
+**No results change** in any tool in this library.
+
 ## Sales Ratio Analysis v1.6 (December 2026)
 
 Fixes the 12 problems found in an audit of v1.5 by ten fictional users, run on real public sales and made up files, and builds the four other ideas the audit raised.

@@ -2,7 +2,8 @@
 
 **Office page:** [mav2clu50.github.io/skagit-comparable-sales](https://mav2clu50.github.io/skagit-comparable-sales/), for appraisers, appeal staff, and front counter staff
 **Public page:** [public.html](https://mav2clu50.github.io/skagit-comparable-sales/public.html), for homeowners. It is a separate file without the appeal packets, settings, or other office tools
-**Status:** office page 0.26 and public page 0.26, both in testing. Each page has its own version and its own list of changes: [office](https://github.com/Mav2clu50/skagit-comparable-sales/blob/main/changes/office.md), [public](https://github.com/Mav2clu50/skagit-comparable-sales/blob/main/changes/public.md)
+**Status:** office page 0.32 and public page 0.29, both in testing. Each page has its own version and its own list of changes: [office](https://github.com/Mav2clu50/skagit-comparable-sales/blob/main/changes/office.md), [public](https://github.com/Mav2clu50/skagit-comparable-sales/blob/main/changes/public.md)
+**How it works and make your own:** [guide](https://mav2clu50.github.io/WSACA/skagit/comparable-sales/) and [maker](https://mav2clu50.github.io/skagit-comparable-sales/make/)
 **Full documentation:** [README](https://github.com/Mav2clu50/skagit-comparable-sales#readme) and [guide for other counties](https://github.com/Mav2clu50/skagit-comparable-sales/blob/main/ADOPTING.md)
 
 This page is a short catalog entry. The tool holds real parcel data from Skagit County's public download, and this library does not take parcel data, so the tool and its documentation live in [their own repository](https://github.com/Mav2clu50/skagit-comparable-sales).
@@ -23,10 +24,8 @@ It does not set values. Skagit's values come from a ratio study, neighborhood by
 ## For another county
 
 1. **Look around** the live page.
-2. **Try it with your own homes.** One spreadsheet is enough. The page reads it on your own computer and does not send it anywhere. Turn off house photos in Settings first, because photos come from Skagit's website by parcel number.
-3. **Publish your own version.** This takes someone comfortable editing files, or an AI assistant your county has approved.
-
-The [guide for other counties](https://github.com/Mav2clu50/skagit-comparable-sales/blob/main/ADOPTING.md) has the steps, the columns to include, what is specific to Skagit, known limits on parcel numbers, and what to check first.
+2. **Make your own.** The [maker](https://mav2clu50.github.io/skagit-comparable-sales/make/) takes an office's name and one spreadsheet, and gives back a finished public page with its own homes in it. It reads the files on the office's own computer and does not send them anywhere.
+3. **Want the office page too,** with appeal packets? That takes someone comfortable editing files, or an AI assistant your county has approved. The [guide for the office page](https://github.com/Mav2clu50/skagit-comparable-sales/blob/main/ADOPTING.md) has the steps.
 
 ## How it was checked
 
