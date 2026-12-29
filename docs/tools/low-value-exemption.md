@@ -2,7 +2,7 @@
 
 **Live:** [/legislative-modeling/low-value-exemption/](https://mav2clu50.github.io/WSACA/legislative-modeling/low-value-exemption/)
 **Audience:** legislators, assessors, treasurers, and special assessment districts
-**Status:** v1.4, live but not yet listed on the home page or the Skagit page, analysis by the proposal's author, December 2026
+**Status:** v1.5, live but not yet listed on the home page or the Skagit page, analysis by the proposal's author, December 2026
 
 > The proposal is a 2027 priority of county assessors, treasurers, and WACO. Danny Hagen, Skagit County Assessor, proposed it and made this calculator. WSACA has not reviewed or endorsed the calculator.
 
@@ -108,7 +108,7 @@ The page turns the numbers into a stand in roll with the same counts and values,
 
 ## The report
 
-About two letter pages, and one or two from typed numbers. It shows the county, which is filled in from the roll or the levy sheet when either one names it, and has to be chosen before the report is made. "Print the report" and the browser's own print command both print the report, not the page. It lists up to 10 levies and 10 levy codes, or 4 of each when it also lists special assessments by charge. The workbook has them all.
+About two letter pages, and one or two from typed numbers. It shows the county, which is filled in from the roll or the levy sheet when either one names it, and has to be chosen before the report is made. "Print the report" and the browser's own print command both print the report, not the page. It names the districts that would lose money in the first paragraph. It lists up to 8 levies and 8 levy codes, or 3 of each when it also lists special assessments by charge. The workbook has them all.
 
 ## Rate caps
 

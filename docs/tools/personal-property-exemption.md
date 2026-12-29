@@ -2,7 +2,7 @@
 
 **Live:** [/legislative-modeling/personal-property-exemption/](https://mav2clu50.github.io/WSACA/legislative-modeling/personal-property-exemption/)
 **Audience:** legislators, assessors, and businesses
-**Status:** v1.4, live but not yet listed on the home page or the Skagit page, independent analysis, December 2026
+**Status:** v1.5, live but not yet listed on the home page or the Skagit page, independent analysis, December 2026
 
 > Raising this exemption is a 2027 priority of county assessors and WACO. The calculator is the work of Danny Hagen, Skagit County Assessor. WSACA has not reviewed or endorsed it.
 
@@ -90,7 +90,7 @@ The page turns the numbers into a stand in roll with the same counts and values,
 
 ## The report
 
-About two letter pages, and one or two from typed numbers. It shows the county, which is filled in from the roll or the levy sheet when either one names it, and has to be chosen before the report is made. "Print the report" and the browser's own print command both print the report, not the page. It lists up to 10 levies and 10 levy codes. The workbook has them all.
+About two letter pages, and one or two from typed numbers. It shows the county, which is filled in from the roll or the levy sheet when either one names it, and has to be chosen before the report is made. "Print the report" and the browser's own print command both print the report, not the page. It names the districts that would lose money in the first paragraph. It lists up to 8 levies and 8 levy codes. The workbook has them all.
 
 ## Rate caps
 
@@ -112,6 +112,15 @@ In 2026 three Skagit levies are at their caps: Mount Vernon School District enri
 The school and hospital caps were read in the RCW. The rest come from the Department of Revenue's list of statutory maximum rates and general knowledge of the statute, and none of those levies is close to its cap. The levy officer should confirm the table each year.
 
 Not checked: city caps, which depend on whether the city annexed to a fire or library district; port and state levies; and the $5.90 and 1 percent limits. For Skagit in 2026 the highest levy code, 0910, has about $4.53 of levies under the $5.90 limit. Other counties enter caps in the `rate_limit` column of a rates file. A sheet with only a rate for each levy code, or typed numbers, cannot show caps, and the report says so.
+
+## Statewide, a first look
+
+No public source found gives the size of every business account in the state, so the calculator cannot run statewide yet. What the Department of Revenue does publish:
+
+- **Every county's number of personal property accounts and total value:** [2025 Comparison of County Assessor Statistics](https://dor.wa.gov/about/statistics-reports/data-statistics/comparison-county-assessor-statistics-reports/2025-comparison-county-assessor-statistics). 147,126 accounts and $57.7 billion.
+- **Every levy in every county, with its rate and its legal maximum:** Levy Detail, Table 30 of [Property Tax Statistics 2025](https://dor.wa.gov/about/statistics-reports/data-statistics/property-tax-statistics/property-tax-statistics-2025). It could show which districts statewide are at a cap. Not used yet.
+
+The missing piece is the number and value of accounts by size. Public account files that may supply it: Pierce County's tax account file and Clark County's assessment and treasurer zip (owner names removed). Neither has been tested.
 
 ## How the shift is calculated
 

@@ -737,9 +737,9 @@ details.more{margin:14px 0}details.more summary{cursor:pointer;font-weight:600;c
 
 <header class="hero"><div class="wrap hero-wrap">
   <div class="hero-content">
-    <div class="agency-line">Analysis by the proposal's author · RCW 84.36.015 · v1.4</div>
+    <div class="agency-line">Analysis by the proposal's author · RCW 84.36.015 · v1.5</div>
     <h1 class="hero-title">Who pays if the $500 exemption rises</h1>
-    <p class="hero-lede">Since 1999, Washington has not taxed a parcel or account assessed under $500. This proposal raises that line to 2 percent of each county's median residential value. This page shows how much tax would shift, and who pays it, using a county's own roll.</p>
+    <p class="hero-lede">Since 1999, Washington has not taxed a parcel or account assessed under $500. This proposal raises that line to 2 percent of each county's median residential value. This page shows how much tax would shift, who pays it, and which taxing districts would lose money, using a county's own roll.</p>
   </div>
   <div class="hero-actions"><a href="#calc" class="btn-manual">Run the calculator</a></div>
 </div></header>
@@ -856,7 +856,7 @@ details.more{margin:14px 0}details.more summary{cursor:pointer;font-weight:600;c
       <p class="finding" id="lead"></p>
       <div class="kpis" id="kpis"></div>
       <p class="note" id="basis"></p>
-      <div class="card" id="capCard" style="margin-bottom:16px"><h3>Districts that would collect less because of a rate cap</h3><p class="finding" id="capFind"></p><div class="scroll" id="capBox"><table class="doc-table" id="capTbl"></table></div></div>
+      <div class="card" id="capCard" style="margin-bottom:16px"><h3>Taxing districts that would lose money</h3><p class="finding" id="capFind"></p><div class="scroll" id="capBox"><table class="doc-table" id="capTbl"></table></div></div>
       <div class="card"><h3>Who pays the shift</h3><p class="finding" id="whoFind"></p><div class="fig" id="figWho"></div><div class="scroll"><table class="doc-table" id="whoTbl"></table></div></div>
       <div class="card" style="margin-top:16px" id="distCard" hidden><h3>By levy</h3><p class="note">Each levy collects the same dollars from the value that is left. One at its rate limit cannot, so it collects less.</p><div class="scroll tall"><table class="doc-table" id="distTbl"></table></div></div>
       <div class="card" style="margin-top:16px" id="codeCard"><h3>By levy code</h3><p class="note" id="codeNote"></p><div class="scroll"><table class="doc-table" id="codeTbl"></table></div></div>
@@ -900,7 +900,7 @@ details.more{margin:14px 0}details.more summary{cursor:pointer;font-weight:600;c
 <script>
 {
 const $ = id => document.getElementById(id);
-const VERSION = 'v1.4'; // shown on every export; also update the line above the page title
+const VERSION = 'v1.5'; // shown on every export; also update the line above the page title
 const PAGE = {
   only: 'R',
   least: 'The smallest version is one column: the assessed value of every taxed account at $25,000 or less, plus two county totals, the total taxable value and the average levy rate.',
@@ -1586,7 +1586,7 @@ const codeBody = l => l.map(c => [c.k, fmt0(c.homes), money(c.E), share4(c.E, c.
 const homeLine = (r, home) => r.homes ? `A ${money(home)} home would pay ${cents(r.homeAdd)} more a year on average.` + (r.dist && r.hi !== r.lo ? ` That runs from ${cents(r.lo.add)} in levy code ${r.lo.k} to ${cents(r.hi.add)} in ${r.hi.k}.` : '') : `A ${money(home)} home would pay about ${cents(r.homeAdd)} more a year.`;
 // Districts whose rate cannot rise any more. They collect less instead of passing the tax on.
 const capped = r => (r.dist || []).filter(d => d.lost > 0 && d.V > d.E).sort((a, z) => z.lost - a.lost);
-const capTitle = 'Districts that would collect less because of a rate cap';
+const capTitle = 'Taxing districts that would lose money';
 const countWord = n => ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine'][n] || fmt0(n);
 function capWords(r, b, brief) {
   if (!b.p.levyOn) return 'Not checked. Some districts are already at the highest rate the law allows, and they would lose money instead of shifting it. Finding them takes the rate of each levy.';
@@ -1594,8 +1594,10 @@ function capWords(r, b, brief) {
   return `${countWord(l.length)} ${l.length === 1 ? 'levy is' : 'levies are'} at the highest rate the law allows, or would reach it. ${l.length === 1 ? 'Its rate' : 'Their rates'} cannot rise enough to make up the difference, so ${l.length === 1 ? 'it' : 'together they'} would collect ${money(l.reduce((a, d) => a + d.lost, 0))} less a year.${brief ? '' : ' ' + b.p.scope}`;
 }
 const capHead = [['Levy', 0], ['Rate now', 1], ['Highest rate allowed', 1], ['Would collect less, per year', 1], ['Share of its levy', 1]], capBody = r => { const l = capped(r); return [...l.map(d => [d.name, rate4(d.rate), rate4(d.limit), money(d.lost), share4(d.lost, d.rate * d.V / 1000)]), ...(l.length > 1 ? [['All', '', '', money(l.reduce((a, d) => a + d.lost, 0)), '']] : [])]; };
-const capReport = (r, b) => { const l = capped(r); return `<h2>${capTitle}</h2><p>${esc(capWords(r, b, true))}</p>${l.length ? rTable(capHead, capBody(r), {mark: l.length > 1 ? l.length : -1}) : ''}`; };
-const capLead = r => { const l = capped(r); return l.length ? ` Another ${money(l.reduce((a, d) => a + d.lost, 0))} would be lost, because ${countWord(l.length).toLowerCase()} ${l.length === 1 ? 'levy is' : 'levies are'} at a rate cap.` : ''; };
+const capReport = (r, b) => { const l = capped(r); return `<h2>${capTitle}</h2><p>${esc(l.length ? 'These levies are at the highest rate the law allows, so their rates cannot rise to make up the difference.' : capWords(r, b, true))}</p>${l.length ? rTable(capHead, capBody(r), {mark: l.length > 1 ? l.length : -1}) : ''}`; };
+// Names the districts that lose money, largest first, so a reader does not have to find the table.
+const capNames = l => { const t = l.slice(0, 3).map(d => `${d.name} (${money(d.lost)})`), more = l.length - t.length; if (more) t.push(plural(more, 'other levy').replace('levys', 'levies')); return t.length < 2 ? t.join('') : t.length === 2 ? t.join(' and ') : t.slice(0, -1).join(', ') + ', and ' + t[t.length - 1]; };
+const capLead = r => { const l = capped(r); return l.length ? ` ${l.length === 1 ? 'One taxing district levy' : countWord(l.length) + ' taxing district levies'} would lose ${money(l.reduce((a, d) => a + d.lost, 0))} a year that cannot shift, because ${l.length === 1 ? 'it is' : 'they are'} at a rate cap: ${capNames(l)}.` : ''; };
 function renderShift(r, b, home, label) {
   const w = whoPays(r, b, label); $('whoFind').textContent = homeLine(r, home);
   { const l = capped(r); $('capFind').textContent = capWords(r, b); $('capBox').hidden = !l.length; if (l.length) table('capTbl', capHead, capBody(r), {mark: l.length > 1 ? l.length : -1}); }
@@ -1684,7 +1686,7 @@ function reportBody(headline, body, how) {
 }
 const reportPage = inner => `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(PAGE.report)}: ${esc(countyName() || baseName())}</title><style>body{margin:0;background:#fbfaf5}@page{size:letter;margin:.45in .5in}.printbar{background:#2d5e40;color:#fff;padding:8px 16px;display:flex;gap:12px;align-items:center;justify-content:center;font:14px "Segoe UI",Roboto,Arial,sans-serif}.printbar button{font:inherit;font-weight:600;background:#fff;color:#2d5e40;border:0;border-radius:3px;padding:6px 14px;cursor:pointer}.printbar button:focus-visible{outline:3px solid #f2c94c;outline-offset:2px}@media print{.printbar{display:none}body{background:#fff}}${REPORT_CSS}</style></head><body><div class="printbar" role="region" aria-label="Print"><span>To save as PDF, print and choose "Save as PDF."</span><button type="button" onclick="window.print()">Print or save as PDF</button></div>${inner}</body></html>`;
 const rTable = (h, b, o) => '<div class="tw"><table>' + tableHtml(h, b, o) + '</table></div>', cols2 = (a, b, left) => a && b ? `<div class="cols${left ? ' left' : ''}"><div>${a}</div><div>${b}</div></div>` : a || b || '';
-const REPORT_ROWS = 10;
+const REPORT_ROWS = 8;
 // Who pays, with the bar in the row. Small types are added together so the table stays short.
 function whoReport(r, b, home, label) {
   const w = whoPays(r, b, label); let l = w.rest.filter(g => g.ch >= .5 || g.n === null);
@@ -1978,7 +1980,7 @@ function reportInner() {
   const kinds = `<h2>The newly exempt accounts</h2>${rTable([['Type', 0], ['Accounts', 1], ['Value', 1], ['Property tax', 1], ...(k ? [['Assessments', 1]] : [])], kindBody(r).map(x => [({'Mobile home, personal property roll': 'Mobile homes', 'Business personal property': 'Business'})[x[0]] || x[0], ...x.slice(1, k ? 5 : 4)]), {mark: have.type ? 3 : 0})}`;
   const words = `<p class="note">${esc([burdenWords(r), cliffWords(r, c)].filter(Boolean).join(' '))}</p>`;
   const charges = have.sa ? `<h2>Special assessments no longer billed</h2><p>${esc(saWords(r))}</p>${l.length ? rTable([['Charge', 0], ['Accounts', 1], ['Dollars', 1], ['Share of that charge', 1]], saBody(l.slice(0, REPORT_ROWS))) + (saNote(l) ? `<p class="note">${esc(saNote(l))}</p>` : '') : ''}` : '';
-  return reportBody(`Raising the $500 exemption (RCW 84.36.015) to ${money(r.T)}`, `<p class="lead">${esc(leadWords(r, c))}</p><div class="kpis">${kpis(kpiList(r, c))}</div>${timeReport(timeSaved(r, c.time), c.time)}${whoReport(r, c.b, c.home, FIRST)}${ladder ? cols2(kinds + words, ladder, k) : kinds + words}${charges}${levyReport(r, c.home, l.length ? 4 : REPORT_ROWS)}`,
+  return reportBody(`Raising the $500 exemption (RCW 84.36.015) to ${money(r.T)}`, `<p class="lead">${esc(leadWords(r, c))}</p><div class="kpis">${kpis(kpiList(r, c))}</div>${timeReport(timeSaved(r, c.time), c.time)}${whoReport(r, c.b, c.home, FIRST)}${ladder ? cols2(kinds + words, ladder, k) : kinds + words}${charges}${levyReport(r, c.home, l.length ? 3 : REPORT_ROWS)}`,
     `The threshold is ${c.p}% of ${money(c.med)}${c.auto ? ', the median single family home in the file, not the Department of Revenue figure' : ''}, rounded to ${money(c.T)}. An account assessed at or under it is exempt. ${have.typed ? '' : `Today's exceptions are ${c.o.keep ? 'kept' : 'dropped'}, and business personal property is ${c.o.noP ? 'left out' : 'included'}. `}${HOW_SHORT} ${scopeWords(r, c.b)}${rateWords(c.b)}${highWords()}`);
 }
 async function exportWorkbook() {

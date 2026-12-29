@@ -2,6 +2,15 @@
 
 Changes to the tools in this repository, newest first. Each entry says what changed, whether results change, and where the evidence is.
 
+## Two exemption calculators, v1.5
+
+- **Taxing districts that would lose money are named in the first paragraph** of the results and the report, with the dollars each would lose. Before, the paragraph gave only a total, and the names were in a table further down.
+- Each page now says in its introduction that districts at a rate cap would lose money, not shift it.
+- One leftover line on the personal property page now says today's exemption is only for a head of family.
+- The personal property documentation lists what the Department of Revenue publishes for a statewide version, and what is missing.
+
+**Results:** no figure changes. **Evidence:** the Validation section of each tool's page in `docs/tools/`.
+
 ## Two exemption calculators, v1.4
 
 - **Correction: today's $15,000 exemption is only for a head of family.** The personal property page read as if every business had it. It now says that every other business files a listing and pays tax from the first dollar.
