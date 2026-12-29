@@ -11,7 +11,7 @@ The MIT License on this repository covers the code and text written for the libr
 | Library | Version | License | Copyright | Embedded in |
 |---|---|---|---|---|
 | xlsx-js-style (a fork of SheetJS Community Edition 0.18.5) | 1.2.0 | Apache License 2.0 | SheetJS LLC and the xlsx-js-style contributors | `sales-ratio/index.html` |
-| pdf.js (npm `pdfjs-dist`) | 3.11.174 | Apache License 2.0 | Mozilla Foundation | `skagit/LevyRateSheetBuilder/index.html` |
+| pdf.js (npm `pdfjs-dist`) | 3.11.174 | Apache License 2.0 | Mozilla Foundation | `skagit/LevyRateSheetBuilder/index.html`, `legislative-modeling/personal-property-exemption/index.html`, `legislative-modeling/low-value-exemption/index.html` |
 | pdfmake | 0.2.7 | MIT | Copyright (c) 2014-2015 bpampuch | `skagit/LevyRateSheetBuilder/index.html` |
 | jsPDF | 2.5.1 | MIT | (c) 2010-2021 James Hall, https://github.com/MrRio/jsPDF; (c) 2015-2021 yWorks GmbH, https://www.yworks.com/ | `skagit/AllStaffAgendaBuilder/index.html` |
 | JSZip | 3.10.1 | MIT or GPL version 3, at the user's choice. This library uses it under the MIT license | Copyright (c) 2009-2016 Stuart Knightley, David Duponchel, Franz Buchinger, António Afonso | `skagit/AllStaffAgendaBuilder/index.html` |

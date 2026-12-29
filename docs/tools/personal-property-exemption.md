@@ -2,7 +2,7 @@
 
 **Live:** [/legislative-modeling/personal-property-exemption/](https://mav2clu50.github.io/WSACA/legislative-modeling/personal-property-exemption/)
 **Audience:** legislators, assessors, and businesses
-**Status:** v1.0, live but not yet listed on the home page or the Skagit page, independent analysis, December 2026
+**Status:** v1.1, live but not yet listed on the home page or the Skagit page, independent analysis, December 2026
 
 > Raising this exemption is a 2027 priority of county assessors and WACO. The calculator is the work of Danny Hagen, Skagit County Assessor. WSACA has not reviewed or endorsed it.
 
@@ -39,16 +39,26 @@ These names in Skagit's AssessorData.txt are read without changes:
 |---|---|
 | Parcel Number, PropType, Levy Code | `account_id`, `account_type`, `levy_code` |
 | Assessed Value, Taxable Value | the same |
-| General Taxes, with Tax Statement Taxable Value | the rate on current bills, as a check on the levy rates |
+| Total Taxes, less Tot Special Assessments | property tax billed, and a check on the levy rates. General Taxes is an empty column in the download |
 | Tot Special Assessments | `special_assessments` |
 | Land Use | type of property, from the DOR code in parentheses |
 | Exemptions, Current Use Adjustment, Timber Land Value | today's exceptions |
 | Owner Name | grouping business accounts by owner |
 | Tax Year | the year with the most rows is kept |
+| Inactive Date | inactive accounts with no value are left out |
 
-Pipe and tab files are read with no quote handling, because legal descriptions hold inch marks. A line with the wrong number of columns is skipped and counted. A zip is opened in the browser. Nothing is sent anywhere, and the page holds no account data.
+Pipe and tab files are read with no quote handling, because legal descriptions hold inch marks. A line with the wrong number of columns is skipped and counted. A zip is opened in the browser. Several files can be dropped at once. The Land and Improvements files hold no account values, so they are named and set aside. Nothing is sent anywhere, and the page holds no account data.
 
-**Levy rates,** one row for each levy in each levy code: `levy_code`, `district`, `rate`, and an optional `rate_limit`. "Use Skagit County 2026 rates" loads 58 levies in 107 codes from Tax District Levy Trends. Every code adds to its certified rate within $0.0015. Only Upper Skagit Library has a limit entered, $0.50 (RCW 27.12.050), because its certified rate is already there. Update them each year with Levy Trends.
+**Totals are worked out from the file:**
+
+- Property tax is its own column when that has amounts in it. If not, it is total taxes less special assessments. The page tests this on accounts with no taxable value, which should owe exactly their special assessments.
+- An account with a tax bill and no value (666 in the December 2026 download) gets a taxable value of its bill divided by its levy code's rate.
+- Rows that repeat an account with the same values are counted once.
+- The page lists each of these when it happens.
+
+**Levy rate sheet (PDF).** A levy line is used only if its value times its rate gives its tax. For Skagit, the levies in each code come from Tax District Levy Trends and the rates come from the sheet, and a levy code is used only if its levies add up to the rate printed for it. The 2026 sheet and the sheet made by the Levy Rate Sheet Builder both read in full: 58 levies, 107 of 107 codes. Other counties get one rate for each levy code, which gives the shift by levy code but not by levy. A scanned sheet cannot be read.
+
+**Levy rates file,** one row for each levy in each levy code: `levy_code`, `district`, `rate`, and an optional `rate_limit`. "Use Skagit County 2026 rates" loads 58 levies in 107 codes from Tax District Levy Trends. Every code adds to its certified rate within $0.0015. Only Upper Skagit Library has a limit entered, $0.50 (RCW 27.12.050), because its certified rate is already there. Update them each year with Levy Trends.
 
 ## How the shift is calculated
 
@@ -59,7 +69,7 @@ Pipe and tab files are read with no quote handling, because legal descriptions h
 5. A file with no taxed real property over $100,000, or one that adds to less than about 90 percent of the total typed in, is treated as part of a county. The rest is the typed total less the file, taxed at the average rate.
 6. The home figure weights each levy code by its single family accounts. Without them, it is the tax that shifts divided by the taxable value left, times the home value.
 
-Not modeled: seniors' extra exemption from voted levies, levies that cross the county line (including the state's), the $5.90 and 1 percent limits, and any change in behavior. The roll can be one tax year ahead of the rates.
+Not modeled: seniors' extra exemption from voted levies, levies that cross the county line (including the state's), the $5.90 and 1 percent limits, and any change in behavior. The Skagit download carries next year's values beside this year's bills, so today's values are taxed at this year's rates.
 
 ## Validation
 
@@ -70,7 +80,9 @@ Checked December 29, 2026:
 - Eleven levels of data, from one column to everything, were recomputed the same way for both calculators: 405 figures, no mismatches. Each level also made its report, workbook, and account file.
 - Also tried: a one column file with no header, an Excel file with two sheets, a missing or impossible county total, a whole county with no account type (refused), a rates file with two rates for one district (refused), a rates file covering one levy code, a wrong file, both report downloads, the workbook (opened with openpyxl), and phone width.
 
-**Not tested:** the real Skagit download, another county's roll, Microsoft Excel, and browsers other than Chrome.
+Checked again for v1.1 on the real Skagit download of December 2026 and the 2026 levy rate sheet: a separate script recomputed 45 figures from the raw file, with no mismatches. The value in the file came to 100.6 percent of the total on the levy sheet, and the levy rates to 101.9 percent of the property tax billed.
+
+**Not tested:** another county's real roll or levy sheet, Microsoft Excel, and browsers other than Chrome.
 
 ## Updating
 
