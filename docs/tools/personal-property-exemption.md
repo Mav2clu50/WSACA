@@ -2,7 +2,7 @@
 
 **Live:** [/legislative-modeling/personal-property-exemption/](https://mav2clu50.github.io/WSACA/legislative-modeling/personal-property-exemption/)
 **Audience:** legislators, assessors, and businesses
-**Status:** v1.1, live but not yet listed on the home page or the Skagit page, independent analysis, December 2026
+**Status:** v1.2, live but not yet listed on the home page or the Skagit page, independent analysis, December 2026
 
 > Raising this exemption is a 2027 priority of county assessors and WACO. The calculator is the work of Danny Hagen, Skagit County Assessor. WSACA has not reviewed or endorsed it.
 
@@ -60,6 +60,16 @@ Pipe and tab files are read with no quote handling, because legal descriptions h
 
 **Levy rates file,** one row for each levy in each levy code: `levy_code`, `district`, `rate`, and an optional `rate_limit`. "Use Skagit County 2026 rates" loads 58 levies in 107 codes from Tax District Levy Trends. Every code adds to its certified rate within $0.0015. Only Upper Skagit Library has a limit entered, $0.50 (RCW 27.12.050), because its certified rate is already there. Update them each year with Levy Trends.
 
+## Typing the numbers in
+
+For a county that cannot get a file, "Type in the numbers" in step 2 asks for the total taxable value, the total property tax, and the count and taxable value of business accounts in five sizes. The sizes break at $15,000, $25,000, $50,000, and $100,000, so the amounts in step 3 have to be from that list. With those, the result is exact: everything at or under the amount is exempt, and each account over it saves the amount. Types of property are optional and show who pays.
+
+The page turns the numbers into a stand in roll with the same counts and values, so typed numbers and files use the same math. The shift is spread at the county average rate, with no results by levy code or levy. An average that does not fit its row, or totals that make an impossible rate, are refused with the reason.
+
+## The report
+
+About two letter pages, or one from typed numbers. It shows the county, which is filled in from the roll or the levy sheet when either one names it, and has to be chosen before the report is made. "Print the report" and the browser's own print command both print the report, not the page. It lists 14 levies and 14 levy codes. The workbook has them all.
+
 ## How the shift is calculated
 
 1. For each levy: dollars = rate x taxable value of every account in its codes. New rate = dollars / (taxable value less value exempted), stopped at the rate limit if there is one.
@@ -81,6 +91,8 @@ Checked December 29, 2026:
 - Also tried: a one column file with no header, an Excel file with two sheets, a missing or impossible county total, a whole county with no account type (refused), a rates file with two rates for one district (refused), a rates file covering one levy code, a wrong file, both report downloads, the workbook (opened with openpyxl), and phone width.
 
 Checked again for v1.1 on the real Skagit download of December 2026 and the 2026 levy rate sheet: a separate script recomputed 45 figures from the raw file, with no mismatches. The value in the file came to 100.6 percent of the total on the levy sheet, and the levy rates to 101.9 percent of the property tax billed.
+
+Checked for v1.2: 58 figures from typed numbers recomputed by hand arithmetic in a separate script, no mismatches, and every earlier check run again. The report from the real Skagit files went from 6 pages to 2.
 
 **Not tested:** another county's real roll or levy sheet, Microsoft Excel, and browsers other than Chrome.
 

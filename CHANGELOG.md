@@ -2,6 +2,17 @@
 
 Changes to the tools in this repository, newest first. Each entry says what changed, whether results change, and where the evidence is.
 
+## Two exemption calculators, v1.2
+
+- **The report fits on about two pages.** It ran to six from the real Skagit files, most of them half empty. Bars now sit inside the table, short tables sit side by side, and nothing forces a new page.
+- **The report shows the county.** The page fills it in when the roll or levy sheet names it. If not, it asks before making the report.
+- **Print the report** from the page, with no download. The browser's print command prints the report too.
+- **Type in the numbers.** A county with no file can enter a few totals instead.
+
+**What we learned.** Keeping each section whole on a page sounds tidy, but with long tables it leaves most of the paper blank. The report had been checked on screen and on a small sample, not on a real county's print.
+
+**Results:** no change. **Evidence:** the Validation section of each tool's page in `docs/tools/`.
+
 ## Two exemption calculators, v1.1
 
 - **The page does the total math.** It works out property tax, total taxable value, and the average rate from the roll. The Skagit download has an empty General Taxes column, so property tax is total taxes less special assessments.
