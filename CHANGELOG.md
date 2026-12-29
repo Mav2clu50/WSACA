@@ -2,6 +2,16 @@
 
 Changes to the tools in this repository, newest first. Each entry says what changed, whether results change, and where the evidence is.
 
+## Skagit page: Comparable Sales, public v0.29 and office v0.32 (December 29, 2026)
+
+- **Version numbers, and one sentence on the office card,** on this page and in the docs. They had stayed at 0.26 since December 25, so this covers several releases. In the tool's own repository:
+  - **Both pages:** distance counts in the score and shows for every sale. Beds, baths, size, and sale date show on every row.
+  - **Public page:** it explains why Zillow or Redfin shows a different number, and gives the appeal deadline.
+  - **Office page:** it reads scanned appeals, drafts in the office's own wording, starts an appeal packet from a parcel number alone, and now lists the most similar sales, as the public page does.
+  - The change logs for the [public page](https://github.com/Mav2clu50/skagit-comparable-sales/blob/main/changes/public.md) and the [office page](https://github.com/Mav2clu50/skagit-comparable-sales/blob/main/changes/office.md) have the details.
+
+**No results change** in any tool in this library.
+
 ## Sales Ratio Analysis v1.6 (December 2026)
 
 Fixes the 12 problems found in an audit of v1.5 by ten fictional users, run on real public sales and made up files, and builds the four other ideas the audit raised.

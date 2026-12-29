@@ -2,14 +2,14 @@
 
 **Office page:** [mav2clu50.github.io/skagit-comparable-sales](https://mav2clu50.github.io/skagit-comparable-sales/), for appraisers, appeal staff, and front counter staff
 **Public page:** [public.html](https://mav2clu50.github.io/skagit-comparable-sales/public.html), for homeowners. It is a separate file without the appeal packets, settings, or other office tools
-**Status:** office page 0.26 and public page 0.26, both in testing. Each page has its own version and its own list of changes: [office](https://github.com/Mav2clu50/skagit-comparable-sales/blob/main/changes/office.md), [public](https://github.com/Mav2clu50/skagit-comparable-sales/blob/main/changes/public.md)
+**Status:** office page 0.32 and public page 0.29, both in testing. Each page has its own version and its own list of changes: [office](https://github.com/Mav2clu50/skagit-comparable-sales/blob/main/changes/office.md), [public](https://github.com/Mav2clu50/skagit-comparable-sales/blob/main/changes/public.md)
 **Full documentation:** [README](https://github.com/Mav2clu50/skagit-comparable-sales#readme) and [guide for other counties](https://github.com/Mav2clu50/skagit-comparable-sales/blob/main/ADOPTING.md)
 
 This page is a short catalog entry. The tool holds real parcel data from Skagit County's public download, and this library does not take parcel data, so the tool and its documentation live in [their own repository](https://github.com/Mav2clu50/skagit-comparable-sales).
 
 ## What it does
 
-Pick a home and it finds the five recent sales most like it. It shows them on a map, side by side, and in a report that prints. Staff can turn the same sales into an appeal packet, a stipulation, a withdrawal, or a first letter to a taxpayer who appeals.
+Pick a home and it finds the five recent sales most like it. It shows them on a map, side by side, and in a report that prints. Staff can turn the same sales into an appeal packet, a stipulation, a withdrawal, or a first letter to a taxpayer who appeals. A packet can start from a petition or from a parcel number alone.
 
 - Each sale has a score from 0 to 100, from size, location, quality, age, condition, style, lot size, sale date, and site. Every weight and limit can be seen and changed in Settings.
 - Each sale is marked more desirable, less desirable, or about the same as the home.
