@@ -2,6 +2,20 @@
 
 Changes to the tools in this repository, newest first. Each entry says what changed, whether results change, and where the evidence is.
 
+## Skagit page: Comparable Sales, how it works and how to make your own (December 29, 2026)
+
+- **New guide** at `skagit/comparable-sales/`. It explains how the page picks its sales, and how any office can make its own.
+- **It leads to a maker** in the tool's own repository. An office types its name, chooses a file, and downloads a finished page with its own homes in it. The maker's [change log](https://github.com/Mav2clu50/skagit-comparable-sales/blob/main/changes/maker.md) says what was tested and what was not.
+- **Links** to the guide from the Skagit page, the general make your own guide, and the docs.
+
+**No results change** in any tool in this library.
+
+## Skagit page: Comparable Sales, public v0.30 and office v0.33 (December 29, 2026)
+
+- **Version numbers, and one sentence on the public card,** on this page and in the docs. In the tool's own repository, v0.30 makes the public page work better on a phone: it can be searched before everything has loaded, Back closes a window without losing the home, and the report shows on the screen before printing. The office page is the same on a computer. The sales picked do not change. The change logs for the [public page](https://github.com/Mav2clu50/skagit-comparable-sales/blob/main/changes/public.md) and the [office page](https://github.com/Mav2clu50/skagit-comparable-sales/blob/main/changes/office.md) have the details.
+
+**No results change** in any tool in this library.
+
 ## Two exemption calculators, v1.0
 
 Two new pages under `legislative-modeling/`. Both answer one question: if value leaves the roll, how much tax shifts, and who pays it?
