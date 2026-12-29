@@ -2,6 +2,19 @@
 
 Changes to the tools in this repository, newest first. Each entry says what changed, whether results change, and where the evidence is.
 
+## Two exemption calculators, v1.2
+
+- **The report fits on about two pages.** It ran to six from the real Skagit files, most of them half empty. Bars now sit inside the table, short tables sit side by side, and nothing forces a new page.
+- **The report shows the county.** The page fills it in when the roll or levy sheet names it. If not, it asks before making the report.
+- **Districts that would collect less** because of a rate cap have their own section on the page and near the top of the report, with the dollars each would lose.
+- **Correction: two capped levies were missed.** Hospital District 2 general is at $0.75 (RCW 70.44.060) and Mount Vernon School District enrichment is at $2.50 (RCW 84.52.0531). Earlier versions capped only Upper Skagit Library, so they shifted tax those districts would lose.
+- **Print the report** from the page, with no download. The browser's print command prints the report too.
+- **Type in the numbers.** A county with no file can enter a few totals instead.
+
+**What we learned.** Keeping each section whole on a page sounds tidy, but with long tables it leaves most of the paper blank. The report had been checked on screen and on a small sample, not on a real county's print. The caps were missed because each district had been entered as one combined rate, which hid that one part was at its cap.
+
+**Results:** changed for Skagit. Less tax shifts and more is lost. On the December 2026 download at $50,000, the shift goes from $495,008 to $443,952 and the loss from $575 to $51,631. At an $11,000 threshold, the shift goes from $124,384 to $115,631 and the loss from $641 to $9,394. No change for other counties. **Evidence:** the Validation section of each tool's page in `docs/tools/`.
+
 ## Two exemption calculators, v1.1
 
 - **The page does the total math.** It works out property tax, total taxable value, and the average rate from the roll. The Skagit download has an empty General Taxes column, so property tax is total taxes less special assessments.
