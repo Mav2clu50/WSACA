@@ -10,7 +10,7 @@ This page is a short catalog entry. The tool holds real parcel data from Skagit 
 
 ## What it does
 
-Pick a home and it finds the five recent sales most like it. It shows them on a map, side by side, and in a report that prints. Staff can turn the same sales into an appeal packet, a stipulation, a withdrawal, or a first letter to a taxpayer who appeals.
+Pick a home and it finds the five recent sales most like it. It shows them on a map, side by side, and in a report that prints. Staff can turn the same sales into an appeal packet, a stipulation, a withdrawal, or a first letter to a taxpayer who appeals. A packet can start from a petition or from a parcel number alone.
 
 - Each sale has a score from 0 to 100, from size, location, quality, age, condition, style, lot size, sale date, and site. Every weight and limit can be seen and changed in Settings.
 - Each sale is marked more desirable, less desirable, or about the same as the home.

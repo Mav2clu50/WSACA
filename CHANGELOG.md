@@ -6,7 +6,17 @@ Changes to the tools in this repository, newest first. Each entry says what chan
 
 - **New guide** at `skagit/comparable-sales/`. It explains how the page picks its sales, and how any office can make its own.
 - **It leads to a maker** in the tool's own repository. An office types its name, chooses a file, and downloads a finished page with its own homes in it. The maker's [change log](https://github.com/Mav2clu50/skagit-comparable-sales/blob/main/changes/maker.md) says what was tested and what was not.
-- **Links** to the guide from the Skagit page, the general make your own guide, and the docs. Version numbers brought up to date: public 0.29, office 0.32.
+- **Links** to the guide from the Skagit page, the general make your own guide, and the docs.
+
+**No results change** in any tool in this library.
+
+## Skagit page: Comparable Sales, public v0.29 and office v0.32 (December 29, 2026)
+
+- **Version numbers, and one sentence on the office card,** on this page and in the docs. They had stayed at 0.26 since December 25, so this covers several releases. In the tool's own repository:
+  - **Both pages:** distance counts in the score and shows for every sale. Beds, baths, size, and sale date show on every row.
+  - **Public page:** it explains why Zillow or Redfin shows a different number, and gives the appeal deadline.
+  - **Office page:** it reads scanned appeals, drafts in the office's own wording, starts an appeal packet from a parcel number alone, and now lists the most similar sales, as the public page does.
+  - The change logs for the [public page](https://github.com/Mav2clu50/skagit-comparable-sales/blob/main/changes/public.md) and the [office page](https://github.com/Mav2clu50/skagit-comparable-sales/blob/main/changes/office.md) have the details.
 
 **No results change** in any tool in this library.
 
