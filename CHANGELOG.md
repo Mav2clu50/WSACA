@@ -6,6 +6,7 @@ Changes to the tools in this repository, newest first. Each entry says what chan
 
 - **The page does the total math.** It works out property tax, total taxable value, and the average rate from the roll. The Skagit download has an empty General Taxes column, so property tax is total taxes less special assessments.
 - **A levy rate sheet can be loaded as a PDF.** Skagit's gives every levy. Other counties' sheets give a rate for each levy code.
+- Fire District 24 and its EMS levy are listed separately, not as one combined rate.
 - **Several files at once.** The Land and Improvements files are recognized and set aside. A wrong file no longer clears the roll already loaded.
 - Accounts with a bill and no value get a value from the bill. Repeated rows are counted once. Inactive accounts are left out.
 - The low value calculator fills in the median from the single family homes in the file, and says to replace it with the Department of Revenue's figure.
