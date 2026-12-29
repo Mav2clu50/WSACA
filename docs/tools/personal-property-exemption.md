@@ -2,19 +2,20 @@
 
 **Live:** [/legislative-modeling/personal-property-exemption/](https://mav2clu50.github.io/WSACA/legislative-modeling/personal-property-exemption/)
 **Audience:** legislators, assessors, and businesses
-**Status:** v1.2, live but not yet listed on the home page or the Skagit page, independent analysis, December 2026
+**Status:** v1.3, live but not yet listed on the home page or the Skagit page, independent analysis, December 2026
 
 > Raising this exemption is a 2027 priority of county assessors and WACO. The calculator is the work of Danny Hagen, Skagit County Assessor. WSACA has not reviewed or endorsed it.
 
 ## What it answers
 
-If the personal property exemption in RCW 84.36.110(2) rises from $15,000 to $50,000, how much tax shifts, and who pays it? It tests the dollar amount, not the wording of any one bill. HB 1077 (prefiled December 14, 2026) uses the same amount.
+If the personal property exemption in RCW 84.36.110(2) rises from $15,000 to $50,000, how much tax shifts, and who pays it? It tests what county assessors are asking for, not the wording of any one bill.
 
 ## Who gets the exemption
 
 - Every business personal property account (type P). Today's exemption is limited to a head of family; this assumes the new one is not.
 - One for each owner, or one for each account, by a checkbox. With names and no owner number, two spellings are two owners.
 - An assessed value $15,000 or less above the taxable value is read as today's head of family exemption, and the new amount replaces it. A larger gap is another exemption and stays. An account under $500 with no taxable value is exempt under RCW 84.36.015 and stays that way.
+- An exempt owner signs an affidavit instead of filing a listing. This affects only the time saved, not the tax.
 - An owner's leftover value is spread across the accounts in proportion to taxable value.
 
 ## The files
@@ -60,6 +61,23 @@ Pipe and tab files are read with no quote handling, because legal descriptions h
 
 **Levy rates file,** one row for each levy in each levy code: `levy_code`, `district`, `rate`, and an optional `rate_limit`. "Use Skagit County 2026 rates" loads 66 levies in 107 codes from Tax District Levy Trends. Every code adds to its certified rate within $0.002. School levies and Hospital District 2 are split into parts, because a cap applies to one part and not the other. Update them each year with Levy Trends.
 
+## Time saved
+
+The page and the report show the hours a year that owners and county staff would save, and what that time is worth. Hours = accounts that would owe nothing x (minutes now less minutes still needed) / 60. Every box can be changed, and clearing the minutes now leaves that line out.
+
+| Whose time | Minutes now | Minutes after | Cost per hour |
+|---|---|---|---|
+| Business owners | 120 | 10 | $47.39 |
+| County staff, Assessor and Treasurer | 30 | 5 | $67.79 |
+
+This assumes the wording county assessors want: an exempt owner signs an affidavit each year that their business personal property is under the limit, and files no listing. If a bill passes with a different filing rule, change the minutes to match.
+
+- **The minutes are starting estimates, not a study.** No Washington time study was found. The 2 hours for a business is the low end of what one tax preparer (Tax Shark Inc.) says the listing takes, and that page gives no source. The rest are placeholders. A county should put in its own.
+- **The hourly costs** are average pay and benefits from the Bureau of Labor Statistics, Employer Costs for Employee Compensation, September 2026: private industry for owners, state and local government for staff.
+- The page also counts the accounts whose yearly bill is less than this time is worth.
+- Businesses that would owe less, but not zero, still file a listing, so no time is counted for them.
+- Tennessee's experience is a caution on staff time. After it let small businesses certify instead of itemize, owners reported saving time, but most assessors there told the state's advisory commission that their own costs did not change ([June 2026 memo](https://www.tn.gov/content/dam/tn/tacir/commission-meetings/2026june/2026June_Tab9PersonalPropertyTax_Memo.pdf)).
+
 ## Typing the numbers in
 
 For a county that cannot get a file, "Type in the numbers" in step 2 asks for the total taxable value, the total property tax, and the count and taxable value of business accounts in five sizes. The sizes break at $15,000, $25,000, $50,000, and $100,000, so the amounts in step 3 have to be from that list. With those, the result is exact: everything at or under the amount is exempt, and each account over it saves the amount. Types of property are optional and show who pays.
@@ -68,7 +86,7 @@ The page turns the numbers into a stand in roll with the same counts and values,
 
 ## The report
 
-About two letter pages, and one or two from typed numbers. It shows the county, which is filled in from the roll or the levy sheet when either one names it, and has to be chosen before the report is made. "Print the report" and the browser's own print command both print the report, not the page. It lists 14 levies and 14 levy codes. The workbook has them all.
+About two letter pages, and one or two from typed numbers. It shows the county, which is filled in from the roll or the levy sheet when either one names it, and has to be chosen before the report is made. "Print the report" and the browser's own print command both print the report, not the page. It lists 10 levies and 10 levy codes. The workbook has them all.
 
 ## Rate caps
 
@@ -115,7 +133,9 @@ Checked again for v1.1 on the real Skagit download of December 2026 and the 2026
 
 Checked for v1.2: 58 figures from typed numbers recomputed by hand arithmetic in a separate script, no mismatches, and every earlier check run again. The report from the real Skagit files went from 6 pages to 2.
 
-**Not tested:** another county's real roll or levy sheet, Microsoft Excel, and browsers other than Chrome.
+Checked for v1.3: the hours, their value, and the count of accounts billed less than that time is worth were recomputed from the real files in a separate script, for all three amounts in both calculators. With the earlier figures that is 108, with no mismatches. Every earlier check was run again, and tax figures did not change. Also tried: each time box cleared, and minutes after larger than minutes now (refused). Both reports from the real files print on 2 pages.
+
+**Not tested:** the minutes themselves, another county's real roll or levy sheet, Microsoft Excel, and browsers other than Chrome.
 
 ## Updating
 
