@@ -2,6 +2,22 @@
 
 Changes to the tools in this repository, newest first. Each entry says what changed, whether results change, and where the evidence is.
 
+## Two exemption calculators, v1.0
+
+Two new pages under `legislative-modeling/`. Both answer one question: if value leaves the roll, how much tax shifts, and who pays it?
+
+- **Personal Property Exemption Calculator.** Raising the $15,000 exemption to $50,000, or any amount.
+- **Low Value Exemption Calculator.** Raising the $500 in RCW 84.36.015.
+- Both start from one column and two county totals, and show more as more data is added. The page lists what the loaded data can and cannot show.
+- The Skagit public data download loads as it is, still zipped.
+- Skagit's certified 2026 rates for 107 levy codes are built in, taken from Tax District Levy Trends. Other counties load a three column rates file. Without rates, the shift is spread by county average.
+- Results by type of property, by levy, by levy code, and for an example home, with a printed report, a workbook, and an account file.
+- Live at their own addresses. Not yet listed on the home page, the Skagit page, or in `README.md`.
+
+**What we learned.** The first draft took a file of only the exempt accounts and gave one county average. That could say how much shifts but not who pays it. That answer needs every account and the levies in each code. A small file still gives a useful first number, but it runs high, so the page says why.
+
+**Results in other tools:** no change. **Evidence:** the Validation section of each tool's page in `docs/tools/`.
+
 ## Skagit page: Comparable Sales, public v0.29 and office v0.32 (December 29, 2026)
 
 - **Version numbers, and one sentence on the office card,** on this page and in the docs. They had stayed at 0.26 since December 25, so this covers several releases. In the tool's own repository:
