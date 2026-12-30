@@ -2,7 +2,7 @@
 
 **Live:** [/legislative-modeling/personal-property-exemption/](https://mav2clu50.github.io/WSACA/legislative-modeling/personal-property-exemption/)
 **Audience:** legislators, assessors, and businesses
-**Status:** v1.5, live but not yet listed on the home page or the Skagit page, independent analysis, December 2026
+**Status:** v1.6, live but not yet listed on the home page or the Skagit page, independent analysis, December 2026
 
 > Raising this exemption is a 2027 priority of county assessors and WACO. The calculator is the work of Danny Hagen, Skagit County Assessor. WSACA has not reviewed or endorsed it.
 
@@ -70,19 +70,28 @@ Neither one has owner names, so each account gets its own exemption and the resu
 
 **Levy rates file,** one row for each levy in each levy code: `levy_code`, `district`, `rate`, and an optional `rate_limit`. "Use Skagit County 2026 rates" loads 66 levies in 107 codes from Tax District Levy Trends. Every code adds to its certified rate within $0.002. School levies and Hospital District 2 are split into parts, because a cap applies to one part and not the other. Update them each year with Levy Trends.
 
-## Time saved
+## Time and mailing saved
 
-The page and the report show the hours a year that owners and county staff would save, and what that time is worth. Hours = accounts that would owe nothing x (minutes now less minutes still needed) / 60. Every box can be changed, and clearing the minutes now leaves that line out.
+The page and the report show the hours a year that owners and county staff would save, the mail the county would not send, and what each is worth. Hours = accounts that would owe nothing x (minutes now less minutes still needed) / 60. Every box can be changed, and clearing the minutes now leaves that line out.
 
 | Whose time | Minutes now | Minutes after | Cost per hour |
 |---|---|---|---|
-| Business owners | 120 | 10 | $47.39 |
-| County staff, Assessor and Treasurer | 30 | 5 | $67.79 |
+| Business owners | 120 | 10 | $50 |
+| County staff, Assessor and Treasurer together | 45 | 5 | $50 |
+
+| Mail for each account | Pieces a year | Cost for each |
+|---|---|---|
+| Change of value notice | 1 | $1.00 |
+| Tax statement | 1 | $1.00 |
+| Reminder, for the second half or past due tax | 1 | $1.00 |
 
 This assumes the wording county assessors want: an exempt owner signs an affidavit each year that their business personal property is under the limit, and files no listing. If a bill passes with a different filing rule, change the minutes to match.
 
-- **The minutes are starting estimates, not a study.** No Washington time study was found. The 2 hours for a business is the low end of what one tax preparer (Tax Shark Inc.) says the listing takes, and that page gives no source. The rest are placeholders. A county should put in its own.
-- **The hourly costs** are average pay and benefits from the Bureau of Labor Statistics, Employer Costs for Employee Compensation, September 2026: private industry for owners, state and local government for staff.
+- **The minutes are starting estimates, not a study.** No Washington time study was found. The 45 staff minutes are the Skagit County Assessor's. The 2 hours for a business is the low end of what one tax preparer (Tax Shark Inc.) says the listing takes, and that page gives no source. The rest are placeholders. A county should put in its own.
+- **$50 an hour is a round figure** chosen by the Skagit County Assessor. For comparison, average pay and benefits are $47.39 in private industry and $67.79 in state and local government (Bureau of Labor Statistics, Employer Costs for Employee Compensation, September 2026). At the federal figure for government, the staff line would be about a third higher.
+- **The $1.00 for each piece** is $0.78 metered postage (July 12, 2026) and an estimate of $0.22 for paper and printing. A county that sends statements by email, or presorts its mail, pays less.
+- **Change of value notices:** RCW 84.40.045 requires them only for real property. A county that does not send them for personal property should enter 0.
+- The listing form is not counted, because the affidavit would take its place in the mail.
 - The page also counts the accounts whose yearly bill is less than this time is worth.
 - Businesses that would owe less, but not zero, still file a listing, so no time is counted for them.
 - Tennessee's experience is a caution on staff time. After it let small businesses certify instead of itemize, owners reported saving time, but most assessors there told the state's advisory commission that their own costs did not change ([June 2026 memo](https://www.tn.gov/content/dam/tn/tacir/commission-meetings/2026june/2026June_Tab9PersonalPropertyTax_Memo.pdf)).
@@ -188,6 +197,8 @@ Checked for v1.4: the new figures below were recomputed from the real files in a
 Checked for v1.5 on the real Pierce and Clark downloads of December 2026, exactly as they come: a separate script worked out 72 figures from the raw files for both calculators and every amount, with no mismatches. At $50,000 Pierce comes to $2,872,807 and Clark to $2,154,581, with one exemption for each account. Every earlier check was run again, with no mismatches, and no Skagit figure with levy rates changed. Also tried: the state report loaded as a levy sheet (refused), a county chosen or changed after the results, state totals typed over, and Clark's files unzipped. All four reports print on 2 pages.
 
 The county summaries were recomputed in a separate script from the state figures: 312 figures, no mismatches.
+
+Checked for v1.6: the new time and mailing figures were recomputed from the real Skagit files in a separate script. With the earlier ones that is 171, with no mismatches, and every earlier check was run again. No tax figure changed. Both Skagit reports print on 2 pages.
 
 **Not tested:** the minutes themselves, another county's real levy sheet, Microsoft Excel, and browsers other than Chrome.
 
