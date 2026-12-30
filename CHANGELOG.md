@@ -2,6 +2,16 @@
 
 Changes to the tools in this repository, newest first. Each entry says what changed, whether results change, and where the evidence is.
 
+## Two exemption calculators, v1.6
+
+- **Mailing saved.** The time section now also counts mail the county would not send: a change of value notice, a tax statement, and a reminder for each exempt account, at $1.00 each to start. All four numbers can be changed.
+- **New starting numbers.** Staff time is 45 minutes an account for the Assessor and Treasurer together, up from 30. Owner and staff time are both $50 an hour, instead of $47.39 and $67.79.
+- The report shows county staff time and mailing beside owners' time, with one total.
+
+**What we learned.** RCW 84.40.045 still requires a change of value notice for real property that would be exempt under the low value proposal. Saving that mail takes a change to that law too.
+
+**Results:** no tax figure changes. Hours and their worth change with the new starting numbers. **Evidence:** the Validation section of each tool's page in `docs/tools/`.
+
 ## Two exemption calculators, v1.5
 
 - **Taxing districts that would lose money are named in the first paragraph** of the results and the report, with the dollars each would lose. Before, the paragraph gave only a total, and the names were in a table further down.
