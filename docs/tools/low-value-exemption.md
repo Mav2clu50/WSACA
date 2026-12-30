@@ -2,7 +2,7 @@
 
 **Live:** [/legislative-modeling/low-value-exemption/](https://mav2clu50.github.io/WSACA/legislative-modeling/low-value-exemption/)
 **Audience:** legislators, assessors, treasurers, and special assessment districts
-**Status:** v1.4, live but not yet listed on the home page or the Skagit page, analysis by the proposal's author, December 2026
+**Status:** v1.5, live but not yet listed on the home page or the Skagit page, analysis by the proposal's author, December 2026
 
 > The proposal is a 2027 priority of county assessors, treasurers, and WACO. Danny Hagen, Skagit County Assessor, proposed it and made this calculator. WSACA has not reviewed or endorsed the calculator.
 
@@ -25,7 +25,7 @@ One column is enough to start. Each addition shows more, and the page lists what
 
 | Data | What it shows |
 |---|---|
-| **To start:** `assessed_value` for each taxed account at $25,000 or less, plus the county's total taxable value and average levy rate, typed in | How much tax shifts, what it adds to a home, how many are newly exempt, other thresholds |
+| **To start:** `assessed_value` for each taxed account at $25,000 or less, plus your county. Its total taxable value and average rate come from the state's 2025 report unless you load a levy sheet or type them | How much tax shifts, what it adds to a home, how many are newly exempt, other thresholds |
 | `taxable_value` | Senior and other partial exemptions left out |
 | `preferential` or `land_use_code` | Current use and forest land left out |
 | `special_assessments`, or one column for each charge with a name that begins with `sa_` | What districts would no longer bill |
@@ -53,6 +53,8 @@ These names in Skagit's AssessorData.txt are read without changes:
 
 Pipe and tab files are read with no quote handling, because legal descriptions hold inch marks. A line with the wrong number of columns is skipped and counted. A zip is opened in the browser. Several files can be dropped at once. The Land and Improvements files hold no account values, so they are named and set aside. Nothing is sent anywhere, and the page holds no account data.
 
+**Other county downloads read as they come:** Pierce County's tax account zip and Clark County's PACS open data zip. How each is read is in the [personal property page](personal-property-exemption.md). Neither has special assessments. If a county changes its layout, update `loadPierce` or `loadClark`.
+
 **Totals are worked out from the file:**
 
 - Property tax is its own column when that has amounts in it. If not, it is total taxes less special assessments. The page tests this on accounts with no taxable value, which should owe exactly their special assessments.
@@ -60,7 +62,7 @@ Pipe and tab files are read with no quote handling, because legal descriptions h
 - Rows that repeat an account with the same values are counted once.
 - The page lists each of these when it happens.
 
-**Levy rate sheet (PDF).** A levy line is used only if its value times its rate gives its tax. For Skagit, the levies in each code come from Tax District Levy Trends and the rates come from the sheet, and a levy code is used only if its levies add up to the rate printed for it. The 2026 sheet and the sheet made by the Levy Rate Sheet Builder both read in full: 66 levies, 107 of 107 codes. Other counties get one rate for each levy code, which gives the shift by levy code but not by levy. A scanned sheet cannot be read.
+**Levy rate sheet (PDF).** A levy line is used only if its value times its rate gives its tax. For Skagit, the levies in each code come from Tax District Levy Trends and the rates come from the sheet, and a levy code is used only if its levies add up to the rate printed for it. The 2026 sheet and the sheet made by the Levy Rate Sheet Builder both read in full: 66 levies, 107 of 107 codes. Other counties get one rate for each levy code, which gives the shift by levy code but not by levy. A scanned sheet cannot be read. A PDF with no levies in it is refused, and any rates loaded before it stay.
 
 **Levy rates file,** one row for each levy in each levy code: `levy_code`, `district`, `rate`, and an optional `rate_limit`. "Use Skagit County 2026 rates" loads 66 levies in 107 codes from Tax District Levy Trends. Every code adds to its certified rate within $0.002. School levies and Hospital District 2 are split into parts, because a cap applies to one part and not the other. Update them each year with Levy Trends.
 
@@ -106,9 +108,23 @@ For a county that cannot get a file, "Type in the numbers" in step 2 asks for th
 
 The page turns the numbers into a stand in roll with the same counts and values, so typed numbers and files use the same math. The shift is spread at the county average rate, with no results by levy code or levy. An average that does not fit its row, or totals that make an impossible rate, are refused with the reason.
 
+## The state's figures
+
+Choosing a county brings in figures from the Department of Revenue's [Property Tax Statistics 2025](https://dor.wa.gov/about/statistics-reports/data-statistics/property-tax-statistics/property-tax-statistics-2025), for taxes due in 2025. They fill only what the county has not loaded or typed:
+
+- **Total taxable value**, when the file holds part of the county.
+- **Average rate**, when there is no tax in the file and no levy rates. It is property tax due divided by taxable value, so it can differ by a few cents from the average rate the report prints.
+- **Levies at a rate cap**, when no rate limits are loaded: 86 levies in 24 counties within half a percent of the highest legal rate. A district in two counties is listed in each.
+
+The page and report say when a figure is the state's.
+
+**The loss at each capped levy is an estimate.** It is the levy times the share of value the whole county would lose. The tax that shifts and the home figure still include it, and the page says so. It can run low, because small accounts are not spread evenly and a levy can reach its cap after 2025. For Skagit at $11,000 it gives $7,300 from one levy, and the levy by levy count gives $9,394 from three. Two emergency medical levies printed above $0.50, in Cowlitz and Pacific counties, are left out because the rate does not fit the cap.
+
+**Each year,** replace `STATE` in the script from the new report. In the 2025 report the tables are: Total Assessed Value of All Taxable Property by County (report page 30), Comparison of Property Tax Levies by County (page 39), and Levy Detail, parts 1 to 3 (pages 47 to 93). Compare the levies read with each county total in the report, then keep those at 99.5 percent of the cap or more. All 1,645 levies in the 2025 report were read, and they add up to its county totals.
+
 ## The report
 
-About two letter pages, and one or two from typed numbers. It shows the county, which is filled in from the roll or the levy sheet when either one names it, and has to be chosen before the report is made. "Print the report" and the browser's own print command both print the report, not the page. It lists up to 10 levies and 10 levy codes, or 4 of each when it also lists special assessments by charge. The workbook has them all.
+About two letter pages, and one or two from typed numbers. It shows the county, which is filled in from the roll or the levy sheet when either one names it, and has to be chosen before the report is made. "Print the report" and the browser's own print command both print the report, not the page. It names the districts that would lose money in the first paragraph. It lists up to 8 levies and 8 levy codes, or 3 of each when it also lists special assessments by charge. The workbook has them all.
 
 ## Rate caps
 
@@ -129,7 +145,7 @@ In 2026 three Skagit levies are at their caps: Mount Vernon School District enri
 
 The school and hospital caps were read in the RCW. The rest come from the Department of Revenue's list of statutory maximum rates and general knowledge of the statute, and none of those levies is close to its cap. The levy officer should confirm the table each year.
 
-Not checked: city caps, which depend on whether the city annexed to a fire or library district; port and state levies; and the $5.90 and 1 percent limits. For Skagit in 2026 the highest levy code, 0910, has about $4.53 of levies under the $5.90 limit. Other counties enter caps in the `rate_limit` column of a rates file. A sheet with only a rate for each levy code, or typed numbers, cannot show caps, and the report says so.
+Not checked: city caps, which depend on whether the city annexed to a fire or library district; port and state levies; and the $5.90 and 1 percent limits. For Skagit in 2026 the highest levy code, 0910, has about $4.53 of levies under the $5.90 limit. Other counties enter caps in the `rate_limit` column of a rates file. With no limits loaded, the state's list stands in.
 
 ## How the shift is calculated
 
@@ -159,7 +175,9 @@ Checked for v1.3: the hours, their value, and the count of accounts billed less 
 
 Checked for v1.4: the new figures below were recomputed from the real files in a separate script, for every amount and threshold. With the earlier ones that is 159, with no mismatches. Every earlier check was run again, and no tax figure changed. Both reports from the real files print on 2 pages.
 
-**Not tested:** the minutes themselves, another county's real roll or levy sheet, Microsoft Excel, and browsers other than Chrome.
+Checked for v1.5 on the real Pierce and Clark downloads of December 2026, exactly as they come: a separate script worked out 72 figures from the raw files for both calculators and every amount, with no mismatches. At a threshold of $11,000 Pierce comes to $472,533 and Clark to $226,810. Every earlier check was run again, with no mismatches, and no Skagit figure with levy rates changed. Also tried: the state report loaded as a levy sheet (refused), a county chosen or changed after the results, state totals typed over, and Clark's files unzipped. All four reports print on 2 pages.
+
+**Not tested:** the minutes themselves, another county's real levy sheet, Microsoft Excel, and browsers other than Chrome.
 
 ## Updating
 

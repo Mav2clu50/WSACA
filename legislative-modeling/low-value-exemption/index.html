@@ -716,6 +716,9 @@ details.more{margin:14px 0}details.more summary{cursor:pointer;font-weight:600;c
 #county{max-width:340px}
 @media(max-width:640px){table.typed,table.typed tbody{display:block}table.typed thead{display:none}table.typed tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 10px;padding:10px 0;border-bottom:1px solid var(--rule)}table.typed td{border:0;padding:0;text-align:left}table.typed td:first-child{grid-column:1/-1;font-weight:600}table.typed td[data-l]::before{content:attr(data-l);display:block;font-size:13px;color:var(--ink-mute);margin-bottom:2px}table.typed input{min-width:0}}
 .time-h{font-size:18px;margin:22px 0 2px}
+.dup{border:1px solid var(--rule);background:var(--wsaca-green-soft);padding:10px 14px;margin:12px 0;font-size:15.5px;line-height:1.45;max-width:none}
+#estBox{margin:4px 0 14px}#estBox h4{font-size:16px;margin:14px 0 4px}#estBox .two h4{margin-top:4px}#estName:focus{outline:none}#estTbl tfoot td{font-weight:600;border-top:2px solid var(--wsaca-green-deep)}#estTbl .linkbtn{min-height:28px}
+.sortbtn{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer}.sortbtn:hover{text-decoration:underline}.sortbtn:focus-visible{outline:2px solid transparent;box-shadow:var(--focus-ring)}
 </style>
 </head>
 <body>
@@ -737,9 +740,9 @@ details.more{margin:14px 0}details.more summary{cursor:pointer;font-weight:600;c
 
 <header class="hero"><div class="wrap hero-wrap">
   <div class="hero-content">
-    <div class="agency-line">Analysis by the proposal's author · RCW 84.36.015 · v1.4</div>
+    <div class="agency-line">Analysis by the proposal's author · RCW 84.36.015 · v1.5</div>
     <h1 class="hero-title">Who pays if the $500 exemption rises</h1>
-    <p class="hero-lede">Since 1999, Washington has not taxed a parcel or account assessed under $500. This proposal raises that line to 2 percent of each county's median residential value. This page shows how much tax would shift, and who pays it, using a county's own roll.</p>
+    <p class="hero-lede">Since 1999, Washington has not taxed a parcel or account assessed under $500. This proposal raises that line to 2 percent of each county's median residential value. This page shows how much tax would shift, who pays it, and which taxing districts would lose money, using a county's own roll.</p>
   </div>
   <div class="hero-actions"><a href="#calc" class="btn-manual">Run the calculator</a></div>
 </div></header>
@@ -766,10 +769,10 @@ details.more{margin:14px 0}details.more summary{cursor:pointer;font-weight:600;c
       <h2 class="step-title" id="s1-h">Start with the data you have</h2>
       <div class="upload-data-requirements">
         <h3 class="udr-title">What data this tool expects</h3>
-        <p class="udr-intro">One column is enough to start. Everything you add shows more. Skagit's public data download has all of these except unpaid balances, and the Skagit levy rates are built in. Extra columns are ignored.</p>
+        <p class="udr-intro">One column is enough to start. Everything you add shows more. The public downloads from Skagit, Pierce, and Clark counties work as they come. Skagit's has all of these except unpaid balances, and its levy rates are built in. Extra columns are ignored.</p>
         <p class="udr-intro"><strong>Hard to get a file?</strong> <button type="button" class="linkbtn" id="goType">Type in a few totals instead</button></p>
         <div class="udr-grid">
-          <div class="udr-group"><div class="udr-group-label udr-required">To start</div><ul class="udr-list"><li><strong>assessed_value</strong><span class="udr-effect">: one row for each taxed account at $25,000 or less</span></li><li><strong>Two county totals</strong><span class="udr-effect">: from a levy rate sheet, or typed in step 2</span></li></ul></div>
+          <div class="udr-group"><div class="udr-group-label udr-required">To start</div><ul class="udr-list"><li><strong>assessed_value</strong><span class="udr-effect">: one row for each taxed account at $25,000 or less</span></li><li><strong>Your county</strong><span class="udr-effect">: chosen in step 2. It brings in the state's 2025 totals. A levy rate sheet, or totals you type, are better</span></li></ul></div>
           <div class="udr-group"><div class="udr-group-label udr-optional">Optional <span class="udr-group-sub">each shows more</span></div><ul class="udr-list"><li><strong>taxable_value</strong><span class="udr-effect">: leaves out seniors and other partial exemptions</span></li><li><strong>preferential</strong><span class="udr-effect">: Y for current use or forest land, to leave it out</span></li><li><strong>special_assessments</strong><span class="udr-effect">: what districts would no longer bill. One total, or a column for each charge with a name that begins with sa_</span></li><li><strong>Every account in the county, with account_type</strong><span class="udr-effect">: R real property, M mobile home on the personal property roll, P business, S state assessed. No total to type, and it shows who else pays</span></li><li><strong>land_use_code</strong><span class="udr-effect">: DOR code, to show who pays by type of property</span></li><li><strong>levy_code and property_tax</strong><span class="udr-effect">: the shift by levy code. Total tax and special assessments also work</span></li><li><strong>A levy rate sheet (PDF) or rates file</strong><span class="udr-effect">: the shift for each levy, and the closest answer for a home</span></li><li><strong>unpaid</strong><span class="udr-effect">: amount owed today</span></li></ul></div>
         </div>
       </div>
@@ -779,11 +782,12 @@ details.more{margin:14px 0}details.more summary{cursor:pointer;font-weight:600;c
     <section class="step" id="s2" aria-labelledby="s2-h">
       <div class="step-number">Calculator · Step 2</div>
       <h2 class="step-title" id="s2-h">Load your data</h2>
-      <div class="fields"><div><label class="f" for="county">County</label><select id="county" aria-describedby="countyH"><option value="">Choose a county</option></select><p class="hint" id="countyH">Shown on the report. Filled in when your file or levy sheet names it.</p></div></div>
+      <div class="fields"><div><label class="f" for="county">County</label><select id="county" aria-describedby="countyH"><option value="">Choose a county</option></select><p class="hint" id="countyH">Shown on the report. It also brings in the state's 2025 county totals and its list of levies at a rate cap, for anything you do not load.</p></div></div>
       <div class="tabs" role="tablist" aria-label="How to enter your data"><button class="tab" type="button" role="tab" id="modeFile" aria-selected="true" aria-controls="filePane">Upload files</button><button class="tab" type="button" role="tab" id="modeType" aria-selected="false" aria-controls="typePane" tabindex="-1">Type in the numbers</button></div>
       <div id="typePane" role="tabpanel" aria-labelledby="modeType" hidden>
       <p class="step-intro">No file needed. Fill in the totals you have, and nothing leaves this page.</p>
       <div class="fields"><div><label class="f" for="mTV">Total taxable value</label><input type="text" inputmode="decimal" id="mTV" value="" class="money" aria-describedby="mTVH"><p class="hint" id="mTVH">All taxable value in the county.</p></div><div><label class="f" for="mTax">Total property tax</label><input type="text" inputmode="decimal" id="mTax" value="" class="money" aria-describedby="mTaxH"><p class="hint" id="mTaxH">All levies added up, without special assessments.</p></div></div>
+      <p class="hint" id="mAuto"></p>
       <p class="finding" id="mOut" role="status"></p>
       <div class="fields"><div><label class="f" for="mMedian">Median residential assessed value</label><input type="text" inputmode="decimal" id="mMedian" value="" class="money" aria-describedby="mMedianH"><p class="hint" id="mMedianH">From the Department of Revenue's <a href="https://dor.wa.gov/about/statistics-reports/interactive-data/property-tax-residential-values-county-interactive-data-graphic" target="_blank" rel="noopener">residential values by county</a>. Choose Median.</p></div></div>
       <p class="finding" id="mThr" role="status"></p>
@@ -799,7 +803,7 @@ details.more{margin:14px 0}details.more summary{cursor:pointer;font-weight:600;c
       <label class="upload-zone" id="drop">
         <div class="upload-icon" aria-hidden="true">⤴</div>
         <div class="upload-label" id="dropLabel">Choose files, or drag them here</div>
-        <div class="upload-hint">The roll as .zip, .txt, .csv, or .xlsx, and the levy rate sheet as a PDF. Skagit: drop in the Assessor Data zip as downloaded. Files are read in your browser and are not sent anywhere.</div>
+        <div class="upload-hint">The roll as .zip, .txt, .csv, or .xlsx, and the levy rate sheet as a PDF. These county downloads work as they come: Skagit's Assessor Data zip, Pierce's tax account zip, and Clark's PACS open data zip. Files are read in your browser and are not sent anywhere.</div>
         <input type="file" id="file" multiple accept=".zip,.xlsx,.csv,.txt,.tsv,.pdf">
       </label>
       <div class="demo-data-row">
@@ -817,7 +821,7 @@ details.more{margin:14px 0}details.more summary{cursor:pointer;font-weight:600;c
         </div>
       </div>
       <h3 class="rate-h">County totals</h3>
-      <p class="step-intro">Worked out from your file. If the file lists only some accounts, a levy rate sheet supplies them.</p>
+      <p class="step-intro">Worked out from your file. If the file lists only some accounts, a levy rate sheet supplies them, or the state's 2025 figures for your county.</p>
       <p class="finding" id="totalsOut" role="status"></p>
       <details id="totalsBox"><summary>Type the totals instead</summary>
       <div class="fields"><div><label class="f" for="countyTV">Total taxable value</label><input type="text" inputmode="decimal" id="countyTV" value="" class="money" aria-describedby="countyTVH"><p class="hint" id="countyTVH">All taxable value in the county.</p></div><div><label class="f" for="countyRate">Average levy rate per $1,000</label><input type="text" inputmode="decimal" id="countyRate" value="" aria-describedby="countyRateH"><p class="hint" id="countyRateH">Total property tax divided by total taxable value, times 1,000.</p></div></div>
@@ -856,7 +860,7 @@ details.more{margin:14px 0}details.more summary{cursor:pointer;font-weight:600;c
       <p class="finding" id="lead"></p>
       <div class="kpis" id="kpis"></div>
       <p class="note" id="basis"></p>
-      <div class="card" id="capCard" style="margin-bottom:16px"><h3>Districts that would collect less because of a rate cap</h3><p class="finding" id="capFind"></p><div class="scroll" id="capBox"><table class="doc-table" id="capTbl"></table></div></div>
+      <div class="card" id="capCard" style="margin-bottom:16px"><h3>Taxing districts that would lose money</h3><p class="finding" id="capFind"></p><div class="scroll" id="capBox"><table class="doc-table" id="capTbl"></table></div><p class="note" id="capNote"></p></div>
       <div class="card"><h3>Who pays the shift</h3><p class="finding" id="whoFind"></p><div class="fig" id="figWho"></div><div class="scroll"><table class="doc-table" id="whoTbl"></table></div></div>
       <div class="card" style="margin-top:16px" id="distCard" hidden><h3>By levy</h3><p class="note">Each levy collects the same dollars from the value that is left. One at its rate limit cannot, so it collects less.</p><div class="scroll tall"><table class="doc-table" id="distTbl"></table></div></div>
       <div class="card" style="margin-top:16px" id="codeCard"><h3>By levy code</h3><p class="note" id="codeNote"></p><div class="scroll"><table class="doc-table" id="codeTbl"></table></div></div>
@@ -882,10 +886,10 @@ details.more{margin:14px 0}details.more summary{cursor:pointer;font-weight:600;c
         <li><strong>Accounts left out.</strong> State assessed accounts and accounts fully exempt under another law are never counted. With today's exceptions kept, so are current use and forest land (from the current use, timber land, and land use columns) and accounts with a taxable value below the assessed value.</li>
         <li><strong>Every levy collects the same dollars.</strong> The new rate is the old rate times taxable value, divided by the taxable value left after the exemption.</li>
         <li><strong>Levy by levy.</strong> With rates loaded, this is done for each levy across every levy code it covers. The new rates are added back up for each account. With a rate for each code but not the levies in it, or with only the bills, each levy code uses that rate, and the shift is spread across the county in proportion to tax.</li>
-        <li><strong>With part of a county.</strong> When the file lists only some accounts, the rest of the county is the county total, from a levy sheet or typed in, less the value in the file, taxed at the average rate. The shift is spread over all of it evenly.</li>
+        <li><strong>With part of a county.</strong> When the file lists only some accounts, the rest of the county is the county total, from a levy sheet, typed in, or the state's 2025 report, less the value in the file, taxed at the average rate. The shift is spread over all of it evenly.</li>
         <li><strong>Totals are worked out from the file.</strong> When there are no property tax amounts, property tax is total taxes less special assessments. An account with a bill and no value gets a value from its bill and its levy code's rate. Inactive accounts are left out and repeated rows are counted once. The page lists each of these when it happens.</li>
         <li><strong>Numbers typed in.</strong> Typed counts and values stand in for a file and use the same math. The shift is spread over the whole county at the average rate, so there are no results by levy code or levy.</li>
-        <li><strong>A levy at its rate limit cannot raise its rate.</strong> It collects less, and the results say how much. Limits come from the rates file. In the 2026 Skagit rates, three levies are at theirs: Upper Skagit Library at $0.50 (RCW 27.12.050), Hospital District 2 general at $0.75 (RCW 70.44.060), and Mount Vernon School District enrichment at $2.50 (RCW 84.52.0531).</li>
+        <li><strong>A levy at its rate limit cannot raise its rate.</strong> It collects less, and the results say how much. Limits come from the rates file. With no limits loaded, the page uses the levies that <a href="https://dor.wa.gov/about/statistics-reports/data-statistics/property-tax-statistics/property-tax-statistics-2025">the Department of Revenue</a> shows at a cap in 2025 and estimates each loss from the share of value the whole county would lose. In the 2026 Skagit rates, three levies are at theirs: Upper Skagit Library at $0.50 (RCW 27.12.050), Hospital District 2 general at $0.75 (RCW 70.44.060), and Mount Vernon School District enrichment at $2.50 (RCW 84.52.0531).</li>
         <li><strong>Time saved</strong> is the accounts that would owe nothing, times the minutes now less the minutes still needed. The minutes are starting estimates, because no Washington study was found. Hourly costs are average pay and benefits from the <a href="https://www.bls.gov/news.release/ecec.nr0.htm">Bureau of Labor Statistics</a>, September 2026: private industry for owners, state and local government for staff. The 2 hours for a business is the low end of what <a href="https://taxsharkinc.com/how-to-fill-out-washington-personal-property-listing-faqs/">one tax preparer</a> says the listing takes.</li>
         <li><strong>The totals have to balance.</strong> The workbook shows tax collected before and after. They match, apart from any levy at a limit.</li>
         <li><strong>Special assessments</strong> are fixed charges. They are counted as no longer billed, not as shifted. The total includes any still billed on accounts under $500. The Skagit download has one total for each account, so its flat charges are matched by amount: <a href="https://www.goskagit.com/news/local_news/skagit-county-commissioners-double-drainage-utility-rates/article_d48b1624-16e5-11ef-91c6-4f5a5ce17db9.html">drainage utility</a> $123.60 for a home or $20.60 for undeveloped land, <a href="https://www.goskagit.com/news/environment/skagit-county-clean-water-program-set-for-reauthorization/article_05780934-2e76-11ef-8978-3b1ada6820a9.html">clean water</a> $53, <a href="https://www.goskagit.com/growskagit/county-commissioners-approve-skagit-conservation-district-rates-and-charges/article_a44f1700-9627-11ef-b78d-5fc2cea70243.html">conservation district</a> $5, forest fire protection $17.50 (RCW 76.04.610), and landowner contingency $6 (RCW 76.04.630).</li>
@@ -900,10 +904,10 @@ details.more{margin:14px 0}details.more summary{cursor:pointer;font-weight:600;c
 <script>
 {
 const $ = id => document.getElementById(id);
-const VERSION = 'v1.4'; // shown on every export; also update the line above the page title
+const VERSION = 'v1.5'; // shown on every export; also update the line above the page title
 const PAGE = {
   only: 'R',
-  least: 'The smallest version is one column: the assessed value of every taxed account at $25,000 or less, plus two county totals, the total taxable value and the average levy rate.',
+  least: 'The smallest version is one column: the assessed value of every taxed account at $25,000 or less, plus the name of your county. The total taxable value and the average levy rate make it current.',
   file: 'Low value exemption', tool: 'low value exemption calculator', report: 'Low value exemption shift',
   url: 'https://mav2clu50.github.io/WSACA/legislative-modeling/low-value-exemption/',
   disc: 'Estimates of how property tax would shift in one county if the $500 exemption in RCW 84.36.015 were raised. The proposal is a 2027 priority of county assessors, treasurers, and WACO, and its author wrote this calculator. No bill had been filed on December 18, 2026. WSACA has not reviewed or endorsed this calculator or its results. This tool was built with substantial help from AI. Its results are not an official determination; the county assessor makes the official determination of any value, exemption, or tax.',
@@ -1241,11 +1245,42 @@ function decode(b) {
   if (b[0] === 0xFE && b[1] === 0xFF) return new TextDecoder('utf-16be').decode(b.subarray(2));
   try { return new TextDecoder('utf-8', {fatal: true}).decode(b); } catch (e) { return new TextDecoder('windows-1252').decode(b); }
 }
-function loadText(t, name, note) { t = t.replace(/^\ufeff/, ''); const d = sniffDelim(t); load(d === '|' || d === '\t' ? parsePlain(t, d) : parseCSV(t, d), name, note); }
+function loadText(t, name, note) { t = t.replace(/^\ufeff/, ''); if (isPierce(t)) return loadPierce(t, name); const d = sniffDelim(t); load(d === '|' || d === '\t' ? parsePlain(t, d) : parseCSV(t, d), name, note); }
+// ---------- county downloads that come in their own layout ----------
+// Pierce County, tax_account.txt: 28 columns split by bars, with no column names, and two tax years side by side. The first year is the one being billed, so it is used.
+// 0 parcel, 1 REAL, MOBIL, STRUC, or PERS, 2 SAPP or SARP when state assessed, 4 use code, then for each year from column 6 and 14: tax year, tax code area, exemption, 3 others, assessed value, taxable value.
+const isPierce = t => { const r = t.slice(0, 5000).split('\n')[0].split('|'); return r.length === 28 && /^(REAL|MOBIL|PERS|STRUC)$/.test(r[1]) && /^20\d\d$/.test(r[6]); };
+const isPierceAppraisal = t => { const r = t.slice(0, 5000).split('\n')[0].split('|'); return r.length > 15 && /^\d{10}$/.test(r[0]) && /^[A-Z][A-Za-z \/]+$/.test(r[1]) && !isPierce(t); };
+function loadPierce(t, name) {
+  const out = [['account_id', 'account_type', 'assessed_value', 'taxable_value', 'levy_code', 'land_use_code', 'exemptions', 'tax_year']]; let next = '', bad = 0;
+  for (let i = 0, j; i < t.length; i = j + 1) {
+    j = t.indexOf('\n', i); if (j < 0) j = t.length; const r = t.slice(i, t[j - 1] === '\r' ? j - 1 : j).split('|'); if (r.length === 1) continue; if (r.length !== 28) { bad++; continue; } next = next || r[14];
+    out.push([r[0], r[1] === 'PERS' ? 'P' : /^SA[PR]P$/.test(r[2]) ? 'S' : r[1] === 'MOBIL' ? 'M' : 'R', r[12], r[13], r[7], /^0*$/.test(r[4]) ? '' : r[4], /less than \$500/i.test(r[8]) ? 'U500' : r[8], r[6]]);
+  }
+  out.bad = bad; setCounty('Pierce'); load(out, name, 'Pierce County tax account file.' + (next ? ` It also has values for tax year ${next}, which are not used.` : '') + ' It has no tax amounts and no owner names.');
+}
+// Clark County, PACS open data: one table for each subject, joined by property number. Only four are read. The rest is legal descriptions, sales, and buildings.
+const CLARK = {a: 'PropAbstractVw', v: 'ValueMktTaxVw', m: 'PropTaxAreaMillage', l: 'PropLandVw'};
+const clarkFiles = names => { const o = {}; for (const [k, f] of Object.entries(CLARK)) o[k] = names.find(n => n.split('/').pop().toLowerCase() === f.toLowerCase() + '.txt'); return o.a && o.v && o.m ? o : null; };
+async function loadClark(files, raw, name) {
+  const each = async (f, fn) => { const t = decode(await raw(f)).replace(/^\ufeff/, ''); for (let i = t.indexOf('\n') + 1, j; i > 0 && i < t.length; i = j + 1) { j = t.indexOf('\n', i); if (j < 0) j = t.length; fn(t.slice(i, t[j - 1] === '\r' ? j - 1 : j)); } };
+  const mill = new Map(), years = {}, vals = new Map(), use = new Map(), out = [['account_id', 'account_type', 'assessed_value', 'taxable_value', 'levy_code', 'property_tax', 'land_use_code', 'exemptions', 'preferential']]; let year = '';
+  await each(files.m, s => { const r = s.split('|'); if (r.length < 6) return; mill.set(r[0], [r[2], +r[5] || 0]); years[r[1]] = (years[r[1]] || 0) + 1; });
+  year = Object.keys(years).sort((a, b) => years[b] - years[a])[0]; const tag = '|' + year + '|';
+  await each(files.v, s => { if (!s.startsWith(tag, s.indexOf('|'))) return; const r = s.split('|'), o = vals.get(r[0]), n = +r[2] || 0; if (!o || n >= o[0]) vals.set(r[0], [n, +r[3] || 0, +r[6] || 0]); }); // the highest supplement number is the latest value
+  if (files.l) await each(files.l, s => { const i = s.indexOf('|'); use.set(s.slice(0, i), s.slice(s.lastIndexOf('|') + 1).trim()); });
+  // A legal description can hold a bar, so these columns are counted from the end of the line.
+  await each(files.a, s => { const r = s.split('|'), n = r.length; if (n < 24) return; const id = r[0].trim(), v = vals.get(id), type = {R: 'R', P: 'P', MH: 'M'}[r[n - 12].trim()]; if (!v || !type || (r[1] !== 'Active' && !(v[2] > 0))) return; const m = mill.get(id) || ['', 0], st = r[n - 20].trim();
+    out.push([id, type, v[1], v[2], m[0], (v[2] * m[1] / 1000).toFixed(2), use.get(id) || '', st === 'HOF' ? 'HOF' : st === 'Under 500' ? 'U500' : '', r[n - 19].trim() ? 'Y' : '']); });
+  if (out.length < 2) return showCheck(null, ['This looks like Clark County\'s open data, but no accounts could be read from it. The layout may have changed.']);
+  setCounty('Clark'); load(out, name, `Clark County open data: ${year} values, with property tax worked out from the levy rate the county lists for each account. It has no owner names. State assessed accounts are not in it.`);
+}
 // The county download comes as separate files. Land and improvement details hold no account values, so they are named and set aside.
 const SIDE = /(^|\/)(land|improvements?|sales?)[^\/]*\.(txt|csv|tsv)$/i;
 async function openFiles(files) {
   $('fileMsg').textContent = ''; const list = [...files], say = [], rolls = [];
+  const loose = clarkFiles(list.map(f => f.name));
+  if (loose) { $('dropLabel').textContent = 'Reading…'; await new Promise(r => setTimeout(r, 30)); try { await loadClark(loose, async n => new Uint8Array(await list.find(f => f.name === n).arrayBuffer()), 'Clark County open data'); } catch (e) { showCheck(null, ['These files could not be read. (' + (e.message || e) + ')']); } $('dropLabel').textContent = 'Choose files, or drag them here'; return; }
   for (const f of list) {
     if (/\.pdf$/i.test(f.name)) { await openLevy(f); continue; }
     let side = SIDE.test(f.name);
@@ -1265,6 +1300,7 @@ async function openRoll(f) {
       const get = await unzip(b), txts = get.names.filter(n => /\.(txt|csv|tsv)$/i.test(n) && !/^__MACOSX/.test(n));
       if (!get.names.includes('xl/workbook.xml')) {
         if (!txts.length) return showCheck(null, ['This zip has no text or CSV file in it.']);
+        const ck = clarkFiles(txts); if (ck) return await loadClark(ck, get.raw, f.name);
         const n = txts.find(x => /assessordata/i.test(x)) || txts[0]; return loadText(decode(await get.raw(n)), f.name, txts.length > 1 ? 'Read "' + n + '" of the ' + txts.length + ' files in the zip.' : null);
       }
       const sheets = await readXlsx(b); if (!sheets.length) return showCheck(null, ['This workbook has no sheets with data.']);
@@ -1284,6 +1320,7 @@ function load(t, label, note) {
   t.slice(0, 10).forEach((r, i) => { const k = r.map(canon).filter(c => COLS.includes(c) || /^sa_/.test(c)).length; if (k > hits) { hits = k; hr = i; } });
   const head = (t[hr] || []).map(canon), idx = {}; COLS.forEach(c => idx[c] = head.indexOf(c)); const has = c => idx[c] >= 0;
   if (!has('taxable_value') && !has('assessed_value')) {
+    if (isPierceAppraisal((t[0] || []).join('|'))) return showCheck(null, ['This looks like Pierce County\'s appraisal account file, which has no taxable values. Load the tax account file (tax_account.zip) instead.']);
     const found = (t[hr] || []).map(h => String(h).trim()).filter(Boolean);
     return showCheck(null, ['This file needs a column named taxable_value or assessed_value. Check the column names in step 1.', 'Columns found in the file: ' + (found.length ? found.slice(0, 20).join(' | ') + (found.length > 20 ? ' ...' : '') : 'none') + '.']);
   }
@@ -1380,45 +1417,85 @@ function showCheck(out, msgs, label, st) {
   $('btnRun').disabled = false; levyCheck();
   announce((label ? label + ' loaded. ' : 'File loaded. ') + plural(out.length, 'account') + ' read. ' + plural(msgs.length, 'note') + ' under the totals.');
 }
+// ---------- the state's own figures, used when a county has not loaded its own ----------
+// Department of Revenue, Property Tax Statistics 2025, for taxes due in 2025. For each county: taxable value, property tax due, and the levies within half a percent of the highest rate
+// the law allows, as [name, kind, rate, highest rate, levy in dollars]. Update once a year. docs/tools/personal-property-exemption.md says which tables to read.
+// Highest rates: county $1.80 and road $2.25 (RCW 84.52.043), hospital $0.75 (RCW 70.44.060), emergency medical $0.50 (RCW 84.52.069), fire $1.50 (RCW 52.16.130 to 52.16.160), cemetery $0.1125 (RCW 68.52.310), school enrichment $2.50 (RCW 84.52.0531).
+const STATE = {"year":2025,"k":["County general","County road","Hospital","Emergency medical","Fire","Cemetery","School enrichment"],"c":{"Adams":[3741647000,37599000],"Asotin":[2546265000,27399000],"Benton":[36331754000,318403000,[["EMS Fire Dist #4",3,0.5,0.5,1799258],["Fire Dist #2",4,1.5,1.5,1717078]]],
+"Chelan":[21664297000,166396000],"Clallam":[16625611000,139627000,[["Hospital Dist #2",2,0.75,0.75,11763143],["Fire Dist #2",4,1.5,1.5,3483162],["Hospital Dist #1",2,0.75,0.75,706066]]],
+"Clark":[107326007000,1018441000,[["Fire Dist #6",4,1.5,1.5,21906162],["Fire Dist #11 Clark Cowlitz",4,1.5,1.5,16900347],["Fire Dist #3",4,1.5,1.5,14311076],["East Co Fire/Rescue",4,1.5,1.5,4334933],["EMS Washougal",3,0.5,0.5,1797273]]],
+"Columbia":[996157000,12326000,[["County General",0,1.8,1.8,1793082],["County Road",1,2.25,2.25,1676575],["EMS Regular",3,0.5,0.5,498091],["Waitsburg #100-401 schools",6,2.5,2.5,102989]]],
+"Cowlitz":[19795232000,174697000,[["Clark Cowlitz Fire & Rescue",4,1.5,1.5,1889537]]],
+"Douglas":[9883977000,75997000,[["Waterville #209 schools",6,2.5,2.5,723800]]],
+"Ferry":[1008608000,8569000],"Franklin":[17852521000,147493000],"Garfield":[548056000,5976000],"Grant":[21006933000,196612000,[["EMS Fire Dist #8",3,0.5,0.5,546216]]],
+"Grays Harbor":[13305016000,113700000,[["Aberdeen #05 schools",6,2.5,2.5,5780298],["Hoquiam #28 schools",6,2.5,2.5,2796250],["South Beach RFA",4,1.5,1.5,1838242],["McCleary #65 schools",6,2.5,2.5,1226582],["EMS Fire #5",3,0.4996,0.5,761992],["Fire Dist #7",4,1.5,1.5,614162],["EMS Fire #2",3,0.5,0.5,554822],["Wishkah #117 schools",6,2.5,2.5,329985],["EMS Fire #7 Excess",3,0.5,0.5,174607]]],
+"Island":[26256729000,190208000,[["EMS Hospital Dist #1",3,0.5,0.5,9615394]]],
+"Jefferson":[9816121000,80318000],"King":[866805846000,7724788000,[["Fire Dist. #44-Auburn",4,1.4993,1.5,7570772],["Fire Dist. #28-Enumclaw",4,1.5,1.5,7325585],["Fire Dist. #13-Vashon",4,1.5,1.5,6892334],["Fire Dist. #22-East Pierce",4,1.5,1.5,862192]]],
+"Kitsap":[64378102000,552922000,[["Fire Dist #1 Silverdale",4,1.5,1.5,23456894],["Fire Dist #7 South Kitsap",4,1.5,1.5,23169399],["Fire Dist #18 No Kitsap/Poulsbo",4,1.5,1.5,11138973],["Fire Dist #10 North Kitsap",4,1.5,1.5,8680116],["EMS FD Dist #18 No Kitsap/Paulsbo",3,0.5,0.5,3715288],["EMS Bremerton",3,0.5,0.5,3148146],["EMS FD Dist #10 North Kitsap",3,0.5,0.5,2893486]]],
+"Kittitas":[15797245000,113742000],"Klickitat":[5634446000,47645000,[["EMS Dist #1",3,0.5,0.5,2505244]]],
+"Lewis":[17693610000,141957000,[["Fire Dist #11",4,1.5,1.5,255908],["EMS FD #17",3,0.5,0.5,71874],["EMS FD #9",3,0.5,0.5,70144]]],
+"Lincoln":[2259987000,21793000,[["EMS City of Sprague",3,0.5,0.5,18774]]],
+"Mason":[14834250000,119560000,[["Fire Dist #6",4,1.5,1.5,1162519],["EMS Dist #16",3,0.5,0.5,273290],["McCleary #65 schools",6,2.5,2.5,30775]]],
+"Okanogan":[7472692000,63194000],"Pacific":[5871121000,42624000,[["South Beach RFA",4,1.5,1.5,358386]]],
+"Pend Oreille":[2635838000,20848000],"Pierce":[202363113000,2042772000,[["Fire Dist #22",4,1.5,1.5,43705184],["Fire Dist #5",4,1.5,1.5,30721043],["EMS Tacoma",3,0.5,0.5,22395784],["Franklin Pierce #402 schools",6,2.5,2.5,20700027],["University Place #83 schools",6,2.5,2.5,16394746],["EMS FD #5",3,0.5,0.5,10240348],["EMS FD #21",3,0.5,0.5,6877994],["Fire Dist #27",4,1.5,1.5,956708],["EMS Buckley",3,0.5,0.5,590357],["Carbonado #19 (406) schools",6,2.5,2.5,466354],["EMS FD #27",3,0.5,0.5,318903],["EMS FD #26",3,0.5,0.5,159398],["EMS Wilkeson",3,0.5,0.5,40852]]],
+"San Juan":[14659653000,86676000],"Skagit":[33512911000,289833000,[["Mount Vernon #320 schools",6,2.5,2.5,18195079]]],
+"Skamania":[2976651000,24814000],"Snohomish":[223731214000,1851532000,[["Fire Dist #4",4,1.5,1.5,12572673],["Fire Dist #22",4,1.5,1.5,2230278],["Fire Dist #15",4,1.5,1.5,1062497],["EMS FD #26",3,0.4992,0.5,535048]]],
+"Spokane":[94724589000,928569000,[["Spokane #81 schools",6,2.5,2.5,91589975],["Fire Dist #1",4,1.4997,1.5,38700000],["Mead #354 schools",6,2.5,2.5,28756033],["EMS City of Spokane",3,0.4995,0.5,17607057],["Fire Dist #4",4,1.5,1.5,11192251],["West Valley #363 schools",6,2.5,2.5,9578392],["EMS City of Cheney",3,0.5,0.5,596052],["Rosalia #410 schools",6,2.5,2.5,26196],["Tekoa #80/265 schools",6,2.5,2.5,7417]]],
+"Stevens":[7048176000,53863000],"Thurston":[64036559000,628793000,[["W Thurston RFA",4,1.496,1.5,6077629]]],
+"Wahkiakum":[889883000,5452000],"Walla Walla":[10410880000,105811000,[["Walla Walla #140 schools",6,2.5,2.5,14852540],["College Place #250 schools",6,2.4927,2.5,4855603],["Waitsburg #401 schools",6,2.5,2.5,518430]]],
+"Whatcom":[61508298000,492235000],"Whitman":[5932919000,72709000,[["Oakesdale #324 schools",6,2.5,2.5,449656],["Palouse #301 schools",6,2.5,2.5,440857],["Rosalia #320 schools",6,2.5,2.5,432123],["Tekoa #265 schools",6,2.5,2.5,214964],["Steptoe #304 schools",6,2.5,2.5,119671],["EMS Fire Dist #7",3,0.498,0.5,98547],["Cemetery #5",5,0.1125,0.1125,5590]]],
+"Yakima":[33615877000,304217000,[["Fire Dist #11 Broadway",4,1.5,1.5,111785]]]}};
+const STATE_NAME = `the Department of Revenue's Property Tax Statistics ${STATE.year}`, STATE_SCOPE = 'The state list covers county, road, library, hospital, emergency medical, fire, cemetery, and school enrichment levies. It does not cover city, port, and park levies or school limits per student.';
+const stateOf = (name = $('county').value) => { const c = STATE.c[name]; return c ? {name, V: c[0], L: c[1], avg: c[1] / c[0] * 1000, at: c[2] || []} : null; };
+const hasLimits = () => !!(levy && levy.dist && levy.dist.some(d => d.limit));
+// With no rate limits loaded, the levies the state shows at a cap stand in. Each is assumed to lose the same share of its value as the county does.
+const stateCaps = (r, b) => b.st && !b.limits ? b.st.at.map(([name, k, rate, limit, tax]) => ({name, kind: STATE.k[k], rate, limit, tax, lost: tax * r.E / b.V})) : [];
+const stateLost = (r, b) => stateCaps(r, b).reduce((a, d) => a + d.lost, 0);
 // ---------- what the loaded data can answer ----------
 // A whole county file has at least one taxed real property account over $100,000. Anything else is a list of some accounts, and the typed county totals stand in for the rest.
 const looksWhole = () => rows.some(r => r.type === 'R' && r.tv > 100000);
 function plan() {
   if (have.typed) { const {T, L} = typedTotals(), sum = rows.reduce((a, r) => a + r.tv, 0); return {sum, T, typed: L / T * 1000, part: T > sum, typedIn: true, levyOn: false, codesOn: false, known: false, err: null, note: ''}; }
-  const sum = rows.reduce((a, r) => a + r.tv, 0), typedV = val('countyTV'), typed = val('countyRate'), T = typedV || (levy && levy.value) || null, known = !!levy && have.code && rows.some(r => r.tv > 0 && levy.rate.has(r.code)), billed = rows.some(r => r.bill > 0 && r.on > 0);
-  const part = !looksWhole() || T > sum * 1.1, p = {sum, T, typed: typed > 0 ? typed : !billed || !looksWhole() ? (levy && levy.avg) || null : null, part, fromSheet: !typedV && T > 0, levyOn: known && !part && !!levy.dist, codesOn: have.code && !part && (known || billed), known, levyName: levy && levy.name, scope: levy && levy.dist ? levy.scope || (n => n ? `Caps are checked for ${fmt0(n)} of ${plural(levy.dist.length, 'levy').replace(/levys/, 'levies')}, the ones with a rate_limit in the rates file.` : 'The rates file has no rate_limit column, so no caps were checked.')(levy.dist.filter(d => d.limit).length) : '', err: null, note: ''};
+  const sum = rows.reduce((a, r) => a + r.tv, 0), typedV = val('countyTV'), typed = val('countyRate'), st = stateOf(), T = typedV || (levy && levy.value) || (!looksWhole() && st ? st.V : null), known = !!levy && have.code && rows.some(r => r.tv > 0 && levy.rate.has(r.code)), billed = rows.some(r => r.bill > 0 && r.on > 0);
+  const part = !looksWhole() || T > sum * 1.1, p = {sum, T, typed: typed > 0 ? typed : !billed || !looksWhole() ? (levy && levy.avg) || (!known && st && (!billed || !typedV) ? st.avg : null) : null, part, fromSheet: !typedV && !!(levy && levy.value), fromState: !typedV && !(levy && levy.value) && T > 0, levyOn: known && !part && !!levy.dist, codesOn: have.code && !part && (known || billed), known, levyName: levy && levy.name, scope: levy && levy.dist ? levy.scope || (n => n ? `Caps are checked for ${fmt0(n)} of ${plural(levy.dist.length, 'levy').replace(/levys/, 'levies')}, the ones with a rate_limit in the rates file.` : 'The rates file has no rate_limit column, so no caps were checked.')(levy.dist.filter(d => d.limit).length) : '', err: null, note: ''};
+  p.stateRate = !(typed > 0) && !(levy && levy.avg) && p.typed != null;
   if (typed != null && !(typed > 0 && typed < 100)) p.err = 'The average levy rate should be dollars for each $1,000 of value, such as 9.25.';
-  else if (part && !(T > 0)) p.err = (have.type || PAGE.only !== 'P' ? 'This file holds part of the county.' : 'This file has no account_type column, so every row counts as a business account.') + ' Load a levy rate sheet, or type the county\'s total taxable value, in step 2.';
+  else if (part && !(T > 0)) p.err = (have.type || PAGE.only !== 'P' ? 'This file holds part of the county.' : 'This file has no account_type column, so every row counts as a business account.') + ' Choose your county to use the state\'s totals, load a levy rate sheet, or type the county\'s total taxable value, in step 2.';
   else if (part && T <= sum) p.err = `The accounts in this file add to ${money(sum)}. The county total has to be more than that. Check the total in step 2.`;
   else if (part && !have.type && PAGE.only === 'P' && sum > T / 2) p.err = 'With no account_type column, every row counts as a business account, and these rows are more than half of the county. Load only business accounts, or add account_type.';
-  else if (!p.typed && !billed && !known) p.err = 'This file has no tax in it. Load a levy rate sheet, or type the average levy rate, in step 2.';
+  else if (!p.typed && !billed && !known) p.err = 'This file has no tax in it. Choose your county to use the state\'s average rate, load a levy rate sheet, or type the average levy rate, in step 2.';
   if (!part && T > 0 && (p.fromSheet || Math.abs(T / sum - 1) > .005)) p.note = `The file adds to ${pct(sum, T, 1)} of the county total ${p.fromSheet ? 'on the levy sheet' : 'you typed'}. The file's total is used.`;
+  if (!part && !(T > 0) && st && Math.abs(sum / st.V - 1) > .15) p.note = `The file adds to ${pct(sum, st.V, 1)} of the taxable value the state lists for ${st.name} County in ${STATE.year}. Check that it has every account.`;
   return p;
 }
 const sharedCaps = p => [
   [have.use || p.part ? 'Who pays, by type of property' : 'Who pays: real property, mobile homes, or business', !p.part && (have.type || have.use), 'every account in the county, with account_type and land_use_code'],
   ...(!p.part && have.type && !have.use ? [['Who pays, by type of property', false, 'land_use_code']] : []),
+  ['Taxing districts that would lose money', !!stateOf() || (p.levyOn && hasLimits()), 'your county, chosen at the top of step 2, or levy rates with a rate_limit'],
   ['The shift by levy code', p.codesOn, p.part ? 'every account, with levy_code and property_tax' : have.code ? 'property_tax, or a levy rate sheet' : 'levy_code' + (have.tax ? '' : ' and property_tax')],
   ['The shift for each levy', p.levyOn, p.part ? 'every account with levy_code, and levy rates' : have.code ? 'levy rates, loaded below' : 'levy_code, and levy rates loaded below']];
 function showCaps() {
   const box = $('caps'); box.hidden = !rows; if (!rows || typing) return; const p = plan(), l = [...pageCaps(p), ...sharedCaps(p)], fill = (id, a, f) => { $(id).replaceChildren(...a.map(c => { const e = document.createElement('li'), b = document.createElement('strong'), s = document.createElement('span'); s.className = 'udr-effect'; b.textContent = c[0]; s.textContent = f(c); e.append(b, s); return e; })); };
   const yes = l.filter(c => c[1]), no = l.filter(c => !c[1]); fill('capsYes', yes, () => ''); fill('capsNo', no, c => ': add ' + c[2]); $('capsNoBox').hidden = !no.length;
   const b = p.err ? null : base(p), needs = p.err && !(p.T > p.sum && p.typed);
-  $('totalsOut').textContent = b ? `Worked out for you: ${money(b.V)} of taxable value, ${money(b.L)} of property tax, an average of ${rate4(b.avg)} per $1,000.` + (p.part ? ` The county total is ${p.fromSheet ? 'from the levy sheet' : 'the one you typed'}.` : ' It all comes from your file' + (p.known ? ' and the levy rates.' : '.')) : '';
+  $('totalsOut').textContent = b ? `Worked out for you: ${money(b.V)} of taxable value, ${money(b.L)} of property tax, an average of ${rate4(b.avg)} per $1,000.` + (p.part ? ` The county total is ${p.fromSheet ? 'from the levy sheet' : p.fromState ? `from ${STATE_NAME}` : 'the one you typed'}.` : p.stateRate ? '' : ' It all comes from your file' + (p.known ? ' and the levy rates.' : '.')) + (p.stateRate ? ` The average rate is ${p.part && p.fromState ? 'from the same report' : `from ${STATE_NAME}`}.` : '') : '';
   if (needs) $('totalsBox').open = true; $('totalsMsg').textContent = p.err || p.note;
   $('btnRun').disabled = false;
 }
 const moreWords = b => { if (b.p.typedIn) return 'Not shown with typed numbers: the shift by levy code and for each levy. A file with every account and a levy rate sheet adds them.'; const no = [...pageCaps(b.p), ...sharedCaps(b.p)].filter(c => !c[1]); return no.length ? 'Not shown, because the data was not loaded: ' + no.map(c => c[0].charAt(0).toLowerCase() + c[0].slice(1)).join('; ') + '. Step 2 lists what to add.' : ''; };
 // Anything the file cannot show that would make fewer accounts, or less value, exempt.
-const highWords = () => { const h = pageHigh(); return h.length ? ` These results likely run high, because the ${have.typed ? 'numbers do' : 'file does'} not show ${h.length > 1 ? h.slice(0, -1).join(', ') + (h.length > 2 ? ',' : '') + ' or ' + h[h.length - 1] : h[0]}.` : ''; };
+const highWords = () => { const h = pageHigh(); return h.length ? ` These results likely run high, because the ${have.typed ? 'numbers do' : 'file does'} not show ${h.length > 1 ? h.slice(0, -1).join(', ') + (h.length > 2 ? ',' : '') + ' or ' + h[h.length - 1] : h[0]}.${highMore()}` : ''; };
+// Says so when a county total or rate is the state's and not the county's own.
+const stateWords = b => { const l = b.p.typedIn ? ['mTV', 'mTax'].map((k, i) => $(k).dataset.auto ? ['total taxable value', 'total property tax'][i] : '') : [b.p.part && b.p.fromState ? 'county total' : '', b.p.stateRate ? 'average rate' : '']; const w = l.filter(Boolean).join(' and '); return w ? ` The ${w} ${/ and /.test(w) ? 'are' : 'is'} from ${STATE_NAME}, for taxes due in ${STATE.year}.` : ''; };
 // How the rates and the rest of the county were handled, in words, for the page and every export.
-const rateWords = b => b.p.typedIn ? `Worked out from numbers typed in: ${money(b.V)} of taxable value and ${money(b.L)} of property tax, an average of ${usd2(b.avg)} per $1,000. The shift is spread evenly.` : b.p.levyOn ? 'Levy rates: ' + b.p.levyName + '.' : b.p.known && b.p.codesOn ? 'Levy code rates: ' + b.p.levyName + '. The shift is spread by county average, because the levies in each code are not known.' : b.p.part ? `The file holds part of the county, so the rest comes from the county total, ${money(b.V)}, at an average rate of ${usd2(b.avg)} per $1,000. The shift is spread evenly.` : b.p.codesOn ? 'No levy rates used. Each levy code has the rate on its own bills, and the shift is spread by county average.' : `Every account uses the county average rate, ${usd2(b.avg)} per $1,000. The shift is spread evenly.`;
+const rateWords = b => b.p.typedIn ? `Worked out from numbers typed in: ${money(b.V)} of taxable value and ${money(b.L)} of property tax, an average of ${usd2(b.avg)} per $1,000.${stateWords(b)} The shift is spread evenly.` : b.p.levyOn ? 'Levy rates: ' + b.p.levyName + '.' : b.p.known && b.p.codesOn ? 'Levy code rates: ' + b.p.levyName + '. The shift is spread by county average, because the levies in each code are not known.' : b.p.part ? `The file holds part of the county, so the rest comes from the county total, ${money(b.V)}, at an average rate of ${usd2(b.avg)} per $1,000.${stateWords(b)} The shift is spread evenly.` : b.p.codesOn ? 'No levy rates used. Each levy code has the rate on its own bills, and the shift is spread by county average.' : `Every account uses the county average rate, ${usd2(b.avg)} per $1,000.${stateWords(b)} The shift is spread evenly.`;
 function clearResults() { results = null; active = 0; $('results').hidden = true; $('dlMsg').textContent = ''; $('staleNote').hidden = true; }
 function markStale() { if (results && !$('results').hidden) $('staleNote').hidden = false; }
 
 // ---------- levy rates: which districts tax each levy code, and at what rate ----------
 // Kept as {name, dist: [{name, rate, limit}], codes: Map(code -> [district index])}
 function setLevy(name, list, extra = {}) {
+  if (!list.length) return {err: 'No levies were found in that file.'};
   const dist = [], at = new Map(), codes = new Map();
   for (const [code, d, rate, limit] of list) {
     const k = codeKey(code); if (!at.has(d)) { at.set(d, dist.length); dist.push({name: d, rate, limit: limit > 0 ? limit : null}); }
@@ -1437,7 +1514,9 @@ async function openLevy(f) {
   if (!f) return; const say = s => { $('levyMsg').textContent = s; };
   try {
     const b = new Uint8Array(await f.arrayBuffer());
-    if (b[0] === 0x25 && b[1] === 0x50) { say('Reading ' + f.name + '…'); const sheet = await readSheet(b), n = findCounty(sheet.text); if (n) setCounty(n); const e = useSheet(sheet, f.name.replace(/\.pdf$/i, '')).err; if (e) { levyCheck(); say(e); } return; }
+    if (b[0] === 0x25 && b[1] === 0x50) { say('Reading ' + f.name + '…'); const sheet = await readSheet(b), keep = levy ? ` Still using ${levy.name}.` : '';
+      if (sheet.state != null) { levyCheck(); return say(`That is the state's Property Tax Statistics${sheet.state ? ' ' + sheet.state : ''}, not a county levy rate sheet. The ${STATE.year} county totals and capped levies from that report are already built in. Choose your county at the top of step 2 to use them.` + keep); }
+      const e = useSheet(sheet, f.name.replace(/\.pdf$/i, '')).err; if (e) { levyCheck(); return say(e + keep); } const n = findCounty(sheet.text); if (n) { setCounty(n); showCaps(); } return; }
     const t = b[0] === 0x50 && b[1] === 0x4B ? (await readXlsx(b)).map(s => s.rows).find(r => r.length > 1) : parseCSV(decode(b).replace(/^\ufeff/, ''));
     const L = {tca: 'levy_code', code: 'levy_code', tax_code: 'levy_code', levycode: 'levy_code', district_name: 'district', taxing_district: 'district', levy: 'district', levy_rate: 'rate', limit: 'rate_limit', max_rate: 'rate_limit'};
     const h = t[0].map(x => { const n = norm(x); return L[n] || n; }), a = ['levy_code', 'district', 'rate'].map(c => h.indexOf(c)), lim = h.indexOf('rate_limit');
@@ -1468,6 +1547,7 @@ async function readSheet(bytes) {
   for (let n = 1; n <= doc.numPages; n++) {
     const items = (await (await doc.getPage(n)).getTextContent()).items.filter(i => i.str.trim()).map(i => ({s: i.str.trim(), x: i.transform[4], y: i.transform[5], w: i.width}));
     pages.push(items); text += ' ' + items.map(i => i.s).join(' ');
+    if (n < 4 && /PROPERTY\s+TAX\s+STATISTICS/i.test(text) && /Department of Revenue/i.test(text)) return {state: (text.match(/STATISTICS\s+(20\d\d)/i) || [])[1] || ''};
     items.forEach((a, i) => {
       const b = items[i + 1]; if (!b || !/^\d{3,4}$/.test(a.s) || !/^\d{1,2}\.\d{3,6}$/.test(b.s) || Math.abs(a.y - b.y) > 4 || b.x < a.x || b.x - a.x > 160 || +b.s < 1) return;
       const k = codeKey(a.s); if (codes.has(k) && Math.abs(codes.get(k) - b.s) > 1e-6) clash.add(k); codes.set(k, +b.s);
@@ -1522,7 +1602,7 @@ function useSheet(sheet, name) {
     const rate = SKAGIT.d.map(([d]) => { const k = partKey(sheetKey(d), d); return by[k] || 0; }), list = [], off = [];
     for (const [c, l] of Object.entries(SKAGIT.c)) { if (!sheet.codes.has(c)) continue; if (Math.abs(l.reduce((a, i) => a + rate[i], 0) - sheet.codes.get(c)) > .0026) { off.push(c); continue; } l.forEach(i => { if (rate[i]) list.push([c, SKAGIT.d[i][0], rate[i], SKAGIT.d[i][2]]); }); }
     const n = new Set(list.map(l => l[0])).size, extraCodes = [...sheet.codes.keys()].filter(c => !SKAGIT.c[c]); extra.codeRates = sheet.codes;
-    if (n >= sheet.codes.size / 2) { extra.note = `${n} of ${sheet.codes.size} levy codes on the sheet add up from their levies.` + (off.length + extraCodes.length ? ` These use the rate printed for the code instead: ${[...off, ...extraCodes].slice(0, 8).join(', ')}.` : ''); return setLevy(name + year, list, extra); }
+    if (n && n >= sheet.codes.size / 2) { extra.note = `${n} of ${sheet.codes.size} levy codes on the sheet add up from their levies.` + (off.length + extraCodes.length ? ` These use the rate printed for the code instead: ${[...off, ...extraCodes].slice(0, 8).join(', ')}.` : ''); return setLevy(name + year, list, extra); }
   }
   if (!sheet.codes.size) return {err: 'No levy code rates were found in this PDF. It needs a list of levy codes with a rate beside each one. A scanned page cannot be read.'};
   extra.note = 'The sheet gives one rate for each levy code, not which levies are in it, so the shift is spread by county average.';
@@ -1543,7 +1623,7 @@ function base(p) {
   const tax = rows.map(r => r.tv * by.get(r.code).rate / 1000), S = tax.reduce((a, b) => a + b, 0);
   // The part of the county that is not in the file: the total typed in, less what the file holds.
   const rest = p.part ? {V: p.T - p.sum, tax: p.typed ? Math.max(0, p.T * p.typed / 1000 - S) : (p.T - p.sum) * county / 1000} : {V: 0, tax: 0}, V = p.sum + rest.V, L = S + rest.tax;
-  return {p, D, by, tax, rest, V, L, avg: V ? L / V * 1000 : 0};
+  return {p, D, by, tax, rest, V, L, avg: V ? L / V * 1000 : 0, st: stateOf(), limits: p.levyOn && hasLimits()};
 }
 function shift(ex, b, home) {
   const exC = new Map(); let E = 0, M = 0;
@@ -1586,19 +1666,38 @@ const codeBody = l => l.map(c => [c.k, fmt0(c.homes), money(c.E), share4(c.E, c.
 const homeLine = (r, home) => r.homes ? `A ${money(home)} home would pay ${cents(r.homeAdd)} more a year on average.` + (r.dist && r.hi !== r.lo ? ` That runs from ${cents(r.lo.add)} in levy code ${r.lo.k} to ${cents(r.hi.add)} in ${r.hi.k}.` : '') : `A ${money(home)} home would pay about ${cents(r.homeAdd)} more a year.`;
 // Districts whose rate cannot rise any more. They collect less instead of passing the tax on.
 const capped = r => (r.dist || []).filter(d => d.lost > 0 && d.V > d.E).sort((a, z) => z.lost - a.lost);
-const capTitle = 'Districts that would collect less because of a rate cap';
+const capTitle = 'Taxing districts that would lose money';
 const countWord = n => ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine'][n] || fmt0(n);
+// An estimate is rounded in sentences, so it does not look more exact than it is. The tables and workbook keep the figure.
+const about = v => money(v >= 1e4 ? Math.round(v / 1000) * 1000 : v >= 1000 ? Math.round(v / 100) * 100 : v >= 100 ? Math.round(v / 10) * 10 : v);
+const levies = n => n === 1 ? 'levy' : 'levies';
 function capWords(r, b, brief) {
-  if (!b.p.levyOn) return 'Not checked. Some districts are already at the highest rate the law allows, and they would lose money instead of shifting it. Finding them takes the rate of each levy.';
-  const l = capped(r); if (!l.length) return (b.p.scope && !/no caps were checked/.test(b.p.scope) ? 'None at this amount. ' : '') + b.p.scope;
+  if (!b.limits) {
+    if (!b.st) return (b.p.levyOn ? 'Not checked, because the rates file has no rate_limit column.' : 'Not checked.') + ' Some districts are already at the highest rate the law allows, and they would lose money instead of shifting it.' + (typing || !$('county').value ? ' Choose your county at the top of step 2 to use the state\'s list.' : '');
+    const l = stateCaps(r, b), src = ` from ${STATE_NAME}`; if (!l.length) return `None at a cap in ${b.st.name} County in ${STATE.year},${src}. ${STATE_SCOPE}`;
+    return `${l.length < 10 ? countWord(l.length) : l.length} ${levies(l.length)} in ${b.st.name} County ${l.length === 1 ? 'was' : 'were'} at the highest rate the law allows in ${STATE.year},${src}. ${l.length === 1 ? 'It' : 'Together they'} would collect about ${about(stateLost(r, b))} less a year.` + (brief ? '' : ` This is an estimate. It assumes each district loses the same share of its value as the whole county, ${share4(r.E, b.V)}, and the other figures on this page still count this money as shifting. It can run low: for Skagit County, the same method finds ${EST_FINDS} of the loss that a levy by levy count does. ${b.st.name === 'Skagit' ? 'Press "Use Skagit County 2026 rates" in step 2 for that count.' : 'A current rates file with rate_limit filled in replaces it.'} ${STATE_SCOPE}`);
+  }
+  const l = capped(r); if (!l.length) return 'None at this amount. ' + b.p.scope;
   return `${countWord(l.length)} ${l.length === 1 ? 'levy is' : 'levies are'} at the highest rate the law allows, or would reach it. ${l.length === 1 ? 'Its rate' : 'Their rates'} cannot rise enough to make up the difference, so ${l.length === 1 ? 'it' : 'together they'} would collect ${money(l.reduce((a, d) => a + d.lost, 0))} less a year.${brief ? '' : ' ' + b.p.scope}`;
 }
-const capHead = [['Levy', 0], ['Rate now', 1], ['Highest rate allowed', 1], ['Would collect less, per year', 1], ['Share of its levy', 1]], capBody = r => { const l = capped(r); return [...l.map(d => [d.name, rate4(d.rate), rate4(d.limit), money(d.lost), share4(d.lost, d.rate * d.V / 1000)]), ...(l.length > 1 ? [['All', '', '', money(l.reduce((a, d) => a + d.lost, 0)), '']] : [])]; };
-const capReport = (r, b) => { const l = capped(r); return `<h2>${capTitle}</h2><p>${esc(capWords(r, b, true))}</p>${l.length ? rTable(capHead, capBody(r), {mark: l.length > 1 ? l.length : -1}) : ''}`; };
-const capLead = r => { const l = capped(r); return l.length ? ` Another ${money(l.reduce((a, d) => a + d.lost, 0))} would be lost, because ${countWord(l.length).toLowerCase()} ${l.length === 1 ? 'levy is' : 'levies are'} at a rate cap.` : ''; };
+const capHead = b => b.limits ? [['Levy', 0], ['Rate now', 1], ['Highest rate allowed', 1], ['Would collect less, per year', 1], ['Share of its levy', 1]] : [['Levy', 0], ['Type', 0], [`Rate in ${STATE.year}`, 1], ['Highest rate allowed', 1], ['Would collect about this much less', 1]];
+const capRows = (r, b) => b.limits ? capped(r) : stateCaps(r, b);
+function capBody(r, b, max = Infinity) {
+  const l = capRows(r, b), few = l.length > max ? l.slice(0, max - 1) : l, more = l.slice(few.length), sum = a => money(a.reduce((x, d) => x + d.lost, 0)), row = (k, v) => b.limits ? [k, '', '', v, ''] : [k, '', '', '', v];
+  return [...few.map(d => b.limits ? [d.name, rate4(d.rate), rate4(d.limit), money(d.lost), share4(d.lost, d.rate * d.V / 1000)] : [d.name, d.kind, rate4(d.rate), rate4(d.limit), money(d.lost)]), ...(more.length ? [row(`${more.length} others`, sum(more))] : []), ...(l.length > 1 ? [row('All', sum(l))] : [])];
+}
+const capMark = body => body.length > 1 ? {mark: body.length - 1} : {};
+const capReport = (r, b) => { const n = capRows(r, b).length, t = n ? capBody(r, b, b.limits ? Infinity : 7) : []; return `<h2>${capTitle}</h2><p>${esc(!n ? capWords(r, b, true) : b.limits ? 'These levies are at the highest rate the law allows, so their rates cannot rise to make up the difference.' : `These levies were at the highest rate the law allows in ${STATE.year}, from ${STATE_NAME}. The losses are estimates from the share of value the whole county would lose, and can run low. The other figures still count this money as shifting.`)}</p>${n ? rTable(capHead(b), t, capMark(t)) : ''}`; };
+// Names the districts that lose money, largest first, so a reader does not have to find the table.
+const capNames = (l, f = money) => { const t = l.slice(0, 3).map(d => `${d.name} (${f(d.lost)})`), more = l.length - t.length; if (more) t.push(plural(more, 'other levy').replace('levys', 'levies')); return t.length < 2 ? t.join('') : t.length === 2 ? t.join(' and ') : t.slice(0, -1).join(', ') + ', and ' + t[t.length - 1]; };
+const capLead = (r, b) => { const l = capRows(r, b), one = l.length === 1, sum = l.reduce((a, d) => a + d.lost, 0); if (!l.length || (!b.limits && sum < 1)) return '';
+  return b.limits ? ` ${one ? 'One taxing district levy' : countWord(l.length) + ' taxing district levies'} would lose ${money(sum)} a year that cannot shift, because ${one ? 'it is' : 'they are'} at a rate cap: ${capNames(l)}.`
+    : ` About ${about(sum)} of that likely could not shift, because ${one ? 'one taxing district levy was' : fmt0(l.length) + ' taxing district levies were'} at a rate cap in ${STATE.year}: ${capNames(l, about)}. ${one ? 'That district' : 'Those districts'} would lose the money.`; };
+// The same line for the workbook, which has to say whether the figure is worked out, estimated, or not checked.
+const lostRow = b => b.limits ? ['Not collected, levies at a rate limit', r => X2.c(r.lost)] : b.st ? [`Estimate: not collected, levies at a cap in ${STATE.year}, counted above as shifting`, r => X2.c(stateLost(r, b))] : ['Not collected, levies at a rate limit', () => X2.t('Not checked')];
 function renderShift(r, b, home, label) {
   const w = whoPays(r, b, label); $('whoFind').textContent = homeLine(r, home);
-  { const l = capped(r); $('capFind').textContent = capWords(r, b); $('capBox').hidden = !l.length; if (l.length) table('capTbl', capHead, capBody(r), {mark: l.length > 1 ? l.length : -1}); }
+  { const t = capBody(r, b); const say = capWords(r, b), k = say.indexOf(' This is an estimate.'); $('capFind').textContent = k < 0 ? say : say.slice(0, k); $('capNote').textContent = k < 0 ? '' : say.slice(k + 1); $('capBox').hidden = !t.length; if (t.length) table('capTbl', capHead(b), t, capMark(t)); }
   bars($('figWho'), whoBars(w, r), 'Who pays the tax that shifts, by type of property'); table('whoTbl', whoHead, whoBody(w, r), {mark: 0});
   $('distCard').hidden = !r.dist; if (r.dist) table('distTbl', distHead, distBody(distList(r)));
   $('basis').textContent = rateWords(b) + highWords(); $('more').textContent = moreWords(b); $('codeCard').hidden = !r.codes.length;
@@ -1679,12 +1778,12 @@ const REPORT_CSS = `.rep{--ink:#1b1d1b;--mute:#4f544c;--rule:#d4d2c8;--accent:#2
 .rep .cols td{white-space:nowrap}.rep .cols.left td:first-child{white-space:normal}.rep .cols.left{grid-template-columns:1.45fr 1fr}.rep .fine{margin-top:14px;border-top:1px solid var(--rule);padding-top:7px;font-size:12.5px;line-height:1.38;color:var(--mute)}.rep .fine p{margin:4px 0}.rep .fine b{color:var(--ink)}
 @media (max-width:640px){.rep{padding:18px 14px}.rep .kpis{grid-template-columns:1fr 1fr}.rep .cols,.rep .cols.left{grid-template-columns:1fr}.rep .top{display:block}.rep .when{text-align:left;margin-top:4px}.rep .tw{overflow-x:auto}}
 @media print{.rep{font-size:10pt;max-width:none;padding:0}.rep h1{font-size:20pt}.rep .sub{font-size:11.5pt}.rep .when{font-size:9pt}.rep h2{font-size:12.5pt;margin:7pt 0 2pt}.rep p{margin:4pt 0}.rep .lead{font-size:11pt}.rep .note{font-size:9.5pt}.rep .kpis{grid-template-columns:repeat(4,1fr);margin:6pt 0 2pt}.rep .kpi{padding:4pt 6pt}.rep .kpi .l,.rep .kpi .s{font-size:9pt}.rep .kpi .v{font-size:15pt}.rep table{font-size:9.5pt;line-height:1.22;margin:2pt 0 4pt}.rep th,.rep td{padding:1.6pt 4pt}.rep .cols{grid-template-columns:1fr 1fr;gap:0 14pt}.rep .cols.left{grid-template-columns:1.45fr 1fr}.rep .cols table{font-size:9pt}.rep .fine{font-size:9pt;line-height:1.25;margin-top:6pt;padding-top:4pt}.rep .fine p{margin:3pt 0}}`;
-function reportBody(headline, body, how) {
-  return `<main class="rep"><div class="top"><div><h1>${esc(countyName() || 'County not chosen')}</h1><p class="sub">${esc(headline)}</p></div><div class="when">${esc(todayStr())}<br>${esc(PAGE.tool)} ${VERSION}</div></div>${body}<div class="fine"><p><b>How this was worked out.</b> ${esc(how)}</p><p><b>About this report.</b> ${esc(PAGE.by + ' ' + PAGE.disc)} Final responsibility for any published figure rests with the assessor who publishes it. ${esc(PAGE.url)}</p></div></main>`;
+function reportBody(headline, body, how, who = countyName() || 'County not chosen') {
+  return `<main class="rep"><div class="top"><div><h1>${esc(who)}</h1><p class="sub">${esc(headline)}</p></div><div class="when">${esc(todayStr())}<br>${esc(PAGE.tool)} ${VERSION}</div></div>${body}<div class="fine"><p><b>How this was worked out.</b> ${esc(how)}</p><p><b>About this report.</b> ${esc(PAGE.by + ' ' + PAGE.disc)} Final responsibility for any published figure rests with the assessor who publishes it. ${esc(PAGE.url)}</p></div></main>`;
 }
-const reportPage = inner => `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(PAGE.report)}: ${esc(countyName() || baseName())}</title><style>body{margin:0;background:#fbfaf5}@page{size:letter;margin:.45in .5in}.printbar{background:#2d5e40;color:#fff;padding:8px 16px;display:flex;gap:12px;align-items:center;justify-content:center;font:14px "Segoe UI",Roboto,Arial,sans-serif}.printbar button{font:inherit;font-weight:600;background:#fff;color:#2d5e40;border:0;border-radius:3px;padding:6px 14px;cursor:pointer}.printbar button:focus-visible{outline:3px solid #f2c94c;outline-offset:2px}@media print{.printbar{display:none}body{background:#fff}}${REPORT_CSS}</style></head><body><div class="printbar" role="region" aria-label="Print"><span>To save as PDF, print and choose "Save as PDF."</span><button type="button" onclick="window.print()">Print or save as PDF</button></div>${inner}</body></html>`;
+const reportPage = (inner, who = countyName() || baseName()) => `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(PAGE.report)}: ${esc(who)}</title><style>body{margin:0;background:#fbfaf5}@page{size:letter;margin:.45in .5in}.printbar{background:#2d5e40;color:#fff;padding:8px 16px;display:flex;gap:12px;align-items:center;justify-content:center;font:14px "Segoe UI",Roboto,Arial,sans-serif}.printbar button{font:inherit;font-weight:600;background:#fff;color:#2d5e40;border:0;border-radius:3px;padding:6px 14px;cursor:pointer}.printbar button:focus-visible{outline:3px solid #f2c94c;outline-offset:2px}@media print{.printbar{display:none}body{background:#fff}}${REPORT_CSS}</style></head><body><div class="printbar" role="region" aria-label="Print"><span>To save as PDF, print and choose "Save as PDF."</span><button type="button" onclick="window.print()">Print or save as PDF</button></div>${inner}</body></html>`;
 const rTable = (h, b, o) => '<div class="tw"><table>' + tableHtml(h, b, o) + '</table></div>', cols2 = (a, b, left) => a && b ? `<div class="cols${left ? ' left' : ''}"><div>${a}</div><div>${b}</div></div>` : a || b || '';
-const REPORT_ROWS = 10;
+const REPORT_ROWS = 8;
 // Who pays, with the bar in the row. Small types are added together so the table stays short.
 function whoReport(r, b, home, label) {
   const w = whoPays(r, b, label); let l = w.rest.filter(g => g.ch >= .5 || g.n === null);
@@ -1700,9 +1799,10 @@ function levyReport(r, home, rowsMax = REPORT_ROWS) {
     c.length ? `<h2>By levy code</h2>${rTable([['Levy code', 0], ['Homes', 1], ['Rate now', 1], ['Added to a ' + money(home) + ' home', 1]], c.slice(0, rowsMax).map(x => [x.k, fmt0(x.homes), rate4(x.r0), cents(x.add)]))}${more(c, 'The codes with the most homes,')}` : '', true);
 }
 const HOW_SHORT = 'Every levy collects the same dollars from the value that is left, so its rate rises. One year, with values held as they are. Not modeled: the extra exemption seniors have from voted levies, value in other counties, and the $5.90 and 1 percent limits.';
-const scopeWords = (r, b) => capped(r).length && b.p.scope ? b.p.scope + ' ' : ''; // the cap section already says it when no levy is capped
+const scopeWords = (r, b) => !b.limits ? (capRows(r, b).length ? STATE_SCOPE + ' ' : '') : capped(r).length && b.p.scope ? b.p.scope + ' ' : ''; // the cap section already says it when no levy is capped
 // Printing the page prints the report, so no download is needed. The report sits in its own shadow tree, so the page styles cannot change it.
-function fillPrintCopy() { const h = $('printCopy'); if (!results || $('results').hidden) { document.body.classList.remove('has-report'); return; } const s = h.shadowRoot || h.attachShadow({mode: 'open'}); s.innerHTML = `<style>${REPORT_CSS}</style>${reportInner()}`; document.body.classList.add('has-report'); }
+let printSheet = ''; // set when a page prints something other than the results
+function fillPrintCopy() { const h = $('printCopy'); if (!printSheet && (!results || $('results').hidden)) { document.body.classList.remove('has-report'); return; } const s = h.shadowRoot || h.attachShadow({mode: 'open'}); s.innerHTML = `<style>${REPORT_CSS}</style>${printSheet || reportInner()}`; document.body.classList.add('has-report'); }
 
 // ---------- which county ----------
 const COUNTIES = 'Adams,Asotin,Benton,Chelan,Clallam,Clark,Columbia,Cowlitz,Douglas,Ferry,Franklin,Garfield,Grant,Grays Harbor,Island,Jefferson,King,Kitsap,Kittitas,Klickitat,Lewis,Lincoln,Mason,Okanogan,Pacific,Pend Oreille,Pierce,San Juan,Skagit,Skamania,Snohomish,Spokane,Stevens,Thurston,Wahkiakum,Walla Walla,Whatcom,Whitman,Yakima'.split(',');
@@ -1720,10 +1820,11 @@ function setMode(on) {
   if (on === typing) return; clearResults(); $('runMsg').textContent = '';
   if (on) { fileState = {rows, have, baseMsgs, srcName, saNames}; rows = null; have = {}; } else if (fileState) ({rows, have, baseMsgs, srcName, saNames} = fileState);
   typing = on; document.body.classList.toggle('typing', on); $('modeFile').setAttribute('aria-selected', !on); $('modeType').setAttribute('aria-selected', on); $('modeFile').tabIndex = on ? -1 : 0; $('modeType').tabIndex = on ? 0 : -1; $('filePane').hidden = on; $('typePane').hidden = !on;
-  $('btnRun').disabled = !on && !rows; if (on) typedOut();
+  $('btnRun').disabled = !on && !rows; if (on) { fillTyped(); typedOut(); }
 }
 const typedTotals = () => ({T: val('mTV'), L: val('mTax')});
-function typedOut() { const {T, L} = typedTotals(); $('mOut').textContent = T > 0 && L > 0 ? `That is an average of ${rate4(L / T * 1000)} per $1,000.` : ''; if (typeof typedExtra === 'function') typedExtra(); }
+function fillTyped() { const st = stateOf(); [['mTV', 'V'], ['mTax', 'L']].forEach(([id, k]) => { const e = $(id); if (e.value && !e.dataset.auto) return; e.value = st ? fmt0(st[k]) : ''; e.dataset.auto = st ? '1' : ''; }); }
+function typedOut() { const {T, L} = typedTotals(), auto = ['mTV', 'mTax'].some(k => $(k).dataset.auto); $('mAuto').textContent = !auto ? '' : ['mTV', 'mTax'].every(k => $(k).dataset.auto) ? `Filled in from ${STATE_NAME}, for taxes due in ${STATE.year}. Type over both if you have newer totals.` : `The ${$('mTV').dataset.auto ? 'total taxable value' : 'total property tax'} is still the state's ${STATE.year} figure. Type yours too, so both are for the same year.`; $('mOut').textContent = T > 0 && L > 0 ? `That is an average of ${rate4(L / T * 1000)} per $1,000.` : ''; if (typeof typedExtra === 'function') typedExtra(); }
 function typedRow(label, id, sa) { const n = val(id + 'n'), v = val(id + 'v'), a = sa ? val(id + 's') : null; if (!n && !v && !a) return null; if (!(n >= 1) || !(v > 0) || n % 1) return {err: `${label}: enter both the number of accounts and their value.`}; if (n > 2e6) return {err: `${label}: check the number of accounts.`}; return {n, v, sa: a || 0}; }
 function readTyped() {
   const {T, L} = typedTotals(); if (!(T > 0) || !(L > 0)) return 'Enter the county\'s total taxable value and total property tax.';
@@ -1735,9 +1836,10 @@ function readTyped() {
   const sum = out.reduce((a, r) => a + r.tv, 0); if (sum > T * 1.005) return `The accounts you typed add to ${money(sum)}, more than the county total of ${money(T)}.`;
   rows = out; baseMsgs = []; srcName = 'numbers typed in'; inspect(rows, []); return null;
 }
-function clearTyped() { document.querySelectorAll('#typePane input').forEach(i => { i.value = ''; }); clearResults(); typedOut(); }
+function clearTyped() { document.querySelectorAll('#typePane input').forEach(i => { i.value = ''; i.dataset.auto = ''; }); clearResults(); typedOut(); }
 const putTyped = (id, l) => { const s = f => Math.round(l.reduce((a, r) => a + f(r), 0)); $(id + 'n').value = fmt0(l.length); $(id + 'v').value = fmt0(s(r => r.v)); if ($(id + 's')) $(id + 's').value = fmt0(s(r => r.sa)); };
 function sampleTyped() {
+  $('mTV').dataset.auto = $('mTax').dataset.auto = '';
   const [, ...R] = sampleCounty().roll, l = R.map(x => ({type: x[1], av: x[2], v: x[3], tax: +x[5], sa: +x[6], cls: classify(x[7], x[1]), cu: x[10] === 'Y'})); $('mTV').value = fmt0(l.reduce((a, r) => a + r.v, 0)); $('mTax').value = fmt0(l.reduce((a, r) => a + r.tax, 0));
   const left = typedSample(l.filter(r => r.v > 0)); CLASSES.forEach(([, c], i) => putTyped('mc' + i, left.filter(r => r.type === 'R' && r.cls === c))); $('county').value = SAMPLE_COUNTY; $('county').dataset.auto = '1'; typedOut();
 }
@@ -1751,13 +1853,16 @@ function shiftSheets(b, home, name, label) {
     if (r.dist) D.push([X2.sec(name(r))], headRow(distHead), ...distList(r).map(d => [X2.t(d.name), X2.d(d.E), X2.p(d.E / d.V), X2.c(d.moved - d.lost), X2.r(d.rate), X2.r(d.r1), X2.c(d.lost)]), []);
     C.push([X2.sec(name(r))], headRow(codeHead(home)), ...r.codes.map(c => [X2.x(c.k), X2.i(c.homes), X2.d(c.E), X2.p(c.E / c.V), X2.r(c.r0), X2.r(c.r1), X2.c(c.add)]), []);
   });
-  return [{name: 'Who pays', rows: W, cols: [38, 12, 20, 18, 18, 14, 16]}, ...(b.p.levyOn ? [{name: 'By levy', rows: D, cols: [40, 16, 14, 16, 12, 12, 14]}] : []), ...(b.p.codesOn ? [{name: 'By levy code', rows: C, cols: [16, 10, 16, 14, 12, 12, 18]}] : [])];
+  const Z = [[X2.title('Levies at a cap in ' + STATE.year)], [X2.note('From ' + STATE_NAME + '. ' + STATE_SCOPE)], []], state = capRows(results[0], b).length && !b.limits;
+  if (state) results.forEach(r => Z.push([X2.sec(name(r))], headRow([...capHead(b).slice(0, 4), [`Levy due in ${STATE.year}`, 1], ['Estimated loss, per year', 1]]), ...stateCaps(r, b).map(d => [X2.t(d.name), X2.t(d.kind), X2.r(d.rate), X2.r(d.limit), X2.d(d.tax), X2.c(d.lost)]), []));
+  return [{name: 'Who pays', rows: W, cols: [38, 12, 20, 18, 18, 14, 16]}, ...(state ? [{name: 'Levies at a cap', rows: Z, cols: [36, 20, 14, 14, 18, 18], heights: {1: 46}, merges: ['A2:F2']}] : []), ...(b.p.levyOn ? [{name: 'By levy', rows: D, cols: [40, 16, 14, 16, 12, 12, 14]}] : []), ...(b.p.codesOn ? [{name: 'By levy code', rows: C, cols: [16, 10, 16, 14, 12, 12, 18]}] : [])];
 }
 const howSheet = list => ({name: 'How it works', rows: [[X2.title('How these numbers were made')], [], ...list.map(([a, b]) => [{v: a, s: X.bold}, X2.t(b)])], heights: Object.fromEntries([[0, 24], ...list.map((r, i) => [i + 2, Math.max(18, Math.ceil(r[1].length / 95) * 16)])]), cols: [32, 100], grid: false, portrait: true});
 const SHIFT_HOW = [
   ['The shift', 'Every levy collects the same dollars it does now, from the taxable value that is left. New rate = old rate x taxable value / (taxable value less the value exempted). A levy with a rate limit stops there, and the rest is not collected.'],
   ['With levy rates', 'Each levy is worked out by itself across every levy code it covers, then added back up for each account.'],
   ['Without levy rates', 'Each levy code uses the rate on the levy sheet or on its own bills, and the shift is spread across the county in proportion to tax.'],
+  ['State figures', `When a county is chosen and has not loaded its own, the total taxable value, average rate, and levies at a rate cap come from ${STATE_NAME}. A capped levy is assumed to lose the same share of its value as the whole county. ${STATE_SCOPE}`],
   ['Values worked out from bills', 'An account with a tax bill and no value gets a taxable value of its bill divided by the rate for its levy code. Property tax is total taxes less special assessments when the file has no property tax amounts.'],
   ['Part of a county', 'When the file is a list of some accounts, the rest of the county is the total taxable value typed in less the value in the file, taxed at the average rate typed in. The shift is spread over all of it evenly.'],
   ['Numbers typed in', 'Typed counts and values stand in for a file. The rest of the county is the total taxable value typed in less the accounts typed in, taxed at the average rate.'],
@@ -1809,13 +1914,13 @@ function wire() {
   go('btnSummary', 'Building the workbook…', exportWorkbook, [' results ', '.xlsx'], 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'Workbook saved.');
   go('btnAccounts', 'Building the file…', exportAccounts, [' accounts ', '.csv'], 'text/csv', 'Account file saved.');
   $('btnRun').onclick = run; levyCheck();
-  COUNTIES.concat(SAMPLE_COUNTY).forEach(c => { const o = document.createElement('option'); o.value = o.textContent = c; $('county').appendChild(o); }); $('county').onchange = () => { $('county').dataset.auto = ''; };
+  COUNTIES.concat(SAMPLE_COUNTY).forEach(c => { const o = document.createElement('option'); o.value = o.textContent = c; $('county').appendChild(o); }); $('county').onchange = () => { $('county').dataset.auto = ''; const shown = results && !$('results').hidden && $('staleNote').hidden; if (typing) { fillTyped(); typedOut(); } else if (rows) showCaps(); if (shown) run(); else markStale(); }; // the state's figures follow the county
   $('modeFile').onclick = () => setMode(false); $('modeType').onclick = () => setMode(true); $('goType').onclick = () => { setMode(true); $('s2').scrollIntoView(); $('modeType').focus({preventScroll: true}); };
   ['modeFile', 'modeType'].forEach(k => $(k).addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); setMode(!typing); $(typing ? 'modeType' : 'modeFile').focus(); } }));
   $('btnTypedSample').onclick = sampleTyped; $('btnTypedClear').onclick = clearTyped;
-  document.querySelectorAll('#typePane input').forEach(i => { i.addEventListener('input', () => { markStale(); typedOut(); }); i.addEventListener('blur', () => setCommas(i.id)); });
+  document.querySelectorAll('#typePane input').forEach(i => { i.addEventListener('input', () => { i.dataset.auto = ''; markStale(); typedOut(); }); i.addEventListener('blur', () => setCommas(i.id)); });
   const framed = window.top !== window.self; $('btnPrint').hidden = framed; $('btnPrint').onclick = () => { if (needCounty()) window.print(); };
-  window.addEventListener('beforeprint', fillPrintCopy); window.addEventListener('afterprint', () => document.body.classList.remove('has-report'));
+  window.addEventListener('beforeprint', fillPrintCopy); window.addEventListener('afterprint', () => { document.body.classList.remove('has-report'); printSheet = ''; });
   let rt; const ro = new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(() => { if (results && !$('results').hidden) render(); }, 150); }); ro.observe(document.body);
 }
 // A made up county, generated in the browser. Not real assessor data.
@@ -1887,6 +1992,8 @@ const pageCaps = p => [
   ['Current use and forest land left out', have.pref, 'preferential or land_use_code'],
   ['Special assessments no longer billed', have.sa, 'special_assessments'],
   ['How many have an unpaid balance', have.unpaid, 'unpaid']];
+const EST_FINDS = 'about three quarters'; // how close the state list comes for Skagit County, tested December 29, 2026
+const highMore = () => '';
 const pageHigh = () => !$('keepExc').checked ? [] : [...(have.av && have.tv ? [] : ['partial exemptions such as senior']), ...(have.pref ? [] : ['current use or forest land'])];
 const stats = out => { const s = out.filter(r => r.tv > 0 && r.av < 25000), k = t => fmt0(s.filter(r => r.type === t).length); return !have.type ? [[fmt0(s.length), 'taxed accounts under $25,000']] : [[k('R'), 'taxed real property under $25,000'], [k('M'), 'taxed mobile homes under $25,000'], [k('P'), 'taxed business accounts under $25,000']]; };
 const counts = (r, o) => r.why === 'was' || (r.why === '' || (!o.keep && ['cu', 'part', 'hof'].includes(r.why))) && !(o.noP && r.type === 'P');
@@ -1927,7 +2034,7 @@ function run() {
   results.ladder = [...new Set([...(typing ? [] : LADDER), T, ...alt])].sort((a, z) => a - z).map(a => { const s = results.find(r => r.T === a) || solve(a, b, o, home); return {T: a, n: s.n, M: s.M, lost: s.lost, sa: s.sa, homeAdd: s.homeAdd, E: s.E, kinds: s.kinds}; });
   $('results').hidden = false; $('staleNote').hidden = true; renderTabs(results.map((r, i) => i ? money(r.T) : money(r.T) + ' (the proposal)')); render(); announce('Results ready. ' + $('lead').textContent);
 }
-const leadWords = (r, c) => `With a threshold of ${money(r.T)}, ${money(r.M - r.lost)} a year would shift to everyone else. That is ${share4(r.M - r.lost, c.b.L)} of all property tax in the county.${capLead(r)} ${plural(r.n, 'more account')} would be exempt, holding ${share4(r.E, c.b.V)} of its taxable value.${timeLead(timeSaved(r, c.time))}`;
+const leadWords = (r, c) => `With a threshold of ${money(r.T)}, ${money(r.M - r.lost)} a year would shift to everyone else. That is ${share4(r.M - r.lost, c.b.L)} of all property tax in the county.${capLead(r, c.b)} ${plural(r.n, 'more account')} would be exempt, holding ${share4(r.E, c.b.V)} of its taxable value.${timeLead(timeSaved(r, c.time))}`;
 const kpiList = (r, c) => [[money(r.M - r.lost), 'Tax that shifts', share4(r.M - r.lost, c.b.L) + ' of all property tax'], [cents(r.homeAdd), `Added to a ${money(c.home)} home`, 'per year, on average'], [fmt0(r.n), 'Newly exempt accounts', have.type ? `${fmt0(r.kinds.R.n)} real, ${fmt0(r.kinds.M.n)} mobile homes, ${fmt0(r.kinds.P.n)} business` : money(r.T) + ' or less'], have.sa ? [money(r.sa), 'Special assessments no longer billed', saAll(c) ? share4(r.sa, saAll(c)) + ' of all billed; does not shift' : 'per year; this does not shift'] : [short(r.E), 'Value exempted', share4(r.E, c.b.V) + ' of county taxable value']];
 // Skagit's download has one special assessment total for each account and no district names. Several charges are flat amounts, so a total that
 // can be made from them in exactly one way is split into its charges. Everything else stays in the last row. Not used when the file has sa_ columns.
@@ -1978,14 +2085,14 @@ function reportInner() {
   const kinds = `<h2>The newly exempt accounts</h2>${rTable([['Type', 0], ['Accounts', 1], ['Value', 1], ['Property tax', 1], ...(k ? [['Assessments', 1]] : [])], kindBody(r).map(x => [({'Mobile home, personal property roll': 'Mobile homes', 'Business personal property': 'Business'})[x[0]] || x[0], ...x.slice(1, k ? 5 : 4)]), {mark: have.type ? 3 : 0})}`;
   const words = `<p class="note">${esc([burdenWords(r), cliffWords(r, c)].filter(Boolean).join(' '))}</p>`;
   const charges = have.sa ? `<h2>Special assessments no longer billed</h2><p>${esc(saWords(r))}</p>${l.length ? rTable([['Charge', 0], ['Accounts', 1], ['Dollars', 1], ['Share of that charge', 1]], saBody(l.slice(0, REPORT_ROWS))) + (saNote(l) ? `<p class="note">${esc(saNote(l))}</p>` : '') : ''}` : '';
-  return reportBody(`Raising the $500 exemption (RCW 84.36.015) to ${money(r.T)}`, `<p class="lead">${esc(leadWords(r, c))}</p><div class="kpis">${kpis(kpiList(r, c))}</div>${timeReport(timeSaved(r, c.time), c.time)}${whoReport(r, c.b, c.home, FIRST)}${ladder ? cols2(kinds + words, ladder, k) : kinds + words}${charges}${levyReport(r, c.home, l.length ? 4 : REPORT_ROWS)}`,
+  return reportBody(`Raising the $500 exemption (RCW 84.36.015) to ${money(r.T)}`, `<p class="lead">${esc(leadWords(r, c))}</p><div class="kpis">${kpis(kpiList(r, c))}</div>${timeReport(timeSaved(r, c.time), c.time)}${whoReport(r, c.b, c.home, FIRST)}${ladder ? cols2(kinds + words, ladder, k) : kinds + words}${charges}${levyReport(r, c.home, l.length ? 3 : REPORT_ROWS)}`,
     `The threshold is ${c.p}% of ${money(c.med)}${c.auto ? ', the median single family home in the file, not the Department of Revenue figure' : ''}, rounded to ${money(c.T)}. An account assessed at or under it is exempt. ${have.typed ? '' : `Today's exceptions are ${c.o.keep ? 'kept' : 'dropped'}, and business personal property is ${c.o.noP ? 'left out' : 'included'}. `}${HOW_SHORT} ${scopeWords(r, c.b)}${rateWords(c.b)}${highWords()}`);
 }
 async function exportWorkbook() {
   const c = results.ctx, S = [], nm = r => r === results[0] ? money(r.T) + ' (the proposal)' : money(r.T);
   S.push([X2.title(PAGE.report + ': ' + baseName())], [X2.note('Made ' + todayStr() + ' with the ' + PAGE.tool + ' ' + VERSION + ' from ' + (srcName || 'the loaded file') + '. ' + PAGE.disc)], [X2.note(optWords(c))], []);
   S.push([X2.sec('The county')], ...[['Accounts read', X2.i(rows.length)], ['Total taxable value', X2.d(c.b.V)], ['Property tax at these rates', X2.d(c.b.L)], ['Median residential value entered', X2.d(c.med)], ['Example home', X2.d(c.home)]].map(([a, b]) => [X2.t(a), b]), []);
-  S.push([X2.sec('Results')], [X2.hl('Measure'), ...results.map(r => X2.h(nm(r)))], ...[['Tax that shifts, per year', r => X2.c(r.M - r.lost)], ['Share of all property tax', r => ({v: (r.M - r.lost) / c.b.L, s: X.pct})], ['Not collected, levies at a rate limit', r => X2.c(r.lost)], ['Added to the example home, per year', r => X2.c(r.homeAdd)], ['Newly exempt accounts', r => X2.i(r.n)], ...(have.type ? Object.keys(KIND).map(k => ['  ' + KIND[k], r => X2.i(r.kinds[k].n)]) : []), ['Value exempted', r => X2.d(r.E)], ...(have.sa ? [['Special assessments no longer billed, per year', r => X2.c(r.sa)], ['Of those, on accounts exempt today', r => X2.c(r.saWas)], ...(saAll(c) ? [['Special assessments billed in the county, per year', () => X2.c(saAll(c))], ['Share no longer billed', r => ({v: r.sa / saAll(c), s: X.pct})]] : [])] : []), ...(have.unpaid ? [['Newly exempt accounts with an unpaid balance', r => X2.i(r.unpaidN)], ['Unpaid balance today', r => X2.c(r.unpaid)]] : []), ['Yearly bill is a tenth of the value or more', r => X2.i(r.tenth)], ['Check: tax collected before', () => X2.c(c.b.L)], ['Check: tax collected after, plus not collected', r => X2.c(r.collected + r.lost)]].map(([a, f]) => [X2.t(a), ...results.map(f)]), [], [X2.sec('Time saved')], ...timeSheet(results, c.time)); if (saList(results[0], c).length) { const ls = results.map(r => saList(r, c)), ks = [...new Set(ls.flat().map(x => x.k))]; S.push([], [X2.sec('Special assessments no longer billed, by charge')], ...ks.map(k => [X2.t(k), ...ls.map(l => X2.c((l.find(x => x.k === k) || {v: 0}).v))]), [X2.note(saNote(ls[0]))]); }
+  S.push([X2.sec('Results')], [X2.hl('Measure'), ...results.map(r => X2.h(nm(r)))], ...[['Tax that shifts, per year', r => X2.c(r.M - r.lost)], ['Share of all property tax', r => ({v: (r.M - r.lost) / c.b.L, s: X.pct})], lostRow(c.b), ['Added to the example home, per year', r => X2.c(r.homeAdd)], ['Newly exempt accounts', r => X2.i(r.n)], ...(have.type ? Object.keys(KIND).map(k => ['  ' + KIND[k], r => X2.i(r.kinds[k].n)]) : []), ['Value exempted', r => X2.d(r.E)], ...(have.sa ? [['Special assessments no longer billed, per year', r => X2.c(r.sa)], ['Of those, on accounts exempt today', r => X2.c(r.saWas)], ...(saAll(c) ? [['Special assessments billed in the county, per year', () => X2.c(saAll(c))], ['Share no longer billed', r => ({v: r.sa / saAll(c), s: X.pct})]] : [])] : []), ...(have.unpaid ? [['Newly exempt accounts with an unpaid balance', r => X2.i(r.unpaidN)], ['Unpaid balance today', r => X2.c(r.unpaid)]] : []), ['Yearly bill is a tenth of the value or more', r => X2.i(r.tenth)], ['Check: tax collected before', () => X2.c(c.b.L)], ['Check: tax collected after, plus not collected', r => X2.c(r.collected + r.lost)]].map(([a, f]) => [X2.t(a), ...results.map(f)]), [], [X2.sec('Time saved')], ...timeSheet(results, c.time)); if (saList(results[0], c).length) { const ls = results.map(r => saList(r, c)), ks = [...new Set(ls.flat().map(x => x.k))]; S.push([], [X2.sec('Special assessments no longer billed, by charge')], ...ks.map(k => [X2.t(k), ...ls.map(l => X2.c((l.find(x => x.k === k) || {v: 0}).v))]), [X2.note(saNote(ls[0]))]); }
   const L = [[X2.title('What each threshold would do')], [], ['Threshold', 'Tax that shifts', 'Added to the example home', 'Newly exempt', 'Real property', 'Mobile homes', 'Business', 'Value', 'Special assessments not billed'].map((s, i) => i ? X2.h(s) : X2.hl(s)), ...results.ladder.map(r => [X2.d(r.T), X2.c(r.M - r.lost), X2.c(r.homeAdd), X2.i(r.n), X2.i(r.kinds.R.n), X2.i(r.kinds.M.n), X2.i(r.kinds.P.n), X2.d(r.E), X2.c(r.sa)])];
   const WHY = {'': 'Can use it', was: 'Exempt today under $500', exempt: 'Exempt under another law', cu: 'Current use, forest, or marked', part: 'Another partial exemption', hof: 'Head of family', state: 'State assessed'};
   const A = [[X2.title('Every account assessed at $25,000 or less')], [], [...['Account', 'Type', 'Status', 'Levy code'].map(X2.hl), ...['Assessed value', 'Taxable value', 'Tax today', 'Special assessments', 'Unpaid', ...results.map(r => 'Covered at ' + money(r.T))].map(X2.h)]];
@@ -2000,7 +2107,7 @@ $('btnExample').onclick = () => { $('median').dataset.auto = ''; $('medianAuto')
 $('btnSmall').onclick = () => { useSmall('assessed_value', x => x[2] <= 25000); $('median').value = '452,300'; showThreshold(); };
 $('median').addEventListener('input', () => { $('median').dataset.auto = ''; $('medianAuto').textContent = ''; });
 ['median', 'percent'].forEach(k => $(k).addEventListener('input', showThreshold)); wire();
-window.__calc = {sa: i => ({all: saAll(results.ctx), list: saList(results[i], results.ctx)}), times: i => timeSaved(results[i], results.ctx.time), load: (t, n) => load(t, n || 'test'), text: (t, n) => loadText(t, n || 'test'), levy: (n, l) => setLevy(n, l), src: () => levy, readSheet, typed: () => { sampleTyped(); }, noLevy: () => { levy = null; levyCheck(); }, plan, small: () => $('btnSmall').click(), sample: sampleCounty, skagit: skagitRates, run: () => { run(); return results; }, rows: () => rows, base: () => results.ctx.b};
+window.__calc = {sa: i => ({all: saAll(results.ctx), list: saList(results[i], results.ctx)}), times: i => timeSaved(results[i], results.ctx.time), plan1: () => plan(), stateLost: i => stateLost(results[i], results.ctx.b), state: stateOf, load: (t, n) => load(t, n || 'test'), text: (t, n) => loadText(t, n || 'test'), levy: (n, l) => setLevy(n, l), src: () => levy, readSheet, typed: () => { sampleTyped(); }, noLevy: () => { levy = null; levyCheck(); }, plan, small: () => $('btnSmall').click(), sample: sampleCounty, skagit: skagitRates, run: () => { run(); return results; }, rows: () => rows, base: () => results.ctx.b};
 }
 </script>
 <script>/**

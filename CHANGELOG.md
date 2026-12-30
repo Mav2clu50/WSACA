@@ -2,6 +2,21 @@
 
 Changes to the tools in this repository, newest first. Each entry says what changed, whether results change, and where the evidence is.
 
+## Two exemption calculators, v1.5
+
+- **Taxing districts that would lose money are named in the first paragraph** of the results and the report, with the dollars each would lose. Before, the paragraph gave only a total, and the names were in a table further down.
+- Each page now says in its introduction that districts at a rate cap would lose money, not shift it.
+- One leftover line on the personal property page now says today's exemption is only for a head of family.
+- **Pierce and Clark county downloads read as they come.** Before, both had to be converted first.
+- **Choosing a county brings in the state's 2025 figures:** its total taxable value and average rate when the county has not loaded or typed its own, and its levies at a rate cap when no rate limits are loaded. The loss at each capped levy is an estimate, and the page and report say so.
+- **A PDF with no levies in it is refused.** The page used to say the state's statistics report had loaded, with 0 levies, and it dropped the rates already loaded.
+- **A summary for every county** on the personal property page, from Department of Revenue figures, with no file to load. Each one prints on a page. They are rough estimates, and each shows a range.
+- **Owners with several accounts can inflate the results,** and the page and report now say so beside the numbers, with how much it mattered in Skagit County.
+
+**What we learned.** Reading another county's file found problems that Skagit's file could not. The state's list also finds less than a levy by levy count: about half as much for Skagit at $50,000. A list from one year misses a levy that reaches its cap the next. For the county summaries, one average for the whole state treated King and Garfield counties alike. Using each county's own average account cut the largest miss in testing from 35 to 21 percent.
+
+**Results:** no figure changes for a county that loads its own levy rates. A county without them now gets an estimate of what capped districts would lose, where the report said not checked. **Evidence:** the Validation section of each tool's page in `docs/tools/`.
+
 ## Two exemption calculators, v1.4
 
 - **Correction: today's $15,000 exemption is only for a head of family.** The personal property page read as if every business had it. It now says that every other business files a listing and pays tax from the first dollar.
