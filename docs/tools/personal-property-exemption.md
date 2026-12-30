@@ -57,7 +57,7 @@ Pipe and tab files are read with no quote handling, because legal descriptions h
 | Pierce | Tax account zip (`tax_account.txt`), 28 columns with no names | The first of its two tax years, the one being billed. PERS is business, MOBIL is a mobile home, SAPP or SARP is state assessed. It has no tax amounts, so the state's average rate for the county is used. Its appraisal account file has no taxable values and is refused with a note |
 | Clark | PACS open data zip, or its files unzipped and dropped together | Four tables are joined by property number: PropAbstractVw, ValueMktTaxVw, PropTaxAreaMillage, and PropLandVw. The year is the one in the levy rate table, and tax is taxable value times that rate. State assessed accounts are not in it |
 
-Neither one has owner names, so each account gets its own exemption and the results run high. In the December 2026 Skagit download, one exemption for each owner takes off 68 percent of the value that one for each account does. If a county changes its layout, update `loadPierce` or `loadClark`.
+Neither one has owner names, so each account gets its own exemption and the results can be inflated. The page and report say so beside the results. In the December 2026 Skagit download, going from one for each account to one for each owner cut the tax that moves from $721,317 to $495,583, and the accounts that would owe nothing from 1,136 to 843. If a county changes its layout, update `loadPierce` or `loadClark`.
 
 **Totals are worked out from the file:**
 
@@ -113,7 +113,7 @@ The page and report say when a figure is the state's.
 
 ## The report
 
-About two letter pages, and one or two from typed numbers. It shows the county, which is filled in from the roll or the levy sheet when either one names it, and has to be chosen before the report is made. "Print the report" and the browser's own print command both print the report, not the page. It names the districts that would lose money in the first paragraph. It lists up to 8 levies and 8 levy codes. The workbook has them all.
+About two letter pages, and one or two from typed numbers. It shows the county, which is filled in from the roll or the levy sheet when either one names it, and has to be chosen before the report is made. "Print the report" and the browser's own print command both print the report, not the page. It names the districts that would lose money in the first paragraph. It lists up to 8 levies and 8 levy codes, or 4 when it carries the note about owners with several accounts. The workbook has them all.
 
 ## Rate caps
 
@@ -136,9 +136,26 @@ The school and hospital caps were read in the RCW. The rest come from the Depart
 
 Not checked: city caps, which depend on whether the city annexed to a fire or library district; port and state levies; and the $5.90 and 1 percent limits. For Skagit in 2026 the highest levy code, 0910, has about $4.53 of levies under the $5.90 limit. Other counties enter caps in the `rate_limit` column of a rates file. With no limits loaded, the state's list stands in.
 
-## Statewide, a first look
+## Every county, a first look
 
-No public source found gives the size of every business account in the state, so the calculator runs one county at a time. The Department of Revenue publishes each county's number of personal property accounts and their total value ([2025 Comparison of County Assessor Statistics](https://dor.wa.gov/about/statistics-reports/data-statistics/comparison-county-assessor-statistics-reports/2025-comparison-county-assessor-statistics): 147,126 accounts and $57.7 billion), but not how many are small.
+The page has a summary for each of the 39 counties, with no file to load. Select a county to see it, print it on one page, or download it. The whole list prints on two pages or downloads as a CSV. Every figure is a rough estimate for a $50,000 exemption, using taxes due in 2025.
+
+**What the state gives for each county:** the number of personal property accounts ([2025 Comparison of County Assessor Statistics](https://dor.wa.gov/about/statistics-reports/data-statistics/comparison-county-assessor-statistics-reports/2025-comparison-county-assessor-statistics)), and their total value, the county's taxable value, its property tax, and its levies at a rate cap ([Property Tax Statistics 2025](https://dor.wa.gov/about/statistics-reports/data-statistics/property-tax-statistics/property-tax-statistics-2025)). It does not give the size of each account or its owner.
+
+**Method.** Account sizes in a county are taken to follow a lognormal curve.
+
+1. The curve's average is the county's own: total value divided by accounts. King's is $765,000 and Garfield's is $90,000.
+2. Its spread, the standard deviation of the log, is set so the curve gives the value that $50,000 takes off in each county with a public file: Skagit 2.027, Clark 2.354, Pierce 2.423. The estimate uses the middle of the three, 2.268.
+3. The value exempted is the expected smaller of the account and $50,000, times the accounts, times 0.684 for one exemption for each owner.
+4. The tax is that share of the county's property tax. The loss at each capped levy is the same share of the levy.
+
+**Owners with several accounts can inflate the numbers.** The state counts accounts, not owners. The 0.684 is Skagit's: one for each owner takes off 68.4 percent of what one for each account does. No other county file found has owner names. The bottom of the range uses the widest spread with one for each owner. The top uses the narrowest with one for each account.
+
+**How close it is.** Each of the three counties was predicted from the other two, before owners are counted. It came out 21 percent low for Skagit, 17 percent high for Pierce, and 10 percent high for Clark. One flat average for every county, the first version tried, missed by 27, 15, and 35 percent. Three counties are too few to stand for the state. King County, the smallest counties, and farm counties are the least certain.
+
+The statewide middle figure is $23.7 million a year, with a range of $21.2 million to $40.4 million.
+
+**Each year,** update `EST` with `STATE`. The total value is Personal Property Assessed Value for State Levy, plus farm machinery for local levies, less farm machinery for the state levy (report pages 2 and 3). The 39 counties add to the total the report prints for local levies.
 
 ## How the shift is calculated
 
@@ -169,6 +186,8 @@ Checked for v1.3: the hours, their value, and the count of accounts billed less 
 Checked for v1.4: the new figures below were recomputed from the real files in a separate script, for every amount and threshold. With the earlier ones that is 159, with no mismatches. Every earlier check was run again, and no tax figure changed. Both reports from the real files print on 2 pages.
 
 Checked for v1.5 on the real Pierce and Clark downloads of December 2026, exactly as they come: a separate script worked out 72 figures from the raw files for both calculators and every amount, with no mismatches. At $50,000 Pierce comes to $2,872,807 and Clark to $2,154,581, with one exemption for each account. Every earlier check was run again, with no mismatches, and no Skagit figure with levy rates changed. Also tried: the state report loaded as a levy sheet (refused), a county chosen or changed after the results, state totals typed over, and Clark's files unzipped. All four reports print on 2 pages.
+
+The county summaries were recomputed in a separate script from the state figures: 312 figures, no mismatches.
 
 **Not tested:** the minutes themselves, another county's real levy sheet, Microsoft Excel, and browsers other than Chrome.
 
