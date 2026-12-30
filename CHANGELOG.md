@@ -2,6 +2,12 @@
 
 Changes to the tools in this repository, newest first. Each entry says what changed, whether results change, and where the evidence is.
 
+## Skagit page: Comparable Sales, public v0.31 and office v0.34 (December 30, 2026)
+
+- **Version numbers** on this page and in the docs. In the tool's own repository, both pages now add valid sales that the county file no longer holds. That file keeps only the latest transfer of each parcel, so a later $0 deed or a resale used to hide the sale. The sales picked for some homes change. The change logs for the [public page](https://github.com/Mav2clu50/skagit-comparable-sales/blob/main/changes/public.md) and the [office page](https://github.com/Mav2clu50/skagit-comparable-sales/blob/main/changes/office.md) have the details.
+
+**No results change** in any tool in this library.
+
 ## Two exemption calculators listed for feedback
 
 - The Personal Property Exemption Calculator and the Low Value Exemption Calculator are now on the home page, the Skagit page, and the README, marked as early versions.
