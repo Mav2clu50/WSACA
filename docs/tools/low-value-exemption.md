@@ -2,7 +2,7 @@
 
 **Live:** [/legislative-modeling/low-value-exemption/](https://mav2clu50.github.io/WSACA/legislative-modeling/low-value-exemption/)
 **Audience:** legislators, assessors, treasurers, and special assessment districts
-**Status:** v1.6, live but not yet listed on the home page or the Skagit page, analysis by the proposal's author, December 2026
+**Status:** v1.6, early version, open for feedback, analysis by the proposal's author, December 2026
 
 > The proposal is a 2027 priority of county assessors, treasurers, and WACO. Danny Hagen, Skagit County Assessor, proposed it and made this calculator. WSACA has not reviewed or endorsed the calculator.
 

@@ -2,6 +2,14 @@
 
 Changes to the tools in this repository, newest first. Each entry says what changed, whether results change, and where the evidence is.
 
+## Two exemption calculators listed for feedback
+
+- The Personal Property Exemption Calculator and the Low Value Exemption Calculator are now on the home page, the Skagit page, and the README, marked as early versions.
+- Each calculator says where to send feedback.
+- The Skagit page no longer says that everything in legislative modeling takes no position, because the Skagit County Assessor proposed the low value change. Each card says who made it.
+
+**Results:** no figure changes.
+
 ## Two exemption calculators, v1.6
 
 - **Mailing saved.** The time section now also counts mail the county would not send: a change of value notice, a tax statement, and a reminder for each exempt account, at $1.00 each to start. All four numbers can be changed.

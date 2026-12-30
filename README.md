@@ -85,6 +85,8 @@ Tools built for the Skagit County Assessor's Office and published so other count
 Pages under `/legislative-modeling/` model what a proposed law would do. They are kept in their own section because they are one author's analysis. WSACA has not reviewed, endorsed, or supported them.
 
 - **[Vibrant Cities Act Impact Calculator](https://mav2clu50.github.io/WSACA/legislative-modeling/vibrant-cities-act/).** Shows what the Vibrant Cities Act (draft of September 15, 2026) would do in Mount Vernon using Skagit County's 2026 assessment roll, and gives any county a calculator to run its own city from one file. It takes no position on the bill. Results are estimates for discussion, not an official determination of any tax. v2.0. [Docs](docs/tools/vibrant-cities-act.md)
+- **[Personal Property Exemption Calculator](https://mav2clu50.github.io/WSACA/legislative-modeling/personal-property-exemption/).** Shows who would pay if every business got a $50,000 personal property exemption, and which taxing districts would lose money. Has a rough estimate for each of the 39 counties, and a closer answer from a county's own file. Early version, v1.6, open for feedback. [Docs](docs/tools/personal-property-exemption.md)
+- **[Low Value Exemption Calculator](https://mav2clu50.github.io/WSACA/legislative-modeling/low-value-exemption/).** Shows what would happen if the $500 exemption in RCW 84.36.015 rose to 2 percent of a county's median residential value. Danny Hagen proposed this change. Early version, v1.6, open for feedback. [Docs](docs/tools/low-value-exemption.md)
 
 ## How these tools are built
 
