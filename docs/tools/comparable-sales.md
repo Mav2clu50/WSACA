@@ -2,7 +2,7 @@
 
 **Office page:** [mav2clu50.github.io/skagit-comparable-sales](https://mav2clu50.github.io/skagit-comparable-sales/), for appraisers, appeal staff, and front counter staff
 **Public page:** [public.html](https://mav2clu50.github.io/skagit-comparable-sales/public.html), for homeowners. It is a separate file without the appeal packets, settings, or other office tools
-**Status:** office page 0.35 and public page 0.32, both in testing. Each page has its own version and its own list of changes: [office](https://github.com/Mav2clu50/skagit-comparable-sales/blob/main/changes/office.md), [public](https://github.com/Mav2clu50/skagit-comparable-sales/blob/main/changes/public.md)
+**Status:** office page 0.36 and public page 0.32, both in testing. Each page has its own version and its own list of changes: [office](https://github.com/Mav2clu50/skagit-comparable-sales/blob/main/changes/office.md), [public](https://github.com/Mav2clu50/skagit-comparable-sales/blob/main/changes/public.md)
 **How it works and make your own:** [guide](https://mav2clu50.github.io/WSACA/skagit/comparable-sales/) and [maker](https://mav2clu50.github.io/skagit-comparable-sales/make/)
 **Full documentation:** [README](https://github.com/Mav2clu50/skagit-comparable-sales#readme) and [guide for other counties](https://github.com/Mav2clu50/skagit-comparable-sales/blob/main/ADOPTING.md)
 
@@ -15,7 +15,7 @@ Pick a home and it finds the five recent sales most like it. It shows them on a 
 - Each sale has a score from 0 to 100, from size, location, quality, age, condition, style, lot size, sale date, and site. Every weight and limit can be seen and changed in Settings.
 - Each sale is marked more desirable, less desirable, or about the same as the home.
 - Sale prices are shown as they were paid. The office page also makes a rough estimate of market value from similar sales, to sort appeals. It is for staff, it never prints, and it is only right about half the time, so an appraiser decides each one.
-- Staff can add a batch of appeals at once. Each one gets a suggested outcome and opens as its own packet.
+- Staff can add a batch of appeals at once. They are grouped by neighborhood. Each one gets a suggested outcome, and its packet is ready when it opens.
 - Staff can swap, add, remove, and lock sales, or enter one by hand. The tool suggests and staff decide.
 
 ## What it is not
