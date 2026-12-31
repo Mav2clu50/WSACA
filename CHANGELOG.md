@@ -2,6 +2,12 @@
 
 Changes to the tools in this repository, newest first. Each entry says what changed, whether results change, and where the evidence is.
 
+## Skagit page: Comparable Sales, office v0.36 (December 31, 2026)
+
+- **Version number** on this page and in the docs, and one line in the tool's catalog entry about batches. In the tool's own repository, appeal packets are now one screen, and a batch of appeals is grouped by neighborhood. The public page stays at v0.32. The [change log for the office page](https://github.com/Mav2clu50/skagit-comparable-sales/blob/main/changes/office.md) has the details.
+
+**No results change** in any tool in this library.
+
 ## Skagit page: Comparable Sales, public v0.32 and office v0.35 (December 30, 2026)
 
 - **Version numbers** on this page and in the docs, and two lines in the tool's catalog entry about the new batch list and market estimate. In the tool's own repository, both pages have newer county data, list the most similar sale first, and count finished garage area as living area. The office page also has what the appraisers asked for after a demo. The sales picked for many homes change. The change logs for the [public page](https://github.com/Mav2clu50/skagit-comparable-sales/blob/main/changes/public.md) and the [office page](https://github.com/Mav2clu50/skagit-comparable-sales/blob/main/changes/office.md) have the details.
